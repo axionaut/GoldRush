@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ScopeShield — Freelance SOW, Deposit Invoice &amp; Scope-Creep Shield</title>
+  <meta name="description" content="Generate an airtight Statement of Work (SOW) with change-order & kill-fee clauses, an itemized deposit invoice, and scope-creep pushback email templates." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar no-print">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">SS</div>
+        <div>
+          <h1>ScopeShield</h1>
+          <p class="brand-sub">Instant SOW, Deposit Invoice &amp; Scope-Creep Pushback Kit</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <span id="pro-status-pill" class="status-pill status-free">Standard</span>
+        <button id="btn-export-md" class="btn btn-secondary" type="button">Export .md</button>
+        <button id="btn-print-pdf" class="btn btn-primary" type="button">Print / Save PDF</button>
+        <button id="btn-open-pro" class="btn btn-gold" type="button">White-Label Pro ($15)</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <!-- Left Sidebar: Builder Controls (hidden in print) -->
+      <aside class="builder-sidebar no-print">
+        <section class="card">
+          <div class="card-header">
+            <h2>1. Parties &amp; Project</h2>
+            <button id="btn-reset-demo" class="btn-link" type="button">Load Sample</button>
+          </div>
+          <div class="form-grid">
+            <div class="field field-full">
+              <label for="f-provider-name">Your Name / Studio</label>
+              <input id="f-provider-name" type="text" />
+            </div>
+            <div class="field">
+              <label for="f-provider-email">Your Email</label>
+              <input id="f-provider-email" type="email" />
+            </div>
+            <div class="field">
+              <label for="f-invoice-num">SOW / Invoice #</label>
+              <input id="f-invoice-num" type="text" />
+            </div>
+            <div class="field field-full">
+              <label for="f-client-company">Client Name / Company</label>
+              <input id="f-client-company" type="text" />
+            </div>
+            <div class="field">
+              <label for="f-client-contact">Client Contact</label>
+              <input id="f-client-contact" type="text" />
+            </div>
+            <div class="field">
+              <label for="f-client-email">Client Email</label>
+              <input id="f-client-email" type="email" />
+            </div>
+            <div class="field field-full">
+              <label for="f-project-title">Project Title</label>
+              <input id="f-project-title" type="text" />
+            </div>
+            <div class="field">
+              <label for="f-start-date">Start Date</label>
+              <input id="f-start-date" type="date" />
+            </div>
+            <div class="field">
+              <label for="f-end-date">Target Delivery</label>
+              <input id="f-end-date" type="date" />
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <h2>2. Itemized Deliverables</h2>
+            <button id="btn-add-item" class="btn btn-secondary btn-sm" type="button">+ Add Row</button>
+          </div>
+          <div id="deliverables-list" class="deliverables-list"></div>
+          <div class="total-bar">
+            <span>Total Project Value</span>
+            <strong id="sidebar-total">$0.00</strong>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <h2>3. Scope-Creep &amp; Payment Terms</h2>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="f-currency">Currency</label>
+              <select id="f-currency">
+                <option value="$">USD ($)</option>
+                <option value="€">EUR (€)</option>
+                <option value="£">GBP (£)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-deposit-pct">Deposit Split (%)</label>
+              <input id="f-deposit-pct" type="number" min="10" max="100" step="5" />
+            </div>
+            <div class="field">
+              <label for="f-revisions">Included Revisions</label>
+              <input id="f-revisions" type="number" min="0" max="20" />
+            </div>
+            <div class="field">
+              <label for="f-overage-rate">Overage Rate (/hr)</label>
+              <input id="f-overage-rate" type="number" min="0" step="10" />
+            </div>
+            <div class="field">
+              <label for="f-kill-fee">Kill-Fee (%)</label>
+              <input id="f-kill-fee" type="number" min="0" max="100" step="5" />
+            </div>
+            <div class="field">
+              <label for="f-net-terms">Deposit Due</label>
+              <select id="f-net-terms">
+                <option value="Upon Receipt (Before Work Begins)">Upon Receipt</option>
+                <option value="Net 7 Days">Net 7 Days</option>
+                <option value="Net 14 Days">Net 14 Days</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="rails-section">
+            <span class="rails-label">Accepted Payment Rails</span>
+            <div class="rail-check-group">
+              <label class="rail-check"><input id="rail-bank" type="checkbox" checked /> Bank / ACH / Wire</label>
+              <label class="rail-check"><input id="rail-stripe" type="checkbox" checked /> Stripe Card Link</label>
+              <label class="rail-check"><input id="rail-btc" type="checkbox" /> Bitcoin (On-Chain)</label>
+              <label class="rail-check"><input id="rail-ln" type="checkbox" checked /> Lightning Network</label>
+            </div>
+            <div class="field field-full">
+              <label for="f-rail-details">Payment Instructions / Addresses</label>
+              <textarea id="f-rail-details" rows="3"></textarea>
+            </div>
+          </div>
+        </section>
+      </aside>
+
+      <!-- Right Preview Pane -->
+      <section class="preview-pane">
+        <nav class="tabs no-print" role="tablist" aria-label="Document Views">
+          <button class="tab active" role="tab" aria-selected="true" data-view="sow">Statement of Work (SOW)</button>
+          <button class="tab" role="tab" aria-selected="false" data-view="invoice">Deposit Invoice</button>
+          <button class="tab" role="tab" aria-selected="false" data-view="emails">Pushback Email Templates (3)</button>
+        </nav>
+
+        <!-- Printable SOW + Invoice Document Container -->
+        <div id="view-sow" class="view-panel active print-always">
+          <article id="doc-sow" class="paper-doc"></article>
+        </div>
+
+        <div id="view-invoice" class="view-panel print-always print-page-break">
+          <article id="doc-invoice" class="paper-doc"></article>
+        </div>
+
+        <!-- Pushback Emails (screen only) -->
+        <div id="view-emails" class="view-panel no-print">
+          <div class="emails-header">
+            <div>
+              <h2>Scope-Creep Pushback Email Templates</h2>
+              <p class="muted">Auto-filled with your exact project title, revision cap, hourly overage rate, and deposit figure.</p>
+            </div>
+          </div>
+          <div id="emails-container" class="emails-grid"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- White-Label Pro Unlock Modal -->
+  <div id="pro-modal" class="modal no-print" hidden role="dialog" aria-modal="true" aria-labelledby="pro-modal-title">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-dialog">
+      <button class="modal-close" type="button" aria-label="Close modal" data-close-modal>&times;</button>
+      <span class="badge-pro-lg">WHITE-LABEL PRO</span>
+      <h2 id="pro-modal-title">Remove ScopeShield Branding + Save Presets</h2>
+      <p class="muted">One-time $15 unlock. No monthly fees.</p>
+
+      <ul class="perk-list">
+        <li>Removes the "Generated with ScopeShield" footer on printed PDFs &amp; Markdown exports</li>
+        <li>Saves your studio defaults, payment rails, and rates locally for instant reuse</li>
+        <li>Supports indie micro-tool builders toward 1.0 BTC</li>
+      </ul>
+
+      <div class="pay-rails">
+        <a id="link-btc-pay" class="btn btn-primary btn-block" href="#">
+          Pay 20,000 sats via Bitcoin Wallet (Zero-KYC)
+        </a>
+
+        <div class="lightning-box">
+          <div class="lightning-head">
+            <span>Or pay via Bitcoin Lightning</span>
+            <strong id="ln-sats">20,000 sats</strong>
+          </div>
+          <div class="lightning-row">
+            <code id="ln-address">you@phoenixwallet.me</code>
+            <button id="btn-copy-ln" class="btn btn-secondary btn-sm" type="button">Copy</button>
+          </div>
+        </div>
+      </div>
+
+      <form id="license-form" class="license-form">
+        <label for="input-license-key">Enter License Key (test with GOLDRUSH-DEMO)</label>
+        <div class="license-row">
+          <input id="input-license-key" type="text" placeholder="GOLDRUSH-DEMO" autocomplete="off" />
+          <button class="btn btn-secondary" type="submit">Activate</button>
+        </div>
+        <p id="license-feedback" class="license-feedback" role="status"></p>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast no-print" hidden role="status" aria-live="polite"></div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

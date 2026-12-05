@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RepoLaunchKit — GitHub Repo to Instant Launch Kit</title>
+  <meta name="description" content="Paste any GitHub repo URL to generate a high-converting README.md, 1200x630 OG social card PNG, X thread, Show HN pitch, Product Hunt copy, and Reddit post." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">RL</div>
+        <div>
+          <h1>RepoLaunchKit</h1>
+          <p class="brand-sub">GitHub Repo &rarr; Instant Launch Kit</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <span id="pro-status-pill" class="status-pill status-free">Free Tier</span>
+        <button id="btn-download-bundle" class="btn btn-secondary" type="button">
+          Download .md Bundle <span class="pro-tag">PRO</span>
+        </button>
+        <button id="btn-open-pro" class="btn btn-primary" type="button">
+          Unlock Pro ($19)
+        </button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <!-- Left Column: Repo Fetch & Project Inputs -->
+      <aside class="panel input-panel">
+        <section class="card">
+          <div class="card-header">
+            <h2>1. Import GitHub Repo</h2>
+            <button id="btn-load-demo" class="btn-link" type="button">Load Sample Repo</button>
+          </div>
+
+          <form id="repo-fetch-form" class="fetch-form">
+            <label class="sr-only" for="repo-url">GitHub Repository URL</label>
+            <input
+              id="repo-url"
+              type="text"
+              placeholder="https://github.com/owner/repo or owner/repo"
+              autocomplete="off"
+            />
+            <button id="btn-fetch-repo" class="btn btn-primary" type="submit">Fetch</button>
+          </form>
+
+          <div class="sample-chips" aria-label="Quick examples">
+            <span>Try:</span>
+            <button type="button" class="chip" data-repo="vercel/next.js">vercel/next.js</button>
+            <button type="button" class="chip" data-repo="supabase/supabase">supabase/supabase</button>
+            <button type="button" class="chip" data-repo="astral-sh/uv">astral-sh/uv</button>
+          </div>
+
+          <div id="fetch-status" class="fetch-status" role="status" aria-live="polite">
+            Paste a public GitHub URL or edit details manually below.
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <h2>2. Customize Launch Details</h2>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="input-name">Project Name</label>
+              <input id="input-name" type="text" placeholder="e.g., GoldRush CLI" />
+            </div>
+
+            <div class="field">
+              <label for="input-slug">GitHub Slug (owner/repo)</label>
+              <input id="input-slug" type="text" placeholder="e.g., acme/goldrush-cli" />
+            </div>
+
+            <div class="field field-full">
+              <label for="input-tagline">One-Line Value Proposition</label>
+              <input id="input-tagline" type="text" placeholder="What it does and why developers care" />
+            </div>
+
+            <div class="field">
+              <label for="input-language">Primary Language</label>
+              <input id="input-language" type="text" placeholder="TypeScript" />
+            </div>
+
+            <div class="field">
+              <label for="input-license">License</label>
+              <input id="input-license" type="text" placeholder="MIT" />
+            </div>
+
+            <div class="field">
+              <label for="input-stars">GitHub Stars</label>
+              <input id="input-stars" type="number" min="0" placeholder="0" />
+            </div>
+
+            <div class="field">
+              <label for="input-accent">OG Card Theme</label>
+              <select id="input-accent">
+                <option value="emerald">Emerald Signal</option>
+                <option value="indigo">Indigo Pulse</option>
+                <option value="amber">GoldRush Amber</option>
+                <option value="cyan">Cyber Cyan</option>
+                <option value="rose">Crimson Launch</option>
+              </select>
+            </div>
+
+            <div class="field field-full">
+              <label for="input-topics">Topics (comma-separated)</label>
+              <input id="input-topics" type="text" placeholder="cli, developer-tools, automation, open-source" />
+            </div>
+
+            <div class="field field-full">
+              <label for="input-install">Quickstart / Install Command</label>
+              <input id="input-install" type="text" placeholder="npx create-my-app@latest" />
+            </div>
+
+            <div class="field field-full">
+              <label for="input-features">Key Features (one per line)</label>
+              <textarea id="input-features" rows="4" placeholder="Zero-config setup in under 30 seconds&#10;Built-in type safety and edge-ready runtime&#10;MIT licensed with extensible plugin hooks"></textarea>
+            </div>
+
+            <div class="field field-full">
+              <label for="input-audience">Target User &amp; Core Problem Solved</label>
+              <input id="input-audience" type="text" placeholder="Indie devs tired of boilerplate setup" />
+            </div>
+          </div>
+        </section>
+      </aside>
+
+      <!-- Right Column: Output Tabs -->
+      <section class="panel output-panel">
+        <nav class="tabs" role="tablist" aria-label="Launch Kit Outputs">
+          <button class="tab active" role="tab" aria-selected="true" data-tab="readme">
+            README.md <span class="free-tag">FREE</span>
+          </button>
+          <button class="tab" role="tab" aria-selected="false" data-tab="og-card">
+            1200&times;630 OG Card
+          </button>
+          <button class="tab" role="tab" aria-selected="false" data-tab="x-thread">
+            X Thread <span class="free-tag">OPENER FREE</span>
+          </button>
+          <button class="tab" role="tab" aria-selected="false" data-tab="show-hn">
+            Show HN <span class="pro-tag">PRO</span>
+          </button>
+          <button class="tab" role="tab" aria-selected="false" data-tab="product-hunt">
+            Product Hunt <span class="pro-tag">PRO</span>
+          </button>
+          <button class="tab" role="tab" aria-selected="false" data-tab="reddit">
+            Reddit <span class="pro-tag">PRO</span>
+          </button>
+        </nav>
+
+        <!-- Tab 1: README.md -->
+        <div id="tab-readme" class="tab-panel active" role="tabpanel">
+          <div class="output-toolbar">
+            <div>
+              <h3>High-Converting README.md</h3>
+              <p class="muted">Includes live shields.io badges, features, quickstart, and architecture scaffold.</p>
+            </div>
+            <div class="btn-group">
+              <button id="btn-copy-readme" class="btn btn-secondary" type="button">Copy Markdown</button>
+              <button id="btn-dl-readme" class="btn btn-primary" type="button">Download README.md</button>
+            </div>
+          </div>
+          <pre id="output-readme" class="code-output"></pre>
+        </div>
+
+        <!-- Tab 2: OG Social Card -->
+        <div id="tab-og-card" class="tab-panel" role="tabpanel">
+          <div class="output-toolbar">
+            <div>
+              <h3>1200&times;630 Open Graph Social Card</h3>
+              <p class="muted">Live HTML5 Canvas render sized for X, LinkedIn, GitHub social preview, and Hacker News.</p>
+            </div>
+            <div class="btn-group">
+              <button id="btn-dl-og" class="btn btn-primary" type="button">
+                Download 1200&times;630 PNG <span class="pro-tag">PRO</span>
+              </button>
+            </div>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="og-canvas" width="1200" height="630"></canvas>
+          </div>
+        </div>
+
+        <!-- Tab 3: X Thread -->
+        <div id="tab-x-thread" class="tab-panel" role="tabpanel">
+          <div class="output-toolbar">
+            <div>
+              <h3>X / Twitter Launch Thread</h3>
+              <p class="muted">Opener hook is free. Unlock Pro for tweets 2&ndash;6 (problem, demo, stack, CTA).</p>
+            </div>
+            <div class="btn-group">
+              <button id="btn-copy-x-opener" class="btn btn-secondary" type="button">Copy Opener (Free)</button>
+              <button id="btn-copy-x-all" class="btn btn-primary" type="button">
+                Copy Full Thread <span class="pro-tag">PRO</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="thread-list">
+            <article class="tweet-card">
+              <div class="tweet-header">
+                <span>1 / 6 &bull; Opener Hook</span>
+                <span class="free-tag">FREE</span>
+              </div>
+              <pre id="output-x-opener" class="tweet-body"></pre>
+            </article>
+
+            <div id="x-pro-container" class="pro-gate-box">
+              <div id="x-pro-content" class="pro-content"></div>
+              <div class="pro-overlay" data-pro-overlay>
+                <div class="pro-overlay-card">
+                  <h4>Unlock Tweets 2&ndash;6 + Full Launch Kit</h4>
+                  <p>Get the complete 6-post X thread, Show HN pitch, Product Hunt kit, Reddit post, 1200&times;630 PNG download, and full .md bundle.</p>
+                  <button class="btn btn-primary js-open-pro" type="button">Unlock Pro ($19)</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 4: Show HN -->
+        <div id="tab-show-hn" class="tab-panel" role="tabpanel">
+          <div class="output-toolbar">
+            <div>
+              <h3>Show HN Pitch</h3>
+              <p class="muted">No-fluff technical narrative tailored for Hacker News engineers.</p>
+            </div>
+            <div class="btn-group">
+              <button id="btn-copy-hn" class="btn btn-primary" type="button">
+                Copy Show HN <span class="pro-tag">PRO</span>
+              </button>
+            </div>
+          </div>
+          <div class="pro-gate-box">
+            <pre id="output-hn" class="code-output pro-content"></pre>
+            <div class="pro-overlay" data-pro-overlay>
+              <div class="pro-overlay-card">
+                <h4>Pro Feature: Show HN Pitch</h4>
+                <p>Unlock technical Show HN title + maker comment, Product Hunt launch kit, Reddit post, and 1200&times;630 PNG export.</p>
+                <button class="btn btn-primary js-open-pro" type="button">Unlock Pro ($19)</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 5: Product Hunt -->
+        <div id="tab-product-hunt" class="tab-panel" role="tabpanel">
+          <div class="output-toolbar">
+            <div>
+              <h3>Product Hunt Tagline &amp; Maker Comment</h3>
+              <p class="muted">60-character tagline, description, and structured first maker comment.</p>
+            </div>
+            <div class="btn-group">
+              <button id="btn-copy-ph" class="btn btn-primary" type="button">
+                Copy Product Hunt Kit <span class="pro-tag">PRO</span>
+              </button>
+            </div>
+          </div>
+          <div class="pro-gate-box">
+            <pre id="output-ph" class="code-output pro-content"></pre>
+            <div class="pro-overlay" data-pro-overlay>
+              <div class="pro-overlay-card">
+                <h4>Pro Feature: Product Hunt Kit</h4>
+                <p>Unlock your punchy 60-char tagline, launch description, and first maker comment.</p>
+                <button class="btn btn-primary js-open-pro" type="button">Unlock Pro ($19)</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 6: Reddit -->
+        <div id="tab-reddit" class="tab-panel" role="tabpanel">
+          <div class="output-toolbar">
+            <div>
+              <h3>Reddit r/SideProject Launch Post</h3>
+              <p class="muted">Builder-first story format designed to earn upvotes and feedback without sounding spammy.</p>
+            </div>
+            <div class="btn-group">
+              <button id="btn-copy-reddit" class="btn btn-primary" type="button">
+                Copy Reddit Post <span class="pro-tag">PRO</span>
+              </button>
+            </div>
+          </div>
+          <div class="pro-gate-box">
+            <pre id="output-reddit" class="code-output pro-content"></pre>
+            <div class="pro-overlay" data-pro-overlay>
+              <div class="pro-overlay-card">
+                <h4>Pro Feature: Reddit r/SideProject Post</h4>
+                <p>Unlock the full builder story post + TL;DR, Show HN, Product Hunt, and PNG OG export.</p>
+                <button class="btn btn-primary js-open-pro" type="button">Unlock Pro ($19)</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Pro Unlock Modal -->
+  <div id="pro-modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="pro-modal-title">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-dialog">
+      <button class="modal-close" type="button" aria-label="Close modal" data-close-modal>&times;</button>
+      <span class="badge-pro-lg">LIFETIME PRO UNLOCK</span>
+      <h2 id="pro-modal-title">Unlock the Full Repo Launch Kit</h2>
+      <p class="muted">One-time payment. No subscription. Instant browser unlock.</p>
+
+      <ul class="perk-list">
+        <li>1200&times;630 OG Social Card 1-click PNG export</li>
+        <li>Complete 6-post X / Twitter launch thread</li>
+        <li>Show HN technical pitch &amp; maker narrative</li>
+        <li>Product Hunt tagline + first comment</li>
+        <li>Reddit r/SideProject post + 1-click <code>.md</code> bundle download</li>
+      </ul>
+
+      <div class="pay-rails">
+        <a id="link-btc-pay" class="btn btn-primary btn-block" href="#">
+          Pay 25,000 sats via Bitcoin Wallet (Zero-KYC)
+        </a>
+
+        <div class="lightning-box">
+          <div class="lightning-head">
+            <span>Or pay via Bitcoin Lightning</span>
+            <strong id="ln-sats">25,000 sats</strong>
+          </div>
+          <div class="lightning-row">
+            <code id="ln-address">you@phoenixwallet.me</code>
+            <button id="btn-copy-ln" class="btn btn-secondary btn-sm" type="button">Copy</button>
+          </div>
+        </div>
+      </div>
+
+      <form id="license-form" class="license-form">
+        <label for="input-license-key">Already paid or testing? Enter License Key</label>
+        <div class="license-row">
+          <input id="input-license-key" type="text" placeholder="Enter key (test with GOLDRUSH-DEMO)" autocomplete="off" />
+          <button class="btn btn-secondary" type="submit">Activate</button>
+        </div>
+        <p id="license-feedback" class="license-feedback" role="status"></p>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

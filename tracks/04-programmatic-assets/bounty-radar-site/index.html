@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bounty Radar — Live Crypto, Lightning &amp; Open-Source Bounties ($235k+ Hackathons)</title>
+    <meta
+      name="description"
+      content="Live directory of open-source GitHub bounties, Algora issues, Bitcoin Lightning sats rewards, and $235,000+ active developer hackathons. Updated every 6 hours."
+    />
+    <meta
+      name="keywords"
+      content="open source bounties, crypto bounties, lightning bounties, algora bounties, github bounties, developer hackathons 2026"
+    />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://bounty-radar.pages.dev/" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Bounty Radar — Live Crypto &amp; Open-Source Bounty Directory" />
+    <meta
+      property="og:description"
+      content="Find live paid GitHub issues, Algora bounties, Lightning sats rewards, and $235,000+ active hackathons in one fast radar."
+    />
+    <meta property="og:url" content="https://bounty-radar.pages.dev/" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Bounty Radar — Live Crypto &amp; Open-Source Bounties" />
+    <meta
+      name="twitter:description"
+      content="Live open-source bounties + $235,000+ active developer hackathons. Refreshed every 6 hours."
+    />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Bounty Radar",
+        "url": "https://bounty-radar.pages.dev/",
+        "description": "Live directory of open-source GitHub bounties, crypto/Lightning rewards, and active developer hackathons."
+      }
+    </script>
+
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a href="./" class="brand" aria-label="Bounty Radar Home">
+          <span class="brand-badge" aria-hidden="true">⚡</span>
+          <span>
+            <strong class="brand-title">Bounty Radar</strong>
+            <span class="brand-sub">Live Crypto &amp; Open-Source Bounties</span>
+          </span>
+        </a>
+
+        <nav class="topbar-actions" aria-label="Primary actions">
+          <a href="#digest" class="btn btn-ghost btn-sm">Daily Digest</a>
+          <a href="#sponsorCard" class="btn btn-ghost btn-sm">Sponsor ($250/wk)</a>
+          <button type="button" class="btn btn-primary btn-sm" id="openPostBountyBtn">
+            + Post a Bounty
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container main-content">
+      <!-- Hero & Live Stats Banner -->
+      <section class="hero" aria-labelledby="heroHeading">
+        <div class="hero-copy">
+          <span class="eyebrow">Refreshed every 6 hours via GitHub Actions</span>
+          <h1 id="heroHeading">
+            Ship code. Claim <span class="accent">BTC, USDC &amp; Cash</span> bounties.
+          </h1>
+          <p class="hero-lead">
+            Aggregating live unassigned GitHub bounty issues, Algora &amp; Lightning rewards, and
+            curated <strong>$235,000+</strong> active hackathons in one zero-noise radar.
+          </p>
+        </div>
+
+        <div class="stats-banner" role="region" aria-label="Live radar statistics">
+          <div class="stat-card">
+            <span class="stat-label">Total Active Prize Pool</span>
+            <strong class="stat-value accent" id="statPrizePool">$235,000+</strong>
+            <span class="stat-meta" id="statPoolBreakdown">Hackathons + quantified bounties</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Live Open Bounties</span>
+            <strong class="stat-value" id="statLiveCount">—</strong>
+            <span class="stat-meta" id="statCategoryBreakdown">Loading live feed...</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Last Refreshed (UTC)</span>
+            <strong class="stat-value mono" id="statLastRefreshed">—</strong>
+            <span class="stat-meta" id="statFeedSource">Automated 6h scanner</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured Sponsor Card (Monetization Hook) -->
+      <section class="sponsor-card" id="sponsorCard" aria-labelledby="sponsorTitle">
+        <div class="sponsor-body">
+          <div class="sponsor-badges">
+            <span class="pill pill-btc" id="sponsorBadge">Featured Sponsor Slot</span>
+            <span class="pill pill-outline">250,000 sats/wk · Zero-KYC</span>
+          </div>
+          <h2 id="sponsorTitle">Reach shipping developers — 250,000 sats/wk (Zero-KYC)</h2>
+          <p id="sponsorDescription">
+            Put your dev tool, protocol bounty, or hackathon in front of builders actively shipping
+            pull requests and competing for cash &amp; BTC prizes.
+          </p>
+        </div>
+        <div class="sponsor-actions">
+          <a
+            href="#sponsorCard"
+            class="btn btn-primary"
+            id="sponsorLightningBtn"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Book via Lightning / BTCPay (250k sats)
+          </a>
+          <a
+            href="#sponsorCard"
+            class="btn btn-secondary"
+            id="sponsorBtcBtn"
+          >
+            Book On-Chain BTC (0.0025 BTC)
+          </a>
+          <a href="#sponsorCard" class="sponsor-mail-link" id="sponsorEmailLink">
+            Or email sponsor brief →
+          </a>
+        </div>
+      </section>
+
+      <!-- Search & Filter Controls -->
+      <section class="controls-bar" aria-label="Search and filter opportunities">
+        <div class="search-wrap">
+          <label for="searchInput" class="sr-only">Search bounties and hackathons</label>
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="Search repo, title, stack, organizer, or reward (press /)"
+            autocomplete="off"
+          />
+          <kbd class="search-kbd" aria-hidden="true">/</kbd>
+        </div>
+
+        <div class="filter-row">
+          <div class="chip-group" role="group" aria-label="Category filters" id="filterChips">
+            <button type="button" class="chip active" data-filter="all">
+              All <span class="chip-count" id="countAll">0</span>
+            </button>
+            <button type="button" class="chip" data-filter="hackathons">
+              Hackathons <span class="chip-count" id="countHackathons">0</span>
+            </button>
+            <button type="button" class="chip" data-filter="algora">
+              Algora <span class="chip-count" id="countAlgora">0</span>
+            </button>
+            <button type="button" class="chip" data-filter="crypto">
+              Lightning / Crypto <span class="chip-count" id="countCrypto">0</span>
+            </button>
+            <button type="button" class="chip" data-filter="github">
+              GitHub Bounties <span class="chip-count" id="countGithub">0</span>
+            </button>
+          </div>
+
+          <div class="sort-wrap">
+            <label for="sortSelect" class="sr-only">Sort opportunities</label>
+            <select id="sortSelect">
+              <option value="reward_desc">Sort: Highest Reward</option>
+              <option value="recent_desc">Sort: Recently Updated</option>
+              <option value="deadline_asc">Sort: Soonest Deadline</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- Results Summary -->
+      <div class="results-meta" id="resultsMeta" aria-live="polite">
+        Loading opportunities...
+      </div>
+
+      <!-- Directory Grid -->
+      <section class="radar-grid" id="radarGrid" aria-label="Bounty and hackathon listings">
+        <!-- Rendered dynamically by app.js -->
+      </section>
+
+      <!-- Empty State -->
+      <div class="empty-state hidden" id="emptyState">
+        <h3>No matching bounties or hackathons</h3>
+        <p>Try clearing your search query or switching back to All opportunities.</p>
+        <button type="button" class="btn btn-secondary" id="resetFiltersBtn">Reset Filters</button>
+      </div>
+
+      <!-- Direct Bounty Platforms -->
+      <section class="platforms-section" aria-labelledby="platformsHeading">
+        <div class="section-head">
+          <h2 id="platformsHeading">Direct Bounty &amp; Payout Platforms</h2>
+          <p>Zero-KYC / no-ID rails prioritized: Lightning sats, direct BTC, and self-custodial crypto.</p>
+        </div>
+        <div class="platforms-grid" id="platformsGrid"></div>
+      </section>
+
+      <!-- Daily Bounty Digest Signup -->
+      <section class="digest-section" id="digest" aria-labelledby="digestHeading">
+        <div class="digest-copy">
+          <span class="pill pill-green">Free Signal</span>
+          <h2 id="digestHeading">Daily Bounty Digest</h2>
+          <p>
+            Get new $100+ GitHub bounties, instant Lightning issues, and closing hackathon deadlines
+            delivered once a day. Zero spam.
+          </p>
+        </div>
+
+        <form class="digest-form" id="digestForm">
+          <div class="digest-inputs">
+            <label for="digestEmail" class="sr-only">Email address</label>
+            <input
+              type="email"
+              id="digestEmail"
+              required
+              placeholder="you@domain.com"
+              autocomplete="email"
+            />
+            <label for="digestTrack" class="sr-only">Alert focus</label>
+            <select id="digestTrack">
+              <option value="all">All Bounties &amp; Hackathons</option>
+              <option value="crypto">Lightning / Crypto Only</option>
+              <option value="high-ticket">High-Ticket ($250+)</option>
+            </select>
+            <button type="submit" class="btn btn-primary" id="digestSubmitBtn">
+              Join Daily Digest
+            </button>
+          </div>
+          <p class="digest-status" id="digestStatus" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <strong>Bounty Radar</strong> · Part of the
+          <span class="accent">GoldRush</span> open-source portfolio.
+        </div>
+        <div class="footer-links">
+          <a href="data/bounties.json">JSON Feed</a>
+          <a href="sitemap.xml">Sitemap</a>
+          <button type="button" class="link-btn" id="footerPostBtn">Post a Bounty</button>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Post a Bounty Modal -->
+    <div
+      class="modal-backdrop hidden"
+      id="postBountyModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modalTitle"
+    >
+      <div class="modal-card">
+        <div class="modal-header">
+          <h2 id="modalTitle">Post a Bounty on Bounty Radar</h2>
+          <button
+            type="button"
+            class="modal-close"
+            id="closeModalBtn"
+            aria-label="Close modal"
+          >
+            ✕
+          </button>
+        </div>
+        <p class="modal-intro">
+          Choose how you want to fund and distribute your engineering bounty:
+        </p>
+
+        <div class="modal-options">
+          <div class="modal-option">
+            <h3>1. Auto-Index via GitHub Label ($0)</h3>
+            <p>
+              Fund an issue on <strong>Algora</strong>, <strong>Lightning Bounties</strong>, or
+              <strong>Opire</strong> (or add the <code>bounty</code> / <code>💎 Bounty</code> label
+              with the reward amount in the title). Our scanner indexes open unassigned issues every
+              6 hours automatically.
+            </p>
+            <div class="modal-links">
+              <a href="https://algora.io" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Algora</a>
+              <a href="https://lightningbounties.com" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Lightning Bounties</a>
+              <a href="https://opire.dev" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Opire</a>
+            </div>
+          </div>
+
+          <div class="modal-option featured">
+            <h3>2. Pin Featured Bounty / Sponsor Card (250,000 sats/wk · Zero-KYC)</h3>
+            <p>
+              Want instant top-of-page visibility for a high-priority protocol issue, dev tool, or
+              hackathon? Book the Featured Sponsor slot for 7 days via Lightning or on-chain BTC.
+            </p>
+            <div class="modal-links">
+              <a
+                href="#sponsorCard"
+                id="modalLightningBtn"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary btn-sm"
+              >
+                Pay 250k sats (Lightning)
+              </a>
+              <a
+                href="#sponsorCard"
+                id="modalBtcBtn"
+                class="btn btn-secondary btn-sm"
+              >
+                Pay 0.0025 BTC (On-Chain)
+              </a>
+              <a href="#sponsorCard" id="modalEmailBtn" class="btn btn-ghost btn-sm">
+                Send Bounty Brief
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GoldRush Command Center — 1.00000000 BTC Portfolio</title>
+    <style>
+      :root {
+        --bg: #07090e;
+        --panel: #0e131d;
+        --panel-2: #141b29;
+        --border: #232d42;
+        --text: #f3f6fc;
+        --muted: #93a1bc;
+        --btc: #f7931a;
+        --amber: #fbbf24;
+        --green: #10b981;
+        --radius: 12px;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: radial-gradient(circle at top center, #141c2b 0%, var(--bg) 55%);
+        color: var(--text);
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+        min-height: 100vh;
+      }
+      .wrap {
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 28px 22px 48px;
+      }
+      .hero {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 18px;
+        padding: 22px;
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .badge {
+        width: 46px;
+        height: 46px;
+        border-radius: 12px;
+        display: grid;
+        place-items: center;
+        font-size: 24px;
+        font-weight: 800;
+        color: #07090e;
+        background: linear-gradient(135deg, var(--amber), var(--btc));
+        box-shadow: 0 0 26px rgba(247, 147, 26, 0.35);
+      }
+      h1 { margin: 0; font-size: 22px; letter-spacing: -0.02em; }
+      .sub { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 11px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 600;
+        border: 1px solid rgba(16, 185, 129, 0.45);
+        background: rgba(16, 185, 129, 0.12);
+        color: #6ee7b7;
+      }
+      .treasury-bar {
+        margin-top: 20px;
+        padding: 20px 22px;
+        background: linear-gradient(135deg, rgba(247, 147, 26, 0.1), rgba(14, 19, 29, 0.95));
+        border: 1px solid rgba(247, 147, 26, 0.4);
+        border-radius: var(--radius);
+      }
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+        gap: 14px;
+      }
+      .stat-label {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--muted);
+      }
+      .stat-val {
+        margin-top: 4px;
+        font-size: 20px;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+      }
+      .stat-val.btc { color: var(--amber); }
+      .progress-track {
+        margin-top: 14px;
+        height: 10px;
+        background: var(--panel-2);
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        overflow: hidden;
+      }
+      .progress-fill {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(90deg, var(--btc), var(--amber));
+        transition: width 0.35s ease;
+      }
+      .section-title {
+        margin: 28px 0 12px;
+        font-size: 15px;
+        text-transform: uppercase;
+        letter-spacing: 0.07em;
+        color: var(--muted);
+      }
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 16px;
+      }
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 18px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 14px;
+      }
+      .card-tag {
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--amber);
+      }
+      .card h2 { margin: 6px 0 6px; font-size: 17px; }
+      .card p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.5; }
+      .card-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 8px 13px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: var(--panel-2);
+        color: var(--text);
+        text-decoration: none;
+        font-size: 12px;
+        font-weight: 600;
+      }
+      .btn:hover { border-color: var(--amber); }
+      .btn-primary {
+        background: linear-gradient(135deg, var(--amber), var(--btc));
+        color: #07090e;
+        border-color: transparent;
+      }
+      .checklist {
+        margin-top: 24px;
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 18px 22px;
+      }
+      .checklist h3 { margin: 0 0 10px; font-size: 15px; }
+      .checklist code {
+        background: var(--panel-2);
+        padding: 2px 6px;
+        border-radius: 5px;
+        font-size: 12px;
+        color: var(--amber);
+      }
+      .checklist ol {
+        margin: 0;
+        padding-left: 18px;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.7;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="hero">
+        <div class="brand">
+          <div class="badge">₿</div>
+          <div>
+            <h1>GoldRush Command Center</h1>
+            <p class="sub">Parallel Brute-Force Income Engine · Target: 1.00000000 BTC (100,000,000 sats)</p>
+          </div>
+        </div>
+        <span class="pill">Zero-KYC · Self-Custodial Rails Only</span>
+      </header>
+
+      <section class="treasury-bar" aria-label="Central Treasury Status">
+        <div class="stats-grid">
+          <div>
+            <div class="stat-label">Accumulated (BTC Eq.)</div>
+            <div class="stat-val btc" id="valBtc">0.00000000 BTC</div>
+          </div>
+          <div>
+            <div class="stat-label">Remaining to 1 BTC</div>
+            <div class="stat-val" id="valRemain">1.00000000 BTC</div>
+          </div>
+          <div>
+            <div class="stat-label">Combined USD Value</div>
+            <div class="stat-val" id="valUsd">$0.00</div>
+          </div>
+          <div>
+            <div class="stat-label">Progress</div>
+            <div class="stat-val" id="valPct">0.00%</div>
+          </div>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <p class="sub" id="statusNote" style="margin-top: 10px;">
+          Reading live balance from treasury/STATUS.json...
+        </p>
+      </section>
+
+      <div class="section-title">Active Revenue Tracks</div>
+      <section class="cards">
+        <article class="card">
+          <div>
+            <div class="card-tag">Track 1 · Direct Payouts</div>
+            <h2>Bounties &amp; Hackathons</h2>
+            <p>Verified GitHub bounty scanner (spam/bot-trap filtered), active hackathons, and top-3 PR attack plan.</p>
+          </div>
+          <div class="card-actions">
+            <a class="btn btn-primary" href="tracks/01-bounties-and-hackathons/ATTACK_PLAN.md">Attack Plan</a>
+            <a class="btn" href="tracks/01-bounties-and-hackathons/LIVE_BOUNTIES.md">Live Bounties</a>
+            <a class="btn" href="tracks/01-bounties-and-hackathons/RADAR.md">Radar</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="card-tag">Track 2 · Viral Internet Stunt</div>
+            <h2>The 1 BTC Grid</h2>
+            <p>10,000 permanent tiles × 10,000 sats = 1.00000000 BTC. Static preview + Cloudflare Worker &amp; KV backend.</p>
+          </div>
+          <div class="card-actions">
+            <a class="btn btn-primary" href="tracks/02-viral-stunt-one-btc/index.html">Open App</a>
+            <a class="btn" href="tracks/02-viral-stunt-one-btc/LAUNCH_KIT.md">Launch Kit</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="card-tag">Track 3A · Micro-Tool (25k sats)</div>
+            <h2>RepoLaunchKit</h2>
+            <p>Turn any GitHub repo URL into a polished README, 1200×630 OG PNG card, and multi-channel launch pack.</p>
+          </div>
+          <div class="card-actions">
+            <a class="btn btn-primary" href="tracks/03-micro-tools/repo-launch-kit/index.html">Open App</a>
+            <a class="btn" href="tracks/03-micro-tools/repo-launch-kit/LAUNCH_KIT.md">Launch Kit</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="card-tag">Track 3B · Micro-Tool (20k sats)</div>
+            <h2>ScopeShield</h2>
+            <p>Freelance Scope-Creep Shield: instant print-ready SOW, deposit invoice, and pushback email templates.</p>
+          </div>
+          <div class="card-actions">
+            <a class="btn btn-primary" href="tracks/03-micro-tools/scope-shield/index.html">Open App</a>
+            <a class="btn" href="tracks/03-micro-tools/scope-shield/LAUNCH_KIT.md">Launch Kit</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="card-tag">Track 4 · Programmatic Asset</div>
+            <h2>Bounty Radar Directory</h2>
+            <p>Auto-refreshed every 6h via GitHub Actions. Monetized with a 250,000 sats/wk Zero-KYC sponsor slot.</p>
+          </div>
+          <div class="card-actions">
+            <a class="btn btn-primary" href="tracks/04-programmatic-assets/bounty-radar-site/index.html">Open Site</a>
+            <a class="btn" href="tracks/04-programmatic-assets/bounty-radar-site/LAUNCH_KIT.md">Launch Kit</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="card-tag">Treasury &amp; Continuous Scout</div>
+            <h2>Vault Handover &amp; Idea Radar</h2>
+            <p>Single self-custodial vault sync, audit handover report, and 4-hour automated idea &amp; inspiration scout.</p>
+          </div>
+          <div class="card-actions">
+            <a class="btn btn-primary" href="treasury/HANDOVER.md">Handover Report</a>
+            <a class="btn" href="scout/INSPIRATIONS_AND_IDEAS.md">Ideas &amp; Inspirations</a>
+            <a class="btn" href="scout/LIVE_SIGNALS.md">Live Signals</a>
+          </div>
+        </article>
+      </section>
+
+      <section class="checklist">
+        <h3>Central Treasury &amp; Deployment Checklist (Zero-KYC)</h3>
+        <ol>
+          <li>Put your self-custodial BTC, Lightning, and USDC addresses into <code>treasury/vault.config.json</code>.</li>
+          <li>Wire all 4 tracks to your central vault in one command: <code>python treasury/sync_rails.py</code>.</li>
+          <li>Deploy the static/Worker apps for $0 (see each track's <code>LAUNCH_KIT.md</code>).</li>
+          <li>Record incoming payouts anytime with <code>python treasury/treasury.py record ...</code> and inspect <code>treasury/HANDOVER.md</code> for sweep &amp; handover.</li>
+        </ol>
+      </section>
+    </div>
+
+    <script>
+      (async () => {
+        const valBtc = document.getElementById("valBtc");
+        const valRemain = document.getElementById("valRemain");
+        const valUsd = document.getElementById("valUsd");
+        const valPct = document.getElementById("valPct");
+        const progressFill = document.getElementById("progressFill");
+        const statusNote = document.getElementById("statusNote");
+
+        try {
+          const res = await fetch("treasury/STATUS.json", { cache: "no-store" });
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          const s = await res.json();
+          const c = s.combined || {};
+          const btcEq = Number(c.btc_equivalent || 0);
+          const remBtc = Number(c.remaining_btc ?? 1);
+          const usdEq = Number(c.usd_equivalent || 0);
+          const pct = Number(c.progress_percent || 0);
+
+          valBtc.textContent = btcEq.toFixed(8) + " BTC";
+          valRemain.textContent = remBtc.toFixed(8) + " BTC";
+          valUsd.textContent = "$" + usdEq.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+          valPct.textContent = pct.toFixed(2) + "%";
+          progressFill.style.width = Math.min(100, Math.max(0, pct)) + "%";
+          statusNote.textContent =
+            "Synced " + (s.generated_at || "") + " • BTC/USD $" +
+            Number(s.btc_price_usd || 0).toLocaleString("en-US") + " (" + (s.price_source || "live") + ")";
+        } catch {
+          statusNote.textContent =
+            "Static fallback mode (open via HTTP server or run python treasury/treasury.py status to inspect live STATUS.json).";
+        }
+      })();
+    </script>
+  </body>
+</html>

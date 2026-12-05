@@ -1,0 +1,596 @@
+#!/usr/bin/env python3
+"""GoldRush Treasury CLI — Ledger, live BTC valuation, STATUS.json, and HANDOVER.md.
+
+Uses Python 3 standard library only.
+"""
+
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+import sys
+import urllib.error
+import urllib.request
+from pathlib import Path
+from typing import Any
+
+TREASURY_DIR = Path(__file__).resolve().parent
+VAULT_CONFIG_PATH = TREASURY_DIR / "vault.config.json"
+LEDGER_PATH = TREASURY_DIR / "ledger.json"
+STATUS_PATH = TREASURY_DIR / "STATUS.json"
+HANDOVER_PATH = TREASURY_DIR / "HANDOVER.md"
+
+COINBASE_SPOT_URL = "https://api.coinbase.com/v2/prices/BTC-USD/spot"
+FALLBACK_BTC_USD = 100000.0
+HTTP_TIMEOUT_SECONDS = 8
+SATS_PER_BTC = 100_000_000
+
+DEFAULT_RAIL_BY_CURRENCY = {
+    "BTC": "btc",
+    "SATS": "lightning",
+    "USD": "direct",
+    "USDC": "usdc",
+}
+
+PLACEHOLDER_MARKERS = (
+    "REPLACE_WITH",
+    "REPLACE_",
+    "you@phoenixwallet.me",
+    "you@getalby.com",
+    "example.com",
+)
+
+
+def utc_now_iso() -> str:
+    """Return current UTC timestamp in ISO-8601 format with Z suffix."""
+    return dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def load_json(path: Path, default: dict[str, Any] | None = None) -> dict[str, Any]:
+    """Load JSON object from disk, returning default if missing."""
+    if not path.exists():
+        if default is not None:
+            return default
+        raise FileNotFoundError(f"Required file not found: {path}")
+    with path.open("r", encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def save_json(path: Path, payload: dict[str, Any]) -> None:
+    """Write formatted JSON to disk atomically enough for CLI use."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8", newline="\n") as fh:
+        json.dump(payload, fh, indent=2)
+        fh.write("\n")
+
+
+def load_ledger() -> dict[str, Any]:
+    """Load treasury ledger, initializing structure if missing."""
+    default_ledger = {
+        "target_btc": 1.0,
+        "target_sats": SATS_PER_BTC,
+        "updated_at": utc_now_iso(),
+        "totals": {"btc": 0.0, "sats": 0, "usd": 0.0, "usdc": 0.0},
+        "entries": [],
+    }
+    ledger = load_json(LEDGER_PATH, default=default_ledger)
+    ledger.setdefault("target_btc", 1.0)
+    ledger.setdefault("target_sats", SATS_PER_BTC)
+    ledger.setdefault("totals", {"btc": 0.0, "sats": 0, "usd": 0.0, "usdc": 0.0})
+    ledger.setdefault("entries", [])
+    return ledger
+
+
+def fetch_btc_price() -> tuple[float, str]:
+    """Fetch live BTC/USD spot price from Coinbase, falling back on error."""
+    req = urllib.request.Request(
+        COINBASE_SPOT_URL,
+        headers={
+            "Accept": "application/json",
+            "User-Agent": "GoldRush-Treasury/1.0",
+        },
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=HTTP_TIMEOUT_SECONDS) as resp:
+            raw = resp.read().decode("utf-8")
+            payload = json.loads(raw)
+            price = float(payload["data"]["amount"])
+            if price > 0:
+                return price, "coinbase"
+    except (
+        urllib.error.URLError,
+        urllib.error.HTTPError,
+        TimeoutError,
+        OSError,
+        KeyError,
+        ValueError,
+        TypeError,
+    ):
+        pass
+    return FALLBACK_BTC_USD, "fallback"
+
+
+def entry_to_btc(amount: float, currency: str, btc_price: float) -> float:
+    """Convert an entry amount in BTC/SATS/USD/USDC to BTC equivalent."""
+    cur = currency.upper()
+    if cur == "BTC":
+        return amount
+    if cur == "SATS":
+        return amount / SATS_PER_BTC
+    if cur in ("USD", "USDC"):
+        return amount / btc_price if btc_price > 0 else 0.0
+    raise ValueError(f"Unsupported currency: {currency}")
+
+
+def recalculate_totals(entries: list[dict[str, Any]]) -> dict[str, Any]:
+    """Recalculate canonical totals dictionary from ledger entries."""
+    btc_total = 0.0
+    sats_total = 0
+    usd_total = 0.0
+    usdc_total = 0.0
+
+    for entry in entries:
+        cur = str(entry.get("currency", "")).upper()
+        amt = float(entry.get("amount", 0.0))
+        if cur == "BTC":
+            btc_total += amt
+        elif cur == "SATS":
+            sats_total += int(round(amt))
+        elif cur == "USD":
+            usd_total += amt
+        elif cur == "USDC":
+            usdc_total += amt
+
+    return {
+        "btc": round(btc_total, 8),
+        "sats": sats_total,
+        "usd": round(usd_total, 2),
+        "usdc": round(usdc_total, 2),
+    }
+
+
+def _empty_bucket() -> dict[str, Any]:
+    return {
+        "btc": 0.0,
+        "sats": 0,
+        "usd": 0.0,
+        "usdc": 0.0,
+        "btc_equivalent": 0.0,
+        "usd_equivalent": 0.0,
+        "entries": 0,
+    }
+
+
+def _add_to_bucket(
+    bucket: dict[str, Any], amount: float, currency: str, btc_price: float
+) -> None:
+    cur = currency.upper()
+    if cur == "BTC":
+        bucket["btc"] = round(bucket["btc"] + amount, 8)
+    elif cur == "SATS":
+        bucket["sats"] += int(round(amount))
+    elif cur == "USD":
+        bucket["usd"] = round(bucket["usd"] + amount, 2)
+    elif cur == "USDC":
+        bucket["usdc"] = round(bucket["usdc"] + amount, 2)
+
+    btc_eq = entry_to_btc(amount, cur, btc_price)
+    bucket["btc_equivalent"] = round(bucket["btc_equivalent"] + btc_eq, 8)
+    bucket["usd_equivalent"] = round(bucket["btc_equivalent"] * btc_price, 2)
+    bucket["entries"] += 1
+
+
+def compute_metrics(
+    ledger: dict[str, Any], btc_price: float, price_source: str
+) -> dict[str, Any]:
+    """Compute unified balances, progress, and track/rail breakdowns."""
+    entries: list[dict[str, Any]] = ledger.get("entries", [])
+    totals = (
+        recalculate_totals(entries)
+        if entries
+        else {
+            "btc": round(float(ledger.get("totals", {}).get("btc", 0.0)), 8),
+            "sats": int(ledger.get("totals", {}).get("sats", 0)),
+            "usd": round(float(ledger.get("totals", {}).get("usd", 0.0)), 2),
+            "usdc": round(float(ledger.get("totals", {}).get("usdc", 0.0)), 2),
+        }
+    )
+
+    btc_total = float(totals["btc"])
+    sats_total = int(totals["sats"])
+    usd_total = float(totals["usd"])
+    usdc_total = float(totals["usdc"])
+
+    combined_btc = (
+        btc_total + (sats_total / SATS_PER_BTC) + ((usd_total + usdc_total) / btc_price)
+    )
+    combined_sats = int(round(combined_btc * SATS_PER_BTC))
+    combined_usd = combined_btc * btc_price
+
+    target_btc = float(ledger.get("target_btc", 1.0))
+    target_sats = int(ledger.get("target_sats", SATS_PER_BTC))
+    progress_pct = (combined_btc / target_btc * 100.0) if target_btc > 0 else 0.0
+    remaining_btc = max(0.0, target_btc - combined_btc)
+    remaining_sats = max(0, target_sats - combined_sats)
+
+    by_track: dict[str, dict[str, Any]] = {}
+    by_rail: dict[str, dict[str, Any]] = {}
+
+    for entry in entries:
+        track = str(entry.get("track") or "unspecified")
+        cur = str(entry.get("currency", "")).upper()
+        amt = float(entry.get("amount", 0.0))
+        rail = str(entry.get("rail") or DEFAULT_RAIL_BY_CURRENCY.get(cur, "unspecified"))
+
+        track_bucket = by_track.setdefault(track, _empty_bucket())
+        _add_to_bucket(track_bucket, amt, cur, btc_price)
+
+        rail_bucket = by_rail.setdefault(rail, _empty_bucket())
+        _add_to_bucket(rail_bucket, amt, cur, btc_price)
+
+    return {
+        "generated_at": utc_now_iso(),
+        "ledger_updated_at": ledger.get("updated_at", ""),
+        "target_btc": target_btc,
+        "target_sats": target_sats,
+        "btc_price_usd": round(btc_price, 2),
+        "price_source": price_source,
+        "totals": totals,
+        "combined": {
+            "btc_equivalent": round(combined_btc, 8),
+            "sats_equivalent": combined_sats,
+            "usd_equivalent": round(combined_usd, 2),
+            "remaining_btc": round(remaining_btc, 8),
+            "remaining_sats": remaining_sats,
+            "progress_percent": round(progress_pct, 4),
+        },
+        "entry_count": len(entries),
+        "by_track": by_track,
+        "by_rail": by_rail,
+        "recent_entries": list(reversed(entries[-10:])),
+    }
+
+
+def write_status_file(metrics: dict[str, Any]) -> None:
+    """Persist computed treasury metrics to STATUS.json."""
+    save_json(STATUS_PATH, metrics)
+
+
+def render_progress_bar(percent: float, width: int = 32) -> str:
+    """Render an ASCII progress bar safe for any terminal encoding."""
+    clamped = max(0.0, min(100.0, percent))
+    filled = int(round((clamped / 100.0) * width))
+    empty = max(0, width - filled)
+    return "[" + ("#" * filled) + ("-" * empty) + "]"
+
+
+def mask_value(value: str) -> str:
+    """Mask sensitive parts of addresses/links while keeping readiness clear."""
+    text = value.strip()
+    if not text:
+        return "(empty)"
+    if any(marker in text for marker in PLACEHOLDER_MARKERS):
+        return text
+    if len(text) <= 14:
+        return text[:3] + "..." + text[-3:]
+    return text[:8] + "..." + text[-6:]
+
+
+def destination_status(value: str) -> str:
+    """Return readiness label for a configured payout destination."""
+    text = value.strip()
+    if not text:
+        return "MISSING"
+    if any(marker in text for marker in PLACEHOLDER_MARKERS):
+        return "PLACEHOLDER (update in vault.config.json)"
+    return "READY"
+
+
+def build_handover_markdown(
+    ledger: dict[str, Any],
+    metrics: dict[str, Any],
+    vault: dict[str, Any],
+) -> str:
+    """Build complete HANDOVER.md report."""
+    totals = metrics["totals"]
+    combined = metrics["combined"]
+    entries: list[dict[str, Any]] = ledger.get("entries", [])
+    by_track: dict[str, dict[str, Any]] = metrics["by_track"]
+    by_rail: dict[str, dict[str, Any]] = metrics["by_rail"]
+
+    lines: list[str] = [
+        "# GoldRush Treasury Handover & Audit Report",
+        "",
+        f"- **Generated (UTC):** `{metrics['generated_at']}`",
+        f"- **Ledger Updated (UTC):** `{metrics['ledger_updated_at']}`",
+        f"- **Target:** `{metrics['target_btc']:.8f} BTC` (`{metrics['target_sats']:,} sats`)",
+        "",
+        "---",
+        "",
+        "## 1. Executive Balance Summary",
+        "",
+        "| Metric | Value |",
+        "|---|---|",
+        f"| **On-Chain BTC** | `{totals['btc']:.8f} BTC` |",
+        f"| **Lightning / Sats** | `{totals['sats']:,} sats` (`{totals['sats'] / SATS_PER_BTC:.8f} BTC`) |",
+        f"| **Direct USD / Bounty Grants** | `${totals['usd']:,.2f}` |",
+        f"| **USDC** | `{totals['usdc']:,.2f} USDC` |",
+        f"| **Combined BTC Equivalent** | `{combined['btc_equivalent']:.8f} BTC` (`{combined['sats_equivalent']:,} sats`) |",
+        f"| **Combined USD Equivalent** | `${combined['usd_equivalent']:,.2f}` |",
+        f"| **Live BTC/USD Rate Used** | `${metrics['btc_price_usd']:,.2f}` (`source: {metrics['price_source']}`) |",
+        f"| **Progress to 1.00000000 BTC** | `{combined['progress_percent']:.2f}%` |",
+        f"| **Remaining to Target** | `{combined['remaining_btc']:.8f} BTC` (`{combined['remaining_sats']:,} sats`) |",
+        "",
+        "---",
+        "",
+        "## 2. Configured Central Vault Destinations",
+        "",
+        "Source: [`vault.config.json`](vault.config.json)",
+        "",
+        "| Rail / Destination | Configured Value (Masked) | Status |",
+        "|---|---|---|",
+    ]
+
+    top_destinations = [
+        ("On-Chain BTC (`btc_address`)", str(vault.get("btc_address", ""))),
+        ("Lightning (`lightning_address`)", str(vault.get("lightning_address", ""))),
+        ("BTCPay / LNbits (`btcpay_or_lnbits_url`)", str(vault.get("btcpay_or_lnbits_url", ""))),
+        ("Self-Custody USDC (`usdc_address`)", str(vault.get("usdc_address", ""))),
+        ("Cold Storage (`cold_storage_address`)", str(vault.get("cold_storage_address", ""))),
+    ]
+    for label, val in top_destinations:
+        lines.append(f"| {label} | `{mask_value(val)}` | {destination_status(val)} |")
+
+    lines.extend([
+        "",
+        "---",
+        "",
+        "## 3. Breakdown by Track and Payout Rail",
+        "",
+        "### By Track",
+        "",
+        "| Track | Entries | BTC | Sats | USD | USDC | Combined BTC Eq. | Combined USD Eq. |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|",
+    ])
+    if by_track:
+        for track_name in sorted(by_track):
+            b = by_track[track_name]
+            lines.append(
+                f"| `{track_name}` | {b['entries']} | {b['btc']:.8f} | {b['sats']:,} | "
+                f"${b['usd']:,.2f} | {b['usdc']:,.2f} | {b['btc_equivalent']:.8f} | ${b['usd_equivalent']:,.2f} |"
+            )
+    else:
+        lines.append("| — | 0 | 0.00000000 | 0 | $0.00 | 0.00 | 0.00000000 | $0.00 |")
+
+    lines.extend([
+        "",
+        "### By Payout Rail",
+        "",
+        "| Rail | Entries | BTC | Sats | USD | USDC | Combined BTC Eq. | Combined USD Eq. |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|",
+    ])
+    if by_rail:
+        for rail_name in sorted(by_rail):
+            b = by_rail[rail_name]
+            lines.append(
+                f"| `{rail_name}` | {b['entries']} | {b['btc']:.8f} | {b['sats']:,} | "
+                f"${b['usd']:,.2f} | {b['usdc']:,.2f} | {b['btc_equivalent']:.8f} | ${b['usd_equivalent']:,.2f} |"
+            )
+    else:
+        lines.append("| — | 0 | 0.00000000 | 0 | $0.00 | 0.00 | 0.00000000 | $0.00 |")
+
+    lines.extend([
+        "",
+        "---",
+        "",
+        "## 4. Complete Audit Log",
+        "",
+        "| ID | Timestamp (UTC) | Track | Rail | Amount | Currency | Source / Description | Tx / Proof |",
+        "|---|---|---|---|---:|---|---|---|",
+    ])
+    if entries:
+        for idx, entry in enumerate(entries, start=1):
+            eid = entry.get("id") or f"entry-{idx:04d}"
+            ts = entry.get("timestamp", "")
+            track = entry.get("track", "")
+            rail = entry.get("rail", "")
+            amt = entry.get("amount", 0)
+            cur = str(entry.get("currency", "")).upper()
+            amt_str = f"{int(round(float(amt))):,}" if cur == "SATS" else f"{float(amt):g}"
+            src = str(entry.get("source", "")).replace("|", "/")
+            tx = str(entry.get("tx", "") or "—").replace("|", "/")
+            lines.append(
+                f"| `{eid}` | `{ts}` | `{track}` | `{rail}` | {amt_str} | `{cur}` | {src} | `{tx}` |"
+            )
+    else:
+        lines.append("| — | — | — | — | 0 | — | *No payouts recorded yet* | — |")
+
+    cold_addr = str(vault.get("cold_storage_address", "bc1q_REPLACE_WITH_COLD_STORAGE_ADDRESS"))
+    ln_addr = str(vault.get("lightning_address", "you@getalby.com"))
+    usdc_addr = str(vault.get("usdc_address", "0x_OR_SOL_REPLACE_WITH_YOUR_USDC_ADDRESS"))
+    btc_addr = str(vault.get("btc_address", "bc1q_REPLACE_WITH_YOUR_BITCOIN_ADDRESS"))
+
+    lines.extend([
+        "",
+        "---",
+        "",
+        "## 5. Self-Custody Sweep & Handover Checklist (Zero-KYC)",
+        "",
+        "1. **Sweep Self-Custodial Lightning Sats to On-Chain BTC:**",
+        f"   - Sweep accumulated Lightning sats (`{totals['sats']:,} sats`) from `{ln_addr}` / BTCPay Server / LNbits to on-chain BTC via submarine swap (e.g., Boltz, Phoenix, or Breez — no ID/KYC required).",
+        "2. **Swap Permissionless USDC to Native BTC (DEX / Atomic Swap):**",
+        f"   - If holding any self-custodial USDC (`{totals['usdc']:,.2f} USDC`) at `{usdc_addr}`, swap via permissionless DEX / cross-chain atomic swap (THORSwap / Chainflip / Boltz) into native BTC.",
+        "3. **Consolidate to Cold Storage & Archive Proof Txids:**",
+        f"   - Consolidate on-chain BTC from `{btc_addr}` into `cold_storage_address` (`{cold_addr}`).",
+        "   - Verify final UTXO confirmation (1+ blocks), record all sweep transaction IDs (`--tx <txid>`), and archive this `HANDOVER.md` alongside `ledger.json`.",
+        "",
+    ])
+    return "\n".join(lines)
+
+
+def write_handover_file(
+    ledger: dict[str, Any], metrics: dict[str, Any], vault: dict[str, Any]
+) -> None:
+    """Write HANDOVER.md to treasury directory."""
+    content = build_handover_markdown(ledger, metrics, vault)
+    HANDOVER_PATH.write_text(content, encoding="utf-8")
+
+
+def print_status(metrics: dict[str, Any]) -> None:
+    """Print human-readable status summary with ASCII progress bar."""
+    combined = metrics["combined"]
+    totals = metrics["totals"]
+    bar = render_progress_bar(combined["progress_percent"])
+
+    print("GoldRush Treasury Status")
+    print("=" * 60)
+    print(
+        f"Progress: {bar} {combined['progress_percent']:.2f}% of {metrics['target_btc']:.8f} BTC"
+    )
+    print(
+        f"Combined: {combined['btc_equivalent']:.8f} BTC "
+        f"({combined['sats_equivalent']:,} sats) | ${combined['usd_equivalent']:,.2f} USD"
+    )
+    print(
+        f"BTC/USD : ${metrics['btc_price_usd']:,.2f} (source: {metrics['price_source']})"
+    )
+    print(
+        f"Raw     : {totals['btc']:.8f} BTC | {totals['sats']:,} sats | "
+        f"${totals['usd']:,.2f} USD | {totals['usdc']:,.2f} USDC"
+    )
+    print(
+        f"Remain  : {combined['remaining_btc']:.8f} BTC ({combined['remaining_sats']:,} sats)"
+    )
+
+    if metrics["by_track"]:
+        print("\nBy Track:")
+        for track, data in sorted(metrics["by_track"].items()):
+            print(
+                f"  - {track}: {data['btc_equivalent']:.8f} BTC "
+                f"(${data['usd_equivalent']:,.2f}, {data['entries']} entries)"
+            )
+
+    if metrics["by_rail"]:
+        print("\nBy Rail:")
+        for rail, data in sorted(metrics["by_rail"].items()):
+            print(
+                f"  - {rail}: {data['btc_equivalent']:.8f} BTC "
+                f"(${data['usd_equivalent']:,.2f}, {data['entries']} entries)"
+            )
+
+    print(f"\nWrote {STATUS_PATH}")
+
+
+def cmd_status(_args: argparse.Namespace) -> int:
+    """Handle `treasury.py status`."""
+    ledger = load_ledger()
+    btc_price, price_source = fetch_btc_price()
+    metrics = compute_metrics(ledger, btc_price, price_source)
+    write_status_file(metrics)
+    print_status(metrics)
+    return 0
+
+
+def cmd_handover(_args: argparse.Namespace) -> int:
+    """Handle `treasury.py handover`."""
+    ledger = load_ledger()
+    vault = load_json(VAULT_CONFIG_PATH, default={})
+    btc_price, price_source = fetch_btc_price()
+    metrics = compute_metrics(ledger, btc_price, price_source)
+    write_status_file(metrics)
+    write_handover_file(ledger, metrics, vault)
+    print(f"Generated {HANDOVER_PATH}")
+    print(
+        f"Combined: {metrics['combined']['btc_equivalent']:.8f} BTC "
+        f"(${metrics['combined']['usd_equivalent']:,.2f} @ ${metrics['btc_price_usd']:,.2f} [{price_source}])"
+    )
+    return 0
+
+
+def cmd_record(args: argparse.Namespace) -> int:
+    """Handle `treasury.py record`."""
+    currency = args.currency.upper()
+    amount = float(args.amount)
+    if amount <= 0:
+        print("Error: --amount must be greater than 0.", file=sys.stderr)
+        return 1
+
+    ledger = load_ledger()
+    vault = load_json(VAULT_CONFIG_PATH, default={})
+    entries: list[dict[str, Any]] = ledger["entries"]
+
+    rail = args.rail.strip() if args.rail else DEFAULT_RAIL_BY_CURRENCY[currency]
+    normalized_amount: int | float = int(round(amount)) if currency == "SATS" else amount
+
+    entry = {
+        "id": f"entry-{len(entries) + 1:04d}",
+        "timestamp": utc_now_iso(),
+        "track": args.track.strip(),
+        "amount": normalized_amount,
+        "currency": currency,
+        "source": args.source.strip(),
+        "rail": rail,
+        "tx": args.tx.strip() if args.tx else "",
+    }
+    entries.append(entry)
+    ledger["totals"] = recalculate_totals(entries)
+    ledger["updated_at"] = entry["timestamp"]
+    save_json(LEDGER_PATH, ledger)
+
+    btc_price, price_source = fetch_btc_price()
+    metrics = compute_metrics(ledger, btc_price, price_source)
+    write_status_file(metrics)
+    write_handover_file(ledger, metrics, vault)
+
+    print(
+        f"Recorded {entry['id']}: {normalized_amount} {currency} "
+        f"on track '{entry['track']}' via rail '{rail}'"
+    )
+    print_status(metrics)
+    print(f"Refreshed {HANDOVER_PATH}")
+    return 0
+
+
+def build_parser() -> argparse.ArgumentParser:
+    """Build CLI argument parser."""
+    parser = argparse.ArgumentParser(
+        description="GoldRush Treasury CLI — track BTC, sats, USD, and USDC toward 1.00000000 BTC."
+    )
+    subparsers = parser.add_subparsers(dest="command", required=True)
+
+    subparsers.add_parser("status", help="Compute live BTC/USD status and write STATUS.json.")
+    subparsers.add_parser("handover", help="Generate HANDOVER.md custody & audit report.")
+
+    rec = subparsers.add_parser("record", help="Record a new payout entry into ledger.json.")
+    rec.add_argument("--track", required=True, help="Track name (e.g. 01-bounties, 02-one-btc-grid).")
+    rec.add_argument("--amount", required=True, type=float, help="Positive payout amount.")
+    rec.add_argument(
+        "--currency",
+        required=True,
+        type=str.upper,
+        choices=["BTC", "SATS", "USD", "USDC"],
+        help="Currency unit: BTC, SATS, USD, or USDC.",
+    )
+    rec.add_argument("--source", required=True, help="Description of payout source.")
+    rec.add_argument("--rail", default="", help="Payout rail (lightning, btc, stripe, usdc, bounty, etc.).")
+    rec.add_argument("--tx", default="", help="Optional transaction ID or payment reference.")
+
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    if args.command == "status":
+        return cmd_status(args)
+    if args.command == "handover":
+        return cmd_handover(args)
+    if args.command == "record":
+        return cmd_record(args)
+    parser.print_help()
+    return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

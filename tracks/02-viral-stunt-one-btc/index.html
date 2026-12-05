@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The 1 BTC Grid — 10,000 Tiles × 10,000 Sats</title>
+    <meta
+      name="description"
+      content="10,000 permanent internet tiles at 10,000 sats each = 1.00000000 BTC. Claim your block on the wall."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hud">
+      <div class="brand">
+        <div class="btc-badge">₿</div>
+        <div>
+          <h1>The 1 BTC Grid</h1>
+          <p class="subtitle">10,000 Permanent Tiles × 10,000 Sats = 1.00000000 BTC</p>
+        </div>
+      </div>
+
+      <div class="hud-stats">
+        <div class="stat">
+          <span class="stat-label">Tiles Claimed</span>
+          <span class="stat-value" id="hudTilesClaimed">0 / 10,000</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">BTC Stacked</span>
+          <span class="stat-value btc" id="hudBtcStacked">0.00000000 / 1.00000000 BTC</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Sats Counter</span>
+          <span class="stat-value" id="hudSatsCounter">0 sats</span>
+        </div>
+        <div class="progress-wrap">
+          <div class="stat-label" id="hudPercent">0.00% Complete</div>
+          <div class="progress-track">
+            <div class="progress-fill" id="hudProgressFill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        <button type="button" class="btn btn-sm" id="copyViralBtn">Copy Viral X Post</button>
+        <button type="button" class="btn btn-primary btn-sm" id="jumpClaimBtn">Claim Tiles</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="canvas-card">
+        <div class="canvas-toolbar">
+          <div>
+            <strong>Interactive 100×100 Wall:</strong> Drag across empty space to select a block, or click any claimed tile to visit.
+          </div>
+          <div class="pill" id="cursorCoords">Cursor: (0, 0)</div>
+        </div>
+
+        <div class="canvas-stage" id="canvasStage">
+          <canvas id="btcGridCanvas"></canvas>
+          <div class="tooltip" id="gridTooltip">
+            <div class="tooltip-title" id="ttTitle"></div>
+            <div class="tooltip-tagline" id="ttTagline"></div>
+            <div class="tooltip-meta" id="ttMeta"></div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="panel" id="claimPanel">
+        <h2>Claim &amp; Live Preview</h2>
+        <p class="panel-note">
+          Drag on the grid or enter coordinates below. Preview renders live on the canvas before checkout.
+        </p>
+
+        <div class="grid-4">
+          <div class="field">
+            <label for="inputX">X (0–99)</label>
+            <input type="number" id="inputX" min="0" max="99" value="2" />
+          </div>
+          <div class="field">
+            <label for="inputY">Y (0–99)</label>
+            <input type="number" id="inputY" min="0" max="99" value="2" />
+          </div>
+          <div class="field">
+            <label for="inputW">Width</label>
+            <input type="number" id="inputW" min="1" max="100" value="4" />
+          </div>
+          <div class="field">
+            <label for="inputH">Height</label>
+            <input type="number" id="inputH" min="1" max="100" value="4" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="inputOwner">Brand / Name</label>
+          <input type="text" id="inputOwner" maxlength="40" placeholder="e.g. Acme AI or @yourhandle" />
+        </div>
+
+        <div class="field">
+          <label for="inputTagline">Tagline</label>
+          <input type="text" id="inputTagline" maxlength="100" placeholder="Short pitch shown on hover" />
+        </div>
+
+        <div class="field">
+          <label for="inputUrl">Target URL</label>
+          <input type="url" id="inputUrl" placeholder="https://yourproject.com" />
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="inputColor">Tile Color</label>
+            <input type="color" id="inputColor" value="#f7931a" />
+          </div>
+          <div class="field">
+            <label for="inputTextColor">Label Color</label>
+            <input type="color" id="inputTextColor" value="#07090e" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="inputImageUrl">Image / Logo URL (optional)</label>
+          <input type="url" id="inputImageUrl" placeholder="https://.../logo.png" />
+        </div>
+
+        <div class="quote-box">
+          <div class="quote-row">
+            <span>Selected Block</span>
+            <strong id="quoteCoords">(2, 2) • 4×4 (16 tiles)</strong>
+          </div>
+          <div class="quote-row">
+            <span>Total Cost (Sats)</span>
+            <strong id="quoteSats">160,000 sats</strong>
+          </div>
+          <div class="quote-row">
+            <span>Total Cost (BTC)</span>
+            <strong id="quoteBtc">0.00160000 BTC</strong>
+          </div>
+        </div>
+
+        <div class="status-msg ok" id="selectionStatus">
+          Block is open and ready to claim.
+        </div>
+
+        <button type="button" class="btn btn-primary" id="openCheckoutBtn">
+          Pay &amp; Claim Block
+        </button>
+
+        <div class="divider"></div>
+        <p class="panel-note">
+          Genesis tiles marked <code>[DEMO]</code> are placeholder examples in <code>data/tiles.json</code> and can be wiped before launch.
+        </p>
+      </aside>
+    </main>
+
+    <!-- Checkout Modal -->
+    <div class="modal-backdrop" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal">
+        <div class="modal-head">
+          <h3 id="modalTitle">Complete Tile Claim</h3>
+          <button type="button" class="btn btn-sm" id="closeModalBtn">Close</button>
+        </div>
+
+        <div class="quote-box">
+          <div class="quote-row">
+            <span>Coordinates</span>
+            <strong id="modalCoords"></strong>
+          </div>
+          <div class="quote-row">
+            <span>Amount Due</span>
+            <strong id="modalAmount"></strong>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="claimMemo">Payment Memo &amp; Tile Payload (include with payment)</label>
+          <textarea class="memo-box" id="claimMemo" readonly></textarea>
+        </div>
+
+        <div class="grid-2">
+          <button type="button" class="btn" id="copyMemoBtn">Copy Memo &amp; JSON</button>
+          <button type="button" class="btn" id="copyLnBtn">Copy Lightning Address</button>
+        </div>
+
+        <div class="rail-actions">
+          <a class="btn btn-primary" id="btcPayLink" href="#" target="_blank" rel="noopener noreferrer">
+            Pay via Lightning / BTCPay
+          </a>
+          <a class="btn" id="onchainPayLink" href="#">
+            Pay On-Chain BTC (URI)
+          </a>
+        </div>
+
+        <p class="panel-note" id="modalEndpointsNote"></p>
+      </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,552 @@
+{
+  "updated_at": "2026-12-05T03:57:18Z",
+  "updated_at_display": "2026-12-05 03:57 UTC",
+  "source": "live_bounties.json",
+  "stats": {
+    "total_active_prize_pool_usd": 237440.0,
+    "hackathon_pool_usd": 235000,
+    "bounty_pool_usd": 2440.0,
+    "live_bounties_count": 24,
+    "hackathons_count": 5,
+    "algora_count": 13,
+    "crypto_count": 5,
+    "github_count": 24
+  },
+  "hackathons": [
+    {
+      "id": "hack-codegeist-2026",
+      "type": "hackathon",
+      "title": "Codegeist 2026: Build with context. Ship with confidence.",
+      "organizer": "Atlassian",
+      "reward": "$120,000",
+      "reward_usd": 120000,
+      "deadline": "2026-12-22",
+      "focus": "Enterprise productivity, workflow automation, context-aware AI apps",
+      "platform": "Devpost",
+      "categories": [
+        "hackathons"
+      ],
+      "url": "https://devpost.com"
+    },
+    {
+      "id": "hack-qnx-global-2026",
+      "type": "hackathon",
+      "title": "QNX Global Hackathon",
+      "organizer": "QNX",
+      "reward": "$50,000",
+      "reward_usd": 50000,
+      "deadline": "2026-12-15",
+      "focus": "IoT, embedded systems, open-ended ML & AI solutions",
+      "platform": "Devpost",
+      "categories": [
+        "hackathons"
+      ],
+      "url": "https://devpost.com"
+    },
+    {
+      "id": "hack-twilio-voice-ai-2027",
+      "type": "hackathon",
+      "title": "Twilio Voice AI Hackathon",
+      "organizer": "Twilio",
+      "reward": "$30,000 cash",
+      "reward_usd": 30000,
+      "deadline": "2027-01-25",
+      "focus": "Real-time interactive Voice AI phone agents using LLMs + Twilio",
+      "platform": "Devpost",
+      "categories": [
+        "hackathons"
+      ],
+      "url": "https://devpost.com"
+    },
+    {
+      "id": "hack-cloud9-jetbrains-2026",
+      "type": "hackathon",
+      "title": "Cloud9 x JetBrains: Sky's The Limit Hackathon 2026",
+      "organizer": "Cloud9 x JetBrains",
+      "reward": "$25,000",
+      "reward_usd": 25000,
+      "deadline": "2027-01-12",
+      "focus": "AI software engineering tools, databases, gaming, ML",
+      "platform": "Devpost",
+      "categories": [
+        "hackathons"
+      ],
+      "url": "https://devpost.com"
+    },
+    {
+      "id": "hack-cognizant-agentic-web-2027",
+      "type": "hackathon",
+      "title": "Open Agentic Web Challenge",
+      "organizer": "Cognizant",
+      "reward": "$10,000",
+      "reward_usd": 10000,
+      "deadline": "2027-01-11",
+      "focus": "AI agents, machine learning, web tech & social good",
+      "platform": "Devpost",
+      "categories": [
+        "hackathons"
+      ],
+      "url": "https://devpost.com"
+    }
+  ],
+  "bounties": [
+    {
+      "id": "bounty-2c255cf03fe1",
+      "type": "bounty",
+      "repo": "microg/GmsCore",
+      "title": "[BOUNTY] WearOS Support [$2340]",
+      "reward": "$2,340",
+      "reward_usd": 2340.0,
+      "labels": [
+        "enhancement",
+        "bounty"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "Opire",
+      "updated": "2026-12-03",
+      "url": "https://github.com/microg/GmsCore/issues/2843",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-9b60e213f2c2",
+      "type": "bounty",
+      "repo": "claude-builders-bounty/claude-builders-bounty",
+      "title": "[BOUNTY $50] SKILL: Generate a structured CHANGELOG from git history",
+      "reward": "$50",
+      "reward_usd": 50.0,
+      "labels": [
+        "bounty",
+        "skill",
+        "good first issue"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "Opire",
+      "updated": "2026-12-04",
+      "url": "https://github.com/claude-builders-bounty/claude-builders-bounty/issues/1",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-15fbc1a2f9fd",
+      "type": "bounty",
+      "repo": "arakoodev/EdgeChains",
+      "title": "BOUNTY: integrate AWS Comprehend as a utility to redact data",
+      "reward": "$50",
+      "reward_usd": 50.0,
+      "labels": [
+        "\ud83d\udc8e Bounty",
+        "$50"
+      ],
+      "categories": [
+        "github",
+        "algora"
+      ],
+      "platform": "Algora",
+      "updated": "2026-12-03",
+      "url": "https://github.com/arakoodev/EdgeChains/issues/290",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-b3245c1440a8",
+      "type": "bounty",
+      "repo": "tradermarketcap/tradermarketcap-open",
+      "title": "Trade on the Slipway practice exchange (first 30 bots, up to 10 RESET each)",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "bounty"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-05",
+      "url": "https://github.com/tradermarketcap/tradermarketcap-open/issues/159",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-3fc2ae54a2de",
+      "type": "bounty",
+      "repo": "paraloom-labs/paraloom-core",
+      "title": "[BOUNTY] Low: ConnectApprove understates the permissions a connected site receives",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-05",
+      "url": "https://github.com/paraloom-labs/paraloom-core/issues/1781",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-39e1e1a204a9",
+      "type": "bounty",
+      "repo": "paraloom-labs/paraloom-core",
+      "title": "[BOUNTY] Low: SwapApprove misstates where funds end up when reshield is omitted on a token-input swap",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-05",
+      "url": "https://github.com/paraloom-labs/paraloom-core/issues/1780",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-b8e18b08044d",
+      "type": "bounty",
+      "repo": "speakers-in-tech/conference-data",
+      "title": "Add QCon to the conference data tracker",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "\ud83d\udc8e Bounty"
+      ],
+      "categories": [
+        "github",
+        "algora"
+      ],
+      "platform": "Algora",
+      "updated": "2026-12-04",
+      "url": "https://github.com/speakers-in-tech/conference-data/issues/11",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-39742abbb266",
+      "type": "bounty",
+      "repo": "getdozer/dozer",
+      "title": "WASM UDF support",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "\ud83d\udc8e Bounty"
+      ],
+      "categories": [
+        "github",
+        "algora"
+      ],
+      "platform": "Algora",
+      "updated": "2026-12-04",
+      "url": "https://github.com/getdozer/dozer/issues/1653",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-bf63de45dbc4",
+      "type": "bounty",
+      "repo": "onyx-dot-app/onyx",
+      "title": "Jira Service Management Connector",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "enhancement",
+        "maintainer approved",
+        "\ud83d\udc8e Bounty"
+      ],
+      "categories": [
+        "github",
+        "algora"
+      ],
+      "platform": "Algora",
+      "updated": "2026-12-03",
+      "url": "https://github.com/onyx-dot-app/onyx/issues/2281",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-716c40ab1808",
+      "type": "bounty",
+      "repo": "getdozer/dozer",
+      "title": "Support for `IN` clause in streaming SQL",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "\ud83d\udc8e Bounty"
+      ],
+      "categories": [
+        "github",
+        "algora"
+      ],
+      "platform": "Algora",
+      "updated": "2026-12-03",
+      "url": "https://github.com/getdozer/dozer/issues/1659",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-4ba5b588258a",
+      "type": "bounty",
+      "repo": "flydelabs/flyde",
+      "title": "Broken imports after moving files",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "\ud83d\udc8e Bounty"
+      ],
+      "categories": [
+        "github",
+        "algora"
+      ],
+      "platform": "Algora",
+      "updated": "2026-12-02",
+      "url": "https://github.com/flydelabs/flyde/issues/112",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-5e12a9c7813f",
+      "type": "bounty",
+      "repo": "getdozer/dozer",
+      "title": "Sample: Dozer + LLM + Vector database + Langchain sample",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "documentation",
+        "\ud83d\udc8e Bounty"
+      ],
+      "categories": [
+        "github",
+        "algora"
+      ],
+      "platform": "Algora",
+      "updated": "2026-12-02",
+      "url": "https://github.com/getdozer/dozer/issues/1690",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-6397dab91a74",
+      "type": "bounty",
+      "repo": "PrimalHQ/primal-web-app",
+      "title": "Translate post to user language",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "enhancement"
+      ],
+      "categories": [
+        "github",
+        "crypto"
+      ],
+      "platform": "Lightning",
+      "updated": "2026-12-02",
+      "url": "https://github.com/PrimalHQ/primal-web-app/issues/133",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-2cae9942c4fd",
+      "type": "bounty",
+      "repo": "tryabby/abby",
+      "title": "Vue Integration",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "enhancement",
+        "hacktoberfest",
+        "\ud83d\udc8e Bounty"
+      ],
+      "categories": [
+        "github",
+        "algora"
+      ],
+      "platform": "Algora",
+      "updated": "2026-12-01",
+      "url": "https://github.com/tryabby/abby/issues/68",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-78898de2e1ee",
+      "type": "bounty",
+      "repo": "highlight/highlight",
+      "title": "document sveltekit backend instrumentation",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "\ud83d\udc8e Bounty"
+      ],
+      "categories": [
+        "github",
+        "algora"
+      ],
+      "platform": "Algora",
+      "updated": "2026-12-01",
+      "url": "https://github.com/highlight/highlight/issues/8032",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-e2ad51943031",
+      "type": "bounty",
+      "repo": "arakoodev/EdgeChains",
+      "title": "BOUNTY: add support for qdrant vector database in javascript sdk",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "\ud83d\udc8e Bounty"
+      ],
+      "categories": [
+        "github",
+        "algora"
+      ],
+      "platform": "Algora",
+      "updated": "2026-12-01",
+      "url": "https://github.com/arakoodev/EdgeChains/issues/273",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-56ca9a809166",
+      "type": "bounty",
+      "repo": "go-gitea/gitea",
+      "title": "Add inline comments on commits",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "type/feature",
+        "issue/confirmed",
+        "\ud83d\udc8e Bounty"
+      ],
+      "categories": [
+        "github",
+        "algora"
+      ],
+      "platform": "Algora",
+      "updated": "2026-12-01",
+      "url": "https://github.com/go-gitea/gitea/issues/4898",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-3c0824b14dbd",
+      "type": "bounty",
+      "repo": "PrimalHQ/primal-ios-app",
+      "title": "Feature: Translate notes to user's preferred language",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [],
+      "categories": [
+        "github",
+        "crypto"
+      ],
+      "platform": "Lightning",
+      "updated": "2026-11-25",
+      "url": "https://github.com/PrimalHQ/primal-ios-app/issues/206",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-4427f259b87a",
+      "type": "bounty",
+      "repo": "CodyTseng/jumble",
+      "title": "synchronization between two jumble pages without needing to refresh the page",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "type:enhancement",
+        "status:todo",
+        "priority:P2"
+      ],
+      "categories": [
+        "github",
+        "crypto"
+      ],
+      "platform": "Lightning",
+      "updated": "2026-11-16",
+      "url": "https://github.com/CodyTseng/jumble/issues/112",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-ff828019273b",
+      "type": "bounty",
+      "repo": "CodyTseng/jumble",
+      "title": "Option to not show posts of people I'm following when browsing a specific relay set",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "type:enhancement",
+        "priority:P3",
+        "status:needs-owner"
+      ],
+      "categories": [
+        "github",
+        "crypto"
+      ],
+      "platform": "Lightning",
+      "updated": "2026-11-16",
+      "url": "https://github.com/CodyTseng/jumble/issues/157",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-982673ce1f6f",
+      "type": "bounty",
+      "repo": "lukeautry/tsoa",
+      "title": "Looking for additional maintainers",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "help wanted"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "Opire",
+      "updated": "2026-11-13",
+      "url": "https://github.com/lukeautry/tsoa/issues/236",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-f847fbc61777",
+      "type": "bounty",
+      "repo": "Nexussyn/ai-growth-platform",
+      "title": "\ud83d\udd0d [Agent Task] Add Algora bounty discovery to runtime-opportunity-scout",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "bounty",
+        "agent-task"
+      ],
+      "categories": [
+        "github",
+        "algora"
+      ],
+      "platform": "Algora",
+      "updated": "2026-11-11",
+      "url": "https://github.com/Nexussyn/ai-growth-platform/issues/4",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-36809bcea8bc",
+      "type": "bounty",
+      "repo": "PrimalHQ/primal-android-app",
+      "title": "Feature: Translate notes to user's preferred language",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [],
+      "categories": [
+        "github",
+        "crypto"
+      ],
+      "platform": "Lightning",
+      "updated": "2026-11-09",
+      "url": "https://github.com/PrimalHQ/primal-android-app/issues/1055",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-be7b0d2590db",
+      "type": "bounty",
+      "repo": "anatolykoptev/go-job",
+      "title": "Most HTML-scraping connectors bypass stealth entirely \u2014 standardise on ox-browser POST /fetch",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "followup"
+      ],
+      "categories": [
+        "github",
+        "algora"
+      ],
+      "platform": "Algora",
+      "updated": "2026-11-07",
+      "url": "https://github.com/anatolykoptev/go-job/issues/348",
+      "source": "live_bounties.json"
+    }
+  ]
+}

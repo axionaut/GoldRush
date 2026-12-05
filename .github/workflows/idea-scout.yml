@@ -1,0 +1,46 @@
+name: GoldRush Idea & Inspiration Scout
+
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  idea-scout:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run GoldRush Idea & Inspiration Scout
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scout/scout.py
+
+      - name: Commit and push updated scout signals
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          for path in \
+            scout/ideas.json \
+            scout/LIVE_SIGNALS.md; do
+            if [ -f "$path" ]; then
+              git add "$path"
+            fi
+          done
+
+          if git diff --staged --quiet; then
+            echo "No scout signal changes to commit."
+          else
+            git commit -m "chore(scout): refresh live idea signals"
+            git push
+          fi
