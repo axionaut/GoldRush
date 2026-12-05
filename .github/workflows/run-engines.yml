@@ -36,6 +36,8 @@ jobs:
             engines/funding-arb/paper_state.json \
             engines/spot-arb/RESULTS.json \
             engines/defi-yield/RESULTS.json \
+            engines/pred-arb/RESULTS.json \
+            engines/triangular-arb/RESULTS.json \
             treasury/STATUS.json \
             data/activity.json; do
             if [ -f "$path" ]; then

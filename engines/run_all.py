@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run all 3 GoldRush people-free market & protocol engines and log summary."""
+"""Run all 5 GoldRush people-free market & protocol engines and log summary."""
 
 from __future__ import annotations
 
@@ -13,6 +13,8 @@ ENGINES = [
     ("funding-arb", ROOT_DIR / "engines" / "funding-arb" / "scanner.py"),
     ("spot-arb", ROOT_DIR / "engines" / "spot-arb" / "scanner.py"),
     ("defi-yield", ROOT_DIR / "engines" / "defi-yield" / "scanner.py"),
+    ("pred-arb", ROOT_DIR / "engines" / "pred-arb" / "scanner.py"),
+    ("triangular-arb", ROOT_DIR / "engines" / "triangular-arb" / "scanner.py"),
 ]
 
 
@@ -25,27 +27,42 @@ def main() -> int:
         else:
             print(f"[warn] Engine '{name}' exited with code {res.returncode}", file=sys.stderr)
 
-    # Build concise summary for live operations stream
     parts: list[str] = []
     try:
         fa = json.loads((ROOT_DIR / "engines" / "funding-arb" / "RESULTS.json").read_text(encoding="utf-8"))
         top = fa["top_opportunities"][0]
         pp = fa["paper_portfolio"]
-        parts.append(f"Funding #1: {top['symbol']} {top['apy_pct']}% APY ({top['venue']}); Paper Equity ${pp['equity_usd']:,.2f}")
+        parts.append(f"Funding #1: {top['symbol']} {top['apy_pct']}% APY; Paper ${pp['equity_usd']:,.2f}")
     except Exception:
         pass
 
     try:
         sa = json.loads((ROOT_DIR / "engines" / "spot-arb" / "RESULTS.json").read_text(encoding="utf-8"))
         top = sa["spreads"][0]
-        parts.append(f"Spot #1: {top['asset']} net {top['net_spread_pct']}% ({top['buy_venue']}->{top['sell_venue']})")
+        parts.append(f"Spot #1: {top['asset']} net {top['net_spread_pct']}%")
     except Exception:
         pass
 
     try:
         dy = json.loads((ROOT_DIR / "engines" / "defi-yield" / "RESULTS.json").read_text(encoding="utf-8"))
         top = dy["top_pools"][0]
-        parts.append(f"DeFi #1: {top['project']} {top['symbol']} {top['apy_base_pct']}% Base APY")
+        parts.append(f"DeFi #1: {top['project']} {top['symbol']} {top['apy_base_pct']}% APY")
+    except Exception:
+        pass
+
+    try:
+        pa = json.loads((ROOT_DIR / "engines" / "pred-arb" / "RESULTS.json").read_text(encoding="utf-8"))
+        if pa.get("top_opportunities"):
+            top = pa["top_opportunities"][0]
+            parts.append(f"Pred #1: {top['apy_pct']}% APY ({top['venue']})")
+    except Exception:
+        pass
+
+    try:
+        ta = json.loads((ROOT_DIR / "engines" / "triangular-arb" / "RESULTS.json").read_text(encoding="utf-8"))
+        if ta.get("cycles"):
+            top = ta["cycles"][0]
+            parts.append(f"Tri #1: {top['gross_pct']:+.3f}% ({top['venue']})")
     except Exception:
         pass
 

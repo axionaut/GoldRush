@@ -602,6 +602,53 @@
               </div>
             </section>
           </div>
+
+          <!-- Engine 4 & Engine 5 Side-by-Side -->
+          <div class="sub-grid">
+            <section class="panel-box">
+              <div class="section-head">
+                <h2 class="section-title">Engine 4 · Prediction Market Mispricing &amp; Bonding Yield</h2>
+                <span class="poll-meta" id="predMeta">Loading...</span>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Market</th>
+                      <th>Edge / Type</th>
+                      <th>Days</th>
+                      <th>Annualized APY</th>
+                    </tr>
+                  </thead>
+                  <tbody id="predBody">
+                    <tr><td colspan="4" style="color:var(--muted);">Scanning prediction markets...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <section class="panel-box">
+              <div class="section-head">
+                <h2 class="section-title">Engine 5 · Triangular Cycles &amp; Stablecoin Pegs</h2>
+                <span class="poll-meta" id="triMeta">Loading...</span>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Cycle / Peg (Venue)</th>
+                      <th>Gross %</th>
+                      <th>Net Taker %</th>
+                      <th>Peg Dev</th>
+                    </tr>
+                  </thead>
+                  <tbody id="triBody">
+                    <tr><td colspan="4" style="color:var(--muted);">Scanning orderbook cycles...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          </div>
         </div>
 
         <!-- Right: Sticky Live Stream -->
@@ -659,6 +706,10 @@
           spotBody: document.getElementById("spotBody"),
           defiMeta: document.getElementById("defiMeta"),
           defiBody: document.getElementById("defiBody"),
+          predMeta: document.getElementById("predMeta"),
+          predBody: document.getElementById("predBody"),
+          triMeta: document.getElementById("triMeta"),
+          triBody: document.getElementById("triBody"),
           streamFilters: document.getElementById("streamFilters"),
           streamList: document.getElementById("streamList"),
           streamCount: document.getElementById("streamCount"),
@@ -747,10 +798,12 @@
         }
 
         async function refreshEngines() {
-          const [fundingData, spotData, defiData] = await Promise.all([
+          const [fundingData, spotData, defiData, predData, triData] = await Promise.all([
             fetchJsonSafe("engines/funding-arb/RESULTS.json"),
             fetchJsonSafe("engines/spot-arb/RESULTS.json"),
             fetchJsonSafe("engines/defi-yield/RESULTS.json"),
+            fetchJsonSafe("engines/pred-arb/RESULTS.json"),
+            fetchJsonSafe("engines/triangular-arb/RESULTS.json"),
           ]);
 
           if (fundingData) {
@@ -830,6 +883,55 @@
                   )
                   .join("")
               : `<tr><td colspan="4" style="color:var(--muted);">No matching pools.</td></tr>`;
+          }
+
+          if (predData) {
+            els.predMeta.textContent = `${predData.total_opportunities || 0} mispricings · ${relativeTime(predData.updated_at)}`;
+            const pops = Array.isArray(predData.top_opportunities) ? predData.top_opportunities.slice(0, 8) : [];
+            els.predBody.innerHTML = pops.length
+              ? pops
+                  .map((p) => {
+                    const q = String(p.question || "").slice(0, 42) + (String(p.question || "").length > 42 ? "…" : "");
+                    return `
+                      <tr>
+                        <td title="${escapeHtml(p.question)}"><a href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(q)}</a></td>
+                        <td>${escapeHtml(p.type)}</td>
+                        <td>${escapeHtml(p.days_left)}d</td>
+                        <td class="num-pos">${escapeHtml(p.apy_pct)}%</td>
+                      </tr>`;
+                  })
+                  .join("")
+              : `<tr><td colspan="4" style="color:var(--muted);">No prediction market edges found.</td></tr>`;
+          }
+
+          if (triData) {
+            const cyc = Array.isArray(triData.cycles) ? triData.cycles.slice(0, 6) : [];
+            const pegs = Array.isArray(triData.stablecoin_pegs) ? triData.stablecoin_pegs : [];
+            els.triMeta.textContent = `${cyc.length} cycles · ${pegs.length} pegs · ${relativeTime(triData.updated_at)}`;
+            const rowsHtml = [
+              ...cyc.map((c) => {
+                const gCls = c.gross_pct > 0 ? "num-pos" : "num-neg";
+                const nCls = c.net_taker_pct > 0 ? "num-pos" : "num-neg";
+                return `
+                  <tr>
+                    <td><strong>${escapeHtml(c.cycle)}</strong> <span style="color:var(--muted)">(${escapeHtml(c.venue)})</span></td>
+                    <td class="${gCls}">${c.gross_pct > 0 ? "+" : ""}${escapeHtml(c.gross_pct)}%</td>
+                    <td class="${nCls}">${c.net_taker_pct > 0 ? "+" : ""}${escapeHtml(c.net_taker_pct)}%</td>
+                    <td>—</td>
+                  </tr>`;
+              }),
+              ...pegs.map((p) => {
+                const devCls = Math.abs(p.deviation_bps) >= 15 ? "num-warn" : "num-neg";
+                return `
+                  <tr>
+                    <td><strong>${escapeHtml(p.pair)}</strong> <span style="color:var(--muted)">(${escapeHtml(p.venue)})</span></td>
+                    <td>$${escapeHtml(p.mid)}</td>
+                    <td>—</td>
+                    <td class="${devCls}">${p.deviation_bps > 0 ? "+" : ""}${escapeHtml(p.deviation_bps)} bps</td>
+                  </tr>`;
+              }),
+            ].join("");
+            els.triBody.innerHTML = rowsHtml || `<tr><td colspan="4" style="color:var(--muted);">No orderbook cycles available.</td></tr>`;
           }
         }
 
