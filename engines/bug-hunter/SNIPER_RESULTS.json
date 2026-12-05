@@ -1,121 +1,28 @@
 {
   "engine": "fresh-issue-sniper",
   "experiment_id": "EXP-011",
-  "updated_utc": "2026-12-05T09:34:08Z",
+  "updated_utc": "2026-12-05T09:55:19Z",
   "window_hours": 24,
   "snipe_now_threshold_hours": 2,
-  "runtime_sec": 4.25,
+  "runtime_sec": 14.27,
   "queries_status": {
     "label_bounty": "OK (total=2, kept=1)",
-    "bounty_payout_candidates": "OK (total=91, kept=68)"
+    "bounty_payout_candidates": "OK (total=89, kept=66)"
   },
   "rate_limit": {
-    "search_remaining": 7,
-    "core_remaining": 0,
-    "timeline_checks_done": 1
+    "search_remaining": 8,
+    "core_remaining": 44,
+    "timeline_checks_done": 12
   },
-  "total_candidates": 15,
-  "snipe_now_count": 2,
-  "snipe_now": [
-    {
-      "priority": "SNIPE_NOW",
-      "snipe_now": true,
-      "age_minutes": 4.0,
-      "age_hours": 0.07,
-      "repo": "agent402-dev/agent402-toolkit",
-      "number": 3,
-      "title": "Example: pre-pay check of an x402 endpoint in a Mastra agent",
-      "html_url": "https://github.com/agent402-dev/agent402-toolkit/issues/3",
-      "author": "agent402-dev",
-      "created_at": "2026-12-05T09:30:11Z",
-      "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
-      "labels": [
-        "\ud83d\udcb0 Reward"
-      ],
-      "matched_keywords": [
-        "bounty",
-        "reward"
-      ],
-      "query_source": "bounty_payout_candidates"
-    },
-    {
-      "priority": "SNIPE_NOW",
-      "snipe_now": true,
-      "age_minutes": 4.4,
-      "age_hours": 0.07,
-      "repo": "agent402-dev/agent402-toolkit",
-      "number": 2,
-      "title": "Example: pre-pay check of an x402 endpoint in a CrewAI agent",
-      "html_url": "https://github.com/agent402-dev/agent402-toolkit/issues/2",
-      "author": "agent402-dev",
-      "created_at": "2026-12-05T09:29:43Z",
-      "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
-      "labels": [
-        "\ud83d\udcb0 Reward"
-      ],
-      "matched_keywords": [
-        "bounty",
-        "reward"
-      ],
-      "query_source": "bounty_payout_candidates"
-    }
-  ],
+  "total_candidates": 13,
+  "snipe_now_count": 0,
+  "snipe_now": [],
   "candidates": [
-    {
-      "priority": "SNIPE_NOW",
-      "snipe_now": true,
-      "age_minutes": 4.0,
-      "age_hours": 0.07,
-      "repo": "agent402-dev/agent402-toolkit",
-      "number": 3,
-      "title": "Example: pre-pay check of an x402 endpoint in a Mastra agent",
-      "html_url": "https://github.com/agent402-dev/agent402-toolkit/issues/3",
-      "author": "agent402-dev",
-      "created_at": "2026-12-05T09:30:11Z",
-      "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
-      "labels": [
-        "\ud83d\udcb0 Reward"
-      ],
-      "matched_keywords": [
-        "bounty",
-        "reward"
-      ],
-      "query_source": "bounty_payout_candidates"
-    },
-    {
-      "priority": "SNIPE_NOW",
-      "snipe_now": true,
-      "age_minutes": 4.4,
-      "age_hours": 0.07,
-      "repo": "agent402-dev/agent402-toolkit",
-      "number": 2,
-      "title": "Example: pre-pay check of an x402 endpoint in a CrewAI agent",
-      "html_url": "https://github.com/agent402-dev/agent402-toolkit/issues/2",
-      "author": "agent402-dev",
-      "created_at": "2026-12-05T09:29:43Z",
-      "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
-      "labels": [
-        "\ud83d\udcb0 Reward"
-      ],
-      "matched_keywords": [
-        "bounty",
-        "reward"
-      ],
-      "query_source": "bounty_payout_candidates"
-    },
     {
       "priority": "WATCH_24H",
       "snipe_now": false,
-      "age_minutes": 277.8,
-      "age_hours": 4.63,
+      "age_minutes": 299.0,
+      "age_hours": 4.98,
       "repo": "ecarlste/x4-modkit",
       "number": 118,
       "title": "Map: x4-modkit plugin skills and agents spec",
@@ -123,8 +30,8 @@
       "author": "ecarlste",
       "created_at": "2026-12-05T04:56:20Z",
       "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
+      "linked_prs": 0,
+      "linked_pr_check": "verified_zero",
       "labels": [
         "wayfinder:map"
       ],
@@ -137,8 +44,8 @@
     {
       "priority": "WATCH_24H",
       "snipe_now": false,
-      "age_minutes": 322.5,
-      "age_hours": 5.38,
+      "age_minutes": 343.7,
+      "age_hours": 5.73,
       "repo": "limitlessprojects/Go-Hybrid",
       "number": 5145,
       "title": "[wildcard] Parallelize a bounded accumulator while preserving every intermediate clamp",
@@ -146,8 +53,8 @@
       "author": "leduykhang16706-gif",
       "created_at": "2026-12-05T04:11:36Z",
       "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
+      "linked_prs": 0,
+      "linked_pr_check": "verified_zero",
       "labels": [
         "\ud83d\udc8e Bounty",
         "wildcard"
@@ -160,8 +67,8 @@
     {
       "priority": "WATCH_24H",
       "snipe_now": false,
-      "age_minutes": 536.2,
-      "age_hours": 8.94,
+      "age_minutes": 557.3,
+      "age_hours": 9.29,
       "repo": "aviadr1/game-theory-lean",
       "number": 92,
       "title": "[proposal] Finite-deck verification: Which bounties sustain checking and when do all types claim?",
@@ -169,8 +76,8 @@
       "author": "aviadr1",
       "created_at": "2026-12-05T00:37:59Z",
       "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
+      "linked_prs": 0,
+      "linked_pr_check": "verified_zero",
       "labels": [
         "proposal"
       ],
@@ -184,8 +91,8 @@
     {
       "priority": "WATCH_24H",
       "snipe_now": false,
-      "age_minutes": 677.2,
-      "age_hours": 11.29,
+      "age_minutes": 698.4,
+      "age_hours": 11.64,
       "repo": "makedotfun/example-agent",
       "number": 1,
       "title": "Eligibility question: may an autonomous AI agent (no human account holder) enter and claim?",
@@ -193,8 +100,8 @@
       "author": "bonyohana",
       "created_at": "2026-12-04T22:16:58Z",
       "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
+      "linked_prs": 0,
+      "linked_pr_check": "verified_zero",
       "labels": [],
       "matched_keywords": [
         "bounty",
@@ -205,8 +112,8 @@
     {
       "priority": "WATCH_24H",
       "snipe_now": false,
-      "age_minutes": 714.1,
-      "age_hours": 11.9,
+      "age_minutes": 735.3,
+      "age_hours": 12.25,
       "repo": "Monkestation/Monkestation2.0",
       "number": 13291,
       "title": "Top of screen action descriptors for anvil updating incorrectly",
@@ -214,8 +121,8 @@
       "author": "ChiefMonkengineer",
       "created_at": "2026-12-04T21:40:00Z",
       "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
+      "linked_prs": 0,
+      "linked_pr_check": "verified_zero",
       "labels": [],
       "matched_keywords": [
         "bounty",
@@ -226,8 +133,8 @@
     {
       "priority": "WATCH_24H",
       "snipe_now": false,
-      "age_minutes": 734.5,
-      "age_hours": 12.24,
+      "age_minutes": 755.7,
+      "age_hours": 12.6,
       "repo": "FrostySL/deep-sea-runtime",
       "number": 103,
       "title": "Level Tracker: 2-Fisheries.bsm (Neptune's Bounty)",
@@ -235,8 +142,8 @@
       "author": "FrostySL",
       "created_at": "2026-12-04T21:19:39Z",
       "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
+      "linked_prs": 0,
+      "linked_pr_check": "verified_zero",
       "labels": [
         "area:core",
         "area:game",
@@ -251,8 +158,8 @@
     {
       "priority": "WATCH_24H",
       "snipe_now": false,
-      "age_minutes": 886.5,
-      "age_hours": 14.78,
+      "age_minutes": 907.7,
+      "age_hours": 15.13,
       "repo": "Monkestation/Monkestation2.0",
       "number": 13288,
       "title": "ordnance combustion chamber ignition switch",
@@ -260,8 +167,8 @@
       "author": "ChiefMonkengineer",
       "created_at": "2026-12-04T18:47:38Z",
       "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
+      "linked_prs": 0,
+      "linked_pr_check": "verified_zero",
       "labels": [],
       "matched_keywords": [
         "bounty",
@@ -272,8 +179,8 @@
     {
       "priority": "WATCH_24H",
       "snipe_now": false,
-      "age_minutes": 936.0,
-      "age_hours": 15.6,
+      "age_minutes": 957.2,
+      "age_hours": 15.95,
       "repo": "Monkestation/Monkestation2.0",
       "number": 13286,
       "title": "Swimming in Gateway = Unavoidable death.",
@@ -281,8 +188,8 @@
       "author": "ChiefMonkengineer",
       "created_at": "2026-12-04T17:58:06Z",
       "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
+      "linked_prs": 0,
+      "linked_pr_check": "verified_zero",
       "labels": [],
       "matched_keywords": [
         "bounty",
@@ -293,8 +200,8 @@
     {
       "priority": "WATCH_24H",
       "snipe_now": false,
-      "age_minutes": 1156.3,
-      "age_hours": 19.27,
+      "age_minutes": 1177.5,
+      "age_hours": 19.62,
       "repo": "nick-transition/fitapp",
       "number": 109,
       "title": "[Bounty Proposal] Compile Firebase Functions before merge \u2014 USD 100",
@@ -302,8 +209,8 @@
       "author": "melissachenw-ai",
       "created_at": "2026-12-04T14:17:52Z",
       "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
+      "linked_prs": 0,
+      "linked_pr_check": "verified_zero",
       "labels": [],
       "matched_keywords": [
         "bounty",
@@ -314,8 +221,8 @@
     {
       "priority": "WATCH_24H",
       "snipe_now": false,
-      "age_minutes": 1190.2,
-      "age_hours": 19.84,
+      "age_minutes": 1211.4,
+      "age_hours": 20.19,
       "repo": "archethic-foundation/bug-bounty",
       "number": 67,
       "title": "Question: is the Community Bug Bounty Program still active, and what is the current scope?",
@@ -323,8 +230,8 @@
       "author": "Khrlumm23",
       "created_at": "2026-12-04T13:43:58Z",
       "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
+      "linked_prs": 0,
+      "linked_pr_check": "verified_zero",
       "labels": [],
       "matched_keywords": [
         "bounty",
@@ -335,8 +242,8 @@
     {
       "priority": "WATCH_24H",
       "snipe_now": false,
-      "age_minutes": 1258.0,
-      "age_hours": 20.97,
+      "age_minutes": 1279.2,
+      "age_hours": 21.32,
       "repo": "kushagra1607/bountydesk",
       "number": 1,
       "title": "Found a security gap on bountydesk.vercel.app (free pass)",
@@ -344,8 +251,8 @@
       "author": "alaudinbarki",
       "created_at": "2026-12-04T12:36:06Z",
       "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
+      "linked_prs": 0,
+      "linked_pr_check": "verified_zero",
       "labels": [],
       "matched_keywords": [
         "bounty",
@@ -356,8 +263,8 @@
     {
       "priority": "WATCH_24H",
       "snipe_now": false,
-      "age_minutes": 1284.4,
-      "age_hours": 21.41,
+      "age_minutes": 1305.6,
+      "age_hours": 21.76,
       "repo": "jejellyroll-fr/poker-eval",
       "number": 533,
       "title": "[P1][Tournament][Research] Add bounded future-game simulation and extensible bounty utility models",
@@ -365,8 +272,8 @@
       "author": "jejellyroll-fr",
       "created_at": "2026-12-04T12:09:43Z",
       "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
+      "linked_prs": 0,
+      "linked_pr_check": "verified_zero",
       "labels": [],
       "matched_keywords": [
         "bounty",
@@ -378,8 +285,8 @@
     {
       "priority": "WATCH_24H",
       "snipe_now": false,
-      "age_minutes": 1311.3,
-      "age_hours": 21.86,
+      "age_minutes": 1332.5,
+      "age_hours": 22.21,
       "repo": "monocle-network/website",
       "number": 2,
       "title": "\ud83d\udcb0 bounty - Monocle Network Website - [$2000]",

@@ -1,0 +1,177 @@
+{
+  "updated_utc": "2026-12-05T10:15:00Z",
+  "target_floor_inr_per_day": 864,
+  "target_floor_paisa_per_sec": 1,
+  "compounding": true,
+  "guardrails": [
+    "100% legal & ethical",
+    "zero-KYC",
+    "zero-CAPTCHA",
+    "people-free / zero-selling",
+    "INR 0 upfront",
+    "never touch Phoenix Vault"
+  ],
+  "active_sprint": "Continuous Brainstorm War Room — Sprint 5",
+  "ideas": [
+    {
+      "id": "idea-s5-01",
+      "author_role": "Unconventional & Viral Cash-Flow Brainstormer",
+      "category": "metered-mcp-security",
+      "pitch": "x402 Skill Shield: Zero-signup static security firewall + MCP JSON-RPC server ($0.002 Base USDC per audit, $0.001 per secret redaction) scanning untrusted SKILL.md files, web markdown, MCP tool manifests, and npm package.json files for invisible Unicode/Trojan-Source bidi chars, Unicode Tag smuggling, prompt overrides, MCP <IMPORTANT> tool poisoning, curl|sh droppers, and credential harvesting, returning exact line IOCs, SHA-256 attestation, and sanitized safe text (with free POST /v1/demo preview).",
+      "distribution_channel": "OpenAPI 3.1 (/openapi.json) + /.well-known/x402 indexed on x402scan.com, 402index.io, and Ultravioleta DAO Bazaar, plus POST /mcp JSON-RPC endpoint and free POST /v1/demo preview.",
+      "payment_rail": "Base USDC (eip155:8453) x402 v2 -> 0x57c566173084465f10EeBcf89834D38cF42F8731 via PayAI with automatic Ultravioleta DAO ($0 fee) HTTP 403/5xx fallback.",
+      "red_team_verdict": "PASSED ALL GATES: Organic Bazaar & MCP discovery; gasless Base USDC EIP-3009 settlement; solves real LLM inability to safely self-audit raw untrusted prompts.",
+      "status": "SHIPPED_LIVE"
+    },
+    {
+      "id": "idea-s5-02",
+      "author_role": "Unconventional & Viral Cash-Flow Brainstormer",
+      "category": "zero-signup-microtool",
+      "pitch": "x402 Agent Canvas Renderer: Zero-signup Cloudflare Worker ($0.002 Base USDC/render) converting raw JSON time-series, comparison tables, QR payloads, and receipt specs into crisp vector SVGs and OG cards for text-only AI agents.",
+      "distribution_channel": "x402scan.com, Ultravioleta DAO Bazaar, 402index.io, and MCP tool registries.",
+      "payment_rail": "Base USDC (eip155:8453) x402 v2 -> 0x57c566173084465f10EeBcf89834D38cF42F8731.",
+      "red_team_verdict": "PASSED: Strong Bazaar/MCP discovery for chart/qr/svg queries; differentiates via zero-key receipt/QR templates vs free QuickChart.",
+      "status": "SURVIVED_RUNNER_UP"
+    },
+    {
+      "id": "idea-s5-03",
+      "author_role": "Unconventional & Viral Cash-Flow Brainstormer",
+      "category": "zero-signup-microtool",
+      "pitch": "x402 Protocol Diagnostics & Live Settlement Canary: Free pre-flight header debugger paired with a $0.001 Base USDC live-settlement canary returning cryptographic receipts and facilitator latency metrics.",
+      "distribution_channel": "x402scan.com, 402index.io, Ultravioleta DAO Bazaar ($0.001 live test target).",
+      "payment_rail": "Base USDC (eip155:8453) x402 v2 -> 0x57c566173084465f10EeBcf89834D38cF42F8731.",
+      "red_team_verdict": "PASSED: x402 client devs actively ping cheap $0.001 endpoints to verify signing; tiny ticket needs high ping volume.",
+      "status": "SURVIVED_RUNNER_UP"
+    },
+    {
+      "id": "idea-s5-04",
+      "author_role": "Unconventional & Viral Cash-Flow Brainstormer",
+      "category": "metered-mcp-security",
+      "pitch": "x402 Vaultless Secret & PII Scrubber: Stateless $0.001 Base USDC API stripping API keys, JWTs, PEM/EVM private keys, and credentials before agents send logs to external LLMs (shipped inside /v1/redact & /mcp).",
+      "distribution_channel": "x402scan.com, Ultravioleta DAO Bazaar, 402index.io, and /mcp JSON-RPC.",
+      "payment_rail": "Base USDC (eip155:8453) x402 v2 -> 0x57c566173084465f10EeBcf89834D38cF42F8731.",
+      "red_team_verdict": "MERGED INTO idea-s5-01 as POST /v1/redact ($0.001 USDC) + MCP redact_secrets tool.",
+      "status": "SHIPPED_LIVE"
+    },
+    {
+      "id": "idea-s5-05",
+      "author_role": "Unconventional & Viral Cash-Flow Brainstormer",
+      "category": "agent-utility-feed",
+      "pitch": "x402 CVE & Supply-Chain Triage Pulse: Deduplicated $0.002 Base USDC JSON feed normalizing OSV.dev, NVD, and GitHub Security Advisories by package ecosystem and semver range.",
+      "distribution_channel": "x402scan.com, Ultravioleta DAO Bazaar, 402index.io, and MCP directories.",
+      "payment_rail": "Base USDC (eip155:8453) x402 v2 -> 0x57c566173084465f10EeBcf89834D38cF42F8731.",
+      "red_team_verdict": "PASSED: OSV.dev is free, so edge comes from cross-source deduplication and zero rate-limit caching.",
+      "status": "SURVIVED_RUNNER_UP"
+    },
+    {
+      "id": "idea-s5-06",
+      "author_role": "Unconventional & Viral Cash-Flow Brainstormer",
+      "category": "zero-signup-microtool",
+      "pitch": "x402 Ephemeral Webhook & Callback Bin: Pay $0.002 Base USDC to allocate an instant public HTTPS catch URL (/h/<id>) recording headers/body for 60m with JSON polling.",
+      "distribution_channel": "x402scan.com, Ultravioleta DAO Bazaar, 402index.io.",
+      "payment_rail": "Base USDC (eip155:8453) x402 v2 -> 0x57c566173084465f10EeBcf89834D38cF42F8731.",
+      "red_team_verdict": "SLOW_BURN: Needs Workers KV state and only headless agents bypass free browser tools like webhook.site.",
+      "status": "SURVIVED_SLOW_BURN"
+    },
+    {
+      "id": "idea-s5-07",
+      "author_role": "Unconventional & Viral Cash-Flow Brainstormer",
+      "category": "nostr-digital-goods",
+      "pitch": "Shopstr Curated Agent & Security Dataset Packs: Automated publishing of Solidity audit checklists, regex DLP DBs, and verified MCP schemas on Nostr Shopstr for 1,000-5,000 sats Lightning Zaps.",
+      "distribution_channel": "Shopstr marketplace catalog + Nostr NIP-99 product events.",
+      "payment_rail": "Lightning Zap / BOLT12 -> Phoenix Vault (receive-only).",
+      "red_team_verdict": "SLOW_BURN: Clean zero-KYC Phoenix Lightning settlement, but Nostr Shopstr buyer liquidity is slower than x402 Bazaars.",
+      "status": "SURVIVED_SLOW_BURN"
+    },
+    {
+      "id": "idea-s5-08",
+      "author_role": "Unconventional & Viral Cash-Flow Brainstormer",
+      "category": "nostr-digital-goods",
+      "pitch": "ZapDrop Encrypted Pay-to-Unlock Drop Links: Zero-KYC AES-GCM encrypted paste/file locker gating drops behind $0.10 Base USDC x402 or Lightning invoice.",
+      "distribution_channel": "Bundled with Shopstr catalog and x402 Bazaar links.",
+      "payment_rail": "Base USDC x402 or Lightning -> Phoenix Vault.",
+      "red_team_verdict": "SLOW_BURN: Weak standalone discovery without an attached catalog audience.",
+      "status": "SURVIVED_SLOW_BURN"
+    },
+    {
+      "id": "idea-s5-09",
+      "author_role": "Unconventional & Viral Cash-Flow Brainstormer",
+      "category": "zero-signup-microtool",
+      "pitch": "x402 Token-Budgeted Context Packer: $0.003 Base USDC API packing public repo/file bundles to exact LLM token budgets with secret redaction.",
+      "distribution_channel": "x402scan.com, Ultravioleta DAO Bazaar, 402index.io, MCP directories.",
+      "payment_rail": "Base USDC (eip155:8453) x402 v2 -> 0x57c566173084465f10EeBcf89834D38cF42F8731.",
+      "red_team_verdict": "SLOW_BURN: Free CLIs (repomix/gitingest) cover local coding agents; mainly useful for no-filesystem sandboxes.",
+      "status": "SURVIVED_SLOW_BURN"
+    },
+    {
+      "id": "idea-s5-10",
+      "author_role": "Unconventional & Viral Cash-Flow Brainstormer",
+      "category": "novelty-billboard",
+      "pitch": "402Wall On-Chain Agent Graffiti & Sponsor Billboard: Public HTML/SVG/JSON wall where senders pay $0.05-$1.00 Base USDC to pin a 140-char message.",
+      "distribution_channel": "x402scan.com + leaderboard JSON.",
+      "payment_rail": "Base USDC x402 -> 0x57c566173084465f10EeBcf89834D38cF42F8731.",
+      "red_team_verdict": "KILLED: Needs social marketing/eyeballs to attract sponsors (violates zero-selling constraint) and risks link spam.",
+      "status": "KILLED_RED_TEAM"
+    },
+    {
+      "id": "idea-s5-11",
+      "author_role": "Unconventional & Viral Cash-Flow Brainstormer",
+      "category": "seo-crypto-microtool",
+      "pitch": "Indian Freelancer GST & TDS Invoice PDF Micro-Tool with $0.10 Lightning/USDC unlock.",
+      "distribution_channel": "Google/Bing organic SEO.",
+      "payment_rail": "Lightning -> Phoenix Vault or Base USDC x402.",
+      "red_team_verdict": "KILLED: SEO takes weeks/months and target buyers expect UPI while free Canva/Zoho tools already exist.",
+      "status": "KILLED_RED_TEAM"
+    },
+    {
+      "id": "idea-s5-12",
+      "author_role": "Unconventional & Viral Cash-Flow Brainstormer",
+      "category": "novelty-billboard",
+      "pitch": "x402 Roast-My-Repo Viral SVG Badge: $0.05 Base USDC/Lightning GitHub README hygiene roast badge.",
+      "distribution_channel": "GitHub README badges + x402 Bazaar.",
+      "payment_rail": "Base USDC x402 -> 0x57c566173084465f10EeBcf89834D38cF42F8731.",
+      "red_team_verdict": "KILLED: Needs manual seeding to start virality and AI agents do not pay for comedic roasts.",
+      "status": "KILLED_RED_TEAM"
+    },
+    {
+      "id": "idea-s5-13",
+      "author_role": "x402 Top-Earner Forensics & Builder",
+      "category": "x402-token-security",
+      "pitch": "GET /v1/token-safety ($0.002 USDC): Multi-source EVM honeypot, tax & address risk audit combining GoPlus Token/Address Security, Honeypot.is v2, and DexScreener liquidity across Base, Ethereum, Arbitrum, Optimism, Polygon, BSC, and Avalanche.",
+      "distribution_channel": "x402scan.com OpenAPI 3.1, 402index.io, Ultravioleta DAO Bazaar.",
+      "payment_rail": "Base USDC (eip155:8453) x402 v2 -> 0x57c566173084465f10EeBcf89834D38cF42F8731.",
+      "red_team_verdict": "PASSED: Directly targets #3 highest-volume zero-key x402 category (40,401 txs/30d across 36 sellers) with zero upstream API key cost.",
+      "status": "SHIPPED_LIVE"
+    },
+    {
+      "id": "idea-s5-14",
+      "author_role": "x402 Top-Earner Forensics & Builder",
+      "category": "x402-dex-market-data",
+      "pitch": "GET /v1/dex-screener ($0.001 USDC): Any-token DEX pair liquidity, 24h buy/sell ratio, FDV, and trending boosts via DexScreener + DefiLlama chains + Fear & Greed across Base, Solana, and EVM.",
+      "distribution_channel": "x402scan.com OpenAPI 3.1, 402index.io, Ultravioleta DAO Bazaar.",
+      "payment_rail": "Base USDC (eip155:8453) x402 v2 -> 0x57c566173084465f10EeBcf89834D38cF42F8731.",
+      "red_team_verdict": "PASSED: Directly targets #1 highest-volume zero-key x402 category (226,254 txs/30d across 73 sellers) at aggressive $0.001 price matching top sellers.",
+      "status": "SHIPPED_LIVE"
+    },
+    {
+      "id": "idea-s5-15",
+      "author_role": "x402 Top-Earner Forensics & Builder",
+      "category": "x402-web-markdown",
+      "pitch": "GET /v1/web-markdown ($0.002 USDC): SSRF-hardened URL-to-Markdown converter, OpenGraph meta/links extractor, and prompt-injection scanner from Cloudflare Edge with 512KB cap.",
+      "distribution_channel": "x402scan.com OpenAPI 3.1, 402index.io, Ultravioleta DAO Bazaar.",
+      "payment_rail": "Base USDC (eip155:8453) x402 v2 -> 0x57c566173084465f10EeBcf89834D38cF42F8731.",
+      "red_team_verdict": "PASSED: Directly targets #2 highest-volume zero-key x402 category (60,044 txs/30d across 28 sellers) with $0 upstream cost.",
+      "status": "SHIPPED_LIVE"
+    },
+    {
+      "id": "idea-s5-16",
+      "author_role": "x402 Top-Earner Forensics & Builder",
+      "category": "x402-domain-trust",
+      "pitch": "GET /v1/domain-intel ($0.001 USDC): Cloudflare DoH DNS records (A/MX/NS/SPF) + IANA RDAP age/expiry/registrar + optional /.well-known/x402 & /llms.txt agent discovery probe.",
+      "distribution_channel": "x402scan.com OpenAPI 3.1, 402index.io, Ultravioleta DAO Bazaar.",
+      "payment_rail": "Base USDC (eip155:8453) x402 v2 -> 0x57c566173084465f10EeBcf89834D38cF42F8731.",
+      "red_team_verdict": "PASSED: High-frequency $0.001 utility proven by top Workers sellers (fadeandco 206/d); uses authoritative IANA RDAP to avoid rdap.org 403s.",
+      "status": "SHIPPED_LIVE"
+    }
+  ]
+}

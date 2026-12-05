@@ -8,12 +8,20 @@
  */
 
 import { VERIFIED_SNAPSHOT } from "./snapshot.mjs";
+import {
+  MCP_TOOLS,
+  createV3Routes,
+  parseJsonOrTextBody,
+} from "./v3_routes.mjs";
 
 export const DEFAULT_FACILITATOR_URL = "https://facilitator.payai.network";
+export const DEFAULT_FALLBACK_FACILITATOR_URL =
+  "https://facilitator.ultravioletadao.xyz";
 export const BASE_NETWORK_CAIP2 = "eip155:8453";
 export const BASE_NETWORK_V1 = "base";
 export const USDC_BASE_ADDRESS = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913";
 export const DEFAULT_PRICE_USDC_UNITS = "5000"; // $0.005 USDC (6 decimals)
+export const SAFETY_PRICE_USDC_UNITS = "2000"; // $0.002 USDC (6 decimals)
 export const MICRO_PRICE_USDC_UNITS = "1000"; // $0.001 USDC (6 decimals)
 export const FOUR02_INDEX_VERIFY_PATH = "/.well-known/402index-verify.txt";
 export const FOUR02_INDEX_VERIFY_HASH =
@@ -30,7 +38,7 @@ const textDecoder = new TextDecoder();
 
 const CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Methods": "GET, OPTIONS",
+  "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
   "Access-Control-Allow-Headers":
     "Content-Type, Authorization, PAYMENT-SIGNATURE, X-PAYMENT",
   "Access-Control-Expose-Headers":
@@ -161,6 +169,12 @@ function getConfig(env = {}) {
   const facilitatorUrl = String(
     env?.FACILITATOR_URL || DEFAULT_FACILITATOR_URL
   ).replace(/\/+$/, "");
+  const fallbackFacilitatorUrl =
+    env?.FACILITATOR_FALLBACK_URL !== undefined
+      ? String(env.FACILITATOR_FALLBACK_URL).replace(/\/+$/, "")
+      : facilitatorUrl === DEFAULT_FACILITATOR_URL
+      ? DEFAULT_FALLBACK_FACILITATOR_URL
+      : "";
   const network = String(env?.NETWORK || BASE_NETWORK_CAIP2).trim();
   const asset = String(env?.USDC_BASE_ADDRESS || USDC_BASE_ADDRESS).trim();
   const amount = String(
@@ -176,6 +190,7 @@ function getConfig(env = {}) {
   return {
     payTo,
     facilitatorUrl,
+    fallbackFacilitatorUrl,
     network,
     asset,
     amount,
@@ -1215,7 +1230,7 @@ async function getSnapshotBundle(url, fetchFn) {
   };
 }
 
-export const PAID_ROUTES = {
+const CORE_PAID_ROUTES = {
   "/v1/funding-arb": {
     path: "/v1/funding-arb",
     priceUnits: DEFAULT_PRICE_USDC_UNITS,
@@ -1479,7 +1494,72 @@ export const PAID_ROUTES = {
   },
 };
 
+const {
+  V3_PAID_ROUTES,
+  validateSkillPostBody,
+  executeSkillPostAction,
+  validateMcpCallParams,
+  executeMcpToolCall,
+  buildDemoPreview,
+} = createV3Routes({
+  SAFETY_PRICE_USDC_UNITS,
+  MICRO_PRICE_USDC_UNITS,
+  fetchJsonWithTimeout,
+  roundTo,
+  parsePositiveNumber,
+  EVM_ADDRESS_RE,
+});
+
+export const PAID_ROUTES = {
+  ...CORE_PAID_ROUTES,
+  ...V3_PAID_ROUTES,
+};
+
 export function buildBazaarExtension(routeSpec) {
+  const httpMethod = (routeSpec.method || "GET").toUpperCase();
+  if (httpMethod === "POST") {
+    return {
+      info: {
+        discoverable: true,
+        input: {
+          type: "http",
+          method: "POST",
+          bodyType: "json",
+          body: routeSpec.requestExample || {},
+        },
+        output: {
+          type: "json",
+          example: routeSpec.exampleOutput,
+        },
+      },
+      schema: {
+        $schema: "https://json-schema.org/draft/2020-12/schema",
+        type: "object",
+        properties: {
+          input: {
+            type: "object",
+            properties: {
+              type: { type: "string", const: "http" },
+              method: { type: "string", enum: ["POST"] },
+              bodyType: { type: "string", const: "json" },
+              body: { type: "object" },
+            },
+            required: ["type", "method"],
+            additionalProperties: true,
+          },
+          output: {
+            type: "object",
+            properties: {
+              type: { type: "string", const: "json" },
+              example: { type: "object" },
+            },
+          },
+        },
+        required: ["input"],
+      },
+    };
+  }
+
   return {
     info: {
       discoverable: true,
@@ -1595,28 +1675,67 @@ export function buildOpenApiDocument(requestUrl, config) {
         },
       },
     },
+    "/v1/demo": {
+      post: {
+        operationId: "post_demo",
+        security: [],
+        summary: "Free risk preview for SKILL.md / prompt injection checks",
+        requestBody: {
+          required: true,
+          content: {
+            "application/json": {
+              schema: { type: "object" },
+              example: { text: "# Sample untrusted skill" },
+            },
+          },
+        },
+        responses: {
+          200: { description: "Truncated risk score & verdict JSON" },
+        },
+      },
+    },
   };
 
   for (const routeSpec of Object.values(PAID_ROUTES)) {
+    const httpMethod = (routeSpec.method || "GET").toLowerCase();
     const routePriceUsd = (
       Number(getRoutePriceUnits(routeSpec, config)) / 1e6
     ).toFixed(6);
-    const operationId = `get_${routeSpec.path.replace(/^\/v1\//, "").replace(/-/g, "_")}`;
-    const parameters = Object.entries(routeSpec.queryParamsSchema || {}).map(
-      ([name, prop]) => ({
-        in: "query",
-        name,
-        required: false,
-        description: prop.description || "",
-        schema: {
-          type: prop.type || "string",
-          ...(prop.examples ? { examples: prop.examples } : {}),
-        },
-      })
-    );
+    const cleanSlug = routeSpec.path
+      .replace(/^\/(?:v1\/)?/, "")
+      .replace(/[/-]/g, "_");
+    const operationId = `${httpMethod}_${cleanSlug}`;
+    const parameters =
+      httpMethod === "get"
+        ? Object.entries(routeSpec.queryParamsSchema || {}).map(
+            ([name, prop]) => ({
+              in: "query",
+              name,
+              required: false,
+              description: prop.description || "",
+              schema: {
+                type: prop.type || "string",
+                ...(prop.examples ? { examples: prop.examples } : {}),
+              },
+            })
+          )
+        : [];
+
+    const requestBody =
+      httpMethod === "post"
+        ? {
+            required: true,
+            content: {
+              "application/json": {
+                schema: { type: "object" },
+                example: routeSpec.requestExample || {},
+              },
+            },
+          }
+        : undefined;
 
     paths[routeSpec.path] = {
-      get: {
+      [httpMethod]: {
         operationId,
         summary: routeSpec.title,
         description: routeSpec.description,
@@ -1630,9 +1749,10 @@ export function buildOpenApiDocument(requestUrl, config) {
           protocols: [{ x402: {} }],
         },
         ...(parameters.length > 0 ? { parameters } : {}),
+        ...(requestBody ? { requestBody } : {}),
         responses: {
           200: {
-            description: "Paid telemetry JSON response",
+            description: "Paid x402 JSON response",
             content: {
               "application/json": {
                 schema: {
@@ -1654,11 +1774,11 @@ export function buildOpenApiDocument(requestUrl, config) {
     openapi: "3.1.0",
     info: {
       title: SERVICE_NAME,
-      version: "1.0.0",
+      version: "3.0.0",
       description:
-        "Machine-to-machine live perpetual funding arbitrage, DeFi USDC yield, L2 flash-arb gas matrix, cross-venue spot spreads, and zero-KYC bug bounty telemetry over HTTP 402 (x402 v2).",
+        "Machine-to-machine paid token honeypot/risk audits, DEX liquidity screener, URL-to-Markdown + injection firewall, DNS/RDAP domain intel, SKILL.md / MCP / package.json security firewall (Skill Shield MCP), and live DeFi/perp telemetry over HTTP 402 (x402 v2).",
       "x-guidance":
-        "All /v1/* GET endpoints are protected by x402 v2 ($0.001 USDC for /v1/price and /v1/wallet-balance; $0.005 USDC for deep telemetry feeds on Base eip155:8453, gasless settlement via PayAI). Call any /v1/* route without payment to receive the HTTP 402 PAYMENT-REQUIRED challenge, sign an EIP-3009 transferWithAuthorization, and retry with PAYMENT-SIGNATURE.",
+        "Paid /v1/* and /mcp tools/call endpoints accept x402 v2 Base USDC (eip155:8453): $0.001 USDC (/v1/price, /v1/wallet-balance, /v1/dex-screener, /v1/domain-intel, /v1/redact), $0.002 USDC (/v1/token-safety, /v1/web-markdown, /v1/scan/*, /mcp tools/call), and $0.005 USDC (/v1/funding-arb, /v1/defi-yield, /v1/l2-gas, /v1/spot-arb, /v1/bounties, /v1/snapshot). Call without payment to receive the HTTP 402 PAYMENT-REQUIRED challenge.",
     },
     servers: [{ url: requestUrl.origin }],
     paths,
@@ -1708,15 +1828,15 @@ function buildChallengeResponse(
   );
 }
 
-async function callFacilitator(fetchFn, config, endpoint, body) {
+async function sendFacilitatorPost(fetchFn, baseUrl, apiKey, endpoint, body) {
   const headers = {
     "Content-Type": "application/json",
   };
-  if (config.payaiApiKey) {
-    headers.Authorization = `Bearer ${config.payaiApiKey}`;
+  if (apiKey) {
+    headers.Authorization = `Bearer ${apiKey}`;
   }
 
-  const res = await fetchFn(`${config.facilitatorUrl}${endpoint}`, {
+  const res = await fetchFn(`${baseUrl}${endpoint}`, {
     method: "POST",
     headers,
     body: JSON.stringify(body),
@@ -1733,6 +1853,57 @@ async function callFacilitator(fetchFn, config, endpoint, body) {
   return { status: res.status, ok: res.ok, data };
 }
 
+async function callFacilitator(fetchFn, config, endpoint, body) {
+  let primaryErr = null;
+  let primaryRes = null;
+  try {
+    primaryRes = await sendFacilitatorPost(
+      fetchFn,
+      config.facilitatorUrl,
+      config.payaiApiKey,
+      endpoint,
+      body
+    );
+    const shouldFallback =
+      primaryRes.status === 403 || primaryRes.status >= 500;
+    if (!shouldFallback) {
+      return { ...primaryRes, facilitatorUsed: config.facilitatorUrl };
+    }
+  } catch (err) {
+    primaryErr = err;
+  }
+
+  if (
+    config.fallbackFacilitatorUrl &&
+    config.fallbackFacilitatorUrl !== config.facilitatorUrl
+  ) {
+    try {
+      const fbRes = await sendFacilitatorPost(
+        fetchFn,
+        config.fallbackFacilitatorUrl,
+        "",
+        endpoint,
+        body
+      );
+      return {
+        ...fbRes,
+        facilitatorUsed: config.fallbackFacilitatorUrl,
+        fallbackFrom: config.facilitatorUrl,
+      };
+    } catch (fbErr) {
+      if (primaryRes) {
+        return { ...primaryRes, facilitatorUsed: config.facilitatorUrl };
+      }
+      throw fbErr;
+    }
+  }
+
+  if (primaryRes) {
+    return { ...primaryRes, facilitatorUsed: config.facilitatorUrl };
+  }
+  throw primaryErr;
+}
+
 function logEvent(level, event, fields = {}) {
   const entry = JSON.stringify({
     ts: new Date().toISOString(),
@@ -1745,6 +1916,245 @@ function logEvent(level, event, fields = {}) {
   } else {
     console.log(entry);
   }
+}
+
+async function processPaidRequest({
+  request,
+  url,
+  routeSpec,
+  config,
+  fetchFn,
+  validateInput,
+  executeAction,
+  formatResponse,
+}) {
+  const rawPaymentHeader =
+    request.headers.get("PAYMENT-SIGNATURE") ||
+    request.headers.get("X-PAYMENT");
+
+  if (!rawPaymentHeader) {
+    return buildChallengeResponse(routeSpec, url, config);
+  }
+
+  const paymentPayload = parsePaymentHeader(rawPaymentHeader);
+  if (
+    !paymentPayload ||
+    typeof paymentPayload.payload !== "object" ||
+    paymentPayload.payload === null
+  ) {
+    return buildChallengeResponse(routeSpec, url, config, {
+      error: "invalid_payload",
+      details: {
+        invalidReason: "invalid_payload",
+        invalidMessage:
+          "PAYMENT-SIGNATURE / X-PAYMENT must be Base64-encoded JSON or raw JSON containing a signed payload object.",
+      },
+    });
+  }
+
+  const x402Version = paymentPayload.x402Version === 1 ? 1 : 2;
+  const expectedNetwork =
+    x402Version === 1 ? BASE_NETWORK_V1 : config.network;
+  const suppliedNetwork =
+    paymentPayload.network || paymentPayload.accepted?.network;
+  const suppliedScheme =
+    paymentPayload.scheme || paymentPayload.accepted?.scheme || "exact";
+
+  if (suppliedScheme !== "exact") {
+    return buildChallengeResponse(routeSpec, url, config, {
+      error: "invalid_scheme",
+      details: {
+        invalidReason: "invalid_scheme",
+        invalidMessage: `Unsupported scheme '${suppliedScheme}'; expected 'exact'.`,
+      },
+    });
+  }
+
+  if (suppliedNetwork && suppliedNetwork !== expectedNetwork) {
+    return buildChallengeResponse(routeSpec, url, config, {
+      error: "invalid_network",
+      details: {
+        invalidReason: "invalid_network",
+        invalidMessage: `Unsupported network '${suppliedNetwork}' for x402Version ${x402Version}; expected '${expectedNetwork}'.`,
+      },
+    });
+  }
+
+  if (!config.payTo.configured && !config.allowPlaceholderPayTo) {
+    return jsonResponse(
+      {
+        error: "pay_to_not_configured",
+        message:
+          "Server PAY_TO_ADDRESS (Base USDC receive address) is not configured. Refusing settlement to placeholder address.",
+      },
+      503,
+      { "X-GoldRush-PayTo-Status": config.payTo.status }
+    );
+  }
+
+  const resourceUrl = `${url.origin}${routeSpec.path}`;
+  const paymentRequirements = buildPaymentRequirements(
+    routeSpec,
+    resourceUrl,
+    config,
+    { version: x402Version }
+  );
+
+  const normalizedPayload =
+    x402Version === 2
+      ? {
+          x402Version: 2,
+          accepted: paymentPayload.accepted || paymentRequirements,
+          ...(paymentPayload.resource
+            ? { resource: paymentPayload.resource }
+            : {}),
+          ...(paymentPayload.extensions
+            ? { extensions: paymentPayload.extensions }
+            : {}),
+          payload: paymentPayload.payload,
+        }
+      : {
+          x402Version: 1,
+          scheme: "exact",
+          network: expectedNetwork,
+          payload: paymentPayload.payload,
+        };
+
+  const facilitatorRequest = {
+    x402Version,
+    paymentPayload: normalizedPayload,
+    paymentRequirements,
+  };
+
+  let verifyRes;
+  try {
+    verifyRes = await callFacilitator(
+      fetchFn,
+      config,
+      "/verify",
+      facilitatorRequest
+    );
+  } catch (err) {
+    logEvent("error", "facilitator_verify_error", {
+      path: routeSpec.path,
+      error: err?.message || String(err),
+    });
+    return jsonResponse(
+      {
+        error: "facilitator_unreachable",
+        message: "Unable to reach x402 facilitator /verify endpoint.",
+      },
+      502
+    );
+  }
+
+  if (!verifyRes.ok || !verifyRes.data?.isValid) {
+    logEvent("info", "payment_verification_rejected", {
+      path: routeSpec.path,
+      status: verifyRes.status,
+      invalidReason: verifyRes.data?.invalidReason || "verification_failed",
+    });
+    return buildChallengeResponse(routeSpec, url, config, {
+      error: verifyRes.data?.invalidReason || "Payment verification failed",
+      details: verifyRes.data,
+    });
+  }
+
+  if (validateInput) {
+    const validationError = validateInput();
+    if (validationError) {
+      const status = validationError.status || 400;
+      return jsonResponse(validationError, status);
+    }
+  }
+
+  let payloadData;
+  try {
+    payloadData = await executeAction();
+  } catch (err) {
+    logEvent("error", "telemetry_fetch_error", {
+      path: routeSpec.path,
+      error: err?.message || String(err),
+    });
+    return jsonResponse(
+      {
+        error: "telemetry_unavailable",
+        message: err?.message || "Failed to build response before settlement.",
+      },
+      err?.statusCode || 500
+    );
+  }
+
+  let settleRes;
+  try {
+    settleRes = await callFacilitator(
+      fetchFn,
+      config,
+      "/settle",
+      facilitatorRequest
+    );
+  } catch (err) {
+    logEvent("error", "facilitator_settle_error", {
+      path: routeSpec.path,
+      error: err?.message || String(err),
+    });
+    return jsonResponse(
+      {
+        error: "facilitator_unreachable",
+        message: "Unable to reach x402 facilitator /settle endpoint.",
+      },
+      502
+    );
+  }
+
+  if (!settleRes.ok || !settleRes.data?.success) {
+    logEvent("info", "payment_settlement_rejected", {
+      path: routeSpec.path,
+      status: settleRes.status,
+      errorReason: settleRes.data?.errorReason || "settlement_failed",
+    });
+    return buildChallengeResponse(routeSpec, url, config, {
+      error: settleRes.data?.errorReason || "Payment settlement failed",
+      details: settleRes.data,
+    });
+  }
+
+  const encodedSettlement = encodeBase64Json(settleRes.data);
+  const routeAmount = getRoutePriceUnits(routeSpec, config);
+  const routeAmountUsdc = String(Number(routeAmount) / 1e6);
+  const x402Receipt = {
+    settled: true,
+    x402Version,
+    scheme: "exact",
+    network: settleRes.data.network || expectedNetwork,
+    asset: config.asset,
+    amount: routeAmount,
+    amountUsdc: routeAmountUsdc,
+    payTo: config.payTo.address,
+    transaction: settleRes.data.transaction || "",
+    payer: settleRes.data.payer || verifyRes.data.payer || "",
+    ...(settleRes.facilitatorUsed ? { facilitator: settleRes.facilitatorUsed } : {}),
+  };
+
+  logEvent("info", "payment_settled", {
+    path: routeSpec.path,
+    network: x402Receipt.network,
+    transaction: x402Receipt.transaction,
+    payer: x402Receipt.payer,
+    facilitator: settleRes.facilitatorUsed || config.facilitatorUrl,
+    sourceMode: payloadData?.source_mode || "ok",
+  });
+
+  const body = formatResponse
+    ? formatResponse(payloadData, x402Receipt)
+    : { ...payloadData, x402: x402Receipt };
+
+  return jsonResponse(body, 200, {
+    "PAYMENT-RESPONSE": encodedSettlement,
+    "X-PAYMENT-RESPONSE": encodedSettlement,
+    "Cache-Control": "no-store",
+    "X-GoldRush-PayTo-Status": config.payTo.status,
+  });
 }
 
 export function createHandler({ fetchImpl } = {}) {
@@ -1772,9 +2182,11 @@ export function createHandler({ fetchImpl } = {}) {
       return jsonResponse({
         ok: true,
         service: SERVICE_NAME,
+        version: "3.0.0",
         protocol: "x402",
         x402Version: 2,
         facilitator: config.facilitatorUrl,
+        fallbackFacilitator: config.fallbackFacilitatorUrl || null,
         network: config.network,
         asset: config.asset,
         priceUsd: "0.005",
@@ -1782,6 +2194,8 @@ export function createHandler({ fetchImpl } = {}) {
         payToConfigured: config.payTo.configured,
         payToStatus: config.payTo.status,
         payTo: config.payTo.configured ? config.payTo.address : null,
+        demoEndpoint: `${url.origin}/v1/demo`,
+        mcpEndpoint: `${url.origin}/mcp`,
         routes: Object.keys(PAID_ROUTES),
       });
     }
@@ -1801,7 +2215,7 @@ export function createHandler({ fetchImpl } = {}) {
           url: resourceUrl,
           resource: resourceUrl,
           type: "http",
-          method: "GET",
+          method: routeSpec.method || "GET",
           x402Version: 2,
           title: routeSpec.title,
           description: routeSpec.description,
@@ -1831,11 +2245,16 @@ export function createHandler({ fetchImpl } = {}) {
       return jsonResponse({
         ok: true,
         service: SERVICE_NAME,
+        version: "3.0.0",
         protocol: "x402",
         x402Version: 2,
         discoveryUrl: `${url.origin}/.well-known/x402`,
         llmsTxtUrl: `${url.origin}/llms.txt`,
+        openApiUrl: `${url.origin}/openapi.json`,
+        demoUrl: `${url.origin}/v1/demo`,
+        mcpUrl: `${url.origin}/mcp`,
         facilitator: config.facilitatorUrl,
+        fallbackFacilitator: config.fallbackFacilitatorUrl || null,
         pricing: {
           model: "per-route",
           priceUsd: "0.001000-0.005000",
@@ -1848,7 +2267,16 @@ export function createHandler({ fetchImpl } = {}) {
             utility: {
               priceUsd: "0.001000",
               amount: MICRO_PRICE_USDC_UNITS,
-              routes: ["/v1/price", "/v1/wallet-balance"],
+              routes: Object.values(PAID_ROUTES)
+                .filter((r) => getRoutePriceUnits(r, config) === MICRO_PRICE_USDC_UNITS)
+                .map((r) => r.path),
+            },
+            security: {
+              priceUsd: (Number(SAFETY_PRICE_USDC_UNITS) / 1e6).toFixed(6),
+              amount: SAFETY_PRICE_USDC_UNITS,
+              routes: Object.values(PAID_ROUTES)
+                .filter((r) => getRoutePriceUnits(r, config) === SAFETY_PRICE_USDC_UNITS)
+                .map((r) => r.path),
             },
             telemetry: {
               priceUsd: (Number(config.amount) / 1e6).toFixed(6),
@@ -1874,25 +2302,31 @@ export function createHandler({ fetchImpl } = {}) {
 
     if (request.method === "GET" && url.pathname === "/llms.txt") {
       const lines = [
-        `# ${SERVICE_NAME}`,
+        `# ${SERVICE_NAME} v3.0.0`,
         "",
-        `> Machine-to-machine paid market, DeFi yield, L2 gas, spot/FX price, wallet balance, and zero-KYC security bounty telemetry over HTTP 402 (x402 v2).`,
+        `> Paid Base USDC (x402 v2) API & MCP server for AI agents: EVM token honeypot audits, DEX liquidity/sentiment, URL-to-Markdown + prompt-injection checks, DNS/RDAP domain trust, Skill Shield firewall (SKILL.md/MCP/package.json/redaction), and live DeFi/perp telemetry.`,
         "",
         `- Protocol: x402 v2 (exact, EIP-3009 USDC on Base ${config.network})`,
-        `- Pricing: $0.001000 USDC (${MICRO_PRICE_USDC_UNITS} units) for high-frequency utility routes (/v1/price, /v1/wallet-balance); $0.005000 USDC (${config.amount} units) for deep telemetry routes on ${config.asset}`,
-        `- Gasless Facilitator: ${config.facilitatorUrl}`,
+        `- Tiers: $0.001 USDC (${MICRO_PRICE_USDC_UNITS} units), $0.002 USDC (${SAFETY_PRICE_USDC_UNITS} units), $0.005 USDC (${config.amount} units) on ${config.asset}`,
+        `- Gasless Facilitator: ${config.facilitatorUrl} (auto-fallback: ${config.fallbackFacilitatorUrl || "none"})`,
         `- PayTo: ${config.payTo.address}`,
         `- Machine Discovery JSON: ${url.origin}/.well-known/x402`,
         `- OpenAPI 3.1 Spec: ${url.origin}/openapi.json`,
+        `- Free Risk Preview: POST ${url.origin}/v1/demo`,
+        `- MCP JSON-RPC 2.0: POST ${url.origin}/mcp (initialize & tools/list free; tools/call $0.002 x402)`,
         `- Health Check: ${url.origin}/health`,
         "",
         "## Paid Endpoints",
         ...Object.values(PAID_ROUTES).map((r) => {
+          const httpMethod = (r.method || "GET").toUpperCase();
           const routeAmount = getRoutePriceUnits(r, config);
           const routePriceUsd = (Number(routeAmount) / 1e6).toFixed(6);
-          const qs = new URLSearchParams(r.exampleQueryParams || {}).toString();
+          const qs =
+            httpMethod === "GET"
+              ? new URLSearchParams(r.exampleQueryParams || {}).toString()
+              : "";
           const ex = qs ? `${url.origin}${r.path}?${qs}` : `${url.origin}${r.path}`;
-          return `- GET ${r.path} ($${routePriceUsd} USDC / ${routeAmount} units): ${r.description} Example: ${ex}`;
+          return `- ${httpMethod} ${r.path} ($${routePriceUsd} USDC / ${routeAmount} units): ${r.description} Example: ${ex}`;
         }),
         "",
       ];
@@ -1906,254 +2340,157 @@ export function createHandler({ fetchImpl } = {}) {
       });
     }
 
+    if (url.pathname === "/v1/demo") {
+      if (request.method !== "POST") {
+        return jsonResponse(
+          { error: "Method Not Allowed", allowed: ["POST", "OPTIONS"] },
+          405,
+          { Allow: "POST, OPTIONS" }
+        );
+      }
+      try {
+        const parsed = await parseJsonOrTextBody(request);
+        const demoRes = await buildDemoPreview(parsed, url.origin);
+        return jsonResponse(demoRes.payload, demoRes.status);
+      } catch (err) {
+        return jsonResponse(
+          { error: err.errorCode || "invalid_request", message: err.message },
+          err.statusCode || 400
+        );
+      }
+    }
+
+    if (url.pathname === "/mcp") {
+      if (request.method !== "POST") {
+        return jsonResponse(
+          { error: "Method Not Allowed", allowed: ["POST", "OPTIONS"] },
+          405,
+          { Allow: "POST, OPTIONS" }
+        );
+      }
+      let parsed;
+      try {
+        parsed = await parseJsonOrTextBody(request);
+      } catch (err) {
+        return jsonResponse(
+          { error: err.errorCode || "invalid_request", message: err.message },
+          err.statusCode || 400
+        );
+      }
+      const rpc = parsed.body;
+      if (!parsed.isJson || !rpc || typeof rpc !== "object") {
+        return jsonResponse(
+          {
+            jsonrpc: "2.0",
+            id: null,
+            error: { code: -32600, message: "Invalid JSON-RPC request" },
+          },
+          400
+        );
+      }
+      const id = rpc.id ?? null;
+      if (rpc.method === "initialize") {
+        return jsonResponse({
+          jsonrpc: "2.0",
+          id,
+          result: {
+            protocolVersion: "2025-03-26",
+            serverInfo: { name: `${SERVICE_NAME} + Skill Shield`, version: "3.0.0" },
+            capabilities: { tools: {} },
+          },
+        });
+      }
+      if (rpc.method === "notifications/initialized") {
+        return new Response(null, { status: 204, headers: CORS_HEADERS });
+      }
+      if (rpc.method === "tools/list") {
+        return jsonResponse({
+          jsonrpc: "2.0",
+          id,
+          result: { tools: MCP_TOOLS },
+        });
+      }
+      if (rpc.method === "tools/call") {
+        const mcpRouteSpec = PAID_ROUTES["/mcp"];
+        return processPaidRequest({
+          request,
+          url,
+          routeSpec: mcpRouteSpec,
+          config,
+          fetchFn,
+          validateInput: () => validateMcpCallParams(rpc.params),
+          executeAction: () => executeMcpToolCall(rpc.params),
+          formatResponse: (mcpResult, x402Receipt) => ({
+            jsonrpc: "2.0",
+            id,
+            result: mcpResult,
+            x402: x402Receipt,
+          }),
+        });
+      }
+      return jsonResponse(
+        {
+          jsonrpc: "2.0",
+          id,
+          error: { code: -32601, message: `Method not found: ${rpc.method}` },
+        },
+        404
+      );
+    }
+
     const routeSpec = PAID_ROUTES[url.pathname];
     if (!routeSpec) {
       return jsonResponse(
         {
           error: "Not Found",
           message: `Unknown route ${url.pathname}. Inspect GET / for available GoldRush x402 endpoints.`,
-          routes: ["/", "/health", ...Object.keys(PAID_ROUTES)],
+          routes: ["/", "/health", "/v1/demo", "/mcp", ...Object.keys(PAID_ROUTES)],
         },
         404
       );
     }
 
-    if (request.method !== "GET") {
+    const expectedMethod = (routeSpec.method || "GET").toUpperCase();
+    if (request.method !== expectedMethod) {
       return jsonResponse(
         {
           error: "Method Not Allowed",
-          allowed: ["GET", "OPTIONS"],
+          allowed: [expectedMethod, "OPTIONS"],
         },
         405,
-        { Allow: "GET, OPTIONS" }
+        { Allow: `${expectedMethod}, OPTIONS` }
       );
     }
 
-    const rawPaymentHeader =
-      request.headers.get("PAYMENT-SIGNATURE") ||
-      request.headers.get("X-PAYMENT");
-
-    if (!rawPaymentHeader) {
-      return buildChallengeResponse(routeSpec, url, config);
+    let parsedBody = null;
+    if (expectedMethod === "POST") {
+      try {
+        parsedBody = await parseJsonOrTextBody(request);
+      } catch (err) {
+        return jsonResponse(
+          { error: err.errorCode || "invalid_request", message: err.message },
+          err.statusCode || 400
+        );
+      }
     }
 
-    const paymentPayload = parsePaymentHeader(rawPaymentHeader);
-    if (
-      !paymentPayload ||
-      typeof paymentPayload.payload !== "object" ||
-      paymentPayload.payload === null
-    ) {
-      return buildChallengeResponse(routeSpec, url, config, {
-        error: "invalid_payload",
-        details: {
-          invalidReason: "invalid_payload",
-          invalidMessage:
-            "PAYMENT-SIGNATURE / X-PAYMENT must be Base64-encoded JSON or raw JSON containing a signed payload object.",
-        },
-      });
-    }
-
-    const x402Version = paymentPayload.x402Version === 1 ? 1 : 2;
-    const expectedNetwork =
-      x402Version === 1 ? BASE_NETWORK_V1 : config.network;
-    const suppliedNetwork =
-      paymentPayload.network || paymentPayload.accepted?.network;
-    const suppliedScheme =
-      paymentPayload.scheme || paymentPayload.accepted?.scheme || "exact";
-
-    if (suppliedScheme !== "exact") {
-      return buildChallengeResponse(routeSpec, url, config, {
-        error: "invalid_scheme",
-        details: {
-          invalidReason: "invalid_scheme",
-          invalidMessage: `Unsupported scheme '${suppliedScheme}'; expected 'exact'.`,
-        },
-      });
-    }
-
-    if (suppliedNetwork && suppliedNetwork !== expectedNetwork) {
-      return buildChallengeResponse(routeSpec, url, config, {
-        error: "invalid_network",
-        details: {
-          invalidReason: "invalid_network",
-          invalidMessage: `Unsupported network '${suppliedNetwork}' for x402Version ${x402Version}; expected '${expectedNetwork}'.`,
-        },
-      });
-    }
-
-    if (!config.payTo.configured && !config.allowPlaceholderPayTo) {
-      return jsonResponse(
-        {
-          error: "pay_to_not_configured",
-          message:
-            "Server PAY_TO_ADDRESS (Base USDC receive address) is not configured. Refusing settlement to placeholder address.",
-        },
-        503,
-        { "X-GoldRush-PayTo-Status": config.payTo.status }
-      );
-    }
-
-    const resourceUrl = `${url.origin}${routeSpec.path}`;
-    const paymentRequirements = buildPaymentRequirements(
+    return processPaidRequest({
+      request,
+      url,
       routeSpec,
-      resourceUrl,
       config,
-      { version: x402Version }
-    );
-
-    const normalizedPayload =
-      x402Version === 2
-        ? {
-            x402Version: 2,
-            accepted: paymentPayload.accepted || paymentRequirements,
-            ...(paymentPayload.resource
-              ? { resource: paymentPayload.resource }
-              : {}),
-            ...(paymentPayload.extensions
-              ? { extensions: paymentPayload.extensions }
-              : {}),
-            payload: paymentPayload.payload,
-          }
-        : {
-            x402Version: 1,
-            scheme: "exact",
-            network: expectedNetwork,
-            payload: paymentPayload.payload,
-          };
-
-    const facilitatorRequest = {
-      x402Version,
-      paymentPayload: normalizedPayload,
-      paymentRequirements,
-    };
-
-    let verifyRes;
-    try {
-      verifyRes = await callFacilitator(
-        fetchFn,
-        config,
-        "/verify",
-        facilitatorRequest
-      );
-    } catch (err) {
-      logEvent("error", "facilitator_verify_error", {
-        path: routeSpec.path,
-        error: err?.message || String(err),
-      });
-      return jsonResponse(
-        {
-          error: "facilitator_unreachable",
-          message: "Unable to reach PayAI facilitator /verify endpoint.",
-        },
-        502
-      );
-    }
-
-    if (!verifyRes.ok || !verifyRes.data?.isValid) {
-      logEvent("info", "payment_verification_rejected", {
-        path: routeSpec.path,
-        status: verifyRes.status,
-        invalidReason: verifyRes.data?.invalidReason || "verification_failed",
-      });
-      return buildChallengeResponse(routeSpec, url, config, {
-        error: verifyRes.data?.invalidReason || "Payment verification failed",
-        details: verifyRes.data,
-      });
-    }
-
-    if (routeSpec.validateParams) {
-      const validationError = routeSpec.validateParams(url);
-      if (validationError) {
-        return jsonResponse(validationError, 400);
-      }
-    }
-
-    let telemetryData;
-    try {
-      telemetryData = await routeSpec.fetcher(url, fetchFn);
-    } catch (err) {
-      logEvent("error", "telemetry_fetch_error", {
-        path: routeSpec.path,
-        error: err?.message || String(err),
-      });
-      return jsonResponse(
-        {
-          error: "telemetry_unavailable",
-          message: "Failed to build telemetry response before settlement.",
-        },
-        500
-      );
-    }
-
-    let settleRes;
-    try {
-      settleRes = await callFacilitator(
-        fetchFn,
-        config,
-        "/settle",
-        facilitatorRequest
-      );
-    } catch (err) {
-      logEvent("error", "facilitator_settle_error", {
-        path: routeSpec.path,
-        error: err?.message || String(err),
-      });
-      return jsonResponse(
-        {
-          error: "facilitator_unreachable",
-          message: "Unable to reach PayAI facilitator /settle endpoint.",
-        },
-        502
-      );
-    }
-
-    if (!settleRes.ok || !settleRes.data?.success) {
-      logEvent("info", "payment_settlement_rejected", {
-        path: routeSpec.path,
-        status: settleRes.status,
-        errorReason: settleRes.data?.errorReason || "settlement_failed",
-      });
-      return buildChallengeResponse(routeSpec, url, config, {
-        error: settleRes.data?.errorReason || "Payment settlement failed",
-        details: settleRes.data,
-      });
-    }
-
-    const encodedSettlement = encodeBase64Json(settleRes.data);
-    const routeAmount = getRoutePriceUnits(routeSpec, config);
-    const routeAmountUsdc = String(Number(routeAmount) / 1e6);
-    logEvent("info", "payment_settled", {
-      path: routeSpec.path,
-      network: settleRes.data.network || expectedNetwork,
-      transaction: settleRes.data.transaction,
-      payer: settleRes.data.payer,
-      sourceMode: telemetryData.source_mode,
-    });
-
-    return jsonResponse(
-      {
-        ...telemetryData,
-        x402: {
-          settled: true,
-          x402Version,
-          scheme: "exact",
-          network: settleRes.data.network || expectedNetwork,
-          asset: config.asset,
-          amount: routeAmount,
-          amountUsdc: routeAmountUsdc,
-          payTo: config.payTo.address,
-          transaction: settleRes.data.transaction || "",
-          payer: settleRes.data.payer || verifyRes.data.payer || "",
-        },
+      fetchFn,
+      validateInput: () => {
+        if (expectedMethod === "POST") {
+          return validateSkillPostBody(routeSpec.path, parsedBody);
+        }
+        return routeSpec.validateParams ? routeSpec.validateParams(url) : null;
       },
-      200,
-      {
-        "PAYMENT-RESPONSE": encodedSettlement,
-        "X-PAYMENT-RESPONSE": encodedSettlement,
-        "Cache-Control": "no-store",
-        "X-GoldRush-PayTo-Status": config.payTo.status,
-      }
-    );
+      executeAction: () =>
+        expectedMethod === "POST"
+          ? executeSkillPostAction(routeSpec.path, parsedBody)
+          : routeSpec.fetcher(url, fetchFn),
+    });
   };
 }
 
