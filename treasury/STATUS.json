@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-05T12:16:25Z",
+  "generated_at": "2026-12-05T14:11:36Z",
   "ledger_updated_at": "2026-12-05T03:51:06Z",
   "active_task": "Task #1 (1.0 BTC)",
   "target_btc": 1.0,
   "target_sats": 100000000,
-  "btc_price_usd": 42714.92,
+  "btc_price_usd": 43019.86,
   "price_source": "coinbase",
   "usd_inr_rate": 92.98,
   "fx_source": "coinbase",
@@ -13,20 +13,20 @@
     "sats": 0,
     "usd": 0.0,
     "inr": 0.0,
-    "usdc": 0.0
+    "usdc": 0.001
   },
   "combined": {
-    "btc_equivalent": 0.0,
-    "sats_equivalent": 0,
-    "usd_equivalent": 0.0,
-    "inr_equivalent": 0.0,
-    "remaining_btc": 1.0,
-    "remaining_sats": 100000000,
+    "btc_equivalent": 2e-08,
+    "sats_equivalent": 2,
+    "usd_equivalent": 0.001,
+    "inr_equivalent": 0.09,
+    "remaining_btc": 0.99999998,
+    "remaining_sats": 99999998,
     "progress_percent": 0.0
   },
   "onchain_base_usdc": {
     "address": "0x57c566173084465f10EeBcf89834D38cF42F8731",
-    "balance": 0.0,
+    "balance": 0.001,
     "source": "base_rpc"
   },
   "entry_count": 0,
