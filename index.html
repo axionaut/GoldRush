@@ -891,10 +891,14 @@
 
         const REPO_API = "https://api.github.com/repos/axionaut/GoldRush";
         const REFRESH_SECONDS = 30;
+        const GITHUB_POLL_MS = 300000;
 
         let countdown = REFRESH_SECONDS;
         let activeStreamFilter = "all";
         let mergedEvents = [];
+        let lastGithubFetchAt = 0;
+        let cachedCommits = null;
+        let cachedRuns = null;
 
         const els = {
           btcSpotLine: document.getElementById("btcSpotLine"),
@@ -1069,11 +1073,33 @@
         }
 
         async function refreshLiveStream() {
-          const [activityData, commitsData, runsData] = await Promise.all([
-            fetchJsonSafe("data/activity.json"),
-            fetchJsonSafe(`${REPO_API}/commits?per_page=15`),
-            fetchJsonSafe(`${REPO_API}/actions/runs?per_page=8`),
-          ]);
+          const nowMs = Date.now();
+          const shouldPollGithub = nowMs - lastGithubFetchAt >= GITHUB_POLL_MS;
+
+          const activityPromise = fetchJsonSafe("data/activity.json");
+          let activityData = null;
+          let commitsData = cachedCommits;
+          let runsData = cachedRuns;
+
+          if (shouldPollGithub) {
+            const [activityRes, commitsRes, runsRes] = await Promise.all([
+              activityPromise,
+              fetchJsonSafe(`${REPO_API}/commits?per_page=15`),
+              fetchJsonSafe(`${REPO_API}/actions/runs?per_page=8`),
+            ]);
+            lastGithubFetchAt = nowMs;
+            activityData = activityRes;
+            if (Array.isArray(commitsRes)) {
+              cachedCommits = commitsRes;
+              commitsData = commitsRes;
+            }
+            if (runsRes && Array.isArray(runsRes.workflow_runs)) {
+              cachedRuns = runsRes;
+              runsData = runsRes;
+            }
+          } else {
+            activityData = await activityPromise;
+          }
 
           const events = [];
 
