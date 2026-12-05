@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-12-05T12:14:54Z",
-  "updated_at_display": "2026-12-05 12:14 UTC",
+  "updated_at": "2026-12-05T18:12:40Z",
+  "updated_at_display": "2026-12-05 18:12 UTC",
   "source": "live_bounties.json",
   "stats": {
-    "total_active_prize_pool_usd": 236205.0,
+    "total_active_prize_pool_usd": 237202.1,
     "hackathon_pool_usd": 235000,
-    "bounty_pool_usd": 1205.0,
-    "live_bounties_count": 11,
+    "bounty_pool_usd": 2202.1,
+    "live_bounties_count": 10,
     "hackathons_count": 5,
-    "algora_count": 6,
-    "crypto_count": 3,
-    "github_count": 11
+    "algora_count": 3,
+    "crypto_count": 1,
+    "github_count": 10
   },
   "hackathons": [
     {
@@ -108,6 +108,69 @@
       "source": "live_bounties.json"
     },
     {
+      "id": "bounty-190fb37448eb",
+      "type": "bounty",
+      "repo": "fyne-io/fyne",
+      "title": "Android apps are lagging when enter text and scrolling",
+      "reward": "$500",
+      "reward_usd": 500.0,
+      "labels": [
+        "bug",
+        "OS:Android",
+        "Bounty"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-05",
+      "url": "https://github.com/fyne-io/fyne/issues/1062",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-4d5338a6419c",
+      "type": "bounty",
+      "repo": "warpspeedopen-source/warpspeed-bounties",
+      "title": "[PAID BOUNTY - $440] Messenger Group Chat Poll Creation & Voting UI",
+      "reward": "$440",
+      "reward_usd": 440.0,
+      "labels": [
+        "help wanted",
+        "bounty",
+        "paid",
+        "open",
+        "typescript",
+        "ui"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-05",
+      "url": "https://github.com/warpspeedopen-source/warpspeed-bounties/issues/3",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-5d1197d0af77",
+      "type": "bounty",
+      "repo": "coreguard-global/CoreGuard",
+      "title": "[Security] Prover/verifier service leakage checklist + contribution call",
+      "reward": "$100",
+      "reward_usd": 100.0,
+      "labels": [
+        "help wanted",
+        "security",
+        "bounty"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-05",
+      "url": "https://github.com/coreguard-global/CoreGuard/issues/192",
+      "source": "live_bounties.json"
+    },
+    {
       "id": "bounty-f847fbc61777",
       "type": "bounty",
       "repo": "Nexussyn/ai-growth-platform",
@@ -145,147 +208,31 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-15fbc1a2f9fd",
+      "id": "bounty-99183401fc13",
       "type": "bounty",
-      "repo": "arakoodev/EdgeChains",
-      "title": "BOUNTY: integrate AWS Comprehend as a utility to redact data",
-      "reward": "$25",
-      "reward_usd": 25.0,
-      "labels": [
-        "\ud83d\udc8e Bounty",
-        "$50"
-      ],
-      "categories": [
-        "github",
-        "algora"
-      ],
-      "platform": "Algora",
-      "updated": "2026-12-05",
-      "url": "https://github.com/arakoodev/EdgeChains/issues/290",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-2cae9942c4fd",
-      "type": "bounty",
-      "repo": "tryabby/abby",
-      "title": "Vue Integration",
-      "reward": "$20",
-      "reward_usd": 20.0,
-      "labels": [
-        "enhancement",
-        "hacktoberfest",
-        "\ud83d\udc8e Bounty"
-      ],
-      "categories": [
-        "github",
-        "algora"
-      ],
-      "platform": "Algora",
-      "updated": "2026-12-05",
-      "url": "https://github.com/tryabby/abby/issues/68",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-b8e18b08044d",
-      "type": "bounty",
-      "repo": "speakers-in-tech/conference-data",
-      "title": "Add QCon to the conference data tracker",
+      "repo": "bad-antics/lateralus-lang",
+      "title": "[bounty] linear_regression halves the slope after translating two x coordinates by 2**53",
       "reward": "$10",
       "reward_usd": 10.0,
-      "labels": [
-        "\ud83d\udc8e Bounty"
-      ],
-      "categories": [
-        "github",
-        "algora"
-      ],
-      "platform": "Algora",
-      "updated": "2026-12-05",
-      "url": "https://github.com/speakers-in-tech/conference-data/issues/11",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-c18a8578dbc5",
-      "type": "bounty",
-      "repo": "Ayush441-python/AUREN",
-      "title": "[Bug Bounty] Failed wallet lookup replaces the current portfolio with a \u201cLow Risk\u201d score of 0",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
       "labels": [],
       "categories": [
         "github"
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-05",
-      "url": "https://github.com/Ayush441-python/AUREN/issues/623",
+      "url": "https://github.com/bad-antics/lateralus-lang/issues/1694",
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-3e645ca7cb7a",
+      "id": "bounty-1c3c1cb6f385",
       "type": "bounty",
-      "repo": "bad-antics/lateralus-lang",
-      "title": "[bounty] Numerical integration accepts negative subdivision counts",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
+      "repo": "relayhop/sn-monetization-runtime",
+      "title": "[radar] SN open bounty 2026-12-05T15:29",
+      "reward": "2,100 sats",
+      "reward_usd": 2.1,
       "labels": [
-        "bug"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-05",
-      "url": "https://github.com/bad-antics/lateralus-lang/issues/1687",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-8893a2507a55",
-      "type": "bounty",
-      "repo": "agent402-dev/agent402-toolkit",
-      "title": "Example: pre-pay check of an x402 endpoint in a CrewAI agent",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [
-        "\ud83d\udcb0 Reward"
-      ],
-      "categories": [
-        "github",
-        "crypto"
-      ],
-      "platform": "Opire",
-      "updated": "2026-12-05",
-      "url": "https://github.com/agent402-dev/agent402-toolkit/issues/2",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-a04abe2b0737",
-      "type": "bounty",
-      "repo": "agent402-dev/agent402-toolkit",
-      "title": "Example: pre-pay check of an x402 endpoint in a Mastra agent",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [
-        "\ud83d\udcb0 Reward"
-      ],
-      "categories": [
-        "github",
-        "crypto"
-      ],
-      "platform": "Opire",
-      "updated": "2026-12-05",
-      "url": "https://github.com/agent402-dev/agent402-toolkit/issues/3",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-5fe2ab3a4085",
-      "type": "bounty",
-      "repo": "blitzcrieg1/agentmetry",
-      "title": "Decide whether destructive-delete-burst should check actor_type",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [
-        "question",
-        "detection-rule",
+        "radar",
+        "sn",
         "bounty"
       ],
       "categories": [
@@ -294,7 +241,41 @@
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-05",
-      "url": "https://github.com/blitzcrieg1/agentmetry/issues/28",
+      "url": "https://github.com/relayhop/sn-monetization-runtime/issues/1455",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-ac8e6327bbfd",
+      "type": "bounty",
+      "repo": "dev-kp-eloper/BountyScout",
+      "title": "\ud83c\udfaf Bounty Alert: 5 New Opportunityies found",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "bounty-alert"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-05",
+      "url": "https://github.com/dev-kp-eloper/BountyScout/issues/1830",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-fcbb41aa534b",
+      "type": "bounty",
+      "repo": "sunlabuiuc/PyHealth",
+      "title": "Bounty board",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-05",
+      "url": "https://github.com/sunlabuiuc/PyHealth/issues/1489",
       "source": "live_bounties.json"
     }
   ]
