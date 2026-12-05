@@ -1,0 +1,51 @@
+name: Run GoldRush Quant & Yield Engines
+
+on:
+  schedule:
+    - cron: '0 */2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  run-engines:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run all people-free market & yield engines
+        run: python engines/run_all.py
+
+      - name: Refresh Treasury STATUS.json
+        run: python treasury/treasury.py status
+
+      - name: Commit and push updated engine results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          for path in \
+            engines/funding-arb/RESULTS.json \
+            engines/funding-arb/paper_state.json \
+            engines/spot-arb/RESULTS.json \
+            engines/defi-yield/RESULTS.json \
+            treasury/STATUS.json \
+            data/activity.json; do
+            if [ -f "$path" ]; then
+              git add "$path"
+            fi
+          done
+
+          if git diff --staged --quiet; then
+            echo "No engine updates to commit."
+          else
+            git commit -m "chore(engines): automated 2h quant & yield scan"
+            git push
+          fi

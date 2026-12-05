@@ -3,43 +3,38 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>GoldRush — Live Results &amp; 1.00000000 BTC Tracker</title>
+    <title>GoldRush — People-Free Quant &amp; Yield Engine (1.00000000 BTC)</title>
     <style>
       :root {
-        --bg: #06080d;
-        --panel: #0d121c;
-        --panel-2: #131a29;
-        --panel-3: #192235;
-        --border: #232e44;
+        --bg: #05070b;
+        --panel: #0c111b;
+        --panel-2: #121927;
+        --panel-3: #182133;
+        --border: #222d42;
         --text: #f3f6fc;
-        --muted: #93a1bc;
+        --muted: #8f9db8;
         --btc: #f7931a;
         --amber: #fbbf24;
         --green: #10b981;
         --blue: #38bdf8;
         --purple: #a78bfa;
         --red: #f87171;
-        --radius: 11px;
+        --radius: 10px;
       }
 
-      * {
-        box-sizing: border-box;
-      }
+      * { box-sizing: border-box; }
 
-      html,
-      body {
+      html, body {
         margin: 0;
         padding: 0;
         width: 100%;
         min-height: 100vh;
-        background: radial-gradient(circle at top left, #121a2a 0%, var(--bg) 55%);
+        background: radial-gradient(circle at top left, #101726 0%, var(--bg) 55%);
         color: var(--text);
         font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       }
 
-      a {
-        color: var(--amber);
-      }
+      a { color: var(--amber); }
 
       .mc-shell {
         width: 100%;
@@ -47,10 +42,10 @@
         padding: 14px 22px 28px;
         display: flex;
         flex-direction: column;
-        gap: 16px;
+        gap: 14px;
       }
 
-      /* Top Full-Width Telemetry Strip */
+      /* Top Telemetry Strip */
       .telemetry-strip {
         width: 100%;
         background: var(--panel);
@@ -58,10 +53,10 @@
         border-radius: var(--radius);
         padding: 12px 18px;
         display: grid;
-        grid-template-columns: auto minmax(260px, 1fr) auto;
+        grid-template-columns: auto minmax(280px, 1fr) auto;
         align-items: center;
         gap: 18px;
-        box-shadow: 0 12px 34px rgba(0, 0, 0, 0.4);
+        box-shadow: 0 12px 34px rgba(0, 0, 0, 0.45);
       }
 
       .brand {
@@ -76,12 +71,11 @@
         border-radius: 10px;
         display: grid;
         place-items: center;
-        font-weight: 800;
-        font-size: 21px;
+        font-weight: 900;
+        font-size: 20px;
         color: #07090e;
         background: linear-gradient(135deg, var(--amber), var(--btc));
         box-shadow: 0 0 22px rgba(247, 147, 26, 0.35);
-        flex-shrink: 0;
       }
 
       .brand h1 {
@@ -90,7 +84,7 @@
         letter-spacing: -0.02em;
         display: flex;
         align-items: center;
-        gap: 10px;
+        gap: 9px;
       }
 
       .brand .sub {
@@ -107,7 +101,7 @@
         border-radius: 999px;
         font-size: 11px;
         font-weight: 700;
-        letter-spacing: 0.06em;
+        letter-spacing: 0.05em;
         background: rgba(16, 185, 129, 0.14);
         border: 1px solid rgba(16, 185, 129, 0.45);
         color: #6ee7b7;
@@ -139,35 +133,34 @@
         flex-wrap: wrap;
         align-items: baseline;
         justify-content: space-between;
-        gap: 12px;
+        gap: 14px;
       }
 
       .metric-pair {
         display: flex;
         align-items: baseline;
-        gap: 8px;
+        gap: 7px;
       }
 
       .metric-label {
-        font-size: 11px;
+        font-size: 10.5px;
         text-transform: uppercase;
         letter-spacing: 0.06em;
         color: var(--muted);
       }
 
       .metric-val {
-        font-size: 16px;
+        font-size: 15px;
         font-weight: 700;
         font-variant-numeric: tabular-nums;
       }
 
-      .metric-val.btc {
-        color: var(--amber);
-      }
+      .metric-val.btc { color: var(--amber); }
+      .metric-val.green { color: #6ee7b7; }
 
       .progress-track {
         width: 100%;
-        height: 8px;
+        height: 7px;
         background: var(--panel-2);
         border: 1px solid var(--border);
         border-radius: 999px;
@@ -189,7 +182,7 @@
         justify-content: flex-end;
       }
 
-      .badge-kyc {
+      .badge-mode {
         padding: 5px 10px;
         border-radius: 999px;
         font-size: 11px;
@@ -209,40 +202,23 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        gap: 6px;
-        padding: 7px 12px;
-        border-radius: 8px;
+        padding: 6px 11px;
+        border-radius: 7px;
         border: 1px solid var(--border);
         background: var(--panel-2);
         color: var(--text);
-        text-decoration: none;
-        font-size: 12px;
+        font-size: 11.5px;
         font-weight: 600;
         cursor: pointer;
-        transition: border-color 0.15s ease, transform 0.12s ease;
       }
 
-      .btn:hover {
-        border-color: var(--amber);
-        transform: translateY(-1px);
-      }
-
-      .btn-primary {
-        background: linear-gradient(135deg, var(--amber), var(--btc));
-        color: #07090e;
-        border-color: transparent;
-      }
-
-      .btn-sm {
-        padding: 6px 11px;
-        font-size: 11.5px;
-      }
+      .btn:hover { border-color: var(--amber); }
 
       /* Full-Width 2-Column Workspace */
       .mc-grid {
         width: 100%;
         display: grid;
-        grid-template-columns: minmax(0, 1.75fr) minmax(360px, 1fr);
+        grid-template-columns: minmax(0, 1.8fr) minmax(350px, 1fr);
         gap: 16px;
         align-items: start;
       }
@@ -250,101 +226,8 @@
       .left-col {
         display: flex;
         flex-direction: column;
-        gap: 16px;
-        min-width: 0;
-      }
-
-      .section-head {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-        margin-bottom: 10px;
-      }
-
-      .section-title {
-        font-size: 12px;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
-        color: var(--muted);
-        margin: 0;
-      }
-
-      /* Shipped Live Apps Grid */
-      .tracks-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
-        gap: 12px;
-      }
-
-      .card {
-        background: var(--panel);
-        border: 1px solid var(--border);
-        border-radius: var(--radius);
-        padding: 15px;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        gap: 12px;
-      }
-
-      .card-top {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 8px;
-      }
-
-      .card-tag {
-        font-size: 11px;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.06em;
-        color: var(--amber);
-      }
-
-      .status-live {
-        font-size: 10px;
-        font-weight: 700;
-        padding: 2px 7px;
-        border-radius: 999px;
-        background: rgba(16, 185, 129, 0.14);
-        border: 1px solid rgba(16, 185, 129, 0.4);
-        color: #6ee7b7;
-      }
-
-      .card h2 {
-        margin: 6px 0 5px;
-        font-size: 16px;
-      }
-
-      .card p {
-        margin: 0;
-        font-size: 12.5px;
-        color: var(--muted);
-        line-height: 1.48;
-      }
-
-      .card-foot {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 8px;
-      }
-
-      .card-earned {
-        font-size: 11.5px;
-        font-weight: 700;
-        color: var(--muted);
-        font-variant-numeric: tabular-nums;
-      }
-
-      /* Results 2-Up Grid */
-      .results-grid {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 14px;
+        min-width: 0;
       }
 
       .panel-box {
@@ -358,100 +241,108 @@
         min-width: 0;
       }
 
-      .feed-list {
+      .section-head {
         display: flex;
-        flex-direction: column;
-        gap: 8px;
-      }
-
-      .feed-row {
-        display: flex;
-        align-items: flex-start;
+        flex-wrap: wrap;
+        align-items: center;
         justify-content: space-between;
         gap: 10px;
-        padding: 9px 10px;
-        background: var(--panel-2);
-        border: 1px solid var(--border);
-        border-radius: 8px;
-        text-decoration: none;
-        color: var(--text);
-        transition: border-color 0.14s ease;
       }
 
-      .feed-row:hover {
-        border-color: var(--amber);
-      }
-
-      .feed-row-main {
-        min-width: 0;
-        flex: 1;
-      }
-
-      .feed-row-title {
+      .section-title {
         font-size: 12.5px;
-        font-weight: 600;
-        line-height: 1.35;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-      }
-
-      .feed-row-sub {
-        margin-top: 3px;
-        font-size: 11px;
-        color: var(--muted);
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-      }
-
-      .pill-badge {
-        flex-shrink: 0;
-        font-size: 11px;
         font-weight: 700;
-        padding: 3px 8px;
-        border-radius: 999px;
-        background: rgba(247, 147, 26, 0.14);
+        text-transform: uppercase;
+        letter-spacing: 0.07em;
         color: var(--amber);
-        border: 1px solid rgba(247, 147, 26, 0.35);
+        margin: 0;
+      }
+
+      .sub-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .table-wrap {
+        width: 100%;
+        overflow-x: auto;
+      }
+
+      table.data-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 12.5px;
         font-variant-numeric: tabular-nums;
       }
 
-      .ledger-table {
-        width: 100%;
-        border-collapse: collapse;
-        font-size: 12px;
-      }
-
-      .ledger-table th,
-      .ledger-table td {
-        padding: 8px 6px;
+      .data-table th,
+      .data-table td {
+        padding: 8px 9px;
         border-bottom: 1px solid var(--border);
         text-align: left;
+        white-space: nowrap;
       }
 
-      .ledger-table th {
+      .data-table th {
         font-size: 10.5px;
         text-transform: uppercase;
         letter-spacing: 0.05em;
         color: var(--muted);
       }
 
-      /* Right Sticky Real-Time Operations Stream */
+      .data-table tr:hover td {
+        background: rgba(255, 255, 255, 0.02);
+      }
+
+      .num-pos { color: #6ee7b7; font-weight: 700; }
+      .num-warn { color: var(--amber); font-weight: 700; }
+      .num-neg { color: var(--muted); }
+
+      .paper-positions {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 10px;
+      }
+
+      .pos-card {
+        background: var(--panel-2);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 10px 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .pos-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-weight: 700;
+        font-size: 13px;
+      }
+
+      .pos-meta {
+        font-size: 11.5px;
+        color: var(--muted);
+      }
+
+      /* Right Sticky Live Stream */
       .stream-panel {
         position: sticky;
         top: 14px;
-        height: calc(100vh - 135px);
+        height: calc(100vh - 130px);
         min-height: 520px;
         min-width: 0;
         overflow: hidden;
         background: var(--panel);
         border: 1px solid var(--border);
         border-radius: var(--radius);
-        padding: 15px 16px;
+        padding: 14px 16px;
         display: flex;
         flex-direction: column;
-        gap: 11px;
+        gap: 10px;
       }
 
       .stream-header {
@@ -460,16 +351,14 @@
         align-items: center;
         justify-content: space-between;
         gap: 8px;
-        min-width: 0;
       }
 
       .stream-header h2 {
         margin: 0;
-        font-size: 15px;
+        font-size: 14.5px;
         display: flex;
         align-items: center;
         gap: 8px;
-        min-width: 0;
       }
 
       .filter-pills {
@@ -500,7 +389,7 @@
         overflow-y: auto;
         display: flex;
         flex-direction: column;
-        gap: 9px;
+        gap: 8px;
         padding-right: 4px;
       }
 
@@ -512,15 +401,12 @@
         padding: 10px 12px;
         display: flex;
         flex-direction: column;
-        gap: 5px;
+        gap: 4px;
       }
 
       .stream-item.cat-commit { border-left-color: var(--blue); }
       .stream-item.cat-action { border-left-color: var(--purple); }
-      .stream-item.cat-bounty,
-      .stream-item.cat-deploy { border-left-color: var(--green); }
-      .stream-item.cat-scout { border-left-color: var(--blue); }
-      .stream-item.cat-treasury { border-left-color: var(--amber); }
+      .stream-item.cat-treasury { border-left-color: var(--green); }
 
       .stream-top {
         display: flex;
@@ -541,11 +427,9 @@
         color: var(--amber);
       }
 
-      .tag-cat.commit,
-      .tag-cat.scout { color: var(--blue); }
+      .tag-cat.commit { color: var(--blue); }
       .tag-cat.action { color: var(--purple); }
-      .tag-cat.bounty,
-      .tag-cat.deploy { color: var(--green); }
+      .tag-cat.treasury { color: var(--green); }
 
       .stream-time {
         color: var(--muted);
@@ -553,15 +437,15 @@
       }
 
       .stream-title {
-        font-size: 13px;
+        font-size: 12.5px;
         font-weight: 600;
         line-height: 1.35;
       }
 
       .stream-detail {
-        font-size: 12px;
+        font-size: 11.5px;
         color: var(--muted);
-        line-height: 1.45;
+        line-height: 1.4;
       }
 
       .stream-link {
@@ -589,29 +473,30 @@
         .telemetry-strip { grid-template-columns: 1fr; }
         .telemetry-right { justify-content: flex-start; }
         .mc-grid { grid-template-columns: 1fr; }
-        .stream-panel { position: static; height: 520px; }
-        .results-grid { grid-template-columns: 1fr; }
+        .stream-panel { position: static; height: 500px; }
+        .sub-grid { grid-template-columns: 1fr; }
       }
     </style>
   </head>
   <body>
     <div class="mc-shell">
+      <!-- Top Telemetry Strip -->
       <header class="telemetry-strip">
         <div class="brand">
           <div class="btc-badge">₿</div>
           <div>
             <h1>
-              GoldRush
+              GoldRush Quant Terminal
               <span class="live-pill"><span class="live-dot"></span> LIVE</span>
             </h1>
-            <p class="sub" id="btcSpotLine">Fetching live BTC/USD spot rate...</p>
+            <p class="sub" id="btcSpotLine">Connecting to live spot &amp; engine feeds...</p>
           </div>
         </div>
 
         <div class="telemetry-center">
           <div class="telemetry-metrics">
             <div class="metric-pair">
-              <span class="metric-label">Stacked</span>
+              <span class="metric-label">Real BTC</span>
               <span class="metric-val btc" id="valBtc">0.00000000 BTC</span>
             </div>
             <div class="metric-pair">
@@ -619,8 +504,8 @@
               <span class="metric-val" id="valRemain">1.00000000 BTC</span>
             </div>
             <div class="metric-pair">
-              <span class="metric-label">USD Eq.</span>
-              <span class="metric-val" id="valUsd">$0.00</span>
+              <span class="metric-label">Paper Portfolio ($10k)</span>
+              <span class="metric-val green" id="valPaper">$10,000.00 (+$0.00)</span>
             </div>
             <div class="metric-pair">
               <span class="metric-label">Goal</span>
@@ -633,153 +518,97 @@
         </div>
 
         <div class="telemetry-right">
-          <span class="badge-kyc">Zero-KYC · Phoenix BTC + BOLT12</span>
+          <span class="badge-mode">100% People-Free · Zero Selling</span>
           <span class="poll-meta" id="pollMeta">Refresh in 30s</span>
-          <button type="button" class="btn btn-sm" id="refreshNowBtn">Refresh</button>
+          <button type="button" class="btn" id="refreshNowBtn">Refresh</button>
         </div>
       </header>
 
       <main class="mc-grid">
+        <!-- Left: 3 Live People-Free Engines -->
         <div class="left-col">
-          <!-- 6 Live Revenue Products (Results Only) -->
-          <section>
+          <!-- Engine 1: Funding Arbitrage + Paper Portfolio -->
+          <section class="panel-box">
             <div class="section-head">
-              <h2 class="section-title">Live Revenue Products (6 Active Channels)</h2>
+              <h2 class="section-title">Engine 1 · Delta-Neutral Perp Funding Arbitrage (Long Spot + Short Perp)</h2>
+              <span class="poll-meta" id="fundingMeta">Loading...</span>
             </div>
-            <div class="tracks-grid">
-              <article class="card">
-                <div>
-                  <div class="card-top">
-                    <span class="card-tag">SlopIndex · 10k sats</span>
-                    <span class="status-live">LIVE</span>
-                  </div>
-                  <h2>SlopIndex</h2>
-                  <p>Forensic AI-slop detector (0–100%), downloadable 1200×630 Slop Receipt PNG, De-Slop Rewriter &amp; Human SVG Badge.</p>
-                </div>
-                <div class="card-foot">
-                  <span class="card-earned" data-track-earned="02-slop-index">0 sats</span>
-                  <a class="btn btn-primary btn-sm" href="tracks/02-slop-index/index.html" target="_blank" rel="noopener noreferrer">Open App ↗</a>
-                </div>
-              </article>
 
-              <article class="card">
-                <div>
-                  <div class="card-top">
-                    <span class="card-tag">RepoLaunchKit · 25k sats</span>
-                    <span class="status-live">LIVE</span>
-                  </div>
-                  <h2>RepoLaunchKit</h2>
-                  <p>Paste any GitHub URL -> instant README.md, 1200×630 OG PNG card, X thread, Show HN &amp; Product Hunt pack.</p>
-                </div>
-                <div class="card-foot">
-                  <span class="card-earned" data-track-earned="03-repo-launch-kit">0 sats</span>
-                  <a class="btn btn-primary btn-sm" href="tracks/03-micro-tools/repo-launch-kit/index.html" target="_blank" rel="noopener noreferrer">Open App ↗</a>
-                </div>
-              </article>
+            <div class="paper-positions" id="paperPositions"></div>
 
-              <article class="card">
-                <div>
-                  <div class="card-top">
-                    <span class="card-tag">ScopeShield · 20k sats</span>
-                    <span class="status-live">LIVE</span>
-                  </div>
-                  <h2>ScopeShield</h2>
-                  <p>Instant print-ready freelance Statement of Work, itemized Deposit Invoice &amp; scope-creep pushback emails.</p>
-                </div>
-                <div class="card-foot">
-                  <span class="card-earned" data-track-earned="03-scope-shield">0 sats</span>
-                  <a class="btn btn-primary btn-sm" href="tracks/03-micro-tools/scope-shield/index.html" target="_blank" rel="noopener noreferrer">Open App ↗</a>
-                </div>
-              </article>
-
-              <article class="card">
-                <div>
-                  <div class="card-top">
-                    <span class="card-tag">Bounty Radar · 250k sats/wk</span>
-                    <span class="status-live">LIVE</span>
-                  </div>
-                  <h2>Bounty Radar</h2>
-                  <p>Auto-refreshed every 6h directory of live open-source &amp; Lightning bounties + \$235k+ hackathons.</p>
-                </div>
-                <div class="card-foot">
-                  <span class="card-earned" data-track-earned="04-bounty-radar">0 sats</span>
-                  <a class="btn btn-primary btn-sm" href="tracks/04-programmatic-assets/bounty-radar-site/index.html" target="_blank" rel="noopener noreferrer">Open App ↗</a>
-                </div>
-              </article>
-
-              <article class="card">
-                <div>
-                  <div class="card-top">
-                    <span class="card-tag">402Gate · 50k sats</span>
-                    <span class="status-live">LIVE</span>
-                  </div>
-                  <h2>402Gate (L402 Proxy)</h2>
-                  <p>Drop-in HTTP 402 Lightning paywall reverse proxy + interactive 402 simulator for APIs &amp; MCP servers.</p>
-                </div>
-                <div class="card-foot">
-                  <span class="card-earned" data-track-earned="05-402gate">0 sats</span>
-                  <a class="btn btn-primary btn-sm" href="tracks/05-402gate/index.html" target="_blank" rel="noopener noreferrer">Open App ↗</a>
-                </div>
-              </article>
-
-              <article class="card">
-                <div>
-                  <div class="card-top">
-                    <span class="card-tag">TelemetryAudit · 15k sats</span>
-                    <span class="status-live">LIVE</span>
-                  </div>
-                  <h2>TelemetryAudit</h2>
-                  <p>Scan any GitHub repo or manifest for hidden analytics/trackers, export Privacy Receipt PNG &amp; strip script.</p>
-                </div>
-                <div class="card-foot">
-                  <span class="card-earned" data-track-earned="06-telemetry-audit">0 sats</span>
-                  <a class="btn btn-primary btn-sm" href="tracks/06-telemetry-audit/index.html" target="_blank" rel="noopener noreferrer">Open App ↗</a>
-                </div>
-              </article>
-            </div>
-          </section>
-
-          <!-- Payout Ledger + Live Open Bounties -->
-          <section class="results-grid">
-            <div class="panel-box">
-              <div class="section-head" style="margin-bottom: 0;">
-                <h2 class="section-title">Recorded Payout Ledger</h2>
-                <span class="poll-meta" id="ledgerTotalEntries">0 entries</span>
-              </div>
-              <table class="ledger-table">
+            <div class="table-wrap">
+              <table class="data-table">
                 <thead>
                   <tr>
-                    <th>Date</th>
-                    <th>Track</th>
-                    <th>Source</th>
-                    <th>Amount</th>
+                    <th>Contract</th>
+                    <th>Venue</th>
+                    <th>Interval</th>
+                    <th>Funding Rate</th>
+                    <th>Annualized APY</th>
+                    <th>24h Volume</th>
+                    <th>Fee Breakeven</th>
                   </tr>
                 </thead>
-                <tbody id="ledgerBody">
-                  <tr>
-                    <td colspan="4" style="color: var(--muted);">No payouts settled yet.</td>
-                  </tr>
+                <tbody id="fundingBody">
+                  <tr><td colspan="7" style="color:var(--muted);">Loading live funding rates...</td></tr>
                 </tbody>
               </table>
             </div>
-
-            <div class="panel-box">
-              <div class="section-head" style="margin-bottom: 0;">
-                <h2 class="section-title">Open Paid Bounties (Direct Issues)</h2>
-                <span class="poll-meta" id="bountyFeedCount">0 open</span>
-              </div>
-              <div class="feed-list" id="liveBountiesFeed">
-                <div class="poll-meta">Loading live bounties...</div>
-              </div>
-            </div>
           </section>
+
+          <!-- Engine 2 & Engine 3 Side-by-Side -->
+          <div class="sub-grid">
+            <section class="panel-box">
+              <div class="section-head">
+                <h2 class="section-title">Engine 2 · Cross-Exchange Spot Spreads</h2>
+                <span class="poll-meta" id="spotMeta">Loading...</span>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Asset</th>
+                      <th>Buy -> Sell</th>
+                      <th>Gross %</th>
+                      <th>Net % (-0.20%)</th>
+                    </tr>
+                  </thead>
+                  <tbody id="spotBody">
+                    <tr><td colspan="4" style="color:var(--muted);">Loading spot spreads...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <section class="panel-box">
+              <div class="section-head">
+                <h2 class="section-title">Engine 3 · Zero-KYC On-Chain Yield (0 IL, TVL &ge; $5M)</h2>
+                <span class="poll-meta" id="defiMeta">Loading...</span>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Protocol (Chain)</th>
+                      <th>Asset</th>
+                      <th>TVL</th>
+                      <th>Base APY</th>
+                    </tr>
+                  </thead>
+                  <tbody id="defiBody">
+                    <tr><td colspan="4" style="color:var(--muted);">Loading on-chain yields...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          </div>
         </div>
 
-        <!-- Right: Sticky Live Operations Stream -->
-        <aside class="stream-panel" aria-label="Live Operations Stream">
+        <!-- Right: Sticky Live Stream -->
+        <aside class="stream-panel" aria-label="Live Engine Stream">
           <div class="stream-header">
             <h2>
-              Live Updates
+              Live Engine Stream
               <span class="live-pill"><span class="live-dot"></span> 30s</span>
             </h2>
             <span class="poll-meta" id="streamCount">0 events</span>
@@ -787,13 +616,13 @@
 
           <div class="filter-pills" id="streamFilters">
             <button type="button" class="chip active" data-filter="all">All</button>
-            <button type="button" class="chip" data-filter="agent">Updates</button>
+            <button type="button" class="chip" data-filter="agent">Engines</button>
             <button type="button" class="chip" data-filter="commit">Commits</button>
             <button type="button" class="chip" data-filter="action">Automation</button>
           </div>
 
           <div class="stream-list" id="streamList">
-            <div class="poll-meta">Connecting to live streams...</div>
+            <div class="poll-meta">Connecting to live feeds...</div>
           </div>
         </aside>
       </main>
@@ -818,15 +647,18 @@
           btcSpotLine: document.getElementById("btcSpotLine"),
           valBtc: document.getElementById("valBtc"),
           valRemain: document.getElementById("valRemain"),
-          valUsd: document.getElementById("valUsd"),
+          valPaper: document.getElementById("valPaper"),
           valPct: document.getElementById("valPct"),
           progressFill: document.getElementById("progressFill"),
           pollMeta: document.getElementById("pollMeta"),
           refreshNowBtn: document.getElementById("refreshNowBtn"),
-          ledgerBody: document.getElementById("ledgerBody"),
-          ledgerTotalEntries: document.getElementById("ledgerTotalEntries"),
-          liveBountiesFeed: document.getElementById("liveBountiesFeed"),
-          bountyFeedCount: document.getElementById("bountyFeedCount"),
+          fundingMeta: document.getElementById("fundingMeta"),
+          paperPositions: document.getElementById("paperPositions"),
+          fundingBody: document.getElementById("fundingBody"),
+          spotMeta: document.getElementById("spotMeta"),
+          spotBody: document.getElementById("spotBody"),
+          defiMeta: document.getElementById("defiMeta"),
+          defiBody: document.getElementById("defiBody"),
           streamFilters: document.getElementById("streamFilters"),
           streamList: document.getElementById("streamList"),
           streamCount: document.getElementById("streamCount"),
@@ -853,6 +685,14 @@
           return `${Math.floor(diffHr / 24)}d ago`;
         }
 
+        function fmtUsdCompact(n) {
+          const v = Number(n || 0);
+          if (v >= 1e9) return `$${(v / 1e9).toFixed(2)}B`;
+          if (v >= 1e6) return `$${(v / 1e6).toFixed(1)}M`;
+          if (v >= 1e3) return `$${(v / 1e3).toFixed(0)}K`;
+          return `$${v.toFixed(0)}`;
+        }
+
         async function fetchJsonSafe(url) {
           try {
             const res = await fetch(url, { cache: "no-store" });
@@ -877,48 +717,12 @@
             const c = statusData.combined;
             const btcEq = Number(c.btc_equivalent || 0);
             const remBtc = Number(c.remaining_btc ?? 1);
-            const usdEq = btcPrice > 0 ? btcEq * btcPrice : Number(c.usd_equivalent || 0);
             const pct = Number(c.progress_percent || 0);
 
             els.valBtc.textContent = `${btcEq.toFixed(8)} BTC`;
             els.valRemain.textContent = `${remBtc.toFixed(8)} BTC`;
-            els.valUsd.textContent = `$${usdEq.toLocaleString("en-US", {
-              minimumFractionDigits: 2,
-              maximumFractionDigits: 2,
-            })}`;
             els.valPct.textContent = `${pct.toFixed(2)}%`;
             els.progressFill.style.width = `${Math.min(100, Math.max(0, pct))}%`;
-
-            // Update per-track earnings pills if present
-            const byTrack = statusData.by_track || {};
-            document.querySelectorAll("[data-track-earned]").forEach((el) => {
-              const key = el.getAttribute("data-track-earned");
-              const info = byTrack[key];
-              if (info && Number(info.btc_equivalent) > 0) {
-                const sats = Math.round(Number(info.btc_equivalent) * 1e8);
-                el.textContent = `${sats.toLocaleString("en-US")} sats`;
-                el.style.color = "#6ee7b7";
-              } else {
-                el.textContent = "0 sats";
-              }
-            });
-
-            // Update ledger table
-            const recent = Array.isArray(statusData.recent_entries) ? statusData.recent_entries : [];
-            els.ledgerTotalEntries.textContent = `${statusData.entry_count || 0} entries`;
-            if (recent.length > 0) {
-              els.ledgerBody.innerHTML = recent
-                .map((r) => `
-                  <tr>
-                    <td>${escapeHtml((r.timestamp || "").slice(0, 10))}</td>
-                    <td>${escapeHtml(r.track || "")}</td>
-                    <td>${escapeHtml(r.source || "")}</td>
-                    <td style="color:var(--amber);font-weight:700;">${escapeHtml(r.amount)} ${escapeHtml(r.currency)}</td>
-                  </tr>`)
-                .join("");
-            } else {
-              els.ledgerBody.innerHTML = `<tr><td colspan="4" style="color:var(--muted);">No payouts settled yet.</td></tr>`;
-            }
           }
 
           if (btcPrice > 0) {
@@ -926,27 +730,94 @@
             els.btcSpotLine.textContent = `BTC/USD $${btcPrice.toLocaleString("en-US", {
               minimumFractionDigits: 2,
               maximumFractionDigits: 2,
-            })} (${src}) · Target: 1.00000000 BTC`;
+            })} (${src}) · Phoenix Self-Custody Target: 1.00000000 BTC`;
           }
         }
 
-        async function refreshBounties() {
-          const bountyData = await fetchJsonSafe("tracks/01-bounties-and-hackathons/live_bounties.json");
-          if (bountyData && Array.isArray(bountyData.items)) {
-            els.bountyFeedCount.textContent = `${bountyData.items.length} open`;
-            const top = bountyData.items.slice(0, 6);
-            els.liveBountiesFeed.innerHTML = top
-              .map(
-                (item) => `
-                <a class="feed-row" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">
-                  <div class="feed-row-main">
-                    <div class="feed-row-title">${escapeHtml(item.title)}</div>
-                    <div class="feed-row-sub">${escapeHtml(item.repo)} · ${escapeHtml(item.source || "GitHub")} · ${escapeHtml(item.updated || "")}</div>
-                  </div>
-                  <span class="pill-badge">${escapeHtml(item.reward || "Open")}</span>
-                </a>`
-              )
-              .join("");
+        async function refreshEngines() {
+          const [fundingData, spotData, defiData] = await Promise.all([
+            fetchJsonSafe("engines/funding-arb/RESULTS.json"),
+            fetchJsonSafe("engines/spot-arb/RESULTS.json"),
+            fetchJsonSafe("engines/defi-yield/RESULTS.json"),
+          ]);
+
+          if (fundingData) {
+            const pp = fundingData.paper_portfolio || {};
+            const eq = Number(pp.equity_usd ?? 10000);
+            const realized = Number(pp.realized_funding_usd ?? 0);
+            els.valPaper.textContent = `$${eq.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 4 })} (+$${realized.toFixed(4)})`;
+            els.fundingMeta.textContent = `${fundingData.total_opportunities || 0} positive-funding pairs · ${relativeTime(fundingData.updated_at)}`;
+
+            const positions = Array.isArray(pp.positions) ? pp.positions : [];
+            els.paperPositions.innerHTML = positions.length
+              ? positions
+                  .map(
+                    (p) => `
+                  <div class="pos-card">
+                    <div class="pos-top">
+                      <span>${escapeHtml(p.symbol)}</span>
+                      <span class="num-pos">${escapeHtml(p.apy_pct)}% APY</span>
+                    </div>
+                    <div class="pos-meta">${escapeHtml(p.venue)} · $${Number(p.notional_usd).toLocaleString("en-US")} paper · Accrued +$${Number(p.accrued_usd || 0).toFixed(4)}</div>
+                  </div>`
+                  )
+                  .join("")
+              : `<div class="poll-meta">No active paper positions above minimum APY threshold.</div>`;
+
+            const rows = Array.isArray(fundingData.top_opportunities) ? fundingData.top_opportunities.slice(0, 10) : [];
+            els.fundingBody.innerHTML = rows.length
+              ? rows
+                  .map(
+                    (r) => `
+                  <tr>
+                    <td><strong>${escapeHtml(r.symbol)}</strong></td>
+                    <td>${escapeHtml(r.venue)}</td>
+                    <td>${escapeHtml(r.interval)}</td>
+                    <td>+${escapeHtml(r.rate_pct)}%</td>
+                    <td class="num-pos">${escapeHtml(r.apy_pct)}%</td>
+                    <td>${fmtUsdCompact(r.volume_24h_usd)}</td>
+                    <td>${escapeHtml(r.breakeven_days)}d</td>
+                  </tr>`
+                  )
+                  .join("")
+              : `<tr><td colspan="7" style="color:var(--muted);">No opportunities found.</td></tr>`;
+          }
+
+          if (spotData) {
+            els.spotMeta.textContent = `Updated ${relativeTime(spotData.updated_at)}`;
+            const spreads = Array.isArray(spotData.spreads) ? spotData.spreads : [];
+            els.spotBody.innerHTML = spreads.length
+              ? spreads
+                  .map((s) => {
+                    const netCls = s.net_spread_pct > 0 ? "num-pos" : s.net_spread_pct > -0.05 ? "num-warn" : "num-neg";
+                    return `
+                      <tr>
+                        <td><strong>${escapeHtml(s.asset)}</strong></td>
+                        <td>${escapeHtml(s.buy_venue)} ($${Number(s.buy_price).toLocaleString()}) -> ${escapeHtml(s.sell_venue)} ($${Number(s.sell_price).toLocaleString()})</td>
+                        <td>+${escapeHtml(s.gross_spread_pct)}%</td>
+                        <td class="${netCls}">${s.net_spread_pct > 0 ? "+" : ""}${escapeHtml(s.net_spread_pct)}%</td>
+                      </tr>`;
+                  })
+                  .join("")
+              : `<tr><td colspan="4" style="color:var(--muted);">No spot quotes available.</td></tr>`;
+          }
+
+          if (defiData) {
+            els.defiMeta.textContent = `${defiData.total_matching_pools || 0} zero-IL pools · ${relativeTime(defiData.updated_at)}`;
+            const pools = Array.isArray(defiData.top_pools) ? defiData.top_pools.slice(0, 10) : [];
+            els.defiBody.innerHTML = pools.length
+              ? pools
+                  .map(
+                    (p) => `
+                  <tr>
+                    <td><strong>${escapeHtml(p.project)}</strong> <span style="color:var(--muted)">(${escapeHtml(p.chain)})</span></td>
+                    <td>${escapeHtml(p.symbol)}</td>
+                    <td>${fmtUsdCompact(p.tvl_usd)}</td>
+                    <td class="num-pos">${escapeHtml(p.apy_base_pct)}%</td>
+                  </tr>`
+                  )
+                  .join("")
+              : `<tr><td colspan="4" style="color:var(--muted);">No matching pools.</td></tr>`;
           }
         }
 
@@ -967,12 +838,10 @@
 
           els.streamList.innerHTML = filtered
             .map((ev) => {
-              // Strictly skip markdown doc links from user-facing stream; only link live apps, commits, or workflow runs
               const showLink = ev.link && !ev.link.endsWith(".md");
               const linkHtml = showLink
                 ? `<a class="stream-link" href="${escapeHtml(ev.link)}" target="_blank" rel="noopener noreferrer">Open ↗</a>`
                 : "";
-
               const statusPill = ev.status
                 ? `<span class="status-dot-pill status-${escapeHtml(ev.status)}">${escapeHtml(ev.status)}</span>`
                 : "";
@@ -1029,8 +898,8 @@
             for (const entry of activityData.entries) {
               events.push({
                 kind: "agent",
-                cssCategory: entry.category || "sprint",
-                badge: entry.category || "update",
+                cssCategory: entry.category || "treasury",
+                badge: entry.category || "engine",
                 timestamp: entry.timestamp || "",
                 title: entry.title || "Update",
                 detail: entry.detail || "",
@@ -1094,7 +963,7 @@
           els.pollMeta.textContent = "Syncing...";
           await Promise.all([
             refreshTreasuryAndSpot(),
-            refreshBounties(),
+            refreshEngines(),
             refreshLiveStream(),
           ]);
           const nowTime = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
