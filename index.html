@@ -158,6 +158,38 @@
       .metric-val.btc { color: var(--amber); }
       .metric-val.green { color: #6ee7b7; }
 
+      .target-wrap {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        background: var(--panel-2);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        padding: 2px 8px;
+      }
+
+      .target-wrap:focus-within {
+        border-color: var(--amber);
+      }
+
+      .target-prefix {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--amber);
+      }
+
+      .target-input {
+        width: 102px;
+        background: transparent;
+        border: 0;
+        outline: none;
+        color: var(--text);
+        font-size: 14px;
+        font-weight: 700;
+        font-family: inherit;
+        font-variant-numeric: tabular-nums;
+      }
+
       .progress-track {
         width: 100%;
         height: 7px;
@@ -454,7 +486,7 @@
       <!-- Top Telemetry Strip -->
       <header class="telemetry-strip">
         <div class="brand">
-          <div class="btc-badge">₿</div>
+          <div class="btc-badge">₹</div>
           <div>
             <h1>
               GoldRush Quant Terminal
@@ -467,19 +499,29 @@
         <div class="telemetry-center">
           <div class="telemetry-metrics">
             <div class="metric-pair">
-              <span class="metric-label">Vault (USD / INR)</span>
-              <span class="metric-val btc" id="valVaultFiat">$0.00 | ₹0.00</span>
-            </div>
-            <div class="metric-pair">
-              <span class="metric-label">Vault (BTC Eq.)</span>
-              <span class="metric-val" id="valBtc">0.00000000 BTC</span>
+              <span class="metric-label">Vault (INR)</span>
+              <span class="metric-val btc" id="valVaultInr">₹0.00</span>
             </div>
             <div class="metric-pair">
               <span class="metric-label">Live Engines</span>
               <span class="metric-val green" id="valEngines">7/7 Live</span>
             </div>
             <div class="metric-pair">
-              <span class="metric-label">Task #1 (1 BTC)</span>
+              <span class="metric-label">Target (INR)</span>
+              <span class="target-wrap">
+                <span class="target-prefix">₹</span>
+                <input
+                  type="text"
+                  inputmode="decimal"
+                  class="target-input"
+                  id="targetInrInput"
+                  value="1,00,000"
+                  aria-label="Target in INR"
+                />
+              </span>
+            </div>
+            <div class="metric-pair">
+              <span class="metric-label">Progress</span>
               <span class="metric-val" id="valPct">0.00%</span>
             </div>
           </div>
@@ -551,7 +593,7 @@
 
             <section class="panel-box">
               <div class="section-head">
-                <h2 class="section-title">Engine 3 · Zero-KYC On-Chain Yield (0 IL, TVL &ge; $5M)</h2>
+                <h2 class="section-title">Engine 3 · Zero-KYC On-Chain Yield (0 IL, Institutional TVL)</h2>
                 <span class="poll-meta" id="defiMeta">Loading...</span>
               </div>
               <div class="table-wrap">
@@ -655,7 +697,7 @@
                       <th>Chain</th>
                       <th>Gas (gwei)</th>
                       <th>350k-Gas Cost</th>
-                      <th>Txs / $1</th>
+                      <th>Txs / ₹100</th>
                     </tr>
                   </thead>
                   <tbody id="seedBody">
@@ -698,6 +740,8 @@
         const REPO_API = "https://api.github.com/repos/axionaut/GoldRush";
         const REFRESH_SECONDS = 30;
         const GITHUB_POLL_MS = 300000;
+        const TARGET_STORAGE_KEY = "goldrush_target_inr";
+        const DEFAULT_TARGET_INR = 100000;
 
         let countdown = REFRESH_SECONDS;
         let activeStreamFilter = "all";
@@ -705,12 +749,15 @@
         let lastGithubFetchAt = 0;
         let cachedCommits = null;
         let cachedRuns = null;
+        let currentUsdInr = 92.98;
+        let currentVaultInr = 0;
+        let targetInr = loadTargetInr();
 
         const els = {
           btcSpotLine: document.getElementById("btcSpotLine"),
-          valVaultFiat: document.getElementById("valVaultFiat"),
-          valBtc: document.getElementById("valBtc"),
+          valVaultInr: document.getElementById("valVaultInr"),
           valEngines: document.getElementById("valEngines"),
+          targetInrInput: document.getElementById("targetInrInput"),
           valPct: document.getElementById("valPct"),
           progressFill: document.getElementById("progressFill"),
           pollMeta: document.getElementById("pollMeta"),
@@ -755,13 +802,76 @@
           return `${Math.floor(diffHr / 24)}d ago`;
         }
 
-        function fmtUsdCompact(n) {
-          const v = Number(n || 0);
-          if (v >= 1e9) return `$${(v / 1e9).toFixed(2)}B`;
-          if (v >= 1e6) return `$${(v / 1e6).toFixed(1)}M`;
-          if (v >= 1e3) return `$${(v / 1e3).toFixed(0)}K`;
-          return `$${v.toFixed(0)}`;
+        function parseTargetInr(raw) {
+          const cleaned = String(raw ?? "").replace(/[^\d.]/g, "");
+          if (!cleaned) return null;
+          const parts = cleaned.split(".");
+          const normalized = parts.length > 1 ? `${parts[0]}.${parts.slice(1).join("")}` : cleaned;
+          const num = Number(normalized);
+          if (!Number.isFinite(num) || num <= 0) return null;
+          return num;
         }
+
+        function loadTargetInr() {
+          try {
+            const saved = localStorage.getItem(TARGET_STORAGE_KEY);
+            const parsed = parseTargetInr(saved);
+            if (parsed) return parsed;
+          } catch {
+            // Storage may be unavailable
+          }
+          return DEFAULT_TARGET_INR;
+        }
+
+        function saveTargetInr(val) {
+          try {
+            localStorage.setItem(TARGET_STORAGE_KEY, String(val));
+          } catch {
+            // Ignore quota/private mode errors
+          }
+        }
+
+        function renderTargetInput() {
+          if (!els.targetInrInput) return;
+          els.targetInrInput.value = targetInr.toLocaleString("en-IN", {
+            maximumFractionDigits: 2,
+          });
+        }
+
+        function renderProgress() {
+          const safeTarget = Number.isFinite(targetInr) && targetInr > 0 ? targetInr : DEFAULT_TARGET_INR;
+          const pct = (currentVaultInr / safeTarget) * 100;
+          if (els.valPct) {
+            els.valPct.textContent = `${pct.toFixed(2)}%`;
+          }
+          if (els.progressFill) {
+            els.progressFill.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+          }
+        }
+
+        function fmtInr(amount, decimals = 2) {
+          const v = Number(amount || 0);
+          return `₹${v.toLocaleString("en-IN", {
+            minimumFractionDigits: decimals,
+            maximumFractionDigits: decimals,
+          })}`;
+        }
+
+        function fmtInrPrice(usdAmount) {
+          const inr = Number(usdAmount || 0) * currentUsdInr;
+          if (inr > 0 && inr < 1) return fmtInr(inr, 4);
+          return fmtInr(inr, 2);
+        }
+
+        function fmtInrCompact(usdAmount) {
+          const inr = Number(usdAmount || 0) * currentUsdInr;
+          if (inr >= 1e7) return `₹${(inr / 1e7).toFixed(2)}Cr`;
+          if (inr >= 1e5) return `₹${(inr / 1e5).toFixed(2)}L`;
+          if (inr >= 1e3) return `₹${(inr / 1e3).toFixed(1)}K`;
+          return `₹${inr.toFixed(2)}`;
+        }
+
+        renderTargetInput();
 
         async function fetchJsonSafe(url) {
           try {
@@ -786,33 +896,26 @@
 
           const liveInr = fxData?.data?.rates?.INR ? Number(fxData.data.rates.INR) : null;
           const fallbackInr = statusData?.usd_inr_rate ? Number(statusData.usd_inr_rate) : null;
-          const usdInr = liveInr || fallbackInr || 84.0;
+          const usdInr = liveInr || fallbackInr || 92.98;
+          currentUsdInr = usdInr;
 
           if (statusData && statusData.combined) {
             const c = statusData.combined;
             const btcEq = Number(c.btc_equivalent || 0);
             const usdEq = btcPrice > 0 ? btcEq * btcPrice : Number(c.usd_equivalent || 0);
             const inrEq = usdEq * usdInr;
-            const pct = Number(c.progress_percent || 0);
+            currentVaultInr = Number.isFinite(inrEq) && inrEq >= 0 ? inrEq : 0;
 
-            els.valVaultFiat.textContent = `$${usdEq.toLocaleString("en-US", {
-              minimumFractionDigits: 2,
-              maximumFractionDigits: 2,
-            })} | ₹${inrEq.toLocaleString("en-IN", {
-              minimumFractionDigits: 2,
-              maximumFractionDigits: 2,
-            })}`;
-            els.valBtc.textContent = `${btcEq.toFixed(8)} BTC`;
-            els.valPct.textContent = `${pct.toFixed(2)}%`;
-            els.progressFill.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+            if (els.valVaultInr) {
+              els.valVaultInr.textContent = fmtInr(currentVaultInr, 2);
+            }
+            renderProgress();
           }
 
           if (btcPrice > 0) {
-            const src = livePrice ? "Coinbase Live" : "Cached";
-            els.btcSpotLine.textContent = `BTC/USD $${btcPrice.toLocaleString("en-US", {
-              minimumFractionDigits: 2,
-              maximumFractionDigits: 2,
-            })} · USD/INR ₹${usdInr.toFixed(2)} (${src}) · Central Multi-Currency Vault`;
+            const src = liveInr || livePrice ? "Coinbase Live" : "Cached";
+            const btcInr = btcPrice * usdInr;
+            els.btcSpotLine.textContent = `BTC ${fmtInr(btcInr, 0)} · USD ${fmtInr(usdInr, 2)} (${src}) · Central Multi-Currency Vault (INR)`;
           }
         }
 
@@ -847,7 +950,7 @@
                     <td>${escapeHtml(r.interval)}</td>
                     <td>+${escapeHtml(r.rate_pct)}%</td>
                     <td class="num-pos">${escapeHtml(r.apy_pct)}%</td>
-                    <td>${fmtUsdCompact(r.volume_24h_usd)}</td>
+                    <td>${fmtInrCompact(r.volume_24h_usd)}</td>
                     <td>${escapeHtml(r.breakeven_days)}d</td>
                   </tr>`
                   )
@@ -865,7 +968,7 @@
                     return `
                       <tr>
                         <td><strong>${escapeHtml(s.asset)}</strong></td>
-                        <td>${escapeHtml(s.buy_venue)} ($${Number(s.buy_price).toLocaleString()}) -> ${escapeHtml(s.sell_venue)} ($${Number(s.sell_price).toLocaleString()})</td>
+                        <td>${escapeHtml(s.buy_venue)} (${fmtInrPrice(s.buy_price)}) -> ${escapeHtml(s.sell_venue)} (${fmtInrPrice(s.sell_price)})</td>
                         <td>+${escapeHtml(s.gross_spread_pct)}%</td>
                         <td class="${netCls}">${s.net_spread_pct > 0 ? "+" : ""}${escapeHtml(s.net_spread_pct)}%</td>
                       </tr>`;
@@ -875,7 +978,7 @@
           }
 
           if (defiData) {
-            els.defiMeta.textContent = `${defiData.total_matching_pools || 0} zero-IL pools · ${relativeTime(defiData.updated_at)}`;
+            els.defiMeta.textContent = `${defiData.total_matching_pools || 0} zero-IL pools (TVL ≥ ${fmtInrCompact(defiData.min_tvl_usd || 5000000)}) · ${relativeTime(defiData.updated_at)}`;
             const pools = Array.isArray(defiData.top_pools) ? defiData.top_pools.slice(0, 10) : [];
             els.defiBody.innerHTML = pools.length
               ? pools
@@ -884,7 +987,7 @@
                   <tr>
                     <td><strong>${escapeHtml(p.project)}</strong> <span style="color:var(--muted)">(${escapeHtml(p.chain)})</span></td>
                     <td>${escapeHtml(p.symbol)}</td>
-                    <td>${fmtUsdCompact(p.tvl_usd)}</td>
+                    <td>${fmtInrCompact(p.tvl_usd)}</td>
                     <td class="num-pos">${escapeHtml(p.apy_base_pct)}%</td>
                   </tr>`
                   )
@@ -932,7 +1035,7 @@
                 return `
                   <tr>
                     <td><strong>${escapeHtml(p.pair)}</strong> <span style="color:var(--muted)">(${escapeHtml(p.venue)})</span></td>
-                    <td>$${escapeHtml(p.mid)}</td>
+                    <td>${fmtInrPrice(p.mid)}</td>
                     <td>—</td>
                     <td class="${devCls}">${p.deviation_bps > 0 ? "+" : ""}${escapeHtml(p.deviation_bps)} bps</td>
                   </tr>`;
@@ -948,15 +1051,16 @@
             const contests = Array.isArray(bugData.active_contests) ? bugData.active_contests.slice(0, 8) : [];
             els.bugBody.innerHTML = contests.length
               ? contests
-                  .map(
-                    (c) => `
+                  .map((c) => {
+                    const payoutInr = c.prize_pool > 0 ? `Up to ${fmtInrCompact(c.prize_pool)}` : escapeHtml(c.payout);
+                    return `
                   <tr>
                     <td><a href="${escapeHtml(c.url)}" target="_blank" rel="noopener noreferrer"><strong>${escapeHtml(c.name)}</strong></a></td>
                     <td>${escapeHtml(c.source)}</td>
-                    <td class="num-pos">${escapeHtml(c.payout)}</td>
+                    <td class="num-pos" title="${escapeHtml(c.payout)}">${payoutInr}</td>
                     <td>${escapeHtml(c.status)}</td>
-                  </tr>`
-                  )
+                  </tr>`;
+                  })
                   .join("")
               : `<tr><td colspan="4" style="color:var(--muted);">No live zero-KYC scopes found.</td></tr>`;
           }
@@ -969,13 +1073,14 @@
                   .sort((a, b) => Number(a.total_flash_arb_cost_usd ?? 999) - Number(b.total_flash_arb_cost_usd ?? 999))
                   .map((c) => {
                     const gasStr = c.gas_price_gwei != null ? Number(c.gas_price_gwei).toFixed(4) : "0 (base)";
-                    const costUsd = Number(c.total_flash_arb_cost_usd ?? 0);
+                    const costInr = Number(c.total_flash_arb_cost_usd ?? 0) * currentUsdInr;
+                    const txsPer100 = costInr > 0 ? Math.round(100 / costInr).toLocaleString("en-IN") : "—";
                     return `
                       <tr>
                         <td><strong>${escapeHtml(String(c.chain || "").toUpperCase())}</strong></td>
                         <td>${escapeHtml(gasStr)}</td>
-                        <td class="num-pos">$${costUsd.toFixed(6)}</td>
-                        <td>${escapeHtml(c.txs_per_1_usd ?? "—")}</td>
+                        <td class="num-pos">₹${costInr.toFixed(4)}</td>
+                        <td>${escapeHtml(txsPer100)}</td>
                       </tr>`;
                   })
                   .join("")
@@ -1123,13 +1228,41 @@
         async function refreshAll() {
           countdown = REFRESH_SECONDS;
           els.pollMeta.textContent = "Syncing...";
+          await refreshTreasuryAndSpot();
           await Promise.all([
-            refreshTreasuryAndSpot(),
             refreshEngines(),
             refreshLiveStream(),
           ]);
           const nowTime = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
           els.pollMeta.textContent = `Updated ${nowTime} · ${countdown}s`;
+        }
+
+        if (els.targetInrInput) {
+          els.targetInrInput.addEventListener("input", () => {
+            const parsed = parseTargetInr(els.targetInrInput.value);
+            if (parsed !== null) {
+              targetInr = parsed;
+              saveTargetInr(targetInr);
+              renderProgress();
+            }
+          });
+          const commitTarget = () => {
+            const parsed = parseTargetInr(els.targetInrInput.value);
+            if (parsed !== null) {
+              targetInr = parsed;
+              saveTargetInr(targetInr);
+            }
+            renderTargetInput();
+            renderProgress();
+          };
+          els.targetInrInput.addEventListener("change", commitTarget);
+          els.targetInrInput.addEventListener("blur", commitTarget);
+          els.targetInrInput.addEventListener("keydown", (evt) => {
+            if (evt.key === "Enter") {
+              commitTarget();
+              els.targetInrInput.blur();
+            }
+          });
         }
 
         els.refreshNowBtn.addEventListener("click", refreshAll);
