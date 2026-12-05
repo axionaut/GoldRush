@@ -205,3 +205,35 @@ Scoring follows GoldRush's opportunity rubric (**0–100**): **Speed to Ship (25
 - **Monetization Rail (BTC/Stripe):** **Dual Rail** — 2% platform fee on settled **Bitcoin Lightning** or **Stripe** micro-bounties ($5–$500).
 - **Why It Works:** Directly answers a recurring live HN pain point (`Ask HN: How do independent engineers make a living from open-source work?`) by lowering sponsorship friction from enterprise contracts down to $5 issue-level tips.
 - **Kill Criteria:** <50 repos embedding the badge or <$250 total bounty volume within 45 days.
+
+
+---
+
+## Section C — Scheduled Scout Run Updates (2026-12-05 Iteration 1 · Zero-KYC Filtered)
+
+### 13. `Service-With-A-Software` Productized Audit Packs (HN Signal #49037971)
+- **GoldRush Score:** **84 / 100** (Inspiration + Actionable Idea)
+- **Signal Source:** `Micro-SaaS Is Dead. Service With A Software Replaces It` (55 pts, 79 comments on HN) + `Ask HN: Freelance Programmers – Where are you pivoting?` (#50748198).
+- **Build Time:** 1–2 days (automated CLI/Worker audit script + clean HTML/PDF deliverable generator).
+- **Upfront Cost:** $0
+- **Distribution Hook:** Offer a free instant browser pre-scan (like `SlopIndex`), then charge a one-shot fee for the full automated remediation PR / deliverable bundle—zero subscription fatigue, zero SaaS churn.
+- **Monetization Rail (Zero-KYC):** **Bitcoin Lightning BOLT12 / On-Chain BTC** (`25,000–100,000 sats` per automated audit pack).
+- **Kill Criteria:** <3 paid audit packs within 14 days of posting in dev/freelance threads.
+
+### 14. `NWC-MCP` — Zero-KYC Lightning Wallet Bridge for Any MCP Server
+- **GoldRush Score:** **82 / 100** (2026 Protocol Trend + Actionable Idea)
+- **Signal Source:** Rapidly rising MCP ecosystem (`simplexai-labs/linger` 6,118 stars, `wrong-nebula/forma` 8,066 stars, `janestreet/agent_skills` 16,150 stars) + 2026 Nostr Wallet Connect (NIP-47) + L402 agentic commerce tooling.
+- **Build Time:** 2–3 days (lightweight TypeScript MCP middleware wrapping paid tool calls in L402 / BOLT12 challenges).
+- **Upfront Cost:** $0
+- **Distribution Hook:** Publish as an open-source `npx` starter kit paired with a live playground on `402Gate` (`https://axionaut.github.io/GoldRush/tracks/05-402gate/`), monetizing a multi-tenant Pro template + hosted verifier.
+- **Monetization Rail (Zero-KYC):** **Bitcoin Lightning** (`50,000 sats` one-time starter bundle + optional 1% routing).
+- **Kill Criteria:** <50 GitHub clones or <2 starter sales within 21 days.
+
+### 15. `TelemetryAudit` — Instant Repo & Dependency Privacy/Telemetry Scanner
+- **GoldRush Score:** **80 / 100** (Inspired by `Eynnzerr/TelemetryCleaner`, 5,725 stars)
+- **Signal Source:** `Eynnzerr/TelemetryCleaner` surging to 5,725 stars on GitHub + developer frustration with silent SDK telemetry and tracking beacons.
+- **Build Time:** 1–2 days (client-side JS + GitHub API scanner inspecting `package.json`, `requirements.txt`, and source files for known analytics/telemetry endpoints).
+- **Upfront Cost:** $0
+- **Distribution Hook:** Paste any public GitHub `owner/repo` -> get a shareable **0–100% Privacy Hygiene Receipt PNG** (same viral receipt mechanic as `SlopIndex`) exposing hidden trackers.
+- **Monetization Rail (Zero-KYC):** **Bitcoin Lightning / On-Chain BTC** (`15,000 sats` to generate a one-click strip-telemetry diff/patch + "Zero-Telemetry Verified" SVG badge).
+- **Kill Criteria:** <500 scans or 0 badge unlocks in 14 days after Show HN / Reddit `r/selfhosted` launch.
