@@ -1,36 +1,27 @@
 {
   "started_at": "2026-12-05T06:05:02Z",
-  "last_updated": "2026-12-05T10:11:42Z",
+  "last_updated": "2026-12-05T12:16:17Z",
   "initial_capital_usd": 10000.0,
-  "equity_usd": 10008.1112,
-  "realized_funding_usd": 8.1112,
+  "equity_usd": 10009.0122,
+  "realized_funding_usd": 9.0122,
   "positions": [
     {
-      "symbol": "XTEN-PERP",
-      "asset": "XTEN",
+      "symbol": "VVV-PERP",
+      "asset": "VVV",
       "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 3336.04,
-      "apy_pct": 294.29,
+      "notional_usd": 5004.51,
+      "apy_pct": 109.22,
       "accrued_usd": 0.0,
-      "opened_at": "2026-12-05T10:11:42Z"
-    },
-    {
-      "symbol": "SAGA-PERP",
-      "asset": "SAGA",
-      "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 3336.04,
-      "apy_pct": 118.97,
-      "accrued_usd": 0.0,
-      "opened_at": "2026-12-05T10:11:42Z"
+      "opened_at": "2026-12-05T12:16:17Z"
     },
     {
       "symbol": "XMR-PERP",
       "asset": "XMR",
       "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 3336.04,
-      "apy_pct": 31.13,
-      "accrued_usd": 0.0,
-      "opened_at": "2026-12-05T10:11:42Z"
+      "notional_usd": 5004.51,
+      "apy_pct": 92.04,
+      "accrued_usd": 0.7278,
+      "opened_at": "2026-12-05T12:16:17Z"
     }
   ],
   "history": [
@@ -63,6 +54,11 @@
       "timestamp": "2026-12-05T10:11:42Z",
       "equity_usd": 10008.1112,
       "accrued_tick_usd": 1.6547
+    },
+    {
+      "timestamp": "2026-12-05T12:16:17Z",
+      "equity_usd": 10009.0122,
+      "accrued_tick_usd": 0.901
     }
   ]
 }
