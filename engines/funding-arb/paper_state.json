@@ -1,36 +1,36 @@
 {
   "started_at": "2026-12-05T06:05:02Z",
-  "last_updated": "2026-12-05T18:13:52Z",
+  "last_updated": "2026-12-05T20:11:17Z",
   "initial_capital_usd": 10000.0,
-  "equity_usd": 10013.8736,
-  "realized_funding_usd": 13.8736,
+  "equity_usd": 10014.2592,
+  "realized_funding_usd": 14.2592,
   "positions": [
     {
-      "symbol": "SAGA-PERP",
-      "asset": "SAGA",
+      "symbol": "RESOLV-PERP",
+      "asset": "RESOLV",
       "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 3337.96,
-      "apy_pct": 325.96,
+      "notional_usd": 3338.09,
+      "apy_pct": 97.89,
       "accrued_usd": 0.0,
-      "opened_at": "2026-12-05T18:13:52Z"
+      "opened_at": "2026-12-05T20:11:17Z"
     },
     {
-      "symbol": "HYPE-PERP",
-      "asset": "HYPE",
+      "symbol": "CASHCAT-PERP",
+      "asset": "CASHCAT",
       "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 3337.96,
-      "apy_pct": 92.25,
+      "notional_usd": 3338.09,
+      "apy_pct": 62.23,
       "accrued_usd": 0.0,
-      "opened_at": "2026-12-05T18:13:52Z"
+      "opened_at": "2026-12-05T20:11:17Z"
     },
     {
-      "symbol": "VVV-PERP",
-      "asset": "VVV",
+      "symbol": "MEGA-PERP",
+      "asset": "MEGA",
       "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 3337.96,
-      "apy_pct": 60.41,
-      "accrued_usd": 2.8686,
-      "opened_at": "2026-12-05T18:13:52Z"
+      "notional_usd": 3338.09,
+      "apy_pct": 29.9,
+      "accrued_usd": 0.0,
+      "opened_at": "2026-12-05T20:11:17Z"
     }
   ],
   "history": [
@@ -83,6 +83,11 @@
       "timestamp": "2026-12-05T18:13:52Z",
       "equity_usd": 10013.8736,
       "accrued_tick_usd": 1.4025
+    },
+    {
+      "timestamp": "2026-12-05T20:11:17Z",
+      "equity_usd": 10014.2592,
+      "accrued_tick_usd": 0.3856
     }
   ]
 }
