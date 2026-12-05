@@ -30,6 +30,9 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python tracks/04-programmatic-assets/bounty-radar-site/build_site.py
 
+      - name: Log bounty refresh to live stream
+        run: python scripts/log_activity.py --category bounty --title "Automated 6h Bounty Radar Refresh" --detail "Rescanned GitHub open bounties and rebuilt Bounty Radar JSON feed." --link "tracks/04-programmatic-assets/bounty-radar-site/index.html"
+
       - name: Commit and push updated bounty feeds
         run: |
           git config user.name "github-actions[bot]"
@@ -39,7 +42,8 @@ jobs:
             tracks/01-bounties-and-hackathons/LIVE_BOUNTIES.md \
             tracks/01-bounties-and-hackathons/live_bounties.json \
             tracks/04-programmatic-assets/bounty-radar-site/data/bounties.json \
-            tracks/04-programmatic-assets/bounty-radar-site/sitemap.xml; do
+            tracks/04-programmatic-assets/bounty-radar-site/sitemap.xml \
+            data/activity.json; do
             if [ -f "$path" ]; then
               git add "$path"
             fi

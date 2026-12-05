@@ -25,6 +25,9 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scout/scout.py
 
+      - name: Log scout refresh to live stream
+        run: python scripts/log_activity.py --category scout --title "Automated 6h Idea & Inspiration Scout Run" --detail "Fetched fresh Show HN, Ask HN pain points, and rising GitHub repos into LIVE_SIGNALS.md." --link "scout/LIVE_SIGNALS.md"
+
       - name: Commit and push updated scout signals
         run: |
           git config user.name "github-actions[bot]"
@@ -32,7 +35,8 @@ jobs:
 
           for path in \
             scout/ideas.json \
-            scout/LIVE_SIGNALS.md; do
+            scout/LIVE_SIGNALS.md \
+            data/activity.json; do
             if [ -f "$path" ]; then
               git add "$path"
             fi

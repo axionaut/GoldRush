@@ -3,156 +3,221 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>GoldRush Command Center — 1.00000000 BTC Portfolio</title>
+    <title>GoldRush Mission Control — 1.00000000 BTC Portfolio</title>
     <style>
       :root {
-        --bg: #07090e;
-        --panel: #0e131d;
-        --panel-2: #141b29;
-        --border: #232d42;
+        --bg: #06080d;
+        --panel: #0d121c;
+        --panel-2: #131a29;
+        --panel-3: #192235;
+        --border: #232e44;
         --text: #f3f6fc;
         --muted: #93a1bc;
         --btc: #f7931a;
         --amber: #fbbf24;
         --green: #10b981;
-        --radius: 12px;
+        --blue: #38bdf8;
+        --purple: #a78bfa;
+        --red: #f87171;
+        --radius: 11px;
       }
-      * { box-sizing: border-box; }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
       body {
         margin: 0;
-        background: radial-gradient(circle at top center, #141c2b 0%, var(--bg) 55%);
+        padding: 0;
+        width: 100%;
+        min-height: 100vh;
+        background: radial-gradient(circle at top left, #121a2a 0%, var(--bg) 55%);
         color: var(--text);
         font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-        min-height: 100vh;
       }
-      .wrap {
-        max-width: 1240px;
-        margin: 0 auto;
-        padding: 28px 22px 48px;
+
+      a {
+        color: var(--amber);
       }
-      .hero {
+
+      /* Full-width Mission Control shell */
+      .mc-shell {
+        width: 100%;
+        max-width: none;
+        padding: 14px 22px 28px;
         display: flex;
-        flex-wrap: wrap;
-        justify-content: space-between;
-        align-items: center;
-        gap: 18px;
-        padding: 22px;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      /* Top Telemetry Strip */
+      .telemetry-strip {
+        width: 100%;
         background: var(--panel);
         border: 1px solid var(--border);
         border-radius: var(--radius);
-        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+        padding: 12px 18px;
+        display: grid;
+        grid-template-columns: auto minmax(260px, 1fr) auto;
+        align-items: center;
+        gap: 18px;
+        box-shadow: 0 12px 34px rgba(0, 0, 0, 0.4);
       }
+
       .brand {
         display: flex;
         align-items: center;
-        gap: 14px;
+        gap: 12px;
       }
-      .badge {
-        width: 46px;
-        height: 46px;
-        border-radius: 12px;
+
+      .btc-badge {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
         display: grid;
         place-items: center;
-        font-size: 24px;
         font-weight: 800;
+        font-size: 21px;
         color: #07090e;
         background: linear-gradient(135deg, var(--amber), var(--btc));
-        box-shadow: 0 0 26px rgba(247, 147, 26, 0.35);
+        box-shadow: 0 0 22px rgba(247, 147, 26, 0.35);
+        flex-shrink: 0;
       }
-      h1 { margin: 0; font-size: 22px; letter-spacing: -0.02em; }
-      .sub { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
-      .pill {
+
+      .brand h1 {
+        margin: 0;
+        font-size: 18px;
+        letter-spacing: -0.02em;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .brand .sub {
+        margin: 3px 0 0;
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      .live-pill {
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        padding: 5px 11px;
+        padding: 3px 9px;
         border-radius: 999px;
-        font-size: 12px;
-        font-weight: 600;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        background: rgba(16, 185, 129, 0.14);
         border: 1px solid rgba(16, 185, 129, 0.45);
-        background: rgba(16, 185, 129, 0.12);
         color: #6ee7b7;
       }
-      .treasury-bar {
-        margin-top: 20px;
-        padding: 20px 22px;
-        background: linear-gradient(135deg, rgba(247, 147, 26, 0.1), rgba(14, 19, 29, 0.95));
-        border: 1px solid rgba(247, 147, 26, 0.4);
-        border-radius: var(--radius);
+
+      .live-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--green);
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+        animation: pulse 1.8s infinite;
       }
-      .stats-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-        gap: 14px;
+
+      @keyframes pulse {
+        0% {
+          box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.75);
+        }
+        70% {
+          box-shadow: 0 0 0 8px rgba(16, 185, 129, 0);
+        }
+        100% {
+          box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+        }
       }
-      .stat-label {
+
+      .telemetry-center {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+      }
+
+      .telemetry-metrics {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .metric-pair {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+      }
+
+      .metric-label {
         font-size: 11px;
         text-transform: uppercase;
         letter-spacing: 0.06em;
         color: var(--muted);
       }
-      .stat-val {
-        margin-top: 4px;
-        font-size: 20px;
+
+      .metric-val {
+        font-size: 16px;
         font-weight: 700;
         font-variant-numeric: tabular-nums;
       }
-      .stat-val.btc { color: var(--amber); }
+
+      .metric-val.btc {
+        color: var(--amber);
+      }
+
       .progress-track {
-        margin-top: 14px;
-        height: 10px;
+        width: 100%;
+        height: 8px;
         background: var(--panel-2);
         border: 1px solid var(--border);
         border-radius: 999px;
         overflow: hidden;
       }
+
       .progress-fill {
         height: 100%;
         width: 0%;
         background: linear-gradient(90deg, var(--btc), var(--amber));
         transition: width 0.35s ease;
       }
-      .section-title {
-        margin: 28px 0 12px;
-        font-size: 15px;
-        text-transform: uppercase;
-        letter-spacing: 0.07em;
-        color: var(--muted);
-      }
-      .cards {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-        gap: 16px;
-      }
-      .card {
-        background: var(--panel);
-        border: 1px solid var(--border);
-        border-radius: var(--radius);
-        padding: 18px;
+
+      .telemetry-right {
         display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        gap: 14px;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
       }
-      .card-tag {
+
+      .badge-kyc {
+        padding: 5px 10px;
+        border-radius: 999px;
         font-size: 11px;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.06em;
+        font-weight: 600;
+        background: rgba(247, 147, 26, 0.12);
+        border: 1px solid rgba(247, 147, 26, 0.4);
         color: var(--amber);
       }
-      .card h2 { margin: 6px 0 6px; font-size: 17px; }
-      .card p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.5; }
-      .card-actions {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
+
+      .poll-meta {
+        font-size: 11px;
+        color: var(--muted);
+        font-variant-numeric: tabular-nums;
       }
+
       .btn {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        padding: 8px 13px;
+        gap: 6px;
+        padding: 7px 12px;
         border-radius: 8px;
         border: 1px solid var(--border);
         background: var(--panel-2);
@@ -160,208 +225,1073 @@
         text-decoration: none;
         font-size: 12px;
         font-weight: 600;
+        cursor: pointer;
+        transition: border-color 0.15s ease, transform 0.12s ease;
       }
-      .btn:hover { border-color: var(--amber); }
+
+      .btn:hover {
+        border-color: var(--amber);
+        transform: translateY(-1px);
+      }
+
       .btn-primary {
         background: linear-gradient(135deg, var(--amber), var(--btc));
         color: #07090e;
         border-color: transparent;
       }
-      .checklist {
-        margin-top: 24px;
+
+      .btn-sm {
+        padding: 5px 10px;
+        font-size: 11px;
+      }
+
+      /* Main 2-Column Full-Width Workspace */
+      .mc-grid {
+        width: 100%;
+        display: grid;
+        grid-template-columns: minmax(0, 1.72fr) minmax(380px, 1fr);
+        gap: 16px;
+        align-items: start;
+      }
+
+      .left-col {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        min-width: 0;
+      }
+
+      .section-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 10px;
+      }
+
+      .section-title {
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--muted);
+        margin: 0;
+      }
+
+      /* Track Cards Grid */
+      .tracks-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+        gap: 12px;
+      }
+
+      .card {
         background: var(--panel);
         border: 1px solid var(--border);
         border-radius: var(--radius);
-        padding: 18px 22px;
+        padding: 15px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 12px;
       }
-      .checklist h3 { margin: 0 0 10px; font-size: 15px; }
-      .checklist code {
-        background: var(--panel-2);
-        padding: 2px 6px;
-        border-radius: 5px;
-        font-size: 12px;
+
+      .card-tag {
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
         color: var(--amber);
       }
-      .checklist ol {
+
+      .card h2 {
+        margin: 5px 0;
+        font-size: 16px;
+      }
+
+      .card p {
         margin: 0;
-        padding-left: 18px;
+        font-size: 12.5px;
         color: var(--muted);
+        line-height: 1.48;
+      }
+
+      .card-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+      }
+
+      /* Live Intelligence 2-Up Grid */
+      .intel-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .panel-box {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 14px 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        min-width: 0;
+      }
+
+      .feed-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .feed-row {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 9px 10px;
+        background: var(--panel-2);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        text-decoration: none;
+        color: var(--text);
+        transition: border-color 0.14s ease;
+      }
+
+      .feed-row:hover {
+        border-color: var(--amber);
+      }
+
+      .feed-row-main {
+        min-width: 0;
+        flex: 1;
+      }
+
+      .feed-row-title {
+        font-size: 12.5px;
+        font-weight: 600;
+        line-height: 1.35;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .feed-row-sub {
+        margin-top: 3px;
+        font-size: 11px;
+        color: var(--muted);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .pill-badge {
+        flex-shrink: 0;
+        font-size: 11px;
+        font-weight: 700;
+        padding: 3px 8px;
+        border-radius: 999px;
+        background: rgba(247, 147, 26, 0.14);
+        color: var(--amber);
+        border: 1px solid rgba(247, 147, 26, 0.35);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .pill-badge.score {
+        background: rgba(56, 189, 248, 0.14);
+        color: var(--blue);
+        border-color: rgba(56, 189, 248, 0.35);
+      }
+
+      /* Right Sticky Live Operations Stream */
+      .stream-panel {
+        position: sticky;
+        top: 14px;
+        height: calc(100vh - 140px);
+        min-height: 540px;
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 15px 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .stream-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .stream-header h2 {
+        margin: 0;
+        font-size: 15px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .filter-pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .chip {
+        background: var(--panel-2);
+        border: 1px solid var(--border);
+        color: var(--muted);
+        border-radius: 999px;
+        padding: 4px 10px;
+        font-size: 11px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .chip.active {
+        background: rgba(247, 147, 26, 0.16);
+        border-color: var(--amber);
+        color: var(--amber);
+      }
+
+      .stream-list {
+        flex: 1;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+        padding-right: 4px;
+      }
+
+      .stream-item {
+        background: var(--panel-2);
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--amber);
+        border-radius: 8px;
+        padding: 10px 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+
+      .stream-item.cat-commit {
+        border-left-color: var(--blue);
+      }
+      .stream-item.cat-action {
+        border-left-color: var(--purple);
+      }
+      .stream-item.cat-bounty {
+        border-left-color: var(--green);
+      }
+      .stream-item.cat-scout {
+        border-left-color: var(--blue);
+      }
+      .stream-item.cat-treasury {
+        border-left-color: var(--amber);
+      }
+      .stream-item.cat-deploy {
+        border-left-color: var(--green);
+      }
+
+      .stream-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        font-size: 11px;
+      }
+
+      .tag-cat {
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        font-size: 10px;
+        padding: 2px 7px;
+        border-radius: 5px;
+        background: var(--panel-3);
+        color: var(--amber);
+      }
+
+      .tag-cat.commit { color: var(--blue); }
+      .tag-cat.action { color: var(--purple); }
+      .tag-cat.bounty,
+      .tag-cat.deploy { color: var(--green); }
+      .tag-cat.scout { color: var(--blue); }
+
+      .stream-time {
+        color: var(--muted);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .stream-title {
         font-size: 13px;
-        line-height: 1.7;
+        font-weight: 600;
+        line-height: 1.35;
+      }
+
+      .stream-detail {
+        font-size: 12px;
+        color: var(--muted);
+        line-height: 1.45;
+      }
+
+      .stream-link {
+        font-size: 11px;
+        font-weight: 600;
+        text-decoration: none;
+        align-self: flex-start;
+      }
+
+      .status-dot-pill {
+        display: inline-block;
+        padding: 1px 6px;
+        border-radius: 4px;
+        font-size: 10px;
+        font-weight: 700;
+        text-transform: uppercase;
+        margin-left: 6px;
+      }
+      .status-success { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; }
+      .status-in_progress,
+      .status-queued { background: rgba(247, 147, 26, 0.16); color: var(--amber); }
+      .status-failure { background: rgba(248, 113, 113, 0.16); color: var(--red); }
+
+      /* Markdown Reader Drawer */
+      .drawer-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 60;
+        background: rgba(3, 5, 10, 0.78);
+        backdrop-filter: blur(5px);
+        display: none;
+        justify-content: flex-end;
+      }
+
+      .drawer-backdrop.open {
+        display: flex;
+      }
+
+      .drawer {
+        width: min(860px, 96vw);
+        height: 100vh;
+        background: var(--panel);
+        border-left: 1px solid var(--border);
+        display: flex;
+        flex-direction: column;
+        box-shadow: -20px 0 60px rgba(0, 0, 0, 0.65);
+      }
+
+      .drawer-head {
+        padding: 14px 20px;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .drawer-head h3 {
+        margin: 0;
+        font-size: 15px;
+        color: var(--amber);
+      }
+
+      .drawer-actions {
+        display: flex;
+        gap: 8px;
+      }
+
+      .drawer-body {
+        flex: 1;
+        overflow-y: auto;
+        padding: 20px 24px 36px;
+        font-size: 13.5px;
+        line-height: 1.65;
+        color: var(--text);
+      }
+
+      .drawer-body h1,
+      .drawer-body h2,
+      .drawer-body h3 {
+        color: var(--amber);
+        margin-top: 20px;
+        margin-bottom: 8px;
+      }
+      .drawer-body code {
+        background: var(--panel-2);
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-size: 12px;
+        color: #fde68a;
+      }
+      .drawer-body pre {
+        background: #06080d;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 12px;
+        overflow-x: auto;
+      }
+      .drawer-body table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 12px 0;
+        font-size: 12px;
+      }
+      .drawer-body th,
+      .drawer-body td {
+        border: 1px solid var(--border);
+        padding: 7px 9px;
+        text-align: left;
+      }
+      .drawer-body th {
+        background: var(--panel-2);
+        color: var(--amber);
+      }
+      .drawer-body blockquote {
+        margin: 10px 0;
+        padding: 8px 12px;
+        border-left: 3px solid var(--btc);
+        background: var(--panel-2);
+        color: var(--muted);
+      }
+
+      @media (max-width: 1120px) {
+        .telemetry-strip {
+          grid-template-columns: 1fr;
+        }
+        .telemetry-right {
+          justify-content: flex-start;
+        }
+        .mc-grid {
+          grid-template-columns: 1fr;
+        }
+        .stream-panel {
+          position: static;
+          height: 520px;
+        }
+        .intel-grid {
+          grid-template-columns: 1fr;
+        }
       }
     </style>
   </head>
   <body>
-    <div class="wrap">
-      <header class="hero">
+    <div class="mc-shell">
+      <!-- Top Full-Width Telemetry Strip -->
+      <header class="telemetry-strip">
         <div class="brand">
-          <div class="badge">₿</div>
+          <div class="btc-badge">₿</div>
           <div>
-            <h1>GoldRush Command Center</h1>
-            <p class="sub">Parallel Brute-Force Income Engine · Target: 1.00000000 BTC (100,000,000 sats)</p>
+            <h1>
+              GoldRush Mission Control
+              <span class="live-pill"><span class="live-dot"></span> LIVE</span>
+            </h1>
+            <p class="sub" id="btcSpotLine">Fetching live BTC/USD spot rate...</p>
           </div>
         </div>
-        <span class="pill">Zero-KYC · Self-Custodial Rails Only</span>
+
+        <div class="telemetry-center">
+          <div class="telemetry-metrics">
+            <div class="metric-pair">
+              <span class="metric-label">Stacked</span>
+              <span class="metric-val btc" id="valBtc">0.00000000 BTC</span>
+            </div>
+            <div class="metric-pair">
+              <span class="metric-label">Remaining</span>
+              <span class="metric-val" id="valRemain">1.00000000 BTC</span>
+            </div>
+            <div class="metric-pair">
+              <span class="metric-label">USD Eq.</span>
+              <span class="metric-val" id="valUsd">$0.00</span>
+            </div>
+            <div class="metric-pair">
+              <span class="metric-label">Goal</span>
+              <span class="metric-val" id="valPct">0.00%</span>
+            </div>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+
+        <div class="telemetry-right">
+          <span class="badge-kyc">Zero-KYC · Phoenix BTC + BOLT12</span>
+          <span class="poll-meta" id="pollMeta">Refresh in 30s</span>
+          <button type="button" class="btn btn-sm" id="refreshNowBtn">Refresh Now</button>
+        </div>
       </header>
 
-      <section class="treasury-bar" aria-label="Central Treasury Status">
-        <div class="stats-grid">
-          <div>
-            <div class="stat-label">Accumulated (BTC Eq.)</div>
-            <div class="stat-val btc" id="valBtc">0.00000000 BTC</div>
+      <!-- Full-Width 2-Column Mission Control -->
+      <main class="mc-grid">
+        <!-- Left: All Tracks + Live Bounties + Live Scout Signals -->
+        <div class="left-col">
+          <section>
+            <div class="section-head">
+              <h2 class="section-title">Active Revenue Tracks (5 Live Channels + Treasury)</h2>
+              <span class="poll-meta">Click any markdown doc to inspect in-page</span>
+            </div>
+            <div class="tracks-grid">
+              <article class="card">
+                <div>
+                  <div class="card-tag">Track 1 · Direct Payouts</div>
+                  <h2>Bounties &amp; Hackathons</h2>
+                  <p>Zero-KYC Lightning targets, verified GitHub bounty scanner, and top-3 PR attack plan.</p>
+                </div>
+                <div class="card-actions">
+                  <button type="button" class="btn btn-primary btn-sm md-open" data-md="tracks/01-bounties-and-hackathons/ZERO_KYC_TARGETS.md" data-title="Zero-KYC Lightning Targets">Zero-KYC Targets</button>
+                  <button type="button" class="btn btn-sm md-open" data-md="tracks/01-bounties-and-hackathons/ATTACK_PLAN.md" data-title="Bounty Attack Plan">Attack Plan</button>
+                  <button type="button" class="btn btn-sm md-open" data-md="tracks/01-bounties-and-hackathons/LIVE_BOUNTIES.md" data-title="Live Open Bounties">All Bounties</button>
+                </div>
+              </article>
+
+              <article class="card">
+                <div>
+                  <div class="card-tag">Track 2 · Viral Internet Stunt</div>
+                  <h2>The 1 BTC Grid</h2>
+                  <p>10,000 permanent tiles × 10,000 sats = 1.00000000 BTC. Live canvas + Cloudflare Worker/KV.</p>
+                </div>
+                <div class="card-actions">
+                  <a class="btn btn-primary btn-sm" href="tracks/02-viral-stunt-one-btc/index.html" target="_blank" rel="noopener noreferrer">Open App</a>
+                  <button type="button" class="btn btn-sm md-open" data-md="tracks/02-viral-stunt-one-btc/LAUNCH_KIT.md" data-title="1 BTC Grid Launch Kit">Launch Kit</button>
+                </div>
+              </article>
+
+              <article class="card">
+                <div>
+                  <div class="card-tag">Track 3A · Micro-Tool (25k sats)</div>
+                  <h2>RepoLaunchKit</h2>
+                  <p>GitHub repo URL -> README.md, 1200×630 OG PNG card, X thread, Show HN &amp; Product Hunt pack.</p>
+                </div>
+                <div class="card-actions">
+                  <a class="btn btn-primary btn-sm" href="tracks/03-micro-tools/repo-launch-kit/index.html" target="_blank" rel="noopener noreferrer">Open App</a>
+                  <button type="button" class="btn btn-sm md-open" data-md="tracks/03-micro-tools/repo-launch-kit/LAUNCH_KIT.md" data-title="RepoLaunchKit Launch Kit">Launch Kit</button>
+                </div>
+              </article>
+
+              <article class="card">
+                <div>
+                  <div class="card-tag">Track 3B · Micro-Tool (20k sats)</div>
+                  <h2>ScopeShield</h2>
+                  <p>Freelance Scope-Creep Shield: print-ready SOW, Deposit Invoice &amp; Pushback Email templates.</p>
+                </div>
+                <div class="card-actions">
+                  <a class="btn btn-primary btn-sm" href="tracks/03-micro-tools/scope-shield/index.html" target="_blank" rel="noopener noreferrer">Open App</a>
+                  <button type="button" class="btn btn-sm md-open" data-md="tracks/03-micro-tools/scope-shield/LAUNCH_KIT.md" data-title="ScopeShield Launch Kit">Launch Kit</button>
+                </div>
+              </article>
+
+              <article class="card">
+                <div>
+                  <div class="card-tag">Track 4 · Programmatic SEO</div>
+                  <h2>Bounty Radar Directory</h2>
+                  <p>Auto-refreshed every 6h via GitHub Actions. Monetized via 250,000 sats/wk Zero-KYC sponsor slot.</p>
+                </div>
+                <div class="card-actions">
+                  <a class="btn btn-primary btn-sm" href="tracks/04-programmatic-assets/bounty-radar-site/index.html" target="_blank" rel="noopener noreferrer">Open Site</a>
+                  <button type="button" class="btn btn-sm md-open" data-md="tracks/04-programmatic-assets/bounty-radar-site/LAUNCH_KIT.md" data-title="Bounty Radar Launch Kit">Launch Kit</button>
+                </div>
+              </article>
+
+              <article class="card">
+                <div>
+                  <div class="card-tag">Track 5 · HTTP 402 (50k sats)</div>
+                  <h2>402Gate (L402 Proxy)</h2>
+                  <p>Drop-in HTTP 402 Lightning paywall reverse proxy + interactive 402 simulator for APIs &amp; MCP servers.</p>
+                </div>
+                <div class="card-actions">
+                  <a class="btn btn-primary btn-sm" href="tracks/05-402gate/index.html" target="_blank" rel="noopener noreferrer">Open App</a>
+                  <button type="button" class="btn btn-sm md-open" data-md="tracks/05-402gate/LAUNCH_KIT.md" data-title="402Gate Launch Kit">Launch Kit</button>
+                </div>
+              </article>
+
+              <article class="card">
+                <div>
+                  <div class="card-tag">Treasury · Scout · Growth</div>
+                  <h2>Vault Handover &amp; Playbooks</h2>
+                  <p>Self-custodial handover report, continuous idea inspirations, and zero-placeholder launch posts.</p>
+                </div>
+                <div class="card-actions">
+                  <button type="button" class="btn btn-primary btn-sm md-open" data-md="treasury/HANDOVER.md" data-title="Treasury Handover Report">Handover</button>
+                  <button type="button" class="btn btn-sm md-open" data-md="DISTRIBUTION_QUEUE.md" data-title="Ready-to-Post Launch Copy">Launch Posts</button>
+                  <button type="button" class="btn btn-sm md-open" data-md="scout/INSPIRATIONS_AND_IDEAS.md" data-title="Ideas &amp; Inspirations">Ideas</button>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- Live Bounties + Live Scout Signals -->
+          <section class="intel-grid">
+            <div class="panel-box">
+              <div class="section-head" style="margin-bottom: 0;">
+                <h2 class="section-title">Top Verified Open Bounties</h2>
+                <button type="button" class="btn btn-sm md-open" data-md="tracks/01-bounties-and-hackathons/LIVE_BOUNTIES.md" data-title="All Live Bounties">View All</button>
+              </div>
+              <div class="feed-list" id="liveBountiesFeed">
+                <div class="poll-meta">Loading live bounties...</div>
+              </div>
+            </div>
+
+            <div class="panel-box">
+              <div class="section-head" style="margin-bottom: 0;">
+                <h2 class="section-title">Fresh Scout Signals (HN &amp; GitHub)</h2>
+                <button type="button" class="btn btn-sm md-open" data-md="scout/LIVE_SIGNALS.md" data-title="Live Scout Signals">View All</button>
+              </div>
+              <div class="feed-list" id="liveScoutFeed">
+                <div class="poll-meta">Loading scout signals...</div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Right: Sticky Real-Time Operations Stream -->
+        <aside class="stream-panel" aria-label="Live Operations Stream">
+          <div class="stream-header">
+            <h2>
+              Live Operations Stream
+              <span class="live-pill"><span class="live-dot"></span> 30s</span>
+            </h2>
+            <span class="poll-meta" id="streamCount">0 events</span>
           </div>
-          <div>
-            <div class="stat-label">Remaining to 1 BTC</div>
-            <div class="stat-val" id="valRemain">1.00000000 BTC</div>
+
+          <div class="filter-pills" id="streamFilters">
+            <button type="button" class="chip active" data-filter="all">All</button>
+            <button type="button" class="chip" data-filter="agent">Agent Updates</button>
+            <button type="button" class="chip" data-filter="commit">Commits</button>
+            <button type="button" class="chip" data-filter="action">Automation</button>
           </div>
-          <div>
-            <div class="stat-label">Combined USD Value</div>
-            <div class="stat-val" id="valUsd">$0.00</div>
+
+          <div class="stream-list" id="streamList">
+            <div class="poll-meta">Connecting to live streams...</div>
           </div>
-          <div>
-            <div class="stat-label">Progress</div>
-            <div class="stat-val" id="valPct">0.00%</div>
+        </aside>
+      </main>
+    </div>
+
+    <!-- Markdown Reader Drawer -->
+    <div class="drawer-backdrop" id="mdDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+      <div class="drawer">
+        <div class="drawer-head">
+          <h3 id="drawerTitle">Document</h3>
+          <div class="drawer-actions">
+            <a class="btn btn-sm" id="drawerRawLink" href="#" target="_blank" rel="noopener noreferrer">Open Raw File</a>
+            <button type="button" class="btn btn-sm" id="closeDrawerBtn">Close</button>
           </div>
         </div>
-        <div class="progress-track">
-          <div class="progress-fill" id="progressFill"></div>
-        </div>
-        <p class="sub" id="statusNote" style="margin-top: 10px;">
-          Reading live balance from treasury/STATUS.json...
-        </p>
-      </section>
-
-      <div class="section-title">Active Revenue Tracks</div>
-      <section class="cards">
-        <article class="card">
-          <div>
-            <div class="card-tag">Track 1 · Direct Payouts</div>
-            <h2>Bounties &amp; Hackathons</h2>
-            <p>Verified GitHub bounty scanner (spam/bot-trap filtered), active hackathons, and top-3 PR attack plan.</p>
-          </div>
-          <div class="card-actions">
-            <a class="btn btn-primary" href="tracks/01-bounties-and-hackathons/ZERO_KYC_TARGETS.md">Zero-KYC Targets</a>
-            <a class="btn" href="tracks/01-bounties-and-hackathons/ATTACK_PLAN.md">Attack Plan</a>
-            <a class="btn" href="tracks/01-bounties-and-hackathons/LIVE_BOUNTIES.md">Live Bounties</a>
-          </div>
-        </article>
-
-        <article class="card">
-          <div>
-            <div class="card-tag">Track 2 · Viral Internet Stunt</div>
-            <h2>The 1 BTC Grid</h2>
-            <p>10,000 permanent tiles × 10,000 sats = 1.00000000 BTC. Static preview + Cloudflare Worker &amp; KV backend.</p>
-          </div>
-          <div class="card-actions">
-            <a class="btn btn-primary" href="tracks/02-viral-stunt-one-btc/index.html">Open App</a>
-            <a class="btn" href="tracks/02-viral-stunt-one-btc/LAUNCH_KIT.md">Launch Kit</a>
-          </div>
-        </article>
-
-        <article class="card">
-          <div>
-            <div class="card-tag">Track 3A · Micro-Tool (25k sats)</div>
-            <h2>RepoLaunchKit</h2>
-            <p>Turn any GitHub repo URL into a polished README, 1200×630 OG PNG card, and multi-channel launch pack.</p>
-          </div>
-          <div class="card-actions">
-            <a class="btn btn-primary" href="tracks/03-micro-tools/repo-launch-kit/index.html">Open App</a>
-            <a class="btn" href="tracks/03-micro-tools/repo-launch-kit/LAUNCH_KIT.md">Launch Kit</a>
-          </div>
-        </article>
-
-        <article class="card">
-          <div>
-            <div class="card-tag">Track 3B · Micro-Tool (20k sats)</div>
-            <h2>ScopeShield</h2>
-            <p>Freelance Scope-Creep Shield: instant print-ready SOW, deposit invoice, and pushback email templates.</p>
-          </div>
-          <div class="card-actions">
-            <a class="btn btn-primary" href="tracks/03-micro-tools/scope-shield/index.html">Open App</a>
-            <a class="btn" href="tracks/03-micro-tools/scope-shield/LAUNCH_KIT.md">Launch Kit</a>
-          </div>
-        </article>
-
-        <article class="card">
-          <div>
-            <div class="card-tag">Track 4 · Programmatic Asset</div>
-            <h2>Bounty Radar Directory</h2>
-            <p>Auto-refreshed every 6h via GitHub Actions. Monetized with a 250,000 sats/wk Zero-KYC sponsor slot.</p>
-          </div>
-          <div class="card-actions">
-            <a class="btn btn-primary" href="tracks/04-programmatic-assets/bounty-radar-site/index.html">Open Site</a>
-            <a class="btn" href="tracks/04-programmatic-assets/bounty-radar-site/LAUNCH_KIT.md">Launch Kit</a>
-          </div>
-        </article>
-
-        <article class="card">
-          <div>
-            <div class="card-tag">Track 5 · HTTP 402 Paywall (50k sats)</div>
-            <h2>402Gate (L402 Proxy)</h2>
-            <p>Drop-in HTTP 402 Lightning paywall reverse proxy + live 402 simulator for APIs &amp; MCP servers.</p>
-          </div>
-          <div class="card-actions">
-            <a class="btn btn-primary" href="tracks/05-402gate/index.html">Open App</a>
-            <a class="btn" href="tracks/05-402gate/LAUNCH_KIT.md">Launch Kit</a>
-          </div>
-        </article>
-
-        <article class="card">
-          <div>
-            <div class="card-tag">Treasury, Scout &amp; Distribution</div>
-            <h2>Vault Handover &amp; Growth</h2>
-            <p>Single self-custodial vault sync, audit handover report, 4-hour idea scout, and ready-to-post launch copy.</p>
-          </div>
-          <div class="card-actions">
-            <a class="btn btn-primary" href="treasury/HANDOVER.md">Handover Report</a>
-            <a class="btn" href="DISTRIBUTION_QUEUE.md">Launch Posts</a>
-            <a class="btn" href="scout/INSPIRATIONS_AND_IDEAS.md">Ideas &amp; Inspirations</a>
-          </div>
-        </article>
-      </section>
-
-      <section class="checklist">
-        <h3>Central Treasury &amp; Deployment Checklist (Zero-KYC)</h3>
-        <ol>
-          <li>Put your self-custodial BTC and Lightning addresses into <code>treasury/vault.config.json</code>.</li>
-          <li>Wire all 5 tracks to your central vault in one command: <code>python treasury/sync_rails.py</code>.</li>
-          <li>Deploy the static/Worker apps for $0 (see each track's <code>LAUNCH_KIT.md</code>).</li>
-          <li>Record incoming payouts anytime with <code>python treasury/treasury.py record ...</code> and inspect <code>treasury/HANDOVER.md</code> for sweep &amp; handover.</li>
-        </ol>
-      </section>
+        <div class="drawer-body" id="drawerBody">Loading...</div>
+      </div>
     </div>
 
     <script>
-      (async () => {
-        const valBtc = document.getElementById("valBtc");
-        const valRemain = document.getElementById("valRemain");
-        const valUsd = document.getElementById("valUsd");
-        const valPct = document.getElementById("valPct");
-        const progressFill = document.getElementById("progressFill");
-        const statusNote = document.getElementById("statusNote");
+      (() => {
+        "use strict";
 
-        try {
-          const res = await fetch("treasury/STATUS.json", { cache: "no-store" });
-          if (!res.ok) throw new Error("HTTP " + res.status);
-          const s = await res.json();
-          const c = s.combined || {};
-          const btcEq = Number(c.btc_equivalent || 0);
-          const remBtc = Number(c.remaining_btc ?? 1);
-          const usdEq = Number(c.usd_equivalent || 0);
-          const pct = Number(c.progress_percent || 0);
+        const REPO_API = "https://api.github.com/repos/axionaut/GoldRush";
+        const REFRESH_SECONDS = 30;
 
-          valBtc.textContent = btcEq.toFixed(8) + " BTC";
-          valRemain.textContent = remBtc.toFixed(8) + " BTC";
-          valUsd.textContent = "$" + usdEq.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-          valPct.textContent = pct.toFixed(2) + "%";
-          progressFill.style.width = Math.min(100, Math.max(0, pct)) + "%";
-          statusNote.textContent =
-            "Synced " + (s.generated_at || "") + " • BTC/USD $" +
-            Number(s.btc_price_usd || 0).toLocaleString("en-US") + " (" + (s.price_source || "live") + ")";
-        } catch {
-          statusNote.textContent =
-            "Static fallback mode (open via HTTP server or run python treasury/treasury.py status to inspect live STATUS.json).";
+        let countdown = REFRESH_SECONDS;
+        let activeStreamFilter = "all";
+        let mergedEvents = [];
+
+        const els = {
+          btcSpotLine: document.getElementById("btcSpotLine"),
+          valBtc: document.getElementById("valBtc"),
+          valRemain: document.getElementById("valRemain"),
+          valUsd: document.getElementById("valUsd"),
+          valPct: document.getElementById("valPct"),
+          progressFill: document.getElementById("progressFill"),
+          pollMeta: document.getElementById("pollMeta"),
+          refreshNowBtn: document.getElementById("refreshNowBtn"),
+          liveBountiesFeed: document.getElementById("liveBountiesFeed"),
+          liveScoutFeed: document.getElementById("liveScoutFeed"),
+          streamFilters: document.getElementById("streamFilters"),
+          streamList: document.getElementById("streamList"),
+          streamCount: document.getElementById("streamCount"),
+          mdDrawer: document.getElementById("mdDrawer"),
+          drawerTitle: document.getElementById("drawerTitle"),
+          drawerRawLink: document.getElementById("drawerRawLink"),
+          drawerBody: document.getElementById("drawerBody"),
+          closeDrawerBtn: document.getElementById("closeDrawerBtn"),
+        };
+
+        function escapeHtml(str) {
+          return String(str ?? "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#39;");
         }
+
+        function relativeTime(isoStr) {
+          const ts = new Date(isoStr).getTime();
+          if (Number.isNaN(ts)) return isoStr || "";
+          const diffSec = Math.max(0, Math.floor((Date.now() - ts) / 1000));
+          if (diffSec < 60) return `${diffSec}s ago`;
+          const diffMin = Math.floor(diffSec / 60);
+          if (diffMin < 60) return `${diffMin}m ago`;
+          const diffHr = Math.floor(diffMin / 60);
+          if (diffHr < 48) return `${diffHr}h ago`;
+          return `${Math.floor(diffHr / 24)}d ago`;
+        }
+
+        async function fetchJsonSafe(url) {
+          try {
+            const res = await fetch(url, { cache: "no-store" });
+            if (!res.ok) return null;
+            return await res.json();
+          } catch {
+            return null;
+          }
+        }
+
+        async function refreshTreasuryAndSpot() {
+          const [statusData, spotData] = await Promise.all([
+            fetchJsonSafe("treasury/STATUS.json"),
+            fetchJsonSafe("https://api.coinbase.com/v2/prices/BTC-USD/spot"),
+          ]);
+
+          const livePrice = spotData?.data?.amount ? Number(spotData.data.amount) : null;
+          const fallbackPrice = statusData?.btc_price_usd ? Number(statusData.btc_price_usd) : null;
+          const btcPrice = livePrice || fallbackPrice || 0;
+
+          if (statusData && statusData.combined) {
+            const c = statusData.combined;
+            const btcEq = Number(c.btc_equivalent || 0);
+            const remBtc = Number(c.remaining_btc ?? 1);
+            const usdEq = btcPrice > 0 ? btcEq * btcPrice : Number(c.usd_equivalent || 0);
+            const pct = Number(c.progress_percent || 0);
+
+            els.valBtc.textContent = `${btcEq.toFixed(8)} BTC`;
+            els.valRemain.textContent = `${remBtc.toFixed(8)} BTC`;
+            els.valUsd.textContent = `$${usdEq.toLocaleString("en-US", {
+              minimumFractionDigits: 2,
+              maximumFractionDigits: 2,
+            })}`;
+            els.valPct.textContent = `${pct.toFixed(2)}%`;
+            els.progressFill.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+          }
+
+          if (btcPrice > 0) {
+            const src = livePrice ? "Coinbase Live" : "Cached STATUS.json";
+            els.btcSpotLine.textContent = `BTC/USD $${btcPrice.toLocaleString("en-US", {
+              minimumFractionDigits: 2,
+              maximumFractionDigits: 2,
+            })} (${src}) · Target: 1.00000000 BTC`;
+          }
+        }
+
+        async function refreshBountiesAndScout() {
+          const [bountyData, scoutData] = await Promise.all([
+            fetchJsonSafe("tracks/01-bounties-and-hackathons/live_bounties.json"),
+            fetchJsonSafe("scout/ideas.json"),
+          ]);
+
+          if (bountyData && Array.isArray(bountyData.items)) {
+            const top = bountyData.items.slice(0, 7);
+            els.liveBountiesFeed.innerHTML = top
+              .map(
+                (item) => `
+                <a class="feed-row" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">
+                  <div class="feed-row-main">
+                    <div class="feed-row-title">${escapeHtml(item.title)}</div>
+                    <div class="feed-row-sub">${escapeHtml(item.repo)} · ${escapeHtml(item.source || "GitHub")} · ${escapeHtml(item.updated || "")}</div>
+                  </div>
+                  <span class="pill-badge">${escapeHtml(item.reward || "Open")}</span>
+                </a>`
+              )
+              .join("");
+          }
+
+          if (scoutData && Array.isArray(scoutData.signals)) {
+            const topSignals = scoutData.signals.slice(0, 7);
+            els.liveScoutFeed.innerHTML = topSignals
+              .map(
+                (sig) => `
+                <a class="feed-row" href="${escapeHtml(sig.url)}" target="_blank" rel="noopener noreferrer">
+                  <div class="feed-row-main">
+                    <div class="feed-row-title">${escapeHtml(sig.title)}</div>
+                    <div class="feed-row-sub">${escapeHtml(sig.source_label || sig.source)} · ${escapeHtml(sig.suggested_rail || "BTC/LN")}</div>
+                  </div>
+                  <span class="pill-badge score">${escapeHtml(sig.score ?? 0)}/100</span>
+                </a>`
+              )
+              .join("");
+          }
+        }
+
+        function renderStream() {
+          const filtered = mergedEvents.filter((ev) => {
+            if (activeStreamFilter === "all") return true;
+            if (activeStreamFilter === "agent") return ev.kind === "agent";
+            if (activeStreamFilter === "commit") return ev.kind === "commit";
+            if (activeStreamFilter === "action") return ev.kind === "action";
+            return true;
+          });
+
+          els.streamCount.textContent = `${filtered.length} events`;
+          if (filtered.length === 0) {
+            els.streamList.innerHTML = `<div class="poll-meta">No events in this filter yet.</div>`;
+            return;
+          }
+
+          els.streamList.innerHTML = filtered
+            .map((ev) => {
+              const linkIsMd = ev.link && ev.link.endsWith(".md");
+              const linkHtml = ev.link
+                ? linkIsMd
+                  ? `<button type="button" class="btn btn-sm md-open" data-md="${escapeHtml(ev.link)}" data-title="${escapeHtml(ev.title)}">Inspect Doc →</button>`
+                  : `<a class="stream-link" href="${escapeHtml(ev.link)}" target="_blank" rel="noopener noreferrer">Open →</a>`
+                : "";
+
+              const statusPill = ev.status
+                ? `<span class="status-dot-pill status-${escapeHtml(ev.status)}">${escapeHtml(ev.status)}</span>`
+                : "";
+
+              return `
+                <article class="stream-item cat-${escapeHtml(ev.cssCategory)}">
+                  <div class="stream-top">
+                    <span>
+                      <span class="tag-cat ${escapeHtml(ev.cssCategory)}">${escapeHtml(ev.badge)}</span>
+                      ${statusPill}
+                    </span>
+                    <span class="stream-time" title="${escapeHtml(ev.timestamp)}">${escapeHtml(relativeTime(ev.timestamp))}</span>
+                  </div>
+                  <div class="stream-title">${escapeHtml(ev.title)}</div>
+                  <div class="stream-detail">${escapeHtml(ev.detail)}</div>
+                  ${linkHtml}
+                </article>`;
+            })
+            .join("");
+        }
+
+        async function refreshLiveStream() {
+          const [activityData, commitsData, runsData] = await Promise.all([
+            fetchJsonSafe("data/activity.json"),
+            fetchJsonSafe(`${REPO_API}/commits?per_page=15`),
+            fetchJsonSafe(`${REPO_API}/actions/runs?per_page=8`),
+          ]);
+
+          const events = [];
+
+          if (activityData && Array.isArray(activityData.entries)) {
+            for (const entry of activityData.entries) {
+              events.push({
+                kind: "agent",
+                cssCategory: entry.category || "sprint",
+                badge: entry.category || "update",
+                timestamp: entry.timestamp || "",
+                title: entry.title || "Update",
+                detail: entry.detail || "",
+                link: entry.link || "",
+                status: "",
+              });
+            }
+          }
+
+          if (Array.isArray(commitsData)) {
+            for (const c of commitsData) {
+              const sha = (c.sha || "").slice(0, 7);
+              const msg = (c.commit?.message || "").split("\n")[0];
+              const author = c.commit?.author?.name || "git";
+              events.push({
+                kind: "commit",
+                cssCategory: "commit",
+                badge: `git ${sha}`,
+                timestamp: c.commit?.author?.date || "",
+                title: msg,
+                detail: `Committed by ${author} on main`,
+                link: c.html_url || "",
+                status: "",
+              });
+            }
+          }
+
+          if (runsData && Array.isArray(runsData.workflow_runs)) {
+            for (const r of runsData.workflow_runs) {
+              const st = r.conclusion || r.status || "queued";
+              events.push({
+                kind: "action",
+                cssCategory: "action",
+                badge: "github action",
+                timestamp: r.updated_at || r.created_at || "",
+                title: r.name || "Workflow Run",
+                detail: `Run #${r.run_number} (${r.event})`,
+                link: r.html_url || "",
+                status: st,
+              });
+            }
+          }
+
+          events.sort((a, b) => String(b.timestamp).localeCompare(String(a.timestamp)));
+          mergedEvents = events;
+          renderStream();
+        }
+
+        function renderMarkdownSimple(md) {
+          const lines = String(md || "").replace(/\r\n/g, "\n").split("\n");
+          let html = "";
+          let inCode = false;
+          let inTable = false;
+          let inList = false;
+
+          const closeBlocks = () => {
+            if (inTable) {
+              html += "</tbody></table>";
+              inTable = false;
+            }
+            if (inList) {
+              html += "</ul>";
+              inList = false;
+            }
+          };
+
+          const inlineFmt = (s) =>
+            escapeHtml(s)
+              .replace(/`([^`]+)`/g, "<code>$1</code>")
+              .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+              .replace(/\[([^\]]+)\]\(((?:https?:\/\/|\/|\.\/|[a-zA-Z0-9_-][a-zA-Z0-9_./-]*\.(?:md|html|json|txt|xml))[^)]*)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+
+          for (let i = 0; i < lines.length; i += 1) {
+            const line = lines[i];
+            if (line.startsWith("```")) {
+              closeBlocks();
+              if (!inCode) {
+                inCode = true;
+                html += "<pre><code>";
+              } else {
+                inCode = false;
+                html += "</code></pre>";
+              }
+              continue;
+            }
+            if (inCode) {
+              html += escapeHtml(line) + "\n";
+              continue;
+            }
+
+            if (line.trim().startsWith("|") && line.trim().endsWith("|")) {
+              if (inList) {
+                html += "</ul>";
+                inList = false;
+              }
+              const cells = line
+                .trim()
+                .slice(1, -1)
+                .split("|")
+                .map((c) => c.trim());
+              if (cells.every((c) => /^:?-{2,}:?$/.test(c))) {
+                continue;
+              }
+              if (!inTable) {
+                inTable = true;
+                html += "<table><thead><tr>" + cells.map((c) => `<th>${inlineFmt(c)}</th>`).join("") + "</tr></thead><tbody>";
+              } else {
+                html += "<tr>" + cells.map((c) => `<td>${inlineFmt(c)}</td>`).join("") + "</tr>";
+              }
+              continue;
+            }
+
+            if (inTable) {
+              html += "</tbody></table>";
+              inTable = false;
+            }
+
+            if (/^#{1,3}\s+/.test(line)) {
+              if (inList) { html += "</ul>"; inList = false; }
+              const level = line.match(/^(#{1,3})/)[1].length;
+              html += `<h${level}>${inlineFmt(line.replace(/^#{1,3}\s+/, ""))}</h${level}>`;
+            } else if (/^[-*]\s+/.test(line.trim())) {
+              if (!inList) {
+                inList = true;
+                html += "<ul>";
+              }
+              html += `<li>${inlineFmt(line.trim().replace(/^[-*]\s+/, ""))}</li>`;
+            } else if (line.trim().startsWith(">")) {
+              if (inList) { html += "</ul>"; inList = false; }
+              html += `<blockquote>${inlineFmt(line.trim().replace(/^>\s?/, ""))}</blockquote>`;
+            } else if (line.trim() === "---") {
+              closeBlocks();
+              html += '<hr style="border:0;border-top:1px solid var(--border);margin:14px 0;">';
+            } else if (line.trim() === "") {
+              closeBlocks();
+            } else {
+              if (inList) { html += "</ul>"; inList = false; }
+              html += `<p>${inlineFmt(line)}</p>`;
+            }
+          }
+          closeBlocks();
+          return html;
+        }
+
+        async function openMarkdownDrawer(path, title) {
+          els.drawerTitle.textContent = title || path;
+          els.drawerRawLink.href = path;
+          els.drawerBody.innerHTML = "Loading document...";
+          els.mdDrawer.classList.add("open");
+          try {
+            const res = await fetch(path, { cache: "no-store" });
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            const text = await res.text();
+            els.drawerBody.innerHTML = renderMarkdownSimple(text);
+          } catch (err) {
+            els.drawerBody.innerHTML = `<p>Could not load <code>${escapeHtml(path)}</code> inline. Use <strong>Open Raw File</strong> above.</p>`;
+          }
+        }
+
+        document.addEventListener("click", (evt) => {
+          const mdBtn = evt.target.closest(".md-open");
+          if (mdBtn) {
+            openMarkdownDrawer(mdBtn.dataset.md, mdBtn.dataset.title);
+          }
+        });
+
+        els.closeDrawerBtn.addEventListener("click", () => els.mdDrawer.classList.remove("open"));
+        els.mdDrawer.addEventListener("click", (evt) => {
+          if (evt.target === els.mdDrawer) els.mdDrawer.classList.remove("open");
+        });
+        document.addEventListener("keydown", (evt) => {
+          if (evt.key === "Escape") els.mdDrawer.classList.remove("open");
+        });
+
+        els.streamFilters.addEventListener("click", (evt) => {
+          const btn = evt.target.closest(".chip");
+          if (!btn) return;
+          activeStreamFilter = btn.dataset.filter || "all";
+          els.streamFilters.querySelectorAll(".chip").forEach((c) => {
+            c.classList.toggle("active", c === btn);
+          });
+          renderStream();
+        });
+
+        async function refreshAll() {
+          countdown = REFRESH_SECONDS;
+          els.pollMeta.textContent = "Syncing...";
+          await Promise.all([
+            refreshTreasuryAndSpot(),
+            refreshBountiesAndScout(),
+            refreshLiveStream(),
+          ]);
+          const nowTime = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+          els.pollMeta.textContent = `Updated ${nowTime} · ${countdown}s`;
+        }
+
+        els.refreshNowBtn.addEventListener("click", refreshAll);
+
+        setInterval(() => {
+          countdown -= 1;
+          if (countdown <= 0) {
+            refreshAll();
+          } else {
+            const nowPrefix = els.pollMeta.textContent.split("·")[0].trim();
+            els.pollMeta.textContent = `${nowPrefix} · ${countdown}s`;
+          }
+        }, 1000);
+
+        refreshAll();
       })();
     </script>
   </body>

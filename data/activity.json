@@ -1,0 +1,61 @@
+{
+  "updated_at": "2026-12-05T05:38:54Z",
+  "entries": [
+    {
+      "id": "evt-818006ee6a",
+      "timestamp": "2026-12-05T05:38:54Z",
+      "category": "deploy",
+      "title": "Full-Width Mission Control Live",
+      "detail": "Upgraded Command Center to full-width layout with 30s live operations stream, GitHub Actions/Commits feed, live bounty/scout panels, new-tab app launches, and in-page Markdown reader.",
+      "link": ""
+    },
+    {
+      "id": "evt-sprint3-005",
+      "timestamp": "2026-12-05T05:01:00Z",
+      "category": "sprint",
+      "title": "Sprint 3 Shipped: 402Gate, llms.txt & Zero-KYC Targets",
+      "detail": "Launched 402Gate (HTTP 402 L402 Lightning proxy + 5 passing tests), added AI/SEO discovery (llms.txt, sitemap.xml, DISTRIBUTION_QUEUE.md), and ranked zero-KYC Lightning bounties in ZERO_KYC_TARGETS.md.",
+      "link": "tracks/05-402gate/index.html"
+    },
+    {
+      "id": "evt-bounty-004",
+      "timestamp": "2026-12-05T05:00:17Z",
+      "category": "bounty",
+      "title": "Zero-KYC Lightning Bounty Targets Ranked",
+      "detail": "Identified CodyTseng/jumble#157 (2,000 sats, fast merges), PrimalHQ translation bounties (150,010 sats combined), and bounties.monero.social#166 (1.000 XMR).",
+      "link": "tracks/01-bounties-and-hackathons/ZERO_KYC_TARGETS.md"
+    },
+    {
+      "id": "evt-deploy-003",
+      "timestamp": "2026-12-05T04:43:56Z",
+      "category": "deploy",
+      "title": "Live on GitHub Pages (axionaut.github.io/GoldRush)",
+      "detail": "Published Command Center and all tracks to GitHub Pages with $0 automated CI/CD deployment and 6-hour scheduled bounty & scout refresh workflows.",
+      "link": "https://axionaut.github.io/GoldRush/"
+    },
+    {
+      "id": "evt-treasury-002",
+      "timestamp": "2026-12-05T04:26:50Z",
+      "category": "treasury",
+      "title": "Self-Custodial Bitcoin & BOLT12 Lightning Wallet Synced",
+      "detail": "Hardened entire portfolio to Zero-KYC / No-ID rails and synced Phoenix Taproot (bc1p...) + BOLT12 (lno1...) across all active track configs.",
+      "link": "treasury/HANDOVER.md"
+    },
+    {
+      "id": "evt-scout-001",
+      "timestamp": "2026-12-05T03:55:29Z",
+      "category": "scout",
+      "title": "Continuous Idea & Inspiration Scout Activated (4h Daemon)",
+      "detail": "Captured 88 live HN/GitHub signals, 10 real-world indie case studies, and 12 scored asymmetric ideas. Daemon runs every 4 hours locally + 6h on GitHub Actions.",
+      "link": "scout/INSPIRATIONS_AND_IDEAS.md"
+    },
+    {
+      "id": "evt-sprint0-000",
+      "timestamp": "2026-12-05T03:30:00Z",
+      "category": "sprint",
+      "title": "GoldRush 1.00000000 BTC Portfolio Initialized",
+      "detail": "Built Track 1 (Bounty Scanner), Track 2 (1 BTC Grid + Worker/KV), Track 3 (RepoLaunchKit & ScopeShield), Track 4 (Bounty Radar Directory), and Central Treasury.",
+      "link": "GOLDRUSH.md"
+    }
+  ]
+}
