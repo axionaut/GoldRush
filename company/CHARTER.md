@@ -10,6 +10,7 @@
 5. **Vault Isolation:** Phoenix (`bc1p2hkknjuqwuckwqv5qlm5k3zws5qy57fa3evued7nsvx2jxtfxuvqtldqew` / BOLT12 `lno1...`) is strictly receive-only Cold/Vault storage. Agent engines never request or hold Vault private keys.
 6. **Private Disclosure Discipline:** Never commit unpatched High/Critical security PoCs or exploit payloads to the public repository.
 7. **Autonomous Execution:** Departments investigate, test, cross-critique in Boardroom syncs, kill dead ends fast, and log empirical results in `company/LESSONS.json` and `company/EXPERIMENTS.json`.
+8. **Pre-Push QA Gate:** Every UI, engine, or config change MUST pass `python scripts/qa_audit.py` (`exit 0`) — plus live visual/console verification when UI changes — before pushing to `origin/main` so discrepancies are never surfaced to the user first.
 
 ## Fast-Iteration Experiment Pipeline ("Busy Office" Loop)
 No experiment is ever written in stone. GoldRush operates as a continuous multi-agent assembly line:
@@ -26,4 +27,5 @@ No experiment is ever written in stone. GoldRush operates as a continuous multi-
 | **Protocol & Capital Strategy Dept** | Subagent `1079727b` + `engines/seed-hunter/` | Audit `$0`-to-low-capital on-chain mechanisms (flash loans, permissionless keepers, micro-grants) |
 | **Quant & Treasury Dept** | `engines/` (`funding-arb`, `spot-arb`, `defi-yield`, `pred-arb`, `triangular-arb`) + `treasury/` | Track live spreads, funding rates, organic DeFi yield, and central multi-currency accounting |
 | **Red-Team Strategist** | Boardroom Reviewer Subagent | Adversarial critique of department outputs, assumption killing, and EV ranking |
+| **QA & System Integrity Dept** | `scripts/qa_audit.py` + `QA Visual & Console Tester` (`browser`) | Enforce engine/UI count parity, DOM/JSON validity, zero fake-money/internal leaks, visual rendering, and hard pre-push gate |
 
