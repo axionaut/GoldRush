@@ -93,10 +93,10 @@
     {
       "id": "EXP-012",
       "name": "x402 Zero-KYC Agentic Telemetry API via Permissionless PayAI Facilitator",
-      "status": "BUILT_VERIFIED",
+      "status": "LIVE_DEPLOYED",
       "capital_required_usd": 0,
-      "empirical_result": "Built engines/x402-api/ (worker.mjs, snapshot.mjs, wrangler.toml, test_worker.mjs); 9/9 tests passed including live https://facilitator.payai.network/verify schema check on Base eip155:8453. Ready for free Cloudflare Workers deploy once a free Base 0x receive address is configured.",
-      "next_action": "Configure free Base 0x PAY_TO_ADDRESS receive address in vault.config.json / wrangler secret and deploy to free workers.dev."
+      "empirical_result": "Deployed live to https://goldrush-x402-api.goldrush-axionaut.workers.dev with PAY_TO_ADDRESS=0x57c566173084465f10EeBcf89834D38cF42F8731. Verified HTTP 200 /health (payToConfigured=true), HTTP 200 / (6 Bazaar routes), and HTTP 402 /v1/funding-arb (PAYMENT-REQUIRED header, 5000 USDC units on eip155:8453).",
+      "next_action": "Monitor Base USDC receipts via treasury/treasury.py status and register/ping endpoints for Bazaar & PayAI discovery."
     },
     {
       "id": "EXP-013",
