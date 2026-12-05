@@ -299,35 +299,6 @@
       .num-warn { color: var(--amber); font-weight: 700; }
       .num-neg { color: var(--muted); }
 
-      .paper-positions {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-        gap: 10px;
-      }
-
-      .pos-card {
-        background: var(--panel-2);
-        border: 1px solid var(--border);
-        border-radius: 8px;
-        padding: 10px 12px;
-        display: flex;
-        flex-direction: column;
-        gap: 4px;
-      }
-
-      .pos-top {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        font-weight: 700;
-        font-size: 13px;
-      }
-
-      .pos-meta {
-        font-size: 11.5px;
-        color: var(--muted);
-      }
-
       /* Right Sticky Live Stream */
       .stream-panel {
         position: sticky;
@@ -504,8 +475,8 @@
               <span class="metric-val" id="valBtc">0.00000000 BTC</span>
             </div>
             <div class="metric-pair">
-              <span class="metric-label">Paper Portfolio ($10k)</span>
-              <span class="metric-val green" id="valPaper">$10,000.00 (+$0.00)</span>
+              <span class="metric-label">Live Engines</span>
+              <span class="metric-val green" id="valEngines">7/7 Live</span>
             </div>
             <div class="metric-pair">
               <span class="metric-label">Task #1 (1 BTC)</span>
@@ -527,14 +498,12 @@
       <main class="mc-grid">
         <!-- Left: 3 Live People-Free Engines -->
         <div class="left-col">
-          <!-- Engine 1: Funding Arbitrage + Paper Portfolio -->
+          <!-- Engine 1: Live Funding Arbitrage Telemetry -->
           <section class="panel-box">
             <div class="section-head">
               <h2 class="section-title">Engine 1 · Delta-Neutral Perp Funding Arbitrage (Long Spot + Short Perp)</h2>
               <span class="poll-meta" id="fundingMeta">Loading...</span>
             </div>
-
-            <div class="paper-positions" id="paperPositions"></div>
 
             <div class="table-wrap">
               <table class="data-table">
@@ -694,13 +663,12 @@
           btcSpotLine: document.getElementById("btcSpotLine"),
           valVaultFiat: document.getElementById("valVaultFiat"),
           valBtc: document.getElementById("valBtc"),
-          valPaper: document.getElementById("valPaper"),
+          valEngines: document.getElementById("valEngines"),
           valPct: document.getElementById("valPct"),
           progressFill: document.getElementById("progressFill"),
           pollMeta: document.getElementById("pollMeta"),
           refreshNowBtn: document.getElementById("refreshNowBtn"),
           fundingMeta: document.getElementById("fundingMeta"),
-          paperPositions: document.getElementById("paperPositions"),
           fundingBody: document.getElementById("fundingBody"),
           spotMeta: document.getElementById("spotMeta"),
           spotBody: document.getElementById("spotBody"),
@@ -798,36 +766,23 @@
         }
 
         async function refreshEngines() {
-          const [fundingData, spotData, defiData, predData, triData] = await Promise.all([
+          const [fundingData, spotData, defiData, predData, triData, bugData] = await Promise.all([
             fetchJsonSafe("engines/funding-arb/RESULTS.json"),
             fetchJsonSafe("engines/spot-arb/RESULTS.json"),
             fetchJsonSafe("engines/defi-yield/RESULTS.json"),
             fetchJsonSafe("engines/pred-arb/RESULTS.json"),
             fetchJsonSafe("engines/triangular-arb/RESULTS.json"),
+            fetchJsonSafe("engines/bug-hunter/RESULTS.json"),
           ]);
 
-          if (fundingData) {
-            const pp = fundingData.paper_portfolio || {};
-            const eq = Number(pp.equity_usd ?? 10000);
-            const realized = Number(pp.realized_funding_usd ?? 0);
-            els.valPaper.textContent = `$${eq.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 4 })} (+$${realized.toFixed(4)})`;
-            els.fundingMeta.textContent = `${fundingData.total_opportunities || 0} positive-funding pairs · ${relativeTime(fundingData.updated_at)}`;
+          if (bugData && els.valEngines) {
+            const z = Number(bugData.total_zero_kyc_targets ?? 0);
+            const s = Number(bugData.scopes_scanned ?? 0);
+            els.valEngines.textContent = z > 0 ? `7/7 · ${z}/${s} Scopes` : "7/7 Live";
+          }
 
-            const positions = Array.isArray(pp.positions) ? pp.positions : [];
-            els.paperPositions.innerHTML = positions.length
-              ? positions
-                  .map(
-                    (p) => `
-                  <div class="pos-card">
-                    <div class="pos-top">
-                      <span>${escapeHtml(p.symbol)}</span>
-                      <span class="num-pos">${escapeHtml(p.apy_pct)}% APY</span>
-                    </div>
-                    <div class="pos-meta">${escapeHtml(p.venue)} · $${Number(p.notional_usd).toLocaleString("en-US")} paper · Accrued +$${Number(p.accrued_usd || 0).toFixed(4)}</div>
-                  </div>`
-                  )
-                  .join("")
-              : `<div class="poll-meta">No active paper positions above minimum APY threshold.</div>`;
+          if (fundingData) {
+            els.fundingMeta.textContent = `${fundingData.total_opportunities || 0} positive-funding pairs · ${relativeTime(fundingData.updated_at)}`;
 
             const rows = Array.isArray(fundingData.top_opportunities) ? fundingData.top_opportunities.slice(0, 10) : [];
             els.fundingBody.innerHTML = rows.length

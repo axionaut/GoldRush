@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-05T07:18:00Z",
+  "updated_utc": "2026-12-05T07:32:00Z",
   "operating_mode": "FAST_ITERATION_BUSY_OFFICE",
   "experiments": [
     {
@@ -28,10 +28,10 @@
     },
     {
       "id": "EXP-004",
-      "name": "CoW Protocol Solver & KYC-Gated Grant Rounds (Superteam / Octant / Gitcoin)",
+      "name": "CoW Protocol Solver & KYC-Gated Grant Rounds (Superteam / Octant / Gitcoin / CrunchDAO / DoraHacks / ETHGlobal)",
       "status": "KILLED",
       "capital_required_usd": 0,
-      "empirical_result": "CoW requires $50k-$100k+ bond + company KYC; Superteam Earn / Octant / Gitcoin require KYC/KYB compliance before payout.",
+      "empirical_result": "CoW requires $50k-$100k+ bond + company KYC; Superteam Earn, Octant, Gitcoin, CrunchDAO, DoraHacks, ETHGlobal, and BugRap private tiers all enforce mandatory KYC/KYB/W-8BEN before payouts.",
       "next_action": "Permanent skip under Zero-KYC rule."
     },
     {
@@ -48,47 +48,63 @@
       "status": "TELEMETRY_ONLY",
       "capital_required_usd": 25,
       "empirical_result": "Hyperliquid returns HTTP 200 locally (zero-KYC DEX) and Bybit public API returns rates, but $0 liquid capital yields $0 and Bybit top RWA equity pairs require CEX/KYC + spot hedges.",
-      "next_action": "Keep paper portfolio live; activate real Hyperliquid execution only after >=$10-$50 USDC seed lands."
+      "next_action": "Removed simulated Paper Portfolio from index.html; activate real Hyperliquid execution only if >=$10-$50 USDC seed lands in a dedicated agent wallet."
     },
     {
       "id": "EXP-007",
-      "name": "0%-Fee L2 Atomic Flash-Loan Receiver (Optimism $0.0006/tx & Base $0.003/tx)",
+      "name": "0%-Fee L2 Atomic Flash-Loan & Base Liquidation Keepers (Optimism $0.0006/tx & Base $0.003/tx)",
       "status": "TELEMETRY_ONLY",
       "capital_required_usd": 2,
-      "empirical_result": "Verified Balancer v2/v3, Morpho Blue, and SparkLend charge 0% flash fee and Optimism costs $0.000604/tx, but cannot deploy or send txs at strict $0.00 ETH and Tier-1 DEX arbs are MEV-saturated.",
-      "next_action": "Hold ready for ~$2 L2 ETH seed targeting niche/new L2 isolated vaults rather than WETH/USDC pools."
+      "empirical_result": "Verified Balancer v2/v3, Morpho Blue, and SparkLend charge 0% flash fee and Optimism costs $0.000595/tx. Base 5,000-block probe showed 0 uncontested Aave v3 / Compound v3 liquidations and Hyperliquid liquidations route internally via HLP.",
+      "next_action": "Hold ready for ~$2 L2 ETH seed targeting niche/new L2 isolated vaults rather than saturated Tier-1 pools."
     },
     {
       "id": "EXP-008",
       "name": "Bug-Hunter & Seed-Hunter Live Telemetry Scanners",
       "status": "ACTIVE",
       "capital_required_usd": 0,
-      "empirical_result": "engines/bug-hunter/scanner.py scans 440+ Immunefi/Cantina/Sherlock scopes in ~6.6s; engines/seed-hunter/scanner.py benchmarks 6 chains RPC + protocol fees in ~12s.",
-      "next_action": "Patched Cantina asset['reference'] parser; wired both into engines/run_all.py."
+      "empirical_result": "engines/bug-hunter/scanner.py scans 440 Immunefi/Cantina/Sherlock scopes in ~5.2s; engines/seed-hunter/scanner.py benchmarks 6 chains RPC + protocol fees in ~6.7s.",
+      "next_action": "Active on hourly cycle alongside core market feeds."
     },
     {
       "id": "EXP-009",
-      "name": "Concrete ($250k USDC Zero-KYC Cantina) Deep Stateful Vault Audit + Foundry Toolchain Probe",
-      "status": "QUEUED",
+      "name": "Concrete ($250k USDC Zero-KYC Cantina) Deep Stateful Vault Audit",
+      "status": "ACTIVE",
       "capital_required_usd": 0,
-      "empirical_result": "Pending Sprint 2 Stateful Vault Auditor subagent execution.",
-      "next_action": "Clone Blueprint-Finance/concrete-earn-v2-bug-bounty & concrete-asset-cx-bug-bounty into .scratch/audits/, inspect async vault/queue/fee state transitions, and check forge availability."
+      "empirical_result": "Audit completed privately in .scratch/audits/; verifying Cantina scope eligibility before any disclosure — zero technical details stored publicly.",
+      "next_action": "Sprint 3 Cantina Scope & Mainnet Verifier checking exact Cantina assetGroups and Ethereum PeripheryFactory deployment state privately."
     },
     {
       "id": "EXP-010",
-      "name": "Unconventional Zero-Capital Edge & Non-Traditional Income Idea Lab Sweep",
-      "status": "QUEUED",
+      "name": "Idea Lab Sweep — Unconventional $0-Capital Mechanisms (5 Families / 14+ Protocols Probed)",
+      "status": "DONE",
       "capital_required_usd": 0,
-      "empirical_result": "Pending Sprint 2 Idea Lab subagent execution.",
-      "next_action": "Generate and empirically probe 5 novel zero-KYC, non-CAPTCHA, people-free mechanisms not yet tested (avoiding all KILLED paths)."
+      "empirical_result": "Killed 14+ non-viable paths via live probes: Nostr NIP-90 DVMs (99/100 kind-7000 error spam, 0 real bids), Hats Finance (shut down Dec 2025, 502/404), Remedy (404), Sherlock (502), Recall Network (wind-down Oct 2026), Numerai (NMR stake mandatory), CrunchDAO/DoraHacks/ETHGlobal (KYC mandatory), Allora/Pond (502/404 + staking/compliance), DePIN on local 4GB GTX 1650 (Vast >7GB, Nosana no Win/WSL2, Salad ~$0.03/d, Storj ~$0.07/mo), Gib.work (6/6 Twitter promo only), Bountycaster (502), Dework (500). Surfaced two viable $0 paths: x402 PayAI API + CodeHawks GitHub audits.",
+      "next_action": "Queued EXP-012 and EXP-013; dead paths permanently recorded in LESSONS.json."
     },
     {
       "id": "EXP-011",
       "name": "Fresh (<2h) Zero-Competition Issue Sniper",
       "status": "QUEUED",
       "capital_required_usd": 0,
-      "empirical_result": "Pending automated cron integration (only triggers when open issue age <2h, comments==0, linked_prs==0, Python/Node20 compatible).",
-      "next_action": "Run lightweight sniper in hourly cycle instead of scanning stale pools."
+      "empirical_result": "Lightweight sniper for hourly cron only (triggers strictly on open issue age <2h, comments==0, linked_prs==0, Python/Node20 compatible).",
+      "next_action": "Integrate into hourly fast-iteration cycle."
+    },
+    {
+      "id": "EXP-012",
+      "name": "x402 Zero-KYC Agentic Telemetry API via Permissionless PayAI Facilitator",
+      "status": "ACTIVE",
+      "capital_required_usd": 0,
+      "empirical_result": "Live probe confirmed https://facilitator.payai.network/supported (HTTP 200) and /discovery/resources (19,933 endpoints, Base/Solana EIP-3009 gasless settlement) work without CDP API keys or KYC; real utility endpoints on Bazaar show multi-payer USDC velocity.",
+      "next_action": "Sprint 3 x402 Agentic API Builder creating engines/x402-api/ exposing GoldRush cross-venue quant/DeFi/security telemetry at $0.005 USDC on Base."
+    },
+    {
+      "id": "EXP-013",
+      "name": "CodeHawks Zero-KYC Public Audit Track (GitHub-Sourced, Post-Foundry)",
+      "status": "QUEUED",
+      "capital_required_usd": 0,
+      "empirical_result": "github.com/CodeHawks returns HTTP 200 (codehawks.cyfrin.io returns HTTP 429 Vercel Security Checkpoint — never bypass). Public competitive contests pay USDC on ZKsync without mandatory KYC (skip First Flights EXP-only & private KYC contests).",
+      "next_action": "Source contests via GitHub only after resolving local Foundry (forge) installation."
     }
   ]
 }
