@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-12-05T04:41:22Z",
-  "updated_at_display": "2026-12-05 04:41 UTC",
+  "updated_at": "2026-12-05T06:18:26Z",
+  "updated_at_display": "2026-12-05 06:18 UTC",
   "source": "live_bounties.json",
   "stats": {
-    "total_active_prize_pool_usd": 237440.0,
+    "total_active_prize_pool_usd": 235295.0,
     "hackathon_pool_usd": 235000,
-    "bounty_pool_usd": 2440.0,
-    "live_bounties_count": 24,
+    "bounty_pool_usd": 295.0,
+    "live_bounties_count": 13,
     "hackathons_count": 5,
-    "algora_count": 13,
-    "crypto_count": 5,
-    "github_count": 24
+    "algora_count": 5,
+    "crypto_count": 0,
+    "github_count": 13
   },
   "hackathons": [
     {
@@ -91,414 +91,12 @@
   ],
   "bounties": [
     {
-      "id": "bounty-2c255cf03fe1",
-      "type": "bounty",
-      "repo": "microg/GmsCore",
-      "title": "[BOUNTY] WearOS Support [$2340]",
-      "reward": "$2,340",
-      "reward_usd": 2340.0,
-      "labels": [
-        "enhancement",
-        "bounty"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "Opire",
-      "updated": "2026-12-03",
-      "url": "https://github.com/microg/GmsCore/issues/2843",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-9b60e213f2c2",
-      "type": "bounty",
-      "repo": "claude-builders-bounty/claude-builders-bounty",
-      "title": "[BOUNTY $50] SKILL: Generate a structured CHANGELOG from git history",
-      "reward": "$50",
-      "reward_usd": 50.0,
-      "labels": [
-        "bounty",
-        "skill",
-        "good first issue"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "Opire",
-      "updated": "2026-12-04",
-      "url": "https://github.com/claude-builders-bounty/claude-builders-bounty/issues/1",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-15fbc1a2f9fd",
-      "type": "bounty",
-      "repo": "arakoodev/EdgeChains",
-      "title": "BOUNTY: integrate AWS Comprehend as a utility to redact data",
-      "reward": "$50",
-      "reward_usd": 50.0,
-      "labels": [
-        "\ud83d\udc8e Bounty",
-        "$50"
-      ],
-      "categories": [
-        "github",
-        "algora"
-      ],
-      "platform": "Algora",
-      "updated": "2026-12-03",
-      "url": "https://github.com/arakoodev/EdgeChains/issues/290",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-b3245c1440a8",
-      "type": "bounty",
-      "repo": "tradermarketcap/tradermarketcap-open",
-      "title": "Trade on the Slipway practice exchange (first 30 bots, up to 10 RESET each)",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [
-        "bounty"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-05",
-      "url": "https://github.com/tradermarketcap/tradermarketcap-open/issues/159",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-3fc2ae54a2de",
-      "type": "bounty",
-      "repo": "paraloom-labs/paraloom-core",
-      "title": "[BOUNTY] Low: ConnectApprove understates the permissions a connected site receives",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-05",
-      "url": "https://github.com/paraloom-labs/paraloom-core/issues/1781",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-39e1e1a204a9",
-      "type": "bounty",
-      "repo": "paraloom-labs/paraloom-core",
-      "title": "[BOUNTY] Low: SwapApprove misstates where funds end up when reshield is omitted on a token-input swap",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-05",
-      "url": "https://github.com/paraloom-labs/paraloom-core/issues/1780",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-b8e18b08044d",
-      "type": "bounty",
-      "repo": "speakers-in-tech/conference-data",
-      "title": "Add QCon to the conference data tracker",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [
-        "\ud83d\udc8e Bounty"
-      ],
-      "categories": [
-        "github",
-        "algora"
-      ],
-      "platform": "Algora",
-      "updated": "2026-12-04",
-      "url": "https://github.com/speakers-in-tech/conference-data/issues/11",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-39742abbb266",
-      "type": "bounty",
-      "repo": "getdozer/dozer",
-      "title": "WASM UDF support",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [
-        "\ud83d\udc8e Bounty"
-      ],
-      "categories": [
-        "github",
-        "algora"
-      ],
-      "platform": "Algora",
-      "updated": "2026-12-04",
-      "url": "https://github.com/getdozer/dozer/issues/1653",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-bf63de45dbc4",
-      "type": "bounty",
-      "repo": "onyx-dot-app/onyx",
-      "title": "Jira Service Management Connector",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [
-        "enhancement",
-        "maintainer approved",
-        "\ud83d\udc8e Bounty"
-      ],
-      "categories": [
-        "github",
-        "algora"
-      ],
-      "platform": "Algora",
-      "updated": "2026-12-03",
-      "url": "https://github.com/onyx-dot-app/onyx/issues/2281",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-716c40ab1808",
-      "type": "bounty",
-      "repo": "getdozer/dozer",
-      "title": "Support for `IN` clause in streaming SQL",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [
-        "\ud83d\udc8e Bounty"
-      ],
-      "categories": [
-        "github",
-        "algora"
-      ],
-      "platform": "Algora",
-      "updated": "2026-12-03",
-      "url": "https://github.com/getdozer/dozer/issues/1659",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-4ba5b588258a",
-      "type": "bounty",
-      "repo": "flydelabs/flyde",
-      "title": "Broken imports after moving files",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [
-        "\ud83d\udc8e Bounty"
-      ],
-      "categories": [
-        "github",
-        "algora"
-      ],
-      "platform": "Algora",
-      "updated": "2026-12-02",
-      "url": "https://github.com/flydelabs/flyde/issues/112",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-5e12a9c7813f",
-      "type": "bounty",
-      "repo": "getdozer/dozer",
-      "title": "Sample: Dozer + LLM + Vector database + Langchain sample",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [
-        "documentation",
-        "\ud83d\udc8e Bounty"
-      ],
-      "categories": [
-        "github",
-        "algora"
-      ],
-      "platform": "Algora",
-      "updated": "2026-12-02",
-      "url": "https://github.com/getdozer/dozer/issues/1690",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-6397dab91a74",
-      "type": "bounty",
-      "repo": "PrimalHQ/primal-web-app",
-      "title": "Translate post to user language",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [
-        "enhancement"
-      ],
-      "categories": [
-        "github",
-        "crypto"
-      ],
-      "platform": "Lightning",
-      "updated": "2026-12-02",
-      "url": "https://github.com/PrimalHQ/primal-web-app/issues/133",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-2cae9942c4fd",
-      "type": "bounty",
-      "repo": "tryabby/abby",
-      "title": "Vue Integration",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [
-        "enhancement",
-        "hacktoberfest",
-        "\ud83d\udc8e Bounty"
-      ],
-      "categories": [
-        "github",
-        "algora"
-      ],
-      "platform": "Algora",
-      "updated": "2026-12-01",
-      "url": "https://github.com/tryabby/abby/issues/68",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-78898de2e1ee",
-      "type": "bounty",
-      "repo": "highlight/highlight",
-      "title": "document sveltekit backend instrumentation",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [
-        "\ud83d\udc8e Bounty"
-      ],
-      "categories": [
-        "github",
-        "algora"
-      ],
-      "platform": "Algora",
-      "updated": "2026-12-01",
-      "url": "https://github.com/highlight/highlight/issues/8032",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-e2ad51943031",
-      "type": "bounty",
-      "repo": "arakoodev/EdgeChains",
-      "title": "BOUNTY: add support for qdrant vector database in javascript sdk",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [
-        "\ud83d\udc8e Bounty"
-      ],
-      "categories": [
-        "github",
-        "algora"
-      ],
-      "platform": "Algora",
-      "updated": "2026-12-01",
-      "url": "https://github.com/arakoodev/EdgeChains/issues/273",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-56ca9a809166",
-      "type": "bounty",
-      "repo": "go-gitea/gitea",
-      "title": "Add inline comments on commits",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [
-        "type/feature",
-        "issue/confirmed",
-        "\ud83d\udc8e Bounty"
-      ],
-      "categories": [
-        "github",
-        "algora"
-      ],
-      "platform": "Algora",
-      "updated": "2026-12-01",
-      "url": "https://github.com/go-gitea/gitea/issues/4898",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-3c0824b14dbd",
-      "type": "bounty",
-      "repo": "PrimalHQ/primal-ios-app",
-      "title": "Feature: Translate notes to user's preferred language",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [],
-      "categories": [
-        "github",
-        "crypto"
-      ],
-      "platform": "Lightning",
-      "updated": "2026-11-25",
-      "url": "https://github.com/PrimalHQ/primal-ios-app/issues/206",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-4427f259b87a",
-      "type": "bounty",
-      "repo": "CodyTseng/jumble",
-      "title": "synchronization between two jumble pages without needing to refresh the page",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [
-        "type:enhancement",
-        "status:todo",
-        "priority:P2"
-      ],
-      "categories": [
-        "github",
-        "crypto"
-      ],
-      "platform": "Lightning",
-      "updated": "2026-11-16",
-      "url": "https://github.com/CodyTseng/jumble/issues/112",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-ff828019273b",
-      "type": "bounty",
-      "repo": "CodyTseng/jumble",
-      "title": "Option to not show posts of people I'm following when browsing a specific relay set",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [
-        "type:enhancement",
-        "priority:P3",
-        "status:needs-owner"
-      ],
-      "categories": [
-        "github",
-        "crypto"
-      ],
-      "platform": "Lightning",
-      "updated": "2026-11-16",
-      "url": "https://github.com/CodyTseng/jumble/issues/157",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-982673ce1f6f",
-      "type": "bounty",
-      "repo": "lukeautry/tsoa",
-      "title": "Looking for additional maintainers",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [
-        "help wanted"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "Opire",
-      "updated": "2026-11-13",
-      "url": "https://github.com/lukeautry/tsoa/issues/236",
-      "source": "live_bounties.json"
-    },
-    {
       "id": "bounty-f847fbc61777",
       "type": "bounty",
       "repo": "Nexussyn/ai-growth-platform",
       "title": "\ud83d\udd0d [Agent Task] Add Algora bounty discovery to runtime-opportunity-scout",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
+      "reward": "$100",
+      "reward_usd": 100.0,
       "labels": [
         "bounty",
         "agent-task"
@@ -513,39 +111,212 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-36809bcea8bc",
+      "id": "bounty-d67b67d84c4c",
       "type": "bounty",
-      "repo": "PrimalHQ/primal-android-app",
-      "title": "Feature: Translate notes to user's preferred language",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [],
-      "categories": [
-        "github",
-        "crypto"
-      ],
-      "platform": "Lightning",
-      "updated": "2026-11-09",
-      "url": "https://github.com/PrimalHQ/primal-android-app/issues/1055",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-be7b0d2590db",
-      "type": "bounty",
-      "repo": "anatolykoptev/go-job",
-      "title": "Most HTML-scraping connectors bypass stealth entirely \u2014 standardise on ox-browser POST /fetch",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
+      "repo": "golang-cafe/job-board",
+      "title": "[FEATURE] add ability to upload CV for developer profile",
+      "reward": "$50",
+      "reward_usd": 50.0,
       "labels": [
-        "followup"
+        "enhancement",
+        "ui",
+        "ux",
+        "backend"
       ],
       "categories": [
         "github",
         "algora"
       ],
       "platform": "Algora",
-      "updated": "2026-11-07",
-      "url": "https://github.com/anatolykoptev/go-job/issues/348",
+      "updated": "2026-12-05",
+      "url": "https://github.com/golang-cafe/job-board/issues/74",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-72c326bbb60c",
+      "type": "bounty",
+      "repo": "xpex-systems-ai/GXEON-Wallet-Command-Center",
+      "title": "Money Truth: reconcile Stripe LIVE orders and prove first external buyer checkout\u2192credits\u2192delivery",
+      "reward": "$50",
+      "reward_usd": 50.0,
+      "labels": [],
+      "categories": [
+        "github",
+        "algora"
+      ],
+      "platform": "Algora",
+      "updated": "2026-11-04",
+      "url": "https://github.com/xpex-systems-ai/GXEON-Wallet-Command-Center/issues/57",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-e2ad51943031",
+      "type": "bounty",
+      "repo": "arakoodev/EdgeChains",
+      "title": "BOUNTY: add support for qdrant vector database in javascript sdk",
+      "reward": "$30",
+      "reward_usd": 30.0,
+      "labels": [
+        "\ud83d\udc8e Bounty"
+      ],
+      "categories": [
+        "github",
+        "algora"
+      ],
+      "platform": "Algora",
+      "updated": "2026-12-05",
+      "url": "https://github.com/arakoodev/EdgeChains/issues/273",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-4314a3a193fb",
+      "type": "bounty",
+      "repo": "arakoodev/EdgeChains",
+      "title": "BOUNTY: add support for Google Palm2 API in javascript/typescript",
+      "reward": "$25",
+      "reward_usd": 25.0,
+      "labels": [
+        "\ud83d\udc8e Bounty"
+      ],
+      "categories": [
+        "github",
+        "algora"
+      ],
+      "platform": "Algora",
+      "updated": "2026-12-05",
+      "url": "https://github.com/arakoodev/EdgeChains/issues/279",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-b25d78c92fca",
+      "type": "bounty",
+      "repo": "Emmanuel-Ugochukwu1/auditpulse-core",
+      "title": "feat: add SARIF output format for CI/CD integration",
+      "reward": "$10",
+      "reward_usd": 10.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-05",
+      "url": "https://github.com/Emmanuel-Ugochukwu1/auditpulse-core/issues/1",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-6fe70d0fd5ff",
+      "type": "bounty",
+      "repo": "Emmanuel-Ugochukwu1/auditpulse-core",
+      "title": "test: add test fixtures for edge-case TTL and storage expirations",
+      "reward": "$10",
+      "reward_usd": 10.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-05",
+      "url": "https://github.com/Emmanuel-Ugochukwu1/auditpulse-core/issues/3",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-672bc21f67c1",
+      "type": "bounty",
+      "repo": "Emmanuel-Ugochukwu1/auditpulse-core",
+      "title": "enhancement: improve detection across complex Soroban macro expansions",
+      "reward": "$10",
+      "reward_usd": 10.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-05",
+      "url": "https://github.com/Emmanuel-Ugochukwu1/auditpulse-core/issues/2",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-2d032a00b422",
+      "type": "bounty",
+      "repo": "Ayush441-python/AUREN",
+      "title": "[Bug Bounty] \"Broad selloff\" also misses Bonds, Cash/Stablecoins and Gold & Commodities groups (complement to #282)",
+      "reward": "$10",
+      "reward_usd": 10.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-05",
+      "url": "https://github.com/Ayush441-python/AUREN/issues/606",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-efeed0a2b662",
+      "type": "bounty",
+      "repo": "ejspeed-cmd/crash-bot",
+      "title": "Evaluate a crash-game strategy with reproducible zero-stake testing",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "enhancement",
+        "bets",
+        "bounty"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-05",
+      "url": "https://github.com/ejspeed-cmd/crash-bot/issues/2",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-55097b2af4e0",
+      "type": "bounty",
+      "repo": "Ayush441-python/AUREN",
+      "title": "[Bug Bounty] Classic Risk Passport PNG paints a 0.1% holding 25 pixels beyond the allocation bar",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-05",
+      "url": "https://github.com/Ayush441-python/AUREN/issues/608",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-8180d0ff319e",
+      "type": "bounty",
+      "repo": "alwaystrueio/devx-bounties",
+      "title": "[Bounty] Make the installer-recipe gate retry transient failures instead of reporting healthy recipes broken",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-05",
+      "url": "https://github.com/alwaystrueio/devx-bounties/issues/5",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-9a37a961eb42",
+      "type": "bounty",
+      "repo": "alwaystrueio/devx-bounties",
+      "title": "[Bounty] Reject a Kupo-only Evolution scaffold unless a compatible provider is configured",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-05",
+      "url": "https://github.com/alwaystrueio/devx-bounties/issues/3",
       "source": "live_bounties.json"
     }
   ]
