@@ -69,10 +69,10 @@
     {
       "id": "EXP-009",
       "name": "Concrete ($250k USDC Zero-KYC Cantina) Deep Stateful Vault Audit",
-      "status": "ACTIVE",
+      "status": "KILLED",
       "capital_required_usd": 0,
-      "empirical_result": "Audit completed privately in .scratch/audits/; verifying Cantina scope eligibility before any disclosure — zero technical details stored publicly.",
-      "next_action": "Sprint 3 Cantina Scope & Mainnet Verifier checking exact Cantina assetGroups and Ethereum PeripheryFactory deployment state privately."
+      "empirical_result": "Cantina Verifier (871eb56d) proved BaseLoopingStrategy has $0 deployed TVL across all 104 PeripheryFactory logs (10% x $0 = $0 max payout), sits at v1.6.0 below v1.7.0 scope, and Cantina charges a $20 submission fee with 369 findings already triaged. Killed cleanly with $0 wasted.",
+      "next_action": "Permanent skip on BaseLoopingStrategy; enforce pre-audit TVL + deployment check before future Cantina dives."
     },
     {
       "id": "EXP-010",
@@ -93,10 +93,10 @@
     {
       "id": "EXP-012",
       "name": "x402 Zero-KYC Agentic Telemetry API via Permissionless PayAI Facilitator",
-      "status": "ACTIVE",
+      "status": "BUILT_VERIFIED",
       "capital_required_usd": 0,
-      "empirical_result": "Live probe confirmed https://facilitator.payai.network/supported (HTTP 200) and /discovery/resources (19,933 endpoints, Base/Solana EIP-3009 gasless settlement) work without CDP API keys or KYC; real utility endpoints on Bazaar show multi-payer USDC velocity.",
-      "next_action": "Sprint 3 x402 Agentic API Builder creating engines/x402-api/ exposing GoldRush cross-venue quant/DeFi/security telemetry at $0.005 USDC on Base."
+      "empirical_result": "Built engines/x402-api/ (worker.mjs, snapshot.mjs, wrangler.toml, test_worker.mjs); 9/9 tests passed including live https://facilitator.payai.network/verify schema check on Base eip155:8453. Ready for free Cloudflare Workers deploy once a free Base 0x receive address is configured.",
+      "next_action": "Configure free Base 0x PAY_TO_ADDRESS receive address in vault.config.json / wrangler secret and deploy to free workers.dev."
     },
     {
       "id": "EXP-013",

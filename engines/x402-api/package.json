@@ -1,0 +1,11 @@
+{
+  "name": "goldrush-x402-api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "GoldRush x402 v2 paid agent telemetry API on Base USDC via PayAI facilitator",
+  "scripts": {
+    "test": "node test_worker.mjs",
+    "test:live-check": "node test_worker.mjs --live-payai"
+  }
+}

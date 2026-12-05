@@ -1,0 +1,28 @@
+name = "goldrush-x402-api"
+main = "worker.mjs"
+compatibility_date = "2026-12-05"
+
+[observability]
+enabled = true
+
+[observability.logs]
+enabled = true
+head_sampling_rate = 1
+
+[observability.traces]
+enabled = true
+head_sampling_rate = 1
+
+[vars]
+FACILITATOR_URL = "https://facilitator.payai.network"
+NETWORK = "eip155:8453"
+USDC_BASE_ADDRESS = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+PRICE_USDC_UNITS = "5000"
+MAX_TIMEOUT_SECONDS = "300"
+
+# REQUIRED BEFORE PRODUCTION DEPLOYMENT:
+# Set your Base (eip155:8453) USDC receive address as a Worker secret:
+#   npx wrangler secret put PAY_TO_ADDRESS
+#
+# Optional PayAI merchant API key (only needed beyond free-tier / batch-settlement lanes):
+#   npx wrangler secret put PAYAI_API_KEY

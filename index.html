@@ -618,6 +618,53 @@
               </div>
             </section>
           </div>
+
+          <!-- Engine 6 & 7 Sub-Grid -->
+          <div class="sub-grid">
+            <section class="panel-box">
+              <div class="section-head">
+                <h2 class="section-title">Engine 6 · Zero-KYC Security Bounty Scopes</h2>
+                <span class="poll-meta" id="bugMeta">Loading...</span>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Program</th>
+                      <th>Source</th>
+                      <th>Max Payout</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="bugBody">
+                    <tr><td colspan="4" style="color:var(--muted);">Scanning zero-KYC bounty scopes...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <section class="panel-box">
+              <div class="section-head">
+                <h2 class="section-title">Engine 7 · L2 Flash-Loan Gas &amp; Seed Rails</h2>
+                <span class="poll-meta" id="seedMeta">Loading...</span>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Chain</th>
+                      <th>Gas (gwei)</th>
+                      <th>350k-Gas Cost</th>
+                      <th>Txs / $1</th>
+                    </tr>
+                  </thead>
+                  <tbody id="seedBody">
+                    <tr><td colspan="4" style="color:var(--muted);">Benchmarking public L2 RPCs...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          </div>
         </div>
 
         <!-- Right: Sticky Live Stream -->
@@ -678,6 +725,10 @@
           predBody: document.getElementById("predBody"),
           triMeta: document.getElementById("triMeta"),
           triBody: document.getElementById("triBody"),
+          bugMeta: document.getElementById("bugMeta"),
+          bugBody: document.getElementById("bugBody"),
+          seedMeta: document.getElementById("seedMeta"),
+          seedBody: document.getElementById("seedBody"),
           streamFilters: document.getElementById("streamFilters"),
           streamList: document.getElementById("streamList"),
           streamCount: document.getElementById("streamCount"),
@@ -766,13 +817,14 @@
         }
 
         async function refreshEngines() {
-          const [fundingData, spotData, defiData, predData, triData, bugData] = await Promise.all([
+          const [fundingData, spotData, defiData, predData, triData, bugData, seedData] = await Promise.all([
             fetchJsonSafe("engines/funding-arb/RESULTS.json"),
             fetchJsonSafe("engines/spot-arb/RESULTS.json"),
             fetchJsonSafe("engines/defi-yield/RESULTS.json"),
             fetchJsonSafe("engines/pred-arb/RESULTS.json"),
             fetchJsonSafe("engines/triangular-arb/RESULTS.json"),
             fetchJsonSafe("engines/bug-hunter/RESULTS.json"),
+            fetchJsonSafe("engines/seed-hunter/RESULTS.json"),
           ]);
 
           if (bugData && els.valEngines) {
@@ -887,6 +939,47 @@
               }),
             ].join("");
             els.triBody.innerHTML = rowsHtml || `<tr><td colspan="4" style="color:var(--muted);">No orderbook cycles available.</td></tr>`;
+          }
+
+          if (bugData) {
+            const zCount = Number(bugData.total_zero_kyc_targets ?? 0);
+            const sCount = Number(bugData.scopes_scanned ?? 0);
+            els.bugMeta.textContent = `${zCount}/${sCount} zero-KYC · ${relativeTime(bugData.updated_utc)}`;
+            const contests = Array.isArray(bugData.active_contests) ? bugData.active_contests.slice(0, 8) : [];
+            els.bugBody.innerHTML = contests.length
+              ? contests
+                  .map(
+                    (c) => `
+                  <tr>
+                    <td><a href="${escapeHtml(c.url)}" target="_blank" rel="noopener noreferrer"><strong>${escapeHtml(c.name)}</strong></a></td>
+                    <td>${escapeHtml(c.source)}</td>
+                    <td class="num-pos">${escapeHtml(c.payout)}</td>
+                    <td>${escapeHtml(c.status)}</td>
+                  </tr>`
+                  )
+                  .join("")
+              : `<tr><td colspan="4" style="color:var(--muted);">No live zero-KYC scopes found.</td></tr>`;
+          }
+
+          if (seedData && seedData.live_l2_gas_costs) {
+            const chains = Object.values(seedData.live_l2_gas_costs).filter((c) => c && c.reachable);
+            els.seedMeta.textContent = `${chains.length} chains live · ${relativeTime(seedData.updated_utc)}`;
+            els.seedBody.innerHTML = chains.length
+              ? chains
+                  .sort((a, b) => Number(a.total_flash_arb_cost_usd ?? 999) - Number(b.total_flash_arb_cost_usd ?? 999))
+                  .map((c) => {
+                    const gasStr = c.gas_price_gwei != null ? Number(c.gas_price_gwei).toFixed(4) : "0 (base)";
+                    const costUsd = Number(c.total_flash_arb_cost_usd ?? 0);
+                    return `
+                      <tr>
+                        <td><strong>${escapeHtml(String(c.chain || "").toUpperCase())}</strong></td>
+                        <td>${escapeHtml(gasStr)}</td>
+                        <td class="num-pos">$${costUsd.toFixed(6)}</td>
+                        <td>${escapeHtml(c.txs_per_1_usd ?? "—")}</td>
+                      </tr>`;
+                  })
+                  .join("")
+              : `<tr><td colspan="4" style="color:var(--muted);">No reachable chains benchmarked.</td></tr>`;
           }
         }
 

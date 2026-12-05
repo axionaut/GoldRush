@@ -63,6 +63,12 @@
       "action": "BUILD_DIFFERENTIATED_X402_TELEMETRY_API"
     },
     {
+      "id": "cantina-concrete-fee-and-undeployed-check",
+      "category": "audit_constraint",
+      "finding": "Always verify on-chain PeripheryFactory / deployed TVL and Cantina submission fees ($20) + 10%-of-funds-at-risk cap BEFORE deep-auditing any Cantina scope; Concrete BaseLoopingStrategy had $0 deployed TVL across all 104 PeripheryFactory events.",
+      "action": "VERIFY_ONCHAIN_TVL_FIRST"
+    },
+    {
       "id": "ui-cleanliness",
       "category": "dashboard",
       "finding": "Never expose internal docs, charters, lessons, or simulated Paper Portfolio fake PnL on index.html.",
@@ -114,6 +120,11 @@
       "timestamp_utc": "2026-12-05T07:32:00Z",
       "reviewer": "CEO / Fast-Iteration Boardroom Sync",
       "decision": "Removed fake Paper Portfolio from index.html; killed 14+ dead Idea Lab mechanisms; launched Sprint 3 with x402 Agentic API Builder (PayAI Base USDC EIP-3009) and Cantina Concrete Scope & Mainnet Verifier."
+    },
+    {
+      "timestamp_utc": "2026-12-05T07:42:00Z",
+      "reviewer": "CEO / Sprint 3 Closeout",
+      "decision": "KILLED EXP-009 Concrete ($0 deployed TVL on target strategy, $20 submission fee, 369 triaged findings); verified EXP-012 engines/x402-api/ (9/9 tests passing against live PayAI Base eip155:8453); added Engines 6 & 7 panels to index.html so all 7/7 engines render visibly."
     }
   ]
 }
