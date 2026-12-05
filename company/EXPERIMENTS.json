@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-05T09:07:00Z",
+  "updated_utc": "2026-12-05T09:33:00Z",
   "operating_mode": "FAST_ITERATION_BUSY_OFFICE",
   "experiments": [
     {
@@ -87,16 +87,16 @@
       "name": "Fresh (<2h) Zero-Competition Issue Sniper",
       "status": "ACTIVE",
       "capital_required_usd": 0,
-      "empirical_result": "Built zero-dependency engines/bug-hunter/fresh_sniper.py (Python stdlib) querying open GitHub issues in last 24h (comments:0 -linked:pr) with timeline checks and <2h SNIPE_NOW flagging. Initial live run exited 0 writing SNIPER_RESULTS.json with 37 candidates (31 SNIPE_NOW).",
-      "next_action": "Run on hourly QA-gated cycle and act immediately on matching zero-competition Python/Node/Solidity tasks."
+      "empirical_result": "Tightened engines/bug-hunter/fresh_sniper.py to exclude bots and non-bounty crypto noise, filtering strictly for explicit bounty labels and payout signals (USDC/USD/sats/BTC/ETH/XMR/reward/prize). Latest live run exited 0 with 14 genuine candidates (incl. Go-Hybrid#5147 2.1m old, monocle-network/website#2 $2,000, fitapp#109 $100).",
+      "next_action": "Run on hourly QA-gated cycle and evaluate zero-competition Python/Node/Solidity bounty hits."
     },
     {
       "id": "EXP-012",
-      "name": "x402 Zero-KYC Agentic Telemetry API (x402scan + Ultravioleta DAO + PayAI + 402index)",
+      "name": "x402 Zero-KYC Agentic Telemetry API (x402scan + Ultravioleta DAO + 402index + PayAI)",
       "status": "LIVE_DEPLOYED",
       "capital_required_usd": 0,
-      "empirical_result": "Deployed OpenAPI 3.1 (/openapi.json), /.well-known/x402 (discoverable=true), and /llms.txt to https://goldrush-x402-api.goldrush-axionaut.workers.dev (9/9 tests passing incl. live PayAI). Registered all 6 paid GET endpoints live: x402scan.com (HTTP 200 success=true, registered=6, failed=0), facilitator.ultravioletadao.xyz ($0 fee, charges=false; HTTP 201 x6 now appearing in /discovery/resources), and 402index.io (HTTP 201 x6). Live Base RPC + CDP Bazaar (92,548 resources) prove indexed Bazaar sellers earn $1.58-$29.64 USDC per ~2.7h (1,636 tx on ax1_q_verdict) while PayAI caps free tier at 1,000 credits (~746 Base txs).",
-      "next_action": "Monitor Base USDC inflows via treasury/treasury.py status; optionally add Ultravioleta DAO as backup/primary zero-fee facilitator and verify 402index.io domain ownership."
+      "empirical_result": "Redeployed v2 Worker with 8 paid routes (6 telemetry routes @ $0.005 USDC + 2 high-frequency utility routes /v1/price & /v1/wallet-balance @ $0.001 USDC / ~9 paisa), removed WWW-Authenticate header (eliminating x402scan warningDetails=[]), and added /.well-known/402index-verify.txt. 11/11 tests passing incl. live PayAI. Live registrations: x402scan.com (registered=8, failed=0, warningDetails=[]), 402index.io (domain verified, 6 prior approved + 2 new HTTP 201 live), Ultravioleta DAO /discovery/register (8/8 HTTP 201), and minted gasless Base ERC-8004 Agent NFT #1233617 (owner 0x57c566173084465f10EeBcf89834D38cF42F8731).",
+      "next_action": "Monitor Base USDC inflows via treasury/treasury.py status targeting >=1 paisa/sec (Rs 864/day minimum floor, no upper cap) and compound earnings into higher tiers."
     },
     {
       "id": "EXP-013",
@@ -116,11 +116,11 @@
     },
     {
       "id": "EXP-015",
-      "name": "Metric ($30.37M DeFiLlama TVL, $500k Zero-KYC Immunefi) Deep Stateful Audit",
+      "name": "Zero-KYC Immunefi Audits #1 Metric ($30.37M TVL) & #2 Zest Protocol V2 ($37.37M TVL)",
       "status": "DONE",
       "capital_required_usd": 0,
-      "empirical_result": "Verified live TVL ($30.37M DeFiLlama; live MetricOmmPoolFactory on Eth 290 pools, Base 198, Arb 41, BSC 1,191), kyc=false, $0 submission fee. Deep invariant/accounting/oracle audit of pool-contracts, periphery-contracts, and oracle-contracts completed privately in .scratch/audits/metric/: 0 exploitable High or Critical bugs found.",
-      "next_action": "Screen next highest-TVL newly launched zero-KYC Immunefi scope in future cycles."
+      "empirical_result": "Audited two high-TVL zero-KYC $0-fee Immunefi targets privately in .scratch/audits/: (1) Metric ($30.37M TVL, $500k max, pool/periphery/oracle contracts live on Eth 290 pools / Base 198 / Arb 41 / BSC 1,191) -> 0 High/Critical findings; (2) Zest Protocol V2 ($37.37M Stacks TVL + $17.59M borrowed, up to $100k, 77 Clarity contracts audited) -> 0 High/Critical findings (5 Low/Info observations documented privately).",
+      "next_action": "Audit next newly launched / fresh zero-KYC high-TVL target in future hourly cycles."
     }
   ]
 }

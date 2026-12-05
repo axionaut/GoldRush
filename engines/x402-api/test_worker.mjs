@@ -5,6 +5,9 @@ import worker, {
   BASE_NETWORK_V1,
   DEFAULT_FACILITATOR_URL,
   DEFAULT_PRICE_USDC_UNITS,
+  FOUR02_INDEX_VERIFY_HASH,
+  FOUR02_INDEX_VERIFY_PATH,
+  MICRO_PRICE_USDC_UNITS,
   PAID_ROUTES,
   UNCONFIGURED_PAY_TO_PLACEHOLDER,
   USDC_BASE_ADDRESS,
@@ -138,10 +141,22 @@ function createMockFetch({
       }
       if (parsedBody?.type === "allMids") {
         return new Response(
-          JSON.stringify({ BTC: "45000", ETH: "1410", LINK: "7.60" }),
+          JSON.stringify({ BTC: "45000", ETH: "1410", SOL: "58.0", LINK: "7.60" }),
           { status: 200 }
         );
       }
+    }
+
+    if (urlStr.includes("api.coinbase.com/v2/exchange-rates")) {
+      return new Response(
+        JSON.stringify({
+          data: {
+            currency: "USD",
+            rates: { INR: "92.98" },
+          },
+        }),
+        { status: 200 }
+      );
     }
 
     if (urlStr.includes("yields.llama.fi/pools")) {
@@ -175,6 +190,11 @@ function createMockFetch({
           status: 200,
         });
       }
+      if (urlStr.includes("SOL-USD")) {
+        return new Response(JSON.stringify({ bid: "57.80", ask: "57.90" }), {
+          status: 200,
+        });
+      }
       if (urlStr.includes("LINK-USD")) {
         return new Response(JSON.stringify({ bid: "7.54", ask: "7.56" }), {
           status: 200,
@@ -191,6 +211,7 @@ function createMockFetch({
           result: {
             XBTUSD: { b: ["44910"], a: ["44915"] },
             ETHUSD: { b: ["1406"], a: ["1408"] },
+            SOLUSD: { b: ["57.75"], a: ["57.85"] },
             LINKUSD: { b: ["7.56"], a: ["7.57"] },
             USDCUSD: { b: ["0.9997"], a: ["0.9998"] },
           },
@@ -209,6 +230,23 @@ function createMockFetch({
         return new Response(JSON.stringify({ jsonrpc: "2.0", id: 2, result: "0x3f40000" }), {
           status: 200,
         });
+      }
+      if (parsedBody.method === "eth_getBalance") {
+        return new Response(
+          JSON.stringify({ jsonrpc: "2.0", id: 1, result: "0xde0b6b3a7640000" }),
+          { status: 200 }
+        );
+      }
+      if (parsedBody.method === "eth_call") {
+        return new Response(
+          JSON.stringify({
+            jsonrpc: "2.0",
+            id: 2,
+            result:
+              "0x0000000000000000000000000000000000000000000000000000000000989680",
+          }),
+          { status: 200 }
+        );
       }
     }
 
@@ -233,11 +271,17 @@ test("GET /health and GET / return free discovery metadata and payTo configurati
   assert.equal(manifestRes.status, 200);
   const manifest = await manifestRes.json();
   assert.equal(manifest.resources.length, Object.keys(PAID_ROUTES).length);
+  assert.equal(manifest.pricing.minAmount, MICRO_PRICE_USDC_UNITS);
+  assert.equal(manifest.pricing.maxAmount, DEFAULT_PRICE_USDC_UNITS);
+  assert.equal(manifest.pricing.minPriceUsd, "0.001000");
+  assert.equal(manifest.pricing.maxPriceUsd, "0.005000");
   for (const item of manifest.resources) {
+    const pathname = new URL(item.url).pathname;
+    const expectedAmount = PAID_ROUTES[pathname].priceUnits;
     assert.equal(item.x402Version, 2);
     assert.equal(item.accepts[0].network, BASE_NETWORK_CAIP2);
     assert.equal(item.accepts[0].asset, USDC_BASE_ADDRESS);
-    assert.equal(item.accepts[0].amount, "5000");
+    assert.equal(item.accepts[0].amount, expectedAmount);
     assert.equal(item.accepts[0].payTo, TEST_PAY_TO);
     assert.equal(item.extensions.bazaar.info.discoverable, true);
     assert.equal(
@@ -250,8 +294,14 @@ test("GET /health and GET / return free discovery metadata and payTo configurati
   assert.equal(wellKnownRes.status, 200);
   const wellKnown = await wellKnownRes.json();
   assert.equal(wellKnown.resources.length, Object.keys(PAID_ROUTES).length);
+  assert.equal(wellKnown.pricing.tiers.utility.amount, "1000");
+  assert.equal(wellKnown.pricing.tiers.utility.priceUsd, "0.001000");
+  assert.equal(wellKnown.pricing.tiers.telemetry.amount, "5000");
+  assert.equal(wellKnown.pricing.tiers.telemetry.priceUsd, "0.005000");
   for (const item of wellKnown.resources) {
+    const pathname = new URL(item.url).pathname;
     assert.equal(item.url, item.resource);
+    assert.equal(item.accepts[0].amount, PAID_ROUTES[pathname].priceUnits);
     assert.equal(item.metadata.provider, "GoldRush");
     assert.ok(item.metadata.category);
   }
@@ -266,10 +316,12 @@ test("GET /health and GET / return free discovery metadata and payTo configurati
   assert.deepEqual(openApi.paths["/health"].get.security, []);
   for (const path of Object.keys(PAID_ROUTES)) {
     const op = openApi.paths[path]?.get;
+    const expectedUsd =
+      PAID_ROUTES[path].priceUnits === "1000" ? "0.001000" : "0.005000";
     assert.ok(op, `OpenAPI must include GET ${path}`);
     assert.equal(op["x-payment-info"].price.mode, "fixed");
     assert.equal(op["x-payment-info"].price.currency, "USD");
-    assert.equal(op["x-payment-info"].price.amount, "0.005000");
+    assert.equal(op["x-payment-info"].price.amount, expectedUsd);
     assert.deepEqual(op["x-payment-info"].protocols, [{ x402: {} }]);
     assert.ok(op.responses["200"] && op.responses["402"]);
   }
@@ -280,6 +332,23 @@ test("GET /health and GET / return free discovery metadata and payTo configurati
   assert.ok(llmsText.includes("/.well-known/x402"));
   assert.ok(llmsText.includes("/openapi.json"));
   assert.ok(llmsText.includes("/v1/funding-arb"));
+  assert.ok(llmsText.includes("/v1/price"));
+  assert.ok(llmsText.includes("/v1/wallet-balance"));
+  assert.ok(llmsText.includes("0.001000"));
+  assert.ok(llmsText.includes("1000"));
+  assert.ok(llmsText.includes("0.005000"));
+  assert.ok(llmsText.includes("5000"));
+
+  const verify402IdxRes = await worker.fetch(
+    makeRequest(FOUR02_INDEX_VERIFY_PATH),
+    makeEnv()
+  );
+  assert.equal(verify402IdxRes.status, 200);
+  assert.equal(
+    verify402IdxRes.headers.get("Content-Type"),
+    "text/plain; charset=utf-8"
+  );
+  assert.equal(await verify402IdxRes.text(), FOUR02_INDEX_VERIFY_HASH);
 
   const unconfiguredHealth = await worker.fetch(makeRequest("/health"), {});
   const unconfiguredData = await unconfiguredHealth.json();
@@ -316,6 +385,8 @@ test("All paid routes emit compliant x402 v2 402 Payment Required challenges and
     const exposeHeaders = res.headers.get("Access-Control-Expose-Headers") || "";
     assert.ok(exposeHeaders.includes("PAYMENT-REQUIRED"));
     assert.ok(exposeHeaders.includes("PAYMENT-RESPONSE"));
+    assert.equal(exposeHeaders.includes("WWW-Authenticate"), false);
+    assert.equal(res.headers.get("WWW-Authenticate"), null);
 
     const headerEncoded = res.headers.get("PAYMENT-REQUIRED");
     assert.ok(headerEncoded, `${path} must emit PAYMENT-REQUIRED header`);
@@ -329,7 +400,7 @@ test("All paid routes emit compliant x402 v2 402 Payment Required challenges and
     assert.deepEqual(body.accepts[0], {
       scheme: "exact",
       network: BASE_NETWORK_CAIP2,
-      amount: "5000",
+      amount: PAID_ROUTES[path].priceUnits,
       asset: USDC_BASE_ADDRESS,
       payTo: TEST_PAY_TO,
       maxTimeoutSeconds: 300,
@@ -600,6 +671,165 @@ test("Rejection paths: malformed header, wrong network/scheme, failed /verify, p
     const body = await res.json();
     assert.equal(body.error, "facilitator_unreachable");
   }
+});
+
+test("GET /v1/price ($0.001 USDC / 1000 units) returns multi-venue spot, best bid/ask spread, and USD/INR FX with fallback", async () => {
+  const calls = [];
+  const handler = createHandler({ fetchImpl: createMockFetch({ calls }) });
+  const challengeRes = await handler(makeRequest("/v1/price"), makeEnv());
+  assert.equal(challengeRes.status, 402);
+  const challenge = await challengeRes.json();
+  assert.equal(challenge.accepts[0].amount, "1000");
+
+  const sig1000 = encodeBase64Json(
+    makeSamplePaymentPayload({
+      accepted: challenge.accepts[0],
+    })
+  );
+
+  const liveRes = await handler(
+    makeRequest("/v1/price?assets=BTC,ETH,SOL", {
+      headers: { "PAYMENT-SIGNATURE": sig1000 },
+    }),
+    makeEnv()
+  );
+  assert.equal(liveRes.status, 200);
+  const liveBody = await liveRes.json();
+  assert.equal(liveBody.engine, "spot-price-fx");
+  assert.equal(liveBody.source_mode, "live");
+  assert.equal(liveBody.fx.pair, "USD/INR");
+  assert.equal(liveBody.fx.rate, 92.98);
+  assert.equal(liveBody.fx.source_mode, "live");
+  assert.ok(liveBody.assets.BTC.price_usd > 0);
+  assert.ok(liveBody.assets.BTC.price_inr > 0);
+  assert.ok(liveBody.assets.BTC.best_bid > 0);
+  assert.ok(liveBody.assets.BTC.best_ask > 0);
+  assert.ok(liveBody.assets.ETH.venues.Coinbase);
+  assert.ok(liveBody.assets.SOL.venues.Kraken);
+  assert.equal(liveBody.x402.amount, "1000");
+  assert.equal(liveBody.x402.amountUsdc, "0.001");
+
+  const verifyCall = calls.find((c) => c.url.endsWith("/verify"));
+  assert.equal(verifyCall.body.paymentRequirements.amount, "1000");
+
+  // Upstream fail falls back cleanly to snapshot spot + USD/INR FX
+  const fallbackHandler = createHandler({
+    fetchImpl: createMockFetch({ upstreamMode: "fail" }),
+  });
+  const fbRes = await fallbackHandler(
+    makeRequest("/v1/price?assets=BTC,ETH,SOL", {
+      headers: { "PAYMENT-SIGNATURE": sig1000 },
+    }),
+    makeEnv()
+  );
+  assert.equal(fbRes.status, 200);
+  const fbBody = await fbRes.json();
+  assert.equal(fbBody.source_mode, "snapshot_fallback");
+  assert.equal(fbBody.fx.source_mode, "snapshot_fallback");
+  assert.ok(fbBody.assets.BTC.price_usd > 0);
+  assert.ok(fbBody.assets.SOL.price_inr > 0);
+});
+
+test("GET /v1/wallet-balance ($0.001 USDC / 1000 units) returns ETH + USDC balances and validates address/chain cleanly", async () => {
+  const calls = [];
+  const handler = createHandler({ fetchImpl: createMockFetch({ calls }) });
+  const challengeRes = await handler(makeRequest("/v1/wallet-balance"), makeEnv());
+  assert.equal(challengeRes.status, 402);
+  const challenge = await challengeRes.json();
+  assert.equal(challenge.accepts[0].amount, "1000");
+
+  const sig1000 = encodeBase64Json(
+    makeSamplePaymentPayload({
+      accepted: challenge.accepts[0],
+    })
+  );
+
+  // Valid single-chain lookup
+  const res = await handler(
+    makeRequest(
+      "/v1/wallet-balance?address=0x57c566173084465f10EeBcf89834D38cF42F8731&chain=base",
+      { headers: { "PAYMENT-SIGNATURE": sig1000 } }
+    ),
+    makeEnv()
+  );
+  assert.equal(res.status, 200);
+  const body = await res.json();
+  assert.equal(body.engine, "wallet-balance");
+  assert.equal(body.source_mode, "live");
+  assert.equal(body.chain_filter, "base");
+  assert.equal(body.balances.base.native_balance, "1");
+  assert.equal(body.balances.base.usdc_balance, "10");
+  assert.ok(body.balances.base.total_usd > 10);
+  assert.equal(body.x402.amount, "1000");
+  assert.equal(body.x402.amountUsdc, "0.001");
+
+  // Multi-chain lookup (chain=all)
+  const allRes = await handler(
+    makeRequest(
+      "/v1/wallet-balance?address=0x57c566173084465f10EeBcf89834D38cF42F8731&chain=all",
+      { headers: { "PAYMENT-SIGNATURE": sig1000 } }
+    ),
+    makeEnv()
+  );
+  assert.equal(allRes.status, 200);
+  const allBody = await allRes.json();
+  assert.deepEqual(Object.keys(allBody.balances).sort(), [
+    "arbitrum",
+    "base",
+    "ethereum",
+    "optimism",
+  ]);
+
+  // Missing address after payment -> clean 400 JSON without settling
+  const badCalls = [];
+  const badHandler = createHandler({ fetchImpl: createMockFetch({ calls: badCalls }) });
+  const missingAddrRes = await badHandler(
+    makeRequest("/v1/wallet-balance", {
+      headers: { "PAYMENT-SIGNATURE": sig1000 },
+    }),
+    makeEnv()
+  );
+  assert.equal(missingAddrRes.status, 400);
+  const missingAddrBody = await missingAddrRes.json();
+  assert.equal(missingAddrBody.error, "invalid_address");
+  assert.equal(badCalls.filter((c) => c.url.endsWith("/settle")).length, 0);
+
+  // Invalid address -> clean 400 JSON
+  const invalidAddrRes = await badHandler(
+    makeRequest("/v1/wallet-balance?address=not-hex", {
+      headers: { "PAYMENT-SIGNATURE": sig1000 },
+    }),
+    makeEnv()
+  );
+  assert.equal(invalidAddrRes.status, 400);
+  assert.equal((await invalidAddrRes.json()).error, "invalid_address");
+
+  // Unsupported chain -> clean 400 JSON
+  const badChainRes = await badHandler(
+    makeRequest(
+      "/v1/wallet-balance?address=0x57c566173084465f10EeBcf89834D38cF42F8731&chain=solana",
+      { headers: { "PAYMENT-SIGNATURE": sig1000 } }
+    ),
+    makeEnv()
+  );
+  assert.equal(badChainRes.status, 400);
+  assert.equal((await badChainRes.json()).error, "unsupported_chain");
+
+  // RPC failure -> graceful rpc_unavailable without 500
+  const failHandler = createHandler({
+    fetchImpl: createMockFetch({ upstreamMode: "fail" }),
+  });
+  const rpcFailRes = await failHandler(
+    makeRequest(
+      "/v1/wallet-balance?address=0x57c566173084465f10EeBcf89834D38cF42F8731&chain=base",
+      { headers: { "PAYMENT-SIGNATURE": sig1000 } }
+    ),
+    makeEnv()
+  );
+  assert.equal(rpcFailRes.status, 200);
+  const rpcFailBody = await rpcFailRes.json();
+  assert.equal(rpcFailBody.source_mode, "rpc_unavailable");
+  assert.equal(rpcFailBody.balances.base.reachable, false);
 });
 
 test(

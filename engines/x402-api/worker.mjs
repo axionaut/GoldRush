@@ -14,12 +14,17 @@ export const BASE_NETWORK_CAIP2 = "eip155:8453";
 export const BASE_NETWORK_V1 = "base";
 export const USDC_BASE_ADDRESS = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913";
 export const DEFAULT_PRICE_USDC_UNITS = "5000"; // $0.005 USDC (6 decimals)
+export const MICRO_PRICE_USDC_UNITS = "1000"; // $0.001 USDC (6 decimals)
+export const FOUR02_INDEX_VERIFY_PATH = "/.well-known/402index-verify.txt";
+export const FOUR02_INDEX_VERIFY_HASH =
+  "126bfd55c59b418d0dea4a56f616f8d5fa51f81d7890fb3348717a1f88135374";
 export const DEFAULT_MAX_TIMEOUT_SECONDS = 300;
 export const UNCONFIGURED_PAY_TO_PLACEHOLDER =
   "0x000000000000000000000000000000000000dEaD";
 
 const SERVICE_NAME = "GoldRush x402 Telemetry API";
 const EVM_ADDRESS_RE = /^0x[0-9a-fA-F]{40}$/;
+const DEFAULT_USD_INR_FALLBACK = 92.9849;
 const textEncoder = new TextEncoder();
 const textDecoder = new TextDecoder();
 
@@ -29,32 +34,39 @@ const CORS_HEADERS = {
   "Access-Control-Allow-Headers":
     "Content-Type, Authorization, PAYMENT-SIGNATURE, X-PAYMENT",
   "Access-Control-Expose-Headers":
-    "WWW-Authenticate, PAYMENT-REQUIRED, PAYMENT-RESPONSE, X-PAYMENT-RESPONSE, X-GoldRush-PayTo-Status",
+    "PAYMENT-REQUIRED, PAYMENT-RESPONSE, X-PAYMENT-RESPONSE, X-GoldRush-PayTo-Status",
 };
 
 const RPC_CHAINS = {
   base: {
+    chainId: 8453,
     rpc: "https://mainnet.base.org",
     nativeToken: "ETH",
+    usdcAddress: USDC_BASE_ADDRESS,
     aaveV3FlashFeeBps: 5,
     balancerV2FlashFeePct: 0.0,
     morphoBlueDeployed: true,
   },
   optimism: {
+    chainId: 10,
     rpc: "https://mainnet.optimism.io",
     nativeToken: "ETH",
+    usdcAddress: "0x0b2C639c533813f4Aa9D7837CAf62653d097Ff85",
     aaveV3FlashFeeBps: 5,
     balancerV2FlashFeePct: 0.0,
     morphoBlueDeployed: null,
   },
   arbitrum: {
+    chainId: 42161,
     rpc: "https://arb1.arbitrum.io/rpc",
     nativeToken: "ETH",
+    usdcAddress: "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
     aaveV3FlashFeeBps: 5,
     balancerV2FlashFeePct: 0.0,
     morphoBlueDeployed: true,
   },
   polygon: {
+    chainId: 137,
     rpc: "https://polygon-bor-rpc.publicnode.com",
     nativeToken: "POL",
     aaveV3FlashFeeBps: 5,
@@ -62,14 +74,27 @@ const RPC_CHAINS = {
     morphoBlueDeployed: null,
   },
   ethereum: {
+    chainId: 1,
     rpc: "https://ethereum-rpc.publicnode.com",
     nativeToken: "ETH",
+    usdcAddress: "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
     aaveV3FlashFeeBps: 5,
     balancerV2FlashFeePct: 0.0,
     morphoBlueDeployed: true,
     sparklendFlashFeeBps: 0,
   },
 };
+
+const KRAKEN_ASSET_MAP = {
+  BTC: "XBTUSD",
+  ETH: "ETHUSD",
+  SOL: "SOLUSD",
+  LINK: "LINKUSD",
+  AVAX: "AVAXUSD",
+  DOGE: "XDGUSD",
+};
+
+const WALLET_BALANCE_CHAIN_KEYS = ["base", "optimism", "arbitrum", "ethereum"];
 
 export function encodeBase64Json(value) {
   const bytes = textEncoder.encode(JSON.stringify(value));
@@ -417,7 +442,7 @@ async function getDefiYieldTelemetry(url, fetchFn) {
   }
 }
 
-async function fetchCoinbaseSpot(fetchFn, pair) {
+async function fetchCoinbaseTicker(fetchFn, pair) {
   const data = await fetchJsonWithTimeout(
     fetchFn,
     `https://api.exchange.coinbase.com/products/${pair}/ticker`,
@@ -428,9 +453,25 @@ async function fetchCoinbaseSpot(fetchFn, pair) {
   const ask = Number(data?.ask);
   const price = Number(data?.price);
   if (Number.isFinite(bid) && Number.isFinite(ask) && bid > 0 && ask > 0) {
-    return (bid + ask) / 2;
+    return {
+      bid,
+      ask,
+      mid: (bid + ask) / 2,
+    };
   }
-  return Number.isFinite(price) && price > 0 ? price : null;
+  if (Number.isFinite(price) && price > 0) {
+    return {
+      bid: price,
+      ask: price,
+      mid: price,
+    };
+  }
+  return null;
+}
+
+async function fetchCoinbaseSpot(fetchFn, pair) {
+  const ticker = await fetchCoinbaseTicker(fetchFn, pair);
+  return ticker ? ticker.mid : null;
 }
 
 async function getL2GasTelemetry(url, fetchFn) {
@@ -587,14 +628,7 @@ async function getSpotArbTelemetry(url, fetchFn) {
     max: 5,
   });
 
-  const krakenMap = {
-    BTC: "XBTUSD",
-    ETH: "ETHUSD",
-    SOL: "SOLUSD",
-    LINK: "LINKUSD",
-    AVAX: "AVAXUSD",
-    DOGE: "XDGUSD",
-  };
+  const krakenMap = KRAKEN_ASSET_MAP;
 
   try {
     const krakenPairs = requestedAssets
@@ -715,6 +749,401 @@ async function getSpotArbTelemetry(url, fetchFn) {
   };
 }
 
+function parseBigIntHex(hex) {
+  if (!hex || typeof hex !== "string" || hex === "0x") {
+    return 0n;
+  }
+  return BigInt(hex);
+}
+
+function formatUnitsFromBigInt(value, decimals) {
+  const str = value.toString().padStart(decimals + 1, "0");
+  const whole = str.slice(0, str.length - decimals);
+  const frac = str.slice(str.length - decimals).replace(/0+$/, "");
+  return frac ? `${whole}.${frac}` : whole;
+}
+
+function getRoutePriceUnits(routeSpec, config) {
+  if (routeSpec?.priceUnits) {
+    return String(routeSpec.priceUnits);
+  }
+  return String(config?.amount || DEFAULT_PRICE_USDC_UNITS);
+}
+
+async function getPriceTelemetry(url, fetchFn) {
+  const defaultAssets = ["BTC", "ETH", "SOL"];
+  const rawAssets = url.searchParams.get("assets");
+  const requestedAssets = rawAssets
+    ? rawAssets
+        .split(",")
+        .map((s) => s.trim().toUpperCase())
+        .filter(Boolean)
+        .slice(0, 10)
+    : defaultAssets;
+  const assetsList = requestedAssets.length > 0 ? requestedAssets : defaultAssets;
+
+  const krakenPairs = assetsList
+    .map((a) => KRAKEN_ASSET_MAP[a])
+    .filter(Boolean);
+
+  const [fxRes, hlRes, krakenRes, ...cbRes] = await Promise.allSettled([
+    fetchJsonWithTimeout(
+      fetchFn,
+      "https://api.coinbase.com/v2/exchange-rates?currency=USD",
+      { headers: { "User-Agent": "GoldRush-x402/1.0" } },
+      3500
+    ),
+    fetchJsonWithTimeout(fetchFn, "https://api.hyperliquid.xyz/info", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ type: "allMids" }),
+    }),
+    krakenPairs.length > 0
+      ? fetchJsonWithTimeout(
+          fetchFn,
+          `https://api.kraken.com/0/public/Ticker?pair=${krakenPairs.join(",")}`
+        )
+      : Promise.resolve({ result: {} }),
+    ...assetsList.map((a) => fetchCoinbaseTicker(fetchFn, `${a}-USD`)),
+  ]);
+
+  let usdInrRate = DEFAULT_USD_INR_FALLBACK;
+  let fxSourceMode = "snapshot_fallback";
+  if (fxRes.status === "fulfilled") {
+    const parsedFx = Number(fxRes.value?.data?.rates?.INR);
+    if (Number.isFinite(parsedFx) && parsedFx > 0) {
+      usdInrRate = roundTo(parsedFx, 4);
+      fxSourceMode = "live";
+    }
+  }
+
+  const hlMids =
+    hlRes.status === "fulfilled" && hlRes.value && typeof hlRes.value === "object"
+      ? hlRes.value
+      : null;
+  const krakenResult =
+    krakenRes.status === "fulfilled" && krakenRes.value?.result
+      ? krakenRes.value.result
+      : {};
+
+  const assets = {};
+  let liveAssetsCount = 0;
+
+  for (let i = 0; i < assetsList.length; i += 1) {
+    const asset = assetsList[i];
+    const venues = {};
+    const bookQuotes = [];
+
+    const cbTicker = cbRes[i]?.status === "fulfilled" ? cbRes[i].value : null;
+    if (cbTicker) {
+      const cbQuote = {
+        bid: roundTo(cbTicker.bid, 6),
+        ask: roundTo(cbTicker.ask, 6),
+        mid: roundTo(cbTicker.mid, 6),
+      };
+      venues.Coinbase = cbQuote;
+      bookQuotes.push({ venue: "Coinbase", ...cbQuote });
+    }
+
+    const kCode = KRAKEN_ASSET_MAP[asset];
+    const krakenEntry =
+      (kCode && krakenResult[kCode]) ||
+      Object.entries(krakenResult).find(([k]) => k.includes(asset))?.[1];
+    if (krakenEntry?.b?.[0] && krakenEntry?.a?.[0]) {
+      const bid = Number(krakenEntry.b[0]);
+      const ask = Number(krakenEntry.a[0]);
+      if (Number.isFinite(bid) && Number.isFinite(ask) && bid > 0 && ask > 0) {
+        const krakenQuote = {
+          bid: roundTo(bid, 6),
+          ask: roundTo(ask, 6),
+          mid: roundTo((bid + ask) / 2, 6),
+        };
+        venues.Kraken = krakenQuote;
+        bookQuotes.push({ venue: "Kraken", ...krakenQuote });
+      }
+    }
+
+    const hlMid = Number(hlMids?.[asset]);
+    if (Number.isFinite(hlMid) && hlMid > 0) {
+      venues.Hyperliquid = { mid: roundTo(hlMid, 6) };
+    }
+
+    const venueMids = Object.values(venues)
+      .map((v) => v.mid)
+      .filter((v) => Number.isFinite(v) && v > 0);
+
+    if (venueMids.length > 0) {
+      liveAssetsCount += 1;
+      const avgMid = venueMids.reduce((acc, v) => acc + v, 0) / venueMids.length;
+      const minMid = Math.min(...venueMids);
+      const maxMid = Math.max(...venueMids);
+
+      let bestBidEntry = null;
+      let bestAskEntry = null;
+      if (bookQuotes.length > 0) {
+        bestBidEntry = bookQuotes.reduce((best, q) =>
+          q.bid > best.bid ? q : best
+        );
+        bestAskEntry = bookQuotes.reduce((best, q) =>
+          q.ask < best.ask ? q : best
+        );
+      } else {
+        bestBidEntry = { venue: "Hyperliquid", bid: venues.Hyperliquid.mid };
+        bestAskEntry = { venue: "Hyperliquid", ask: venues.Hyperliquid.mid };
+      }
+
+      const spreadUsd = roundTo(bestAskEntry.ask - bestBidEntry.bid, 6);
+      const spreadBps =
+        bestBidEntry.bid > 0
+          ? roundTo(((bestAskEntry.ask - bestBidEntry.bid) / bestBidEntry.bid) * 10000, 4)
+          : 0;
+      const crossVenueSpreadPct =
+        venueMids.length >= 2 && minMid > 0
+          ? roundTo(((maxMid - minMid) / minMid) * 100, 4)
+          : 0;
+      const priceUsd = roundTo(avgMid, 6);
+
+      assets[asset] = {
+        asset,
+        price_usd: priceUsd,
+        price_inr: roundTo(priceUsd * usdInrRate, 2),
+        best_bid: bestBidEntry.bid,
+        best_bid_venue: bestBidEntry.venue,
+        best_ask: bestAskEntry.ask,
+        best_ask_venue: bestAskEntry.venue,
+        spread_usd: spreadUsd,
+        spread_bps: spreadBps,
+        cross_venue_spread_pct: crossVenueSpreadPct,
+        venues,
+        source_mode: "live",
+      };
+      continue;
+    }
+
+    const snapSpread = VERIFIED_SNAPSHOT.spotArb.spreads.find(
+      (s) => s.asset === asset
+    );
+    const snapGasSpot = VERIFIED_SNAPSHOT.l2Gas.spot_prices_usd[asset];
+    if (snapSpread) {
+      const snapMids = Object.values(snapSpread.quotes);
+      const avgSnap =
+        snapMids.reduce((acc, v) => acc + v, 0) / snapMids.length;
+      const priceUsd = roundTo(avgSnap, 6);
+      assets[asset] = {
+        asset,
+        price_usd: priceUsd,
+        price_inr: roundTo(priceUsd * usdInrRate, 2),
+        best_bid: snapSpread.buy_price,
+        best_bid_venue: snapSpread.buy_venue,
+        best_ask: snapSpread.sell_price,
+        best_ask_venue: snapSpread.sell_venue,
+        spread_usd: roundTo(snapSpread.sell_price - snapSpread.buy_price, 6),
+        spread_bps: roundTo(snapSpread.gross_spread_pct * 100, 4),
+        cross_venue_spread_pct: snapSpread.gross_spread_pct,
+        venues: Object.fromEntries(
+          Object.entries(snapSpread.quotes).map(([venue, mid]) => [venue, { mid }])
+        ),
+        source_mode: "snapshot_fallback",
+      };
+    } else if (snapGasSpot) {
+      assets[asset] = {
+        asset,
+        price_usd: snapGasSpot,
+        price_inr: roundTo(snapGasSpot * usdInrRate, 2),
+        best_bid: snapGasSpot,
+        best_bid_venue: "Snapshot",
+        best_ask: snapGasSpot,
+        best_ask_venue: "Snapshot",
+        spread_usd: 0,
+        spread_bps: 0,
+        cross_venue_spread_pct: 0,
+        venues: { Snapshot: { mid: snapGasSpot } },
+        source_mode: "snapshot_fallback",
+      };
+    }
+  }
+
+  const sourceMode =
+    liveAssetsCount === assetsList.length && fxSourceMode === "live"
+      ? "live"
+      : liveAssetsCount > 0 || fxSourceMode === "live"
+      ? "partial_live"
+      : "snapshot_fallback";
+
+  return {
+    engine: "spot-price-fx",
+    source_mode: sourceMode,
+    fetched_at: new Date().toISOString(),
+    requested_assets: assetsList,
+    fx: {
+      pair: "USD/INR",
+      rate: usdInrRate,
+      source: "coinbase",
+      source_mode: fxSourceMode,
+    },
+    assets,
+  };
+}
+
+function validateWalletBalanceParams(url) {
+  const address = String(url.searchParams.get("address") || "").trim();
+  if (!EVM_ADDRESS_RE.test(address)) {
+    return {
+      error: "invalid_address",
+      message:
+        "Query parameter 'address' is required and must be a valid 0x-prefixed 40-hex-char EVM address.",
+      example: "?address=0x57c566173084465f10EeBcf89834D38cF42F8731&chain=base",
+    };
+  }
+  const chain = String(url.searchParams.get("chain") || "base")
+    .trim()
+    .toLowerCase();
+  if (chain !== "all" && !WALLET_BALANCE_CHAIN_KEYS.includes(chain)) {
+    return {
+      error: "unsupported_chain",
+      message: `Unsupported chain '${chain}'. Use one of: ${WALLET_BALANCE_CHAIN_KEYS.join(", ")}, all.`,
+      supported_chains: [...WALLET_BALANCE_CHAIN_KEYS, "all"],
+    };
+  }
+  return null;
+}
+
+async function getWalletBalanceTelemetry(url, fetchFn) {
+  const validationError = validateWalletBalanceParams(url);
+  if (validationError) {
+    return {
+      engine: "wallet-balance",
+      ok: false,
+      source_mode: "invalid_input",
+      ...validationError,
+    };
+  }
+
+  const address = String(url.searchParams.get("address") || "").trim();
+  const chainFilter = String(url.searchParams.get("chain") || "base")
+    .trim()
+    .toLowerCase();
+  const targetChainKeys =
+    chainFilter === "all" ? WALLET_BALANCE_CHAIN_KEYS : [chainFilter];
+
+  const balanceOfCalldata =
+    "0x70a08231" + address.slice(2).toLowerCase().padStart(64, "0");
+
+  const ethSpotRes = await fetchCoinbaseSpot(fetchFn, "ETH-USD").catch(
+    () => null
+  );
+  const ethPriceUsd =
+    ethSpotRes && Number.isFinite(ethSpotRes)
+      ? roundTo(ethSpotRes, 3)
+      : VERIFIED_SNAPSHOT.l2Gas.spot_prices_usd.ETH;
+
+  const balances = {};
+  let liveCount = 0;
+  let totalUsd = 0;
+
+  await Promise.all(
+    targetChainKeys.map(async (chainName) => {
+      const cfg = RPC_CHAINS[chainName];
+      try {
+        const [ethRes, usdcRes] = await Promise.all([
+          fetchJsonWithTimeout(
+            fetchFn,
+            cfg.rpc,
+            {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                jsonrpc: "2.0",
+                id: 1,
+                method: "eth_getBalance",
+                params: [address, "latest"],
+              }),
+            },
+            3500
+          ),
+          fetchJsonWithTimeout(
+            fetchFn,
+            cfg.rpc,
+            {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                jsonrpc: "2.0",
+                id: 2,
+                method: "eth_call",
+                params: [{ to: cfg.usdcAddress, data: balanceOfCalldata }, "latest"],
+              }),
+            },
+            3500
+          ),
+        ]);
+
+        if (ethRes?.error || usdcRes?.error || !ethRes?.result || !usdcRes?.result) {
+          throw new Error(
+            ethRes?.error?.message || usdcRes?.error?.message || "Invalid RPC response"
+          );
+        }
+
+        const wei = parseBigIntHex(ethRes.result);
+        const usdcRaw = parseBigIntHex(usdcRes.result);
+        const nativeBalanceStr = formatUnitsFromBigInt(wei, 18);
+        const usdcBalanceStr = formatUnitsFromBigInt(usdcRaw, 6);
+        const nativeUsd = roundTo(Number(nativeBalanceStr) * ethPriceUsd, 4);
+        const usdcUsd = roundTo(Number(usdcBalanceStr), 6);
+        const chainTotalUsd = roundTo(nativeUsd + usdcUsd, 4);
+
+        liveCount += 1;
+        totalUsd = roundTo(totalUsd + chainTotalUsd, 4);
+
+        balances[chainName] = {
+          chain: chainName,
+          chain_id: cfg.chainId,
+          reachable: true,
+          rpc_used: cfg.rpc,
+          native_token: cfg.nativeToken,
+          native_balance: nativeBalanceStr,
+          native_balance_wei: wei.toString(),
+          native_usd: nativeUsd,
+          usdc_contract: cfg.usdcAddress,
+          usdc_balance: usdcBalanceStr,
+          usdc_balance_units: usdcRaw.toString(),
+          total_usd: chainTotalUsd,
+          source_mode: "live",
+        };
+      } catch (err) {
+        balances[chainName] = {
+          chain: chainName,
+          chain_id: cfg.chainId,
+          reachable: false,
+          rpc_used: cfg.rpc,
+          native_token: cfg.nativeToken,
+          usdc_contract: cfg.usdcAddress,
+          error: err?.message || "RPC unreachable",
+          source_mode: "rpc_unavailable",
+        };
+      }
+    })
+  );
+
+  const sourceMode =
+    liveCount === targetChainKeys.length
+      ? "live"
+      : liveCount > 0
+      ? "partial_live"
+      : "rpc_unavailable";
+
+  return {
+    engine: "wallet-balance",
+    source_mode: sourceMode,
+    fetched_at: new Date().toISOString(),
+    address,
+    chain_filter: chainFilter,
+    eth_price_usd: ethPriceUsd,
+    total_usd: totalUsd,
+    balances,
+  };
+}
+
 function getBountiesTelemetry(url) {
   const sourceFilter = String(
     url.searchParams.get("source") || "all"
@@ -789,6 +1218,7 @@ async function getSnapshotBundle(url, fetchFn) {
 export const PAID_ROUTES = {
   "/v1/funding-arb": {
     path: "/v1/funding-arb",
+    priceUnits: DEFAULT_PRICE_USDC_UNITS,
     category: "finance",
     title: "Perp Funding Rate Arbitrage Feed",
     description:
@@ -822,6 +1252,7 @@ export const PAID_ROUTES = {
   },
   "/v1/defi-yield": {
     path: "/v1/defi-yield",
+    priceUnits: DEFAULT_PRICE_USDC_UNITS,
     category: "defi",
     title: "Institutional USDC DeFi Yield Feed",
     description:
@@ -855,6 +1286,7 @@ export const PAID_ROUTES = {
   },
   "/v1/l2-gas": {
     path: "/v1/l2-gas",
+    priceUnits: DEFAULT_PRICE_USDC_UNITS,
     category: "blockchain",
     title: "Live L2 Gas & Flash-Loan Cost Matrix",
     description:
@@ -884,6 +1316,7 @@ export const PAID_ROUTES = {
   },
   "/v1/spot-arb": {
     path: "/v1/spot-arb",
+    priceUnits: DEFAULT_PRICE_USDC_UNITS,
     category: "finance",
     title: "Cross-Venue Spot Spread & Stablecoin Peg Monitor",
     description:
@@ -912,6 +1345,7 @@ export const PAID_ROUTES = {
   },
   "/v1/bounties": {
     path: "/v1/bounties",
+    priceUnits: DEFAULT_PRICE_USDC_UNITS,
     category: "security",
     title: "Zero-KYC Bug Bounty & Autonomous Earning Radar",
     description:
@@ -945,6 +1379,7 @@ export const PAID_ROUTES = {
   },
   "/v1/snapshot": {
     path: "/v1/snapshot",
+    priceUnits: DEFAULT_PRICE_USDC_UNITS,
     category: "finance",
     title: "Unified GoldRush Multi-Engine Telemetry Bundle",
     description:
@@ -958,6 +1393,89 @@ export const PAID_ROUTES = {
       defi_yield: { total_matching_pools: 129 },
     },
     fetcher: getSnapshotBundle,
+  },
+  "/v1/price": {
+    path: "/v1/price",
+    priceUnits: MICRO_PRICE_USDC_UNITS,
+    category: "finance",
+    title: "High-Frequency Spot Price & USD/INR FX Feed",
+    description:
+      "Sub-cent ($0.001 USDC) live multi-venue spot prices across Coinbase, Kraken, and Hyperliquid with best bid/ask spread and live USD/INR FX rate.",
+    tags: ["price", "spot", "fx", "inr", "oracle", "x402", "base"],
+    queryParamsSchema: {
+      assets: {
+        type: "string",
+        description: "Comma-separated tickers (default BTC,ETH,SOL; max 10).",
+        examples: ["BTC,ETH,SOL"],
+      },
+    },
+    exampleQueryParams: { assets: "BTC,ETH,SOL" },
+    exampleOutput: {
+      engine: "spot-price-fx",
+      source_mode: "live",
+      fx: { pair: "USD/INR", rate: DEFAULT_USD_INR_FALLBACK, source: "coinbase" },
+      assets: {
+        BTC: {
+          asset: "BTC",
+          price_usd: VERIFIED_SNAPSHOT.l2Gas.spot_prices_usd.BTC,
+          price_inr: roundTo(
+            VERIFIED_SNAPSHOT.l2Gas.spot_prices_usd.BTC * DEFAULT_USD_INR_FALLBACK,
+            2
+          ),
+          best_bid: 44863.735,
+          best_ask: 44936.5,
+          cross_venue_spread_pct: 0.1622,
+        },
+      },
+    },
+    fetcher: getPriceTelemetry,
+  },
+  "/v1/wallet-balance": {
+    path: "/v1/wallet-balance",
+    priceUnits: MICRO_PRICE_USDC_UNITS,
+    category: "blockchain",
+    title: "Multi-Chain EVM Native ETH & USDC Balance Lookup",
+    description:
+      "Sub-cent ($0.001 USDC) live RPC lookup for native ETH and USDC ERC-20 balanceOf across Base, Optimism, Arbitrum, and Ethereum.",
+    tags: ["wallet", "balance", "eth", "usdc", "rpc", "base", "x402"],
+    queryParamsSchema: {
+      address: {
+        type: "string",
+        description: "0x-prefixed 40-hex-character EVM wallet address.",
+        examples: ["0x57c566173084465f10EeBcf89834D38cF42F8731"],
+      },
+      chain: {
+        type: "string",
+        description:
+          "Target chain: base (default), optimism, arbitrum, ethereum, or all.",
+        examples: ["base"],
+      },
+    },
+    exampleQueryParams: {
+      address: "0x57c566173084465f10EeBcf89834D38cF42F8731",
+      chain: "base",
+    },
+    exampleOutput: {
+      engine: "wallet-balance",
+      source_mode: "live",
+      address: "0x57c566173084465f10EeBcf89834D38cF42F8731",
+      chain_filter: "base",
+      eth_price_usd: VERIFIED_SNAPSHOT.l2Gas.spot_prices_usd.ETH,
+      total_usd: 0,
+      balances: {
+        base: {
+          chain: "base",
+          chain_id: 8453,
+          reachable: true,
+          native_token: "ETH",
+          native_balance: "0",
+          usdc_balance: "0",
+          total_usd: 0,
+        },
+      },
+    },
+    validateParams: validateWalletBalanceParams,
+    fetcher: getWalletBalanceTelemetry,
   },
 };
 
@@ -1012,11 +1530,12 @@ export function buildPaymentRequirements(
   config,
   { version = 2 } = {}
 ) {
+  const amount = getRoutePriceUnits(routeSpec, config);
   if (version === 1) {
     return {
       scheme: "exact",
       network: BASE_NETWORK_V1,
-      maxAmountRequired: config.amount,
+      maxAmountRequired: amount,
       resource: resourceUrl,
       description: routeSpec.description,
       mimeType: "application/json",
@@ -1033,7 +1552,7 @@ export function buildPaymentRequirements(
   return {
     scheme: "exact",
     network: config.network,
-    amount: config.amount,
+    amount,
     asset: config.asset,
     payTo: config.payTo.address,
     maxTimeoutSeconds: config.maxTimeoutSeconds,
@@ -1045,7 +1564,6 @@ export function buildPaymentRequirements(
 }
 
 export function buildOpenApiDocument(requestUrl, config) {
-  const priceUsd = (Number(config.amount || DEFAULT_PRICE_USDC_UNITS) / 1e6).toFixed(6);
   const paths = {
     "/health": {
       get: {
@@ -1080,6 +1598,9 @@ export function buildOpenApiDocument(requestUrl, config) {
   };
 
   for (const routeSpec of Object.values(PAID_ROUTES)) {
+    const routePriceUsd = (
+      Number(getRoutePriceUnits(routeSpec, config)) / 1e6
+    ).toFixed(6);
     const operationId = `get_${routeSpec.path.replace(/^\/v1\//, "").replace(/-/g, "_")}`;
     const parameters = Object.entries(routeSpec.queryParamsSchema || {}).map(
       ([name, prop]) => ({
@@ -1104,7 +1625,7 @@ export function buildOpenApiDocument(requestUrl, config) {
           price: {
             mode: "fixed",
             currency: "USD",
-            amount: priceUsd,
+            amount: routePriceUsd,
           },
           protocols: [{ x402: {} }],
         },
@@ -1137,7 +1658,7 @@ export function buildOpenApiDocument(requestUrl, config) {
       description:
         "Machine-to-machine live perpetual funding arbitrage, DeFi USDC yield, L2 flash-arb gas matrix, cross-venue spot spreads, and zero-KYC bug bounty telemetry over HTTP 402 (x402 v2).",
       "x-guidance":
-        "All /v1/* GET endpoints are protected by x402 v2 ($0.005 USDC on Base eip155:8453, gasless settlement via PayAI). Call any /v1/* route without payment to receive the HTTP 402 PAYMENT-REQUIRED challenge, sign an EIP-3009 transferWithAuthorization, and retry with PAYMENT-SIGNATURE.",
+        "All /v1/* GET endpoints are protected by x402 v2 ($0.001 USDC for /v1/price and /v1/wallet-balance; $0.005 USDC for deep telemetry feeds on Base eip155:8453, gasless settlement via PayAI). Call any /v1/* route without payment to receive the HTTP 402 PAYMENT-REQUIRED challenge, sign an EIP-3009 transferWithAuthorization, and retry with PAYMENT-SIGNATURE.",
     },
     servers: [{ url: requestUrl.origin }],
     paths,
@@ -1174,14 +1695,12 @@ function buildChallengeResponse(
     payload.details = details;
   }
   const encodedRequirement = encodeBase64Json(payload);
-  const wwwAuth = `x402 realm="GoldRush", network="${config.network}", asset="${config.asset}", amount="${config.amount}", payTo="${config.payTo.address}"`;
 
   return jsonResponse(
     payload,
     402,
     {
       "PAYMENT-REQUIRED": encodedRequirement,
-      "WWW-Authenticate": wwwAuth,
       "Cache-Control": "no-store",
       "X-GoldRush-PayTo-Status": config.payTo.status,
     },
@@ -1238,6 +1757,17 @@ export function createHandler({ fetchImpl } = {}) {
     const url = new URL(request.url);
     const config = getConfig(env);
 
+    if (request.method === "GET" && url.pathname === FOUR02_INDEX_VERIFY_PATH) {
+      return new Response(FOUR02_INDEX_VERIFY_HASH, {
+        status: 200,
+        headers: {
+          "Content-Type": "text/plain; charset=utf-8",
+          "Cache-Control": "public, max-age=300",
+          ...CORS_HEADERS,
+        },
+      });
+    }
+
     if (request.method === "GET" && url.pathname === "/health") {
       return jsonResponse({
         ok: true,
@@ -1265,6 +1795,8 @@ export function createHandler({ fetchImpl } = {}) {
     if (request.method === "GET" && (url.pathname === "/" || url.pathname === "/.well-known/x402")) {
       const resources = Object.values(PAID_ROUTES).map((routeSpec) => {
         const resourceUrl = `${url.origin}${routeSpec.path}`;
+        const routeAmount = getRoutePriceUnits(routeSpec, config);
+        const routePriceUsd = (Number(routeAmount) / 1e6).toFixed(6);
         return {
           url: resourceUrl,
           resource: resourceUrl,
@@ -1276,6 +1808,10 @@ export function createHandler({ fetchImpl } = {}) {
           mimeType: "application/json",
           serviceName: SERVICE_NAME,
           tags: routeSpec.tags,
+          pricing: {
+            priceUsd: routePriceUsd,
+            amount: routeAmount,
+          },
           metadata: {
             provider: "GoldRush",
             category: routeSpec.category || "finance",
@@ -1301,8 +1837,27 @@ export function createHandler({ fetchImpl } = {}) {
         llmsTxtUrl: `${url.origin}/llms.txt`,
         facilitator: config.facilitatorUrl,
         pricing: {
-          priceUsd: "0.005",
+          model: "per-route",
+          priceUsd: "0.001000-0.005000",
+          minPriceUsd: "0.001000",
+          maxPriceUsd: "0.005000",
+          minAmount: MICRO_PRICE_USDC_UNITS,
+          maxAmount: config.amount,
           amount: config.amount,
+          tiers: {
+            utility: {
+              priceUsd: "0.001000",
+              amount: MICRO_PRICE_USDC_UNITS,
+              routes: ["/v1/price", "/v1/wallet-balance"],
+            },
+            telemetry: {
+              priceUsd: (Number(config.amount) / 1e6).toFixed(6),
+              amount: config.amount,
+              routes: Object.values(PAID_ROUTES)
+                .filter((r) => getRoutePriceUnits(r, config) === config.amount)
+                .map((r) => r.path),
+            },
+          },
           asset: config.asset,
           network: config.network,
           gaslessSettlement: true,
@@ -1321,10 +1876,10 @@ export function createHandler({ fetchImpl } = {}) {
       const lines = [
         `# ${SERVICE_NAME}`,
         "",
-        `> Machine-to-machine paid market, DeFi yield, L2 gas, and zero-KYC security bounty telemetry over HTTP 402 (x402 v2).`,
+        `> Machine-to-machine paid market, DeFi yield, L2 gas, spot/FX price, wallet balance, and zero-KYC security bounty telemetry over HTTP 402 (x402 v2).`,
         "",
         `- Protocol: x402 v2 (exact, EIP-3009 USDC on Base ${config.network})`,
-        `- Price: $0.005 USDC (${config.amount} units of ${config.asset}) per GET request`,
+        `- Pricing: $0.001000 USDC (${MICRO_PRICE_USDC_UNITS} units) for high-frequency utility routes (/v1/price, /v1/wallet-balance); $0.005000 USDC (${config.amount} units) for deep telemetry routes on ${config.asset}`,
         `- Gasless Facilitator: ${config.facilitatorUrl}`,
         `- PayTo: ${config.payTo.address}`,
         `- Machine Discovery JSON: ${url.origin}/.well-known/x402`,
@@ -1333,9 +1888,11 @@ export function createHandler({ fetchImpl } = {}) {
         "",
         "## Paid Endpoints",
         ...Object.values(PAID_ROUTES).map((r) => {
+          const routeAmount = getRoutePriceUnits(r, config);
+          const routePriceUsd = (Number(routeAmount) / 1e6).toFixed(6);
           const qs = new URLSearchParams(r.exampleQueryParams || {}).toString();
           const ex = qs ? `${url.origin}${r.path}?${qs}` : `${url.origin}${r.path}`;
-          return `- GET ${r.path}: ${r.description} Example: ${ex}`;
+          return `- GET ${r.path} ($${routePriceUsd} USDC / ${routeAmount} units): ${r.description} Example: ${ex}`;
         }),
         "",
       ];
@@ -1504,6 +2061,13 @@ export function createHandler({ fetchImpl } = {}) {
       });
     }
 
+    if (routeSpec.validateParams) {
+      const validationError = routeSpec.validateParams(url);
+      if (validationError) {
+        return jsonResponse(validationError, 400);
+      }
+    }
+
     let telemetryData;
     try {
       telemetryData = await routeSpec.fetcher(url, fetchFn);
@@ -1556,6 +2120,8 @@ export function createHandler({ fetchImpl } = {}) {
     }
 
     const encodedSettlement = encodeBase64Json(settleRes.data);
+    const routeAmount = getRoutePriceUnits(routeSpec, config);
+    const routeAmountUsdc = String(Number(routeAmount) / 1e6);
     logEvent("info", "payment_settled", {
       path: routeSpec.path,
       network: settleRes.data.network || expectedNetwork,
@@ -1573,8 +2139,8 @@ export function createHandler({ fetchImpl } = {}) {
           scheme: "exact",
           network: settleRes.data.network || expectedNetwork,
           asset: config.asset,
-          amount: config.amount,
-          amountUsdc: "0.005",
+          amount: routeAmount,
+          amountUsdc: routeAmountUsdc,
           payTo: config.payTo.address,
           transaction: settleRes.data.transaction || "",
           payer: settleRes.data.payer || verifyRes.data.payer || "",

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fresh (<2h / 24h) Zero-Competition GitHub Issue Sniper (EXP-011).
+"""Fresh (<2h / 24h) Zero-Competition GitHub Bounty Issue Sniper (EXP-011).
 
 Zero-dependency Python 3 script (standard library only) that queries GitHub's
 public search API (`api.github.com/search/issues`) for open issues created in
@@ -7,7 +7,11 @@ the last 24 hours with:
   - zero comments (`comments == 0`)
   - zero competing pull requests (filters out PRs, uses `-linked:pr`, and
     verifies `/timeline` cross-references within rate-limit budget)
-  - crypto / bounty / rust / python / solidity / sats / usdc keywords/labels
+  - non-bot authors (excludes `[bot]` / `Bot` accounts)
+  - genuine paid bounty signals: explicit bounty labels (`bounty`,
+    `💎 Bounty`, `💰 bounty`, `Bounty`) OR `bounty` paired with explicit
+    payout signals (`USDC`, `USD`, `sats`, `BTC`, `ETH`, `XMR`, `reward`,
+    `prize`, or `$amount`) in title/body.
 
 Flags issues younger than 2 hours (`<2h`) as `SNIPE_NOW` and writes structured
 output to `engines/bug-hunter/SNIPER_RESULTS.json`.
@@ -35,9 +39,20 @@ WINDOW_HOURS = 24
 SNIPE_NOW_MINUTES = 120
 MAX_TIMELINE_CHECKS = 12
 
-KEYWORDS = ("crypto", "bounty", "rust", "python", "solidity", "sats", "usdc")
-KEYWORD_PATTERNS = {
-    kw: re.compile(rf"\b{re.escape(kw)}\b", re.IGNORECASE) for kw in KEYWORDS
+EXPLICIT_BOUNTY_LABELS = {
+    "bounty",
+    "💎 bounty",
+    "💰 bounty",
+}
+BOUNTY_WORD_RE = re.compile(r"\bbounty\b", re.IGNORECASE)
+PAYOUT_TERMS = ("usdc", "usd", "sats", "btc", "eth", "xmr", "reward", "prize")
+PAYOUT_PATTERNS = {
+    term: re.compile(rf"\b{re.escape(term)}\b", re.IGNORECASE) for term in PAYOUT_TERMS
+}
+USD_AMOUNT_RE = re.compile(r"\$\s*\d+(?:,\d{3})*(?:\.\d+)?\b")
+
+SKIP_REPOS = {
+    "bad-antics/lateralus-lang",  # Stalled since May 2026 (LESSONS.json PERMANENT_SKIP)
 }
 
 REPO_FROM_URL_RE = re.compile(r"https?://api\.github\.com/repos/([^/]+/[^/]+)")
@@ -82,26 +97,50 @@ def build_queries(since_iso: str) -> list[tuple[str, str]]:
     base = f"is:issue is:open comments:0 -linked:pr created:>={since_iso}"
     return [
         (
-            "bounty_sats_usdc",
-            f"{base} (bounty OR sats OR usdc)",
-        ),
-        (
             "label_bounty",
-            f"{base} label:bounty",
+            f'{base} label:bounty,"💎 Bounty","💰 bounty",Bounty',
         ),
         (
-            "crypto_solidity",
-            f"{base} (crypto OR solidity)",
+            "bounty_payout_candidates",
+            f"{base} bounty",
         ),
     ]
 
 
-def extract_matched_keywords(
+def is_bot_author(item: dict[str, Any]) -> bool:
+    user_obj = item.get("user")
+    if not isinstance(user_obj, dict):
+        return False
+    login = str(user_obj.get("login") or "").strip().lower()
+    user_type = str(user_obj.get("type") or "").strip().lower()
+    return login.endswith("[bot]") or user_type == "bot"
+
+
+def extract_bounty_signals(
     title: str, body: str, labels: list[str]
-) -> list[str]:
-    haystack = "\n".join([title, body[:2000], " ".join(labels)])
-    matched = [kw for kw, pat in KEYWORD_PATTERNS.items() if pat.search(haystack)]
-    return matched
+) -> tuple[bool, list[str]]:
+    """Return (is_genuine_bounty, matched_signals).
+
+    Requires either an explicit bounty label or the word `bounty` paired with
+    at least one concrete payout signal in the title/body.
+    """
+    matched: list[str] = []
+    has_explicit_label = any(lbl.strip().lower() in EXPLICIT_BOUNTY_LABELS for lbl in labels)
+    if has_explicit_label:
+        matched.append("label:bounty")
+
+    haystack = f"{title}\n{body[:4000]}"
+    has_bounty_word = bool(BOUNTY_WORD_RE.search(haystack))
+    if has_bounty_word:
+        matched.append("bounty")
+
+    payout_hits = [term for term, pat in PAYOUT_PATTERNS.items() if pat.search(haystack)]
+    if USD_AMOUNT_RE.search(haystack):
+        payout_hits.append("usd_amount")
+    matched.extend(payout_hits)
+
+    is_genuine = has_explicit_label or (has_bounty_word and bool(payout_hits))
+    return is_genuine, matched
 
 
 def count_linked_prs_via_timeline(
@@ -114,8 +153,10 @@ def count_linked_prs_via_timeline(
     )
     try:
         events, headers = fetch_json_with_headers(url, timeout=8)
-    except urllib.error.HTTPError:
-        return None, None
+    except urllib.error.HTTPError as exc:
+        rem_raw = exc.headers.get("x-ratelimit-remaining") if exc.headers else None
+        rem = int(rem_raw) if rem_raw and rem_raw.isdigit() else None
+        return None, rem
     except Exception:
         return None, None
 
@@ -156,7 +197,7 @@ def main() -> int:
         encoded_q = urllib.parse.quote(qstr, safe=":")
         url = (
             "https://api.github.com/search/issues"
-            f"?q={encoded_q}&sort=created&order=desc&per_page=30"
+            f"?q={encoded_q}&sort=created&order=desc&per_page=100"
         )
         try:
             data, headers = fetch_json_with_headers(url)
@@ -172,6 +213,8 @@ def main() -> int:
                 if "pull_request" in item:
                     continue
                 if int(item.get("comments") or 0) != 0:
+                    continue
+                if is_bot_author(item):
                     continue
                 iid = int(item.get("id") or 0)
                 if iid and iid in seen_ids:
@@ -216,13 +259,17 @@ def main() -> int:
             for lbl in (item.get("labels") or [])
             if isinstance(lbl, dict) and lbl.get("name")
         ]
-        matched_keywords = extract_matched_keywords(title, body, labels)
-        if not matched_keywords and "bounty" not in " ".join(labels).lower():
+        if is_bot_author(item):
+            continue
+        is_genuine, matched_keywords = extract_bounty_signals(title, body, labels)
+        if not is_genuine:
             continue
 
         repo_url = str(item.get("repository_url") or "")
         repo_match = REPO_FROM_URL_RE.search(repo_url)
         repo_name = repo_match.group(1) if repo_match else ""
+        if repo_name.lower() in SKIP_REPOS:
+            continue
         issue_number = int(item.get("number") or 0)
 
         linked_prs: int | None = None

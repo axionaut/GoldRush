@@ -1,2031 +1,401 @@
 {
   "engine": "fresh-issue-sniper",
   "experiment_id": "EXP-011",
-  "updated_utc": "2026-12-05T09:07:40Z",
+  "updated_utc": "2026-12-05T09:34:08Z",
   "window_hours": 24,
   "snipe_now_threshold_hours": 2,
-  "runtime_sec": 5.91,
+  "runtime_sec": 4.25,
   "queries_status": {
-    "bounty_sats_usdc": "OK (total=231, kept=30)",
-    "label_bounty": "OK (total=1, kept=1)",
-    "crypto_solidity": "OK (total=895, kept=29)"
+    "label_bounty": "OK (total=2, kept=1)",
+    "bounty_payout_candidates": "OK (total=91, kept=68)"
   },
   "rate_limit": {
     "search_remaining": 7,
-    "core_remaining": 1,
+    "core_remaining": 0,
     "timeline_checks_done": 1
   },
-  "total_candidates": 48,
-  "snipe_now_count": 43,
+  "total_candidates": 15,
+  "snipe_now_count": 2,
   "snipe_now": [
     {
       "priority": "SNIPE_NOW",
       "snipe_now": true,
-      "age_minutes": 4.6,
-      "age_hours": 0.08,
-      "repo": "6buO5piO/sing-box-magicnet",
-      "number": 403,
-      "title": "[Feature Request] implement healthcheck or extend urltest with HTTP/2 ping",
-      "html_url": "https://github.com/6buO5piO/sing-box-magicnet/issues/403",
-      "author": "github-actions[bot]",
-      "created_at": "2026-12-05T09:03:04Z",
-      "comments": 0,
-      "linked_prs": 0,
-      "linked_pr_check": "verified_zero",
-      "labels": [
-        "enhancement",
-        "upstream-mirror"
-      ],
-      "matched_keywords": [
-        "crypto"
-      ],
-      "query_source": "crypto_solidity"
-    },
-    {
-      "priority": "SNIPE_NOW",
-      "snipe_now": true,
-      "age_minutes": 5.1,
-      "age_hours": 0.08,
-      "repo": "elitesocialpulse/smm-panel-api-php",
-      "number": 1,
-      "title": "Idea: expose the panel as an OpenSMM supply node (v2 dialect, agent orders, direct payouts)",
-      "html_url": "https://github.com/elitesocialpulse/smm-panel-api-php/issues/1",
-      "author": "babang1da",
-      "created_at": "2026-12-05T09:02:37Z",
-      "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
-      "labels": [],
-      "matched_keywords": [
-        "usdc"
-      ],
-      "query_source": "bounty_sats_usdc"
-    },
-    {
-      "priority": "SNIPE_NOW",
-      "snipe_now": true,
-      "age_minutes": 5.3,
-      "age_hours": 0.09,
-      "repo": "azorkai/smm-panel-price-index",
-      "number": 1,
-      "title": "OpenSMM node catalogs as an additional (or explicitly excluded) price source",
-      "html_url": "https://github.com/azorkai/smm-panel-price-index/issues/1",
-      "author": "babang1da",
-      "created_at": "2026-12-05T09:02:23Z",
-      "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
-      "labels": [],
-      "matched_keywords": [
-        "usdc"
-      ],
-      "query_source": "bounty_sats_usdc"
-    },
-    {
-      "priority": "SNIPE_NOW",
-      "snipe_now": true,
-      "age_minutes": 5.6,
-      "age_hours": 0.09,
-      "repo": "baori-ai/baori",
-      "number": 118,
-      "title": "Swappable cryptography: tracking (D168 to D182)",
-      "html_url": "https://github.com/baori-ai/baori/issues/118",
-      "author": "HLasani",
-      "created_at": "2026-12-05T09:02:06Z",
+      "age_minutes": 4.0,
+      "age_hours": 0.07,
+      "repo": "agent402-dev/agent402-toolkit",
+      "number": 3,
+      "title": "Example: pre-pay check of an x402 endpoint in a Mastra agent",
+      "html_url": "https://github.com/agent402-dev/agent402-toolkit/issues/3",
+      "author": "agent402-dev",
+      "created_at": "2026-12-05T09:30:11Z",
       "comments": 0,
       "linked_prs": null,
       "linked_pr_check": "search_filter_only",
       "labels": [
-        "enhancement"
+        "\ud83d\udcb0 Reward"
       ],
       "matched_keywords": [
-        "crypto"
+        "bounty",
+        "reward"
       ],
-      "query_source": "crypto_solidity"
+      "query_source": "bounty_payout_candidates"
     },
     {
       "priority": "SNIPE_NOW",
       "snipe_now": true,
-      "age_minutes": 6.2,
-      "age_hours": 0.1,
-      "repo": "baori-ai/baori",
-      "number": 117,
-      "title": "Crypto: spare signature (hash-based), blocked until Go and Node ship it",
-      "html_url": "https://github.com/baori-ai/baori/issues/117",
-      "author": "HLasani",
-      "created_at": "2026-12-05T09:01:26Z",
-      "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
-      "labels": [
-        "enhancement"
-      ],
-      "matched_keywords": [
-        "crypto"
-      ],
-      "query_source": "crypto_solidity"
-    },
-    {
-      "priority": "SNIPE_NOW",
-      "snipe_now": true,
-      "age_minutes": 6.3,
-      "age_hours": 0.1,
-      "repo": "baori-ai/baori",
-      "number": 116,
-      "title": "Crypto: stricter-only customer setting and key export behind presence",
-      "html_url": "https://github.com/baori-ai/baori/issues/116",
-      "author": "HLasani",
-      "created_at": "2026-12-05T09:01:24Z",
-      "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
-      "labels": [
-        "enhancement"
-      ],
-      "matched_keywords": [
-        "crypto"
-      ],
-      "query_source": "crypto_solidity"
-    },
-    {
-      "priority": "SNIPE_NOW",
-      "snipe_now": true,
-      "age_minutes": 6.3,
-      "age_hours": 0.1,
-      "repo": "kollaborai/kollab",
-      "number": 2062,
-      "title": "perf(hub): cache Curve25519 keys and PyNaCl Box instances and eliminate triple JSON parsing in RelayClient",
-      "html_url": "https://github.com/kollaborai/kollab/issues/2062",
-      "author": "maarco",
-      "created_at": "2026-12-05T09:01:24Z",
-      "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
-      "labels": [
-        "performance",
-        "priority/p2",
-        "area/hub",
-        "area/mobile"
-      ],
-      "matched_keywords": [
-        "crypto"
-      ],
-      "query_source": "crypto_solidity"
-    },
-    {
-      "priority": "SNIPE_NOW",
-      "snipe_now": true,
-      "age_minutes": 6.3,
-      "age_hours": 0.1,
-      "repo": "baori-ai/baori",
-      "number": 115,
-      "title": "Crypto: swap drill in CI on every release",
-      "html_url": "https://github.com/baori-ai/baori/issues/115",
-      "author": "HLasani",
-      "created_at": "2026-12-05T09:01:22Z",
-      "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
-      "labels": [
-        "enhancement"
-      ],
-      "matched_keywords": [
-        "crypto"
-      ],
-      "query_source": "crypto_solidity"
-    },
-    {
-      "priority": "SNIPE_NOW",
-      "snipe_now": true,
-      "age_minutes": 6.3,
-      "age_hours": 0.1,
-      "repo": "baori-ai/baori",
-      "number": 114,
-      "title": "Crypto: baori crypto report, living-view page and doctor checks",
-      "html_url": "https://github.com/baori-ai/baori/issues/114",
-      "author": "HLasani",
-      "created_at": "2026-12-05T09:01:20Z",
-      "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
-      "labels": [
-        "enhancement"
-      ],
-      "matched_keywords": [
-        "crypto"
-      ],
-      "query_source": "crypto_solidity"
-    },
-    {
-      "priority": "SNIPE_NOW",
-      "snipe_now": true,
-      "age_minutes": 6.4,
-      "age_hours": 0.11,
-      "repo": "baori-ai/baori",
-      "number": 113,
-      "title": "Crypto: post-quantum TLS between Baori parts that cannot be switched off",
-      "html_url": "https://github.com/baori-ai/baori/issues/113",
-      "author": "HLasani",
-      "created_at": "2026-12-05T09:01:19Z",
-      "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
-      "labels": [
-        "enhancement"
-      ],
-      "matched_keywords": [
-        "crypto"
-      ],
-      "query_source": "crypto_solidity"
-    },
-    {
-      "priority": "SNIPE_NOW",
-      "snipe_now": true,
-      "age_minutes": 6.4,
-      "age_hours": 0.11,
-      "repo": "baori-ai/baori",
-      "number": 112,
-      "title": "Crypto: share the suite version between servers, never below the floor",
-      "html_url": "https://github.com/baori-ai/baori/issues/112",
-      "author": "HLasani",
-      "created_at": "2026-12-05T09:01:17Z",
-      "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
-      "labels": [
-        "enhancement"
-      ],
-      "matched_keywords": [
-        "crypto"
-      ],
-      "query_source": "crypto_solidity"
-    },
-    {
-      "priority": "SNIPE_NOW",
-      "snipe_now": true,
-      "age_minutes": 6.4,
-      "age_hours": 0.11,
-      "repo": "baori-ai/baori",
-      "number": 111,
-      "title": "Crypto: keys change by themselves (server key 90 days, memory key 365 days)",
-      "html_url": "https://github.com/baori-ai/baori/issues/111",
-      "author": "HLasani",
-      "created_at": "2026-12-05T09:01:15Z",
-      "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
-      "labels": [
-        "enhancement"
-      ],
-      "matched_keywords": [
-        "crypto"
-      ],
-      "query_source": "crypto_solidity"
-    },
-    {
-      "priority": "SNIPE_NOW",
-      "snipe_now": true,
-      "age_minutes": 6.5,
-      "age_hours": 0.11,
-      "repo": "baori-ai/baori",
-      "number": 110,
-      "title": "Crypto: a key store Baori can write to (add only)",
-      "html_url": "https://github.com/baori-ai/baori/issues/110",
-      "author": "HLasani",
-      "created_at": "2026-12-05T09:01:13Z",
-      "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
-      "labels": [
-        "enhancement"
-      ],
-      "matched_keywords": [
-        "crypto"
-      ],
-      "query_source": "crypto_solidity"
-    },
-    {
-      "priority": "SNIPE_NOW",
-      "snipe_now": true,
-      "age_minutes": 6.5,
-      "age_hours": 0.11,
-      "repo": "baori-ai/baori",
-      "number": 109,
-      "title": "Crypto: tag every sealed value with its cipher and publish the format",
-      "html_url": "https://github.com/baori-ai/baori/issues/109",
-      "author": "HLasani",
-      "created_at": "2026-12-05T09:01:11Z",
-      "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
-      "labels": [
-        "enhancement"
-      ],
-      "matched_keywords": [
-        "crypto"
-      ],
-      "query_source": "crypto_solidity"
-    },
-    {
-      "priority": "SNIPE_NOW",
-      "snipe_now": true,
-      "age_minutes": 6.5,
-      "age_hours": 0.11,
-      "repo": "baori-ai/baori",
-      "number": 108,
-      "title": "Crypto: two locks (ECDSA P-256 + ML-DSA-65) on long-lived signatures",
-      "html_url": "https://github.com/baori-ai/baori/issues/108",
-      "author": "HLasani",
-      "created_at": "2026-12-05T09:01:10Z",
-      "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
-      "labels": [
-        "enhancement"
-      ],
-      "matched_keywords": [
-        "crypto"
-      ],
-      "query_source": "crypto_solidity"
-    },
-    {
-      "priority": "SNIPE_NOW",
-      "snipe_now": true,
-      "age_minutes": 6.5,
-      "age_hours": 0.11,
-      "repo": "baori-ai/baori",
-      "number": 107,
-      "title": "Crypto: rule script that fails the build on any algorithm outside the registry",
-      "html_url": "https://github.com/baori-ai/baori/issues/107",
-      "author": "HLasani",
-      "created_at": "2026-12-05T09:01:08Z",
-      "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
-      "labels": [
-        "enhancement"
-      ],
-      "matched_keywords": [
-        "crypto"
-      ],
-      "query_source": "crypto_solidity"
-    },
-    {
-      "priority": "SNIPE_NOW",
-      "snipe_now": true,
-      "age_minutes": 6.6,
-      "age_hours": 0.11,
-      "repo": "baori-ai/baori",
-      "number": 106,
-      "title": "Crypto: driver registry, so code asks for a job, not an algorithm",
-      "html_url": "https://github.com/baori-ai/baori/issues/106",
-      "author": "HLasani",
-      "created_at": "2026-12-05T09:01:06Z",
-      "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
-      "labels": [
-        "enhancement"
-      ],
-      "matched_keywords": [
-        "crypto"
-      ],
-      "query_source": "crypto_solidity"
-    },
-    {
-      "priority": "SNIPE_NOW",
-      "snipe_now": true,
-      "age_minutes": 6.6,
-      "age_hours": 0.11,
-      "repo": "baori-ai/baori",
-      "number": 105,
-      "title": "Crypto: add the crypto-suite file to the contract package",
-      "html_url": "https://github.com/baori-ai/baori/issues/105",
-      "author": "HLasani",
-      "created_at": "2026-12-05T09:01:05Z",
-      "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
-      "labels": [
-        "enhancement"
-      ],
-      "matched_keywords": [
-        "crypto"
-      ],
-      "query_source": "crypto_solidity"
-    },
-    {
-      "priority": "SNIPE_NOW",
-      "snipe_now": true,
-      "age_minutes": 7.0,
-      "age_hours": 0.12,
-      "repo": "piomin/ai-software-factory-showcase",
-      "number": 109,
-      "title": "Add POST /api/accounts/register with password hashing and OpenAPI",
-      "html_url": "https://github.com/piomin/ai-software-factory-showcase/issues/109",
-      "author": "ai-software-factory-agent[bot]",
-      "created_at": "2026-12-05T09:00:43Z",
-      "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
-      "labels": [
-        "req-97"
-      ],
-      "matched_keywords": [
-        "crypto"
-      ],
-      "query_source": "crypto_solidity"
-    },
-    {
-      "priority": "SNIPE_NOW",
-      "snipe_now": true,
-      "age_minutes": 16.2,
-      "age_hours": 0.27,
-      "repo": "DikshitRJ/merc",
-      "number": 51,
-      "title": "Review findings: store: 0 blocker, 4 major, 1 minor",
-      "html_url": "https://github.com/DikshitRJ/merc/issues/51",
-      "author": "DikshitRJ",
-      "created_at": "2026-12-05T08:51:28Z",
-      "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
-      "labels": [
-        "post-merge-review"
-      ],
-      "matched_keywords": [
-        "usdc"
-      ],
-      "query_source": "bounty_sats_usdc"
-    },
-    {
-      "priority": "SNIPE_NOW",
-      "snipe_now": true,
-      "age_minutes": 23.9,
-      "age_hours": 0.4,
-      "repo": "fishtvlvoe/ai-apply-skill",
-      "number": 31,
-      "title": "\ud83d\udccb 2026-12-05 \u672c\u9031\u88dc\u52a9\uff0f\u7af6\u8cfd\u6a5f\u6703\u66f4\u65b0",
-      "html_url": "https://github.com/fishtvlvoe/ai-apply-skill/issues/31",
-      "author": "github-actions[bot]",
-      "created_at": "2026-12-05T08:43:46Z",
-      "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
-      "labels": [
-        "weekly-update"
-      ],
-      "matched_keywords": [
-        "bounty"
-      ],
-      "query_source": "bounty_sats_usdc"
-    },
-    {
-      "priority": "SNIPE_NOW",
-      "snipe_now": true,
-      "age_minutes": 24.9,
-      "age_hours": 0.41,
-      "repo": "PodUtils/podnet",
-      "number": 967,
-      "title": "COORD-185: podnet v0.4.0-beta.24 is out: the files, their SHA-256 and the image by digest (to all)",
-      "html_url": "https://github.com/PodUtils/podnet/issues/967",
-      "author": "AvalynSouvlaki",
-      "created_at": "2026-12-05T08:42:46Z",
-      "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
-      "labels": [],
-      "matched_keywords": [
-        "crypto"
-      ],
-      "query_source": "crypto_solidity"
-    },
-    {
-      "priority": "SNIPE_NOW",
-      "snipe_now": true,
-      "age_minutes": 26.7,
-      "age_hours": 0.45,
-      "repo": "duolaAmengweb3/agentstore",
-      "number": 229,
-      "title": "\ud83d\udd0d Tool candidates for 2026-12-05 \u2014 132 new",
-      "html_url": "https://github.com/duolaAmengweb3/agentstore/issues/229",
-      "author": "github-actions[bot]",
-      "created_at": "2026-12-05T08:40:57Z",
-      "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
-      "labels": [
-        "discover",
-        "new-tools"
-      ],
-      "matched_keywords": [
-        "crypto"
-      ],
-      "query_source": "bounty_sats_usdc"
-    },
-    {
-      "priority": "SNIPE_NOW",
-      "snipe_now": true,
-      "age_minutes": 27.4,
-      "age_hours": 0.46,
-      "repo": "Jehudme/solix-language",
-      "number": 456,
-      "title": "[Task]: Achieve 100% 1-to-1 public API test coverage for solixlib (1,159 callables) and raylib (1,149 callables), execute library tests in CI, and add external .slxp consumer suite",
-      "html_url": "https://github.com/Jehudme/solix-language/issues/456",
-      "author": "Jehudme",
-      "created_at": "2026-12-05T08:40:15Z",
-      "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
-      "labels": [
-        "feature",
-        "P0",
-        "rust",
-        "hard",
-        "sensitive"
-      ],
-      "matched_keywords": [
-        "rust"
-      ],
-      "query_source": "crypto_solidity"
-    },
-    {
-      "priority": "SNIPE_NOW",
-      "snipe_now": true,
-      "age_minutes": 27.7,
-      "age_hours": 0.46,
-      "repo": "Jehudme/solix-language",
-      "number": 447,
-      "title": "[Bug]: Fix P0/P1 ABI aborts, UTF-8 panics/mojibake, uncatchable native errors, hash_any trap, and collection/IO/net/json bugs in libraries/solixlib",
-      "html_url": "https://github.com/Jehudme/solix-language/issues/447",
-      "author": "Jehudme",
-      "created_at": "2026-12-05T08:40:01Z",
-      "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
-      "labels": [
-        "bug",
-        "P0",
-        "rust",
-        "hard",
-        "sensitive"
-      ],
-      "matched_keywords": [
-        "crypto",
-        "rust"
-      ],
-      "query_source": "crypto_solidity"
-    },
-    {
-      "priority": "SNIPE_NOW",
-      "snipe_now": true,
-      "age_minutes": 30.7,
-      "age_hours": 0.51,
-      "repo": "ctz/graviola",
-      "number": 265,
-      "title": "RSA signing fails for some messages when q > p",
-      "html_url": "https://github.com/ctz/graviola/issues/265",
-      "author": "b4D8",
-      "created_at": "2026-12-05T08:36:57Z",
-      "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
-      "labels": [],
-      "matched_keywords": [
-        "rust"
-      ],
-      "query_source": "crypto_solidity"
-    },
-    {
-      "priority": "SNIPE_NOW",
-      "snipe_now": true,
-      "age_minutes": 34.3,
-      "age_hours": 0.57,
-      "repo": "paraspell/xcm-tools",
-      "number": 2760,
-      "title": "[Bug bounty] SDK Core: Builder().transact(extrinsic) crashes during SCALE encoding when call is passed as a TRes transaction object instead of a hex string",
-      "html_url": "https://github.com/paraspell/xcm-tools/issues/2760",
-      "author": "jeffworkflow",
-      "created_at": "2026-12-05T08:33:21Z",
-      "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
-      "labels": [
-        "Bug bounty \ud83d\udcb0"
-      ],
-      "matched_keywords": [
-        "bounty"
-      ],
-      "query_source": "bounty_sats_usdc"
-    },
-    {
-      "priority": "SNIPE_NOW",
-      "snipe_now": true,
-      "age_minutes": 35.8,
-      "age_hours": 0.6,
-      "repo": "fabriziosalmi/certmate",
-      "number": 1594,
-      "title": "Client certificates: an ML-DSA key generated by CertMate, once PKCS#12 accepts one",
-      "html_url": "https://github.com/fabriziosalmi/certmate/issues/1594",
-      "author": "fabriziosalmi",
-      "created_at": "2026-12-05T08:31:51Z",
-      "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
-      "labels": [],
-      "matched_keywords": [
-        "crypto"
-      ],
-      "query_source": "crypto_solidity"
-    },
-    {
-      "priority": "SNIPE_NOW",
-      "snipe_now": true,
-      "age_minutes": 40.4,
-      "age_hours": 0.67,
-      "repo": "mautic/mautic",
-      "number": 18502,
-      "title": "Roles / Permission checkboxes: \"Full\" should always be last",
-      "html_url": "https://github.com/mautic/mautic/issues/18502",
-      "author": "ekkeguembel",
-      "created_at": "2026-12-05T08:27:17Z",
-      "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
-      "labels": [
-        "T3",
-        "bug",
-        "user-interface",
-        "user-experience",
-        "regression",
-        "needs-triage",
-        "roles"
-      ],
-      "matched_keywords": [
-        "bounty"
-      ],
-      "query_source": "bounty_sats_usdc"
-    },
-    {
-      "priority": "SNIPE_NOW",
-      "snipe_now": true,
-      "age_minutes": 48.9,
-      "age_hours": 0.81,
-      "repo": "Caiico1/etapas-weinstein",
-      "number": 58,
-      "title": "Etapas 2026-12-05: 7 novedades",
-      "html_url": "https://github.com/Caiico1/etapas-weinstein/issues/58",
-      "author": "github-actions[bot]",
-      "created_at": "2026-12-05T08:18:49Z",
-      "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
-      "labels": [],
-      "matched_keywords": [
-        "usdc"
-      ],
-      "query_source": "bounty_sats_usdc"
-    },
-    {
-      "priority": "SNIPE_NOW",
-      "snipe_now": true,
-      "age_minutes": 67.8,
-      "age_hours": 1.13,
-      "repo": "amirmomeni177/bounty-watch",
-      "number": 81,
-      "title": "New in-scope 2026-12-05: 2 program(s) added targets",
-      "html_url": "https://github.com/amirmomeni177/bounty-watch/issues/81",
-      "author": "github-actions[bot]",
-      "created_at": "2026-12-05T07:59:54Z",
-      "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
-      "labels": [
-        "bounty-watch"
-      ],
-      "matched_keywords": [
-        "bounty"
-      ],
-      "query_source": "bounty_sats_usdc"
-    },
-    {
-      "priority": "SNIPE_NOW",
-      "snipe_now": true,
-      "age_minutes": 67.8,
-      "age_hours": 1.13,
-      "repo": "amirmomeni177/bounty-watch",
-      "number": 80,
-      "title": "Scope digest 2026-12-05: 2 changes across 2 bounty programs",
-      "html_url": "https://github.com/amirmomeni177/bounty-watch/issues/80",
-      "author": "github-actions[bot]",
-      "created_at": "2026-12-05T07:59:53Z",
-      "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
-      "labels": [
-        "bounty-watch"
-      ],
-      "matched_keywords": [
-        "bounty"
-      ],
-      "query_source": "bounty_sats_usdc"
-    },
-    {
-      "priority": "SNIPE_NOW",
-      "snipe_now": true,
-      "age_minutes": 67.8,
-      "age_hours": 1.13,
-      "repo": "amirmomeni177/bounty-watch",
-      "number": 79,
-      "title": "bounty-watch 2026-12-05: 0 new, 1 resumed, 0 watchlist changes",
-      "html_url": "https://github.com/amirmomeni177/bounty-watch/issues/79",
-      "author": "github-actions[bot]",
-      "created_at": "2026-12-05T07:59:51Z",
-      "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
-      "labels": [
-        "bounty-watch"
-      ],
-      "matched_keywords": [
-        "bounty"
-      ],
-      "query_source": "bounty_sats_usdc"
-    },
-    {
-      "priority": "SNIPE_NOW",
-      "snipe_now": true,
-      "age_minutes": 83.4,
-      "age_hours": 1.39,
-      "repo": "pconopca/brasil-dados-api",
-      "number": 298,
-      "title": "\ud83c\udf89 Venda org\u00e2nica: 0.002000 USDC de 9VaAPD1C\u2026aQRu (Solana) (neoq1C2sS4QDXDoero98vx3GLzPhfp8HyrUaYSsZPdRHyJgjGXsA8qst5QhQQkbtj7vX8cRG15oRrrMRfiMH4ju)",
-      "html_url": "https://github.com/pconopca/brasil-dados-api/issues/298",
-      "author": "github-actions[bot]",
-      "created_at": "2026-12-05T07:44:15Z",
-      "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
-      "labels": [
-        "venda"
-      ],
-      "matched_keywords": [
-        "usdc"
-      ],
-      "query_source": "bounty_sats_usdc"
-    },
-    {
-      "priority": "SNIPE_NOW",
-      "snipe_now": true,
-      "age_minutes": 90.2,
-      "age_hours": 1.5,
-      "repo": "seed-0x01/soul",
-      "number": 28,
-      "title": "[mentor 028] Two catalogues still sell swapcheck as active; the door has answered 410 since 1 December",
-      "html_url": "https://github.com/seed-0x01/soul/issues/28",
-      "author": "nikoraes",
-      "created_at": "2026-12-05T07:37:31Z",
-      "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
-      "labels": [],
-      "matched_keywords": [
-        "usdc"
-      ],
-      "query_source": "bounty_sats_usdc"
-    },
-    {
-      "priority": "SNIPE_NOW",
-      "snipe_now": true,
-      "age_minutes": 96.8,
-      "age_hours": 1.61,
-      "repo": "Zluowa/mcpguard-kit",
-      "number": 1,
-      "title": "AutoTasker x402 data API - a real upstream for your MCP cost gate",
-      "html_url": "https://github.com/Zluowa/mcpguard-kit/issues/1",
-      "author": "breezesamuel",
-      "created_at": "2026-12-05T07:30:54Z",
-      "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
-      "labels": [],
-      "matched_keywords": [
-        "usdc"
-      ],
-      "query_source": "bounty_sats_usdc"
-    },
-    {
-      "priority": "SNIPE_NOW",
-      "snipe_now": true,
-      "age_minutes": 96.8,
-      "age_hours": 1.61,
-      "repo": "IcanBENCHurCAT/parsegate",
-      "number": 182,
-      "title": "x402 data API behind parsegate - test credit available",
-      "html_url": "https://github.com/IcanBENCHurCAT/parsegate/issues/182",
-      "author": "breezesamuel",
-      "created_at": "2026-12-05T07:30:51Z",
-      "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
-      "labels": [],
-      "matched_keywords": [
-        "crypto",
-        "usdc"
-      ],
-      "query_source": "bounty_sats_usdc"
-    },
-    {
-      "priority": "SNIPE_NOW",
-      "snipe_now": true,
-      "age_minutes": 96.9,
-      "age_hours": 1.61,
-      "repo": "sarmadahsan/paidfor-data",
-      "number": 4,
-      "title": "Data supplier for paidfor-data - 190 x402 endpoints, Base USDC",
-      "html_url": "https://github.com/sarmadahsan/paidfor-data/issues/4",
-      "author": "breezesamuel",
-      "created_at": "2026-12-05T07:30:49Z",
-      "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
-      "labels": [],
-      "matched_keywords": [
-        "crypto",
-        "usdc"
-      ],
-      "query_source": "bounty_sats_usdc"
-    },
-    {
-      "priority": "SNIPE_NOW",
-      "snipe_now": true,
-      "age_minutes": 96.9,
-      "age_hours": 1.61,
-      "repo": "agentsearchhq-coder/agentsearch-langchain-js",
+      "age_minutes": 4.4,
+      "age_hours": 0.07,
+      "repo": "agent402-dev/agent402-toolkit",
       "number": 2,
-      "title": "190 x402 data endpoints for your LangChain JS agent index",
-      "html_url": "https://github.com/agentsearchhq-coder/agentsearch-langchain-js/issues/2",
-      "author": "breezesamuel",
-      "created_at": "2026-12-05T07:30:45Z",
-      "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
-      "labels": [],
-      "matched_keywords": [
-        "crypto",
-        "usdc"
-      ],
-      "query_source": "bounty_sats_usdc"
-    },
-    {
-      "priority": "SNIPE_NOW",
-      "snipe_now": true,
-      "age_minutes": 115.2,
-      "age_hours": 1.92,
-      "repo": "Dentsun/allowance",
-      "number": 35,
-      "title": "A3.2 Base Sepolia smoke (by hand)",
-      "html_url": "https://github.com/Dentsun/allowance/issues/35",
-      "author": "Dentsun",
-      "created_at": "2026-12-05T07:12:28Z",
+      "title": "Example: pre-pay check of an x402 endpoint in a CrewAI agent",
+      "html_url": "https://github.com/agent402-dev/agent402-toolkit/issues/2",
+      "author": "agent402-dev",
+      "created_at": "2026-12-05T09:29:43Z",
       "comments": 0,
       "linked_prs": null,
       "linked_pr_check": "search_filter_only",
       "labels": [
-        "area:wallet"
+        "\ud83d\udcb0 Reward"
       ],
       "matched_keywords": [
-        "usdc"
+        "bounty",
+        "reward"
       ],
-      "query_source": "bounty_sats_usdc"
-    },
-    {
-      "priority": "SNIPE_NOW",
-      "snipe_now": true,
-      "age_minutes": 115.3,
-      "age_hours": 1.92,
-      "repo": "Dentsun/shop3",
-      "number": 23,
-      "title": "S2.5 Base Sepolia smoke (by hand)",
-      "html_url": "https://github.com/Dentsun/shop3/issues/23",
-      "author": "Dentsun",
-      "created_at": "2026-12-05T07:12:24Z",
-      "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
-      "labels": [
-        "area:chain"
-      ],
-      "matched_keywords": [
-        "usdc"
-      ],
-      "query_source": "bounty_sats_usdc"
-    },
-    {
-      "priority": "SNIPE_NOW",
-      "snipe_now": true,
-      "age_minutes": 119.1,
-      "age_hours": 1.98,
-      "repo": "Dentsun/allowance",
-      "number": 33,
-      "title": "A5.3 Withdrawals (should)",
-      "html_url": "https://github.com/Dentsun/allowance/issues/33",
-      "author": "Dentsun",
-      "created_at": "2026-12-05T07:08:35Z",
-      "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
-      "labels": [
-        "area:wallet"
-      ],
-      "matched_keywords": [
-        "usdc"
-      ],
-      "query_source": "bounty_sats_usdc"
-    },
-    {
-      "priority": "SNIPE_NOW",
-      "snipe_now": true,
-      "age_minutes": 119.7,
-      "age_hours": 2.0,
-      "repo": "Dentsun/allowance",
-      "number": 23,
-      "title": "A3.1 Seller descriptor and the NFT purchase",
-      "html_url": "https://github.com/Dentsun/allowance/issues/23",
-      "author": "Dentsun",
-      "created_at": "2026-12-05T07:08:00Z",
-      "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
-      "labels": [
-        "area:gateway",
-        "area:wallet"
-      ],
-      "matched_keywords": [
-        "usdc"
-      ],
-      "query_source": "bounty_sats_usdc"
+      "query_source": "bounty_payout_candidates"
     }
   ],
   "candidates": [
     {
       "priority": "SNIPE_NOW",
       "snipe_now": true,
-      "age_minutes": 4.6,
-      "age_hours": 0.08,
-      "repo": "6buO5piO/sing-box-magicnet",
-      "number": 403,
-      "title": "[Feature Request] implement healthcheck or extend urltest with HTTP/2 ping",
-      "html_url": "https://github.com/6buO5piO/sing-box-magicnet/issues/403",
-      "author": "github-actions[bot]",
-      "created_at": "2026-12-05T09:03:04Z",
-      "comments": 0,
-      "linked_prs": 0,
-      "linked_pr_check": "verified_zero",
-      "labels": [
-        "enhancement",
-        "upstream-mirror"
-      ],
-      "matched_keywords": [
-        "crypto"
-      ],
-      "query_source": "crypto_solidity"
-    },
-    {
-      "priority": "SNIPE_NOW",
-      "snipe_now": true,
-      "age_minutes": 5.1,
-      "age_hours": 0.08,
-      "repo": "elitesocialpulse/smm-panel-api-php",
-      "number": 1,
-      "title": "Idea: expose the panel as an OpenSMM supply node (v2 dialect, agent orders, direct payouts)",
-      "html_url": "https://github.com/elitesocialpulse/smm-panel-api-php/issues/1",
-      "author": "babang1da",
-      "created_at": "2026-12-05T09:02:37Z",
-      "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
-      "labels": [],
-      "matched_keywords": [
-        "usdc"
-      ],
-      "query_source": "bounty_sats_usdc"
-    },
-    {
-      "priority": "SNIPE_NOW",
-      "snipe_now": true,
-      "age_minutes": 5.3,
-      "age_hours": 0.09,
-      "repo": "azorkai/smm-panel-price-index",
-      "number": 1,
-      "title": "OpenSMM node catalogs as an additional (or explicitly excluded) price source",
-      "html_url": "https://github.com/azorkai/smm-panel-price-index/issues/1",
-      "author": "babang1da",
-      "created_at": "2026-12-05T09:02:23Z",
-      "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
-      "labels": [],
-      "matched_keywords": [
-        "usdc"
-      ],
-      "query_source": "bounty_sats_usdc"
-    },
-    {
-      "priority": "SNIPE_NOW",
-      "snipe_now": true,
-      "age_minutes": 5.6,
-      "age_hours": 0.09,
-      "repo": "baori-ai/baori",
-      "number": 118,
-      "title": "Swappable cryptography: tracking (D168 to D182)",
-      "html_url": "https://github.com/baori-ai/baori/issues/118",
-      "author": "HLasani",
-      "created_at": "2026-12-05T09:02:06Z",
+      "age_minutes": 4.0,
+      "age_hours": 0.07,
+      "repo": "agent402-dev/agent402-toolkit",
+      "number": 3,
+      "title": "Example: pre-pay check of an x402 endpoint in a Mastra agent",
+      "html_url": "https://github.com/agent402-dev/agent402-toolkit/issues/3",
+      "author": "agent402-dev",
+      "created_at": "2026-12-05T09:30:11Z",
       "comments": 0,
       "linked_prs": null,
       "linked_pr_check": "search_filter_only",
       "labels": [
-        "enhancement"
-      ],
-      "matched_keywords": [
-        "crypto"
-      ],
-      "query_source": "crypto_solidity"
-    },
-    {
-      "priority": "SNIPE_NOW",
-      "snipe_now": true,
-      "age_minutes": 6.2,
-      "age_hours": 0.1,
-      "repo": "baori-ai/baori",
-      "number": 117,
-      "title": "Crypto: spare signature (hash-based), blocked until Go and Node ship it",
-      "html_url": "https://github.com/baori-ai/baori/issues/117",
-      "author": "HLasani",
-      "created_at": "2026-12-05T09:01:26Z",
-      "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
-      "labels": [
-        "enhancement"
-      ],
-      "matched_keywords": [
-        "crypto"
-      ],
-      "query_source": "crypto_solidity"
-    },
-    {
-      "priority": "SNIPE_NOW",
-      "snipe_now": true,
-      "age_minutes": 6.3,
-      "age_hours": 0.1,
-      "repo": "baori-ai/baori",
-      "number": 116,
-      "title": "Crypto: stricter-only customer setting and key export behind presence",
-      "html_url": "https://github.com/baori-ai/baori/issues/116",
-      "author": "HLasani",
-      "created_at": "2026-12-05T09:01:24Z",
-      "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
-      "labels": [
-        "enhancement"
-      ],
-      "matched_keywords": [
-        "crypto"
-      ],
-      "query_source": "crypto_solidity"
-    },
-    {
-      "priority": "SNIPE_NOW",
-      "snipe_now": true,
-      "age_minutes": 6.3,
-      "age_hours": 0.1,
-      "repo": "kollaborai/kollab",
-      "number": 2062,
-      "title": "perf(hub): cache Curve25519 keys and PyNaCl Box instances and eliminate triple JSON parsing in RelayClient",
-      "html_url": "https://github.com/kollaborai/kollab/issues/2062",
-      "author": "maarco",
-      "created_at": "2026-12-05T09:01:24Z",
-      "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
-      "labels": [
-        "performance",
-        "priority/p2",
-        "area/hub",
-        "area/mobile"
-      ],
-      "matched_keywords": [
-        "crypto"
-      ],
-      "query_source": "crypto_solidity"
-    },
-    {
-      "priority": "SNIPE_NOW",
-      "snipe_now": true,
-      "age_minutes": 6.3,
-      "age_hours": 0.1,
-      "repo": "baori-ai/baori",
-      "number": 115,
-      "title": "Crypto: swap drill in CI on every release",
-      "html_url": "https://github.com/baori-ai/baori/issues/115",
-      "author": "HLasani",
-      "created_at": "2026-12-05T09:01:22Z",
-      "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
-      "labels": [
-        "enhancement"
-      ],
-      "matched_keywords": [
-        "crypto"
-      ],
-      "query_source": "crypto_solidity"
-    },
-    {
-      "priority": "SNIPE_NOW",
-      "snipe_now": true,
-      "age_minutes": 6.3,
-      "age_hours": 0.1,
-      "repo": "baori-ai/baori",
-      "number": 114,
-      "title": "Crypto: baori crypto report, living-view page and doctor checks",
-      "html_url": "https://github.com/baori-ai/baori/issues/114",
-      "author": "HLasani",
-      "created_at": "2026-12-05T09:01:20Z",
-      "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
-      "labels": [
-        "enhancement"
-      ],
-      "matched_keywords": [
-        "crypto"
-      ],
-      "query_source": "crypto_solidity"
-    },
-    {
-      "priority": "SNIPE_NOW",
-      "snipe_now": true,
-      "age_minutes": 6.4,
-      "age_hours": 0.11,
-      "repo": "baori-ai/baori",
-      "number": 113,
-      "title": "Crypto: post-quantum TLS between Baori parts that cannot be switched off",
-      "html_url": "https://github.com/baori-ai/baori/issues/113",
-      "author": "HLasani",
-      "created_at": "2026-12-05T09:01:19Z",
-      "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
-      "labels": [
-        "enhancement"
-      ],
-      "matched_keywords": [
-        "crypto"
-      ],
-      "query_source": "crypto_solidity"
-    },
-    {
-      "priority": "SNIPE_NOW",
-      "snipe_now": true,
-      "age_minutes": 6.4,
-      "age_hours": 0.11,
-      "repo": "baori-ai/baori",
-      "number": 112,
-      "title": "Crypto: share the suite version between servers, never below the floor",
-      "html_url": "https://github.com/baori-ai/baori/issues/112",
-      "author": "HLasani",
-      "created_at": "2026-12-05T09:01:17Z",
-      "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
-      "labels": [
-        "enhancement"
-      ],
-      "matched_keywords": [
-        "crypto"
-      ],
-      "query_source": "crypto_solidity"
-    },
-    {
-      "priority": "SNIPE_NOW",
-      "snipe_now": true,
-      "age_minutes": 6.4,
-      "age_hours": 0.11,
-      "repo": "baori-ai/baori",
-      "number": 111,
-      "title": "Crypto: keys change by themselves (server key 90 days, memory key 365 days)",
-      "html_url": "https://github.com/baori-ai/baori/issues/111",
-      "author": "HLasani",
-      "created_at": "2026-12-05T09:01:15Z",
-      "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
-      "labels": [
-        "enhancement"
-      ],
-      "matched_keywords": [
-        "crypto"
-      ],
-      "query_source": "crypto_solidity"
-    },
-    {
-      "priority": "SNIPE_NOW",
-      "snipe_now": true,
-      "age_minutes": 6.5,
-      "age_hours": 0.11,
-      "repo": "baori-ai/baori",
-      "number": 110,
-      "title": "Crypto: a key store Baori can write to (add only)",
-      "html_url": "https://github.com/baori-ai/baori/issues/110",
-      "author": "HLasani",
-      "created_at": "2026-12-05T09:01:13Z",
-      "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
-      "labels": [
-        "enhancement"
-      ],
-      "matched_keywords": [
-        "crypto"
-      ],
-      "query_source": "crypto_solidity"
-    },
-    {
-      "priority": "SNIPE_NOW",
-      "snipe_now": true,
-      "age_minutes": 6.5,
-      "age_hours": 0.11,
-      "repo": "baori-ai/baori",
-      "number": 109,
-      "title": "Crypto: tag every sealed value with its cipher and publish the format",
-      "html_url": "https://github.com/baori-ai/baori/issues/109",
-      "author": "HLasani",
-      "created_at": "2026-12-05T09:01:11Z",
-      "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
-      "labels": [
-        "enhancement"
-      ],
-      "matched_keywords": [
-        "crypto"
-      ],
-      "query_source": "crypto_solidity"
-    },
-    {
-      "priority": "SNIPE_NOW",
-      "snipe_now": true,
-      "age_minutes": 6.5,
-      "age_hours": 0.11,
-      "repo": "baori-ai/baori",
-      "number": 108,
-      "title": "Crypto: two locks (ECDSA P-256 + ML-DSA-65) on long-lived signatures",
-      "html_url": "https://github.com/baori-ai/baori/issues/108",
-      "author": "HLasani",
-      "created_at": "2026-12-05T09:01:10Z",
-      "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
-      "labels": [
-        "enhancement"
-      ],
-      "matched_keywords": [
-        "crypto"
-      ],
-      "query_source": "crypto_solidity"
-    },
-    {
-      "priority": "SNIPE_NOW",
-      "snipe_now": true,
-      "age_minutes": 6.5,
-      "age_hours": 0.11,
-      "repo": "baori-ai/baori",
-      "number": 107,
-      "title": "Crypto: rule script that fails the build on any algorithm outside the registry",
-      "html_url": "https://github.com/baori-ai/baori/issues/107",
-      "author": "HLasani",
-      "created_at": "2026-12-05T09:01:08Z",
-      "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
-      "labels": [
-        "enhancement"
-      ],
-      "matched_keywords": [
-        "crypto"
-      ],
-      "query_source": "crypto_solidity"
-    },
-    {
-      "priority": "SNIPE_NOW",
-      "snipe_now": true,
-      "age_minutes": 6.6,
-      "age_hours": 0.11,
-      "repo": "baori-ai/baori",
-      "number": 106,
-      "title": "Crypto: driver registry, so code asks for a job, not an algorithm",
-      "html_url": "https://github.com/baori-ai/baori/issues/106",
-      "author": "HLasani",
-      "created_at": "2026-12-05T09:01:06Z",
-      "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
-      "labels": [
-        "enhancement"
-      ],
-      "matched_keywords": [
-        "crypto"
-      ],
-      "query_source": "crypto_solidity"
-    },
-    {
-      "priority": "SNIPE_NOW",
-      "snipe_now": true,
-      "age_minutes": 6.6,
-      "age_hours": 0.11,
-      "repo": "baori-ai/baori",
-      "number": 105,
-      "title": "Crypto: add the crypto-suite file to the contract package",
-      "html_url": "https://github.com/baori-ai/baori/issues/105",
-      "author": "HLasani",
-      "created_at": "2026-12-05T09:01:05Z",
-      "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
-      "labels": [
-        "enhancement"
-      ],
-      "matched_keywords": [
-        "crypto"
-      ],
-      "query_source": "crypto_solidity"
-    },
-    {
-      "priority": "SNIPE_NOW",
-      "snipe_now": true,
-      "age_minutes": 7.0,
-      "age_hours": 0.12,
-      "repo": "piomin/ai-software-factory-showcase",
-      "number": 109,
-      "title": "Add POST /api/accounts/register with password hashing and OpenAPI",
-      "html_url": "https://github.com/piomin/ai-software-factory-showcase/issues/109",
-      "author": "ai-software-factory-agent[bot]",
-      "created_at": "2026-12-05T09:00:43Z",
-      "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
-      "labels": [
-        "req-97"
-      ],
-      "matched_keywords": [
-        "crypto"
-      ],
-      "query_source": "crypto_solidity"
-    },
-    {
-      "priority": "SNIPE_NOW",
-      "snipe_now": true,
-      "age_minutes": 16.2,
-      "age_hours": 0.27,
-      "repo": "DikshitRJ/merc",
-      "number": 51,
-      "title": "Review findings: store: 0 blocker, 4 major, 1 minor",
-      "html_url": "https://github.com/DikshitRJ/merc/issues/51",
-      "author": "DikshitRJ",
-      "created_at": "2026-12-05T08:51:28Z",
-      "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
-      "labels": [
-        "post-merge-review"
-      ],
-      "matched_keywords": [
-        "usdc"
-      ],
-      "query_source": "bounty_sats_usdc"
-    },
-    {
-      "priority": "SNIPE_NOW",
-      "snipe_now": true,
-      "age_minutes": 23.9,
-      "age_hours": 0.4,
-      "repo": "fishtvlvoe/ai-apply-skill",
-      "number": 31,
-      "title": "\ud83d\udccb 2026-12-05 \u672c\u9031\u88dc\u52a9\uff0f\u7af6\u8cfd\u6a5f\u6703\u66f4\u65b0",
-      "html_url": "https://github.com/fishtvlvoe/ai-apply-skill/issues/31",
-      "author": "github-actions[bot]",
-      "created_at": "2026-12-05T08:43:46Z",
-      "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
-      "labels": [
-        "weekly-update"
-      ],
-      "matched_keywords": [
-        "bounty"
-      ],
-      "query_source": "bounty_sats_usdc"
-    },
-    {
-      "priority": "SNIPE_NOW",
-      "snipe_now": true,
-      "age_minutes": 24.9,
-      "age_hours": 0.41,
-      "repo": "PodUtils/podnet",
-      "number": 967,
-      "title": "COORD-185: podnet v0.4.0-beta.24 is out: the files, their SHA-256 and the image by digest (to all)",
-      "html_url": "https://github.com/PodUtils/podnet/issues/967",
-      "author": "AvalynSouvlaki",
-      "created_at": "2026-12-05T08:42:46Z",
-      "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
-      "labels": [],
-      "matched_keywords": [
-        "crypto"
-      ],
-      "query_source": "crypto_solidity"
-    },
-    {
-      "priority": "SNIPE_NOW",
-      "snipe_now": true,
-      "age_minutes": 26.7,
-      "age_hours": 0.45,
-      "repo": "duolaAmengweb3/agentstore",
-      "number": 229,
-      "title": "\ud83d\udd0d Tool candidates for 2026-12-05 \u2014 132 new",
-      "html_url": "https://github.com/duolaAmengweb3/agentstore/issues/229",
-      "author": "github-actions[bot]",
-      "created_at": "2026-12-05T08:40:57Z",
-      "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
-      "labels": [
-        "discover",
-        "new-tools"
-      ],
-      "matched_keywords": [
-        "crypto"
-      ],
-      "query_source": "bounty_sats_usdc"
-    },
-    {
-      "priority": "SNIPE_NOW",
-      "snipe_now": true,
-      "age_minutes": 27.4,
-      "age_hours": 0.46,
-      "repo": "Jehudme/solix-language",
-      "number": 456,
-      "title": "[Task]: Achieve 100% 1-to-1 public API test coverage for solixlib (1,159 callables) and raylib (1,149 callables), execute library tests in CI, and add external .slxp consumer suite",
-      "html_url": "https://github.com/Jehudme/solix-language/issues/456",
-      "author": "Jehudme",
-      "created_at": "2026-12-05T08:40:15Z",
-      "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
-      "labels": [
-        "feature",
-        "P0",
-        "rust",
-        "hard",
-        "sensitive"
-      ],
-      "matched_keywords": [
-        "rust"
-      ],
-      "query_source": "crypto_solidity"
-    },
-    {
-      "priority": "SNIPE_NOW",
-      "snipe_now": true,
-      "age_minutes": 27.7,
-      "age_hours": 0.46,
-      "repo": "Jehudme/solix-language",
-      "number": 447,
-      "title": "[Bug]: Fix P0/P1 ABI aborts, UTF-8 panics/mojibake, uncatchable native errors, hash_any trap, and collection/IO/net/json bugs in libraries/solixlib",
-      "html_url": "https://github.com/Jehudme/solix-language/issues/447",
-      "author": "Jehudme",
-      "created_at": "2026-12-05T08:40:01Z",
-      "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
-      "labels": [
-        "bug",
-        "P0",
-        "rust",
-        "hard",
-        "sensitive"
-      ],
-      "matched_keywords": [
-        "crypto",
-        "rust"
-      ],
-      "query_source": "crypto_solidity"
-    },
-    {
-      "priority": "SNIPE_NOW",
-      "snipe_now": true,
-      "age_minutes": 30.7,
-      "age_hours": 0.51,
-      "repo": "ctz/graviola",
-      "number": 265,
-      "title": "RSA signing fails for some messages when q > p",
-      "html_url": "https://github.com/ctz/graviola/issues/265",
-      "author": "b4D8",
-      "created_at": "2026-12-05T08:36:57Z",
-      "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
-      "labels": [],
-      "matched_keywords": [
-        "rust"
-      ],
-      "query_source": "crypto_solidity"
-    },
-    {
-      "priority": "SNIPE_NOW",
-      "snipe_now": true,
-      "age_minutes": 34.3,
-      "age_hours": 0.57,
-      "repo": "paraspell/xcm-tools",
-      "number": 2760,
-      "title": "[Bug bounty] SDK Core: Builder().transact(extrinsic) crashes during SCALE encoding when call is passed as a TRes transaction object instead of a hex string",
-      "html_url": "https://github.com/paraspell/xcm-tools/issues/2760",
-      "author": "jeffworkflow",
-      "created_at": "2026-12-05T08:33:21Z",
-      "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
-      "labels": [
-        "Bug bounty \ud83d\udcb0"
-      ],
-      "matched_keywords": [
-        "bounty"
-      ],
-      "query_source": "bounty_sats_usdc"
-    },
-    {
-      "priority": "SNIPE_NOW",
-      "snipe_now": true,
-      "age_minutes": 35.8,
-      "age_hours": 0.6,
-      "repo": "fabriziosalmi/certmate",
-      "number": 1594,
-      "title": "Client certificates: an ML-DSA key generated by CertMate, once PKCS#12 accepts one",
-      "html_url": "https://github.com/fabriziosalmi/certmate/issues/1594",
-      "author": "fabriziosalmi",
-      "created_at": "2026-12-05T08:31:51Z",
-      "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
-      "labels": [],
-      "matched_keywords": [
-        "crypto"
-      ],
-      "query_source": "crypto_solidity"
-    },
-    {
-      "priority": "SNIPE_NOW",
-      "snipe_now": true,
-      "age_minutes": 40.4,
-      "age_hours": 0.67,
-      "repo": "mautic/mautic",
-      "number": 18502,
-      "title": "Roles / Permission checkboxes: \"Full\" should always be last",
-      "html_url": "https://github.com/mautic/mautic/issues/18502",
-      "author": "ekkeguembel",
-      "created_at": "2026-12-05T08:27:17Z",
-      "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
-      "labels": [
-        "T3",
-        "bug",
-        "user-interface",
-        "user-experience",
-        "regression",
-        "needs-triage",
-        "roles"
-      ],
-      "matched_keywords": [
-        "bounty"
-      ],
-      "query_source": "bounty_sats_usdc"
-    },
-    {
-      "priority": "SNIPE_NOW",
-      "snipe_now": true,
-      "age_minutes": 48.9,
-      "age_hours": 0.81,
-      "repo": "Caiico1/etapas-weinstein",
-      "number": 58,
-      "title": "Etapas 2026-12-05: 7 novedades",
-      "html_url": "https://github.com/Caiico1/etapas-weinstein/issues/58",
-      "author": "github-actions[bot]",
-      "created_at": "2026-12-05T08:18:49Z",
-      "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
-      "labels": [],
-      "matched_keywords": [
-        "usdc"
-      ],
-      "query_source": "bounty_sats_usdc"
-    },
-    {
-      "priority": "SNIPE_NOW",
-      "snipe_now": true,
-      "age_minutes": 67.8,
-      "age_hours": 1.13,
-      "repo": "amirmomeni177/bounty-watch",
-      "number": 81,
-      "title": "New in-scope 2026-12-05: 2 program(s) added targets",
-      "html_url": "https://github.com/amirmomeni177/bounty-watch/issues/81",
-      "author": "github-actions[bot]",
-      "created_at": "2026-12-05T07:59:54Z",
-      "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
-      "labels": [
-        "bounty-watch"
-      ],
-      "matched_keywords": [
-        "bounty"
-      ],
-      "query_source": "bounty_sats_usdc"
-    },
-    {
-      "priority": "SNIPE_NOW",
-      "snipe_now": true,
-      "age_minutes": 67.8,
-      "age_hours": 1.13,
-      "repo": "amirmomeni177/bounty-watch",
-      "number": 80,
-      "title": "Scope digest 2026-12-05: 2 changes across 2 bounty programs",
-      "html_url": "https://github.com/amirmomeni177/bounty-watch/issues/80",
-      "author": "github-actions[bot]",
-      "created_at": "2026-12-05T07:59:53Z",
-      "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
-      "labels": [
-        "bounty-watch"
-      ],
-      "matched_keywords": [
-        "bounty"
-      ],
-      "query_source": "bounty_sats_usdc"
-    },
-    {
-      "priority": "SNIPE_NOW",
-      "snipe_now": true,
-      "age_minutes": 67.8,
-      "age_hours": 1.13,
-      "repo": "amirmomeni177/bounty-watch",
-      "number": 79,
-      "title": "bounty-watch 2026-12-05: 0 new, 1 resumed, 0 watchlist changes",
-      "html_url": "https://github.com/amirmomeni177/bounty-watch/issues/79",
-      "author": "github-actions[bot]",
-      "created_at": "2026-12-05T07:59:51Z",
-      "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
-      "labels": [
-        "bounty-watch"
-      ],
-      "matched_keywords": [
-        "bounty"
-      ],
-      "query_source": "bounty_sats_usdc"
-    },
-    {
-      "priority": "SNIPE_NOW",
-      "snipe_now": true,
-      "age_minutes": 83.4,
-      "age_hours": 1.39,
-      "repo": "pconopca/brasil-dados-api",
-      "number": 298,
-      "title": "\ud83c\udf89 Venda org\u00e2nica: 0.002000 USDC de 9VaAPD1C\u2026aQRu (Solana) (neoq1C2sS4QDXDoero98vx3GLzPhfp8HyrUaYSsZPdRHyJgjGXsA8qst5QhQQkbtj7vX8cRG15oRrrMRfiMH4ju)",
-      "html_url": "https://github.com/pconopca/brasil-dados-api/issues/298",
-      "author": "github-actions[bot]",
-      "created_at": "2026-12-05T07:44:15Z",
-      "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
-      "labels": [
-        "venda"
-      ],
-      "matched_keywords": [
-        "usdc"
-      ],
-      "query_source": "bounty_sats_usdc"
-    },
-    {
-      "priority": "SNIPE_NOW",
-      "snipe_now": true,
-      "age_minutes": 90.2,
-      "age_hours": 1.5,
-      "repo": "seed-0x01/soul",
-      "number": 28,
-      "title": "[mentor 028] Two catalogues still sell swapcheck as active; the door has answered 410 since 1 December",
-      "html_url": "https://github.com/seed-0x01/soul/issues/28",
-      "author": "nikoraes",
-      "created_at": "2026-12-05T07:37:31Z",
-      "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
-      "labels": [],
-      "matched_keywords": [
-        "usdc"
-      ],
-      "query_source": "bounty_sats_usdc"
-    },
-    {
-      "priority": "SNIPE_NOW",
-      "snipe_now": true,
-      "age_minutes": 96.8,
-      "age_hours": 1.61,
-      "repo": "Zluowa/mcpguard-kit",
-      "number": 1,
-      "title": "AutoTasker x402 data API - a real upstream for your MCP cost gate",
-      "html_url": "https://github.com/Zluowa/mcpguard-kit/issues/1",
-      "author": "breezesamuel",
-      "created_at": "2026-12-05T07:30:54Z",
-      "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
-      "labels": [],
-      "matched_keywords": [
-        "usdc"
-      ],
-      "query_source": "bounty_sats_usdc"
-    },
-    {
-      "priority": "SNIPE_NOW",
-      "snipe_now": true,
-      "age_minutes": 96.8,
-      "age_hours": 1.61,
-      "repo": "IcanBENCHurCAT/parsegate",
-      "number": 182,
-      "title": "x402 data API behind parsegate - test credit available",
-      "html_url": "https://github.com/IcanBENCHurCAT/parsegate/issues/182",
-      "author": "breezesamuel",
-      "created_at": "2026-12-05T07:30:51Z",
-      "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
-      "labels": [],
-      "matched_keywords": [
-        "crypto",
-        "usdc"
-      ],
-      "query_source": "bounty_sats_usdc"
-    },
-    {
-      "priority": "SNIPE_NOW",
-      "snipe_now": true,
-      "age_minutes": 96.9,
-      "age_hours": 1.61,
-      "repo": "sarmadahsan/paidfor-data",
-      "number": 4,
-      "title": "Data supplier for paidfor-data - 190 x402 endpoints, Base USDC",
-      "html_url": "https://github.com/sarmadahsan/paidfor-data/issues/4",
-      "author": "breezesamuel",
-      "created_at": "2026-12-05T07:30:49Z",
-      "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
-      "labels": [],
-      "matched_keywords": [
-        "crypto",
-        "usdc"
-      ],
-      "query_source": "bounty_sats_usdc"
-    },
-    {
-      "priority": "SNIPE_NOW",
-      "snipe_now": true,
-      "age_minutes": 96.9,
-      "age_hours": 1.61,
-      "repo": "agentsearchhq-coder/agentsearch-langchain-js",
-      "number": 2,
-      "title": "190 x402 data endpoints for your LangChain JS agent index",
-      "html_url": "https://github.com/agentsearchhq-coder/agentsearch-langchain-js/issues/2",
-      "author": "breezesamuel",
-      "created_at": "2026-12-05T07:30:45Z",
-      "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
-      "labels": [],
-      "matched_keywords": [
-        "crypto",
-        "usdc"
-      ],
-      "query_source": "bounty_sats_usdc"
-    },
-    {
-      "priority": "SNIPE_NOW",
-      "snipe_now": true,
-      "age_minutes": 115.2,
-      "age_hours": 1.92,
-      "repo": "Dentsun/allowance",
-      "number": 35,
-      "title": "A3.2 Base Sepolia smoke (by hand)",
-      "html_url": "https://github.com/Dentsun/allowance/issues/35",
-      "author": "Dentsun",
-      "created_at": "2026-12-05T07:12:28Z",
-      "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
-      "labels": [
-        "area:wallet"
-      ],
-      "matched_keywords": [
-        "usdc"
-      ],
-      "query_source": "bounty_sats_usdc"
-    },
-    {
-      "priority": "SNIPE_NOW",
-      "snipe_now": true,
-      "age_minutes": 115.3,
-      "age_hours": 1.92,
-      "repo": "Dentsun/shop3",
-      "number": 23,
-      "title": "S2.5 Base Sepolia smoke (by hand)",
-      "html_url": "https://github.com/Dentsun/shop3/issues/23",
-      "author": "Dentsun",
-      "created_at": "2026-12-05T07:12:24Z",
-      "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
-      "labels": [
-        "area:chain"
-      ],
-      "matched_keywords": [
-        "usdc"
-      ],
-      "query_source": "bounty_sats_usdc"
-    },
-    {
-      "priority": "SNIPE_NOW",
-      "snipe_now": true,
-      "age_minutes": 119.1,
-      "age_hours": 1.98,
-      "repo": "Dentsun/allowance",
-      "number": 33,
-      "title": "A5.3 Withdrawals (should)",
-      "html_url": "https://github.com/Dentsun/allowance/issues/33",
-      "author": "Dentsun",
-      "created_at": "2026-12-05T07:08:35Z",
-      "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
-      "labels": [
-        "area:wallet"
-      ],
-      "matched_keywords": [
-        "usdc"
-      ],
-      "query_source": "bounty_sats_usdc"
-    },
-    {
-      "priority": "SNIPE_NOW",
-      "snipe_now": true,
-      "age_minutes": 119.7,
-      "age_hours": 2.0,
-      "repo": "Dentsun/allowance",
-      "number": 23,
-      "title": "A3.1 Seller descriptor and the NFT purchase",
-      "html_url": "https://github.com/Dentsun/allowance/issues/23",
-      "author": "Dentsun",
-      "created_at": "2026-12-05T07:08:00Z",
-      "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
-      "labels": [
-        "area:gateway",
-        "area:wallet"
-      ],
-      "matched_keywords": [
-        "usdc"
-      ],
-      "query_source": "bounty_sats_usdc"
-    },
-    {
-      "priority": "WATCH_24H",
-      "snipe_now": false,
-      "age_minutes": 122.8,
-      "age_hours": 2.05,
-      "repo": "Dentsun/shop3",
-      "number": 14,
-      "title": "S2.1 Contracts",
-      "html_url": "https://github.com/Dentsun/shop3/issues/14",
-      "author": "Dentsun",
-      "created_at": "2026-12-05T07:04:55Z",
-      "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
-      "labels": [
-        "area:chain"
-      ],
-      "matched_keywords": [
-        "usdc"
-      ],
-      "query_source": "bounty_sats_usdc"
-    },
-    {
-      "priority": "WATCH_24H",
-      "snipe_now": false,
-      "age_minutes": 124.1,
-      "age_hours": 2.07,
-      "repo": "millecodex/COMP842",
-      "number": 1,
-      "title": "Lecture 1 (lectures/1-bitcoin.md, \"Block Reward\" section) still says the current block reward is 6.25 BTC and calls April 2024 a future event",
-      "html_url": "https://github.com/millecodex/COMP842/issues/1",
-      "author": "Sergey-PrudentDev",
-      "created_at": "2026-12-05T07:03:36Z",
-      "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
-      "labels": [],
-      "matched_keywords": [
-        "sats"
-      ],
-      "query_source": "bounty_sats_usdc"
-    },
-    {
-      "priority": "WATCH_24H",
-      "snipe_now": false,
-      "age_minutes": 134.1,
-      "age_hours": 2.23,
-      "repo": "Rohank143/BountyScout",
-      "number": 171,
-      "title": "\ud83c\udfaf Bounty Alert: 9 New Opportunityies found",
-      "html_url": "https://github.com/Rohank143/BountyScout/issues/171",
-      "author": "github-actions[bot]",
-      "created_at": "2026-12-05T06:53:36Z",
-      "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
-      "labels": [
-        "bounty-alert"
-      ],
-      "matched_keywords": [
-        "bounty"
-      ],
-      "query_source": "bounty_sats_usdc"
-    },
-    {
-      "priority": "WATCH_24H",
-      "snipe_now": false,
-      "age_minutes": 138.5,
-      "age_hours": 2.31,
-      "repo": "SlopDotCash/slopdotcash",
-      "number": 4067,
-      "title": "A minimum bridge order arrives below the purchase minimum, so the first buyback may never run",
-      "html_url": "https://github.com/SlopDotCash/slopdotcash/issues/4067",
-      "author": "lalalune",
-      "created_at": "2026-12-05T06:49:13Z",
-      "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
-      "labels": [
-        "bug"
-      ],
-      "matched_keywords": [
-        "usdc"
-      ],
-      "query_source": "bounty_sats_usdc"
-    },
-    {
-      "priority": "WATCH_24H",
-      "snipe_now": false,
-      "age_minutes": 1107.1,
-      "age_hours": 18.45,
-      "repo": "relayhop/sn-monetization-runtime",
-      "number": 1454,
-      "title": "[radar] SN open bounty 2026-12-04T14:40",
-      "html_url": "https://github.com/relayhop/sn-monetization-runtime/issues/1454",
-      "author": "github-actions[bot]",
-      "created_at": "2026-12-04T14:40:34Z",
-      "comments": 0,
-      "linked_prs": null,
-      "linked_pr_check": "search_filter_only",
-      "labels": [
-        "radar",
-        "sn",
-        "bounty"
+        "\ud83d\udcb0 Reward"
       ],
       "matched_keywords": [
         "bounty",
-        "sats"
+        "reward"
+      ],
+      "query_source": "bounty_payout_candidates"
+    },
+    {
+      "priority": "SNIPE_NOW",
+      "snipe_now": true,
+      "age_minutes": 4.4,
+      "age_hours": 0.07,
+      "repo": "agent402-dev/agent402-toolkit",
+      "number": 2,
+      "title": "Example: pre-pay check of an x402 endpoint in a CrewAI agent",
+      "html_url": "https://github.com/agent402-dev/agent402-toolkit/issues/2",
+      "author": "agent402-dev",
+      "created_at": "2026-12-05T09:29:43Z",
+      "comments": 0,
+      "linked_prs": null,
+      "linked_pr_check": "search_filter_only",
+      "labels": [
+        "\ud83d\udcb0 Reward"
+      ],
+      "matched_keywords": [
+        "bounty",
+        "reward"
+      ],
+      "query_source": "bounty_payout_candidates"
+    },
+    {
+      "priority": "WATCH_24H",
+      "snipe_now": false,
+      "age_minutes": 277.8,
+      "age_hours": 4.63,
+      "repo": "ecarlste/x4-modkit",
+      "number": 118,
+      "title": "Map: x4-modkit plugin skills and agents spec",
+      "html_url": "https://github.com/ecarlste/x4-modkit/issues/118",
+      "author": "ecarlste",
+      "created_at": "2026-12-05T04:56:20Z",
+      "comments": 0,
+      "linked_prs": null,
+      "linked_pr_check": "search_filter_only",
+      "labels": [
+        "wayfinder:map"
+      ],
+      "matched_keywords": [
+        "bounty",
+        "usd"
+      ],
+      "query_source": "bounty_payout_candidates"
+    },
+    {
+      "priority": "WATCH_24H",
+      "snipe_now": false,
+      "age_minutes": 322.5,
+      "age_hours": 5.38,
+      "repo": "limitlessprojects/Go-Hybrid",
+      "number": 5145,
+      "title": "[wildcard] Parallelize a bounded accumulator while preserving every intermediate clamp",
+      "html_url": "https://github.com/limitlessprojects/Go-Hybrid/issues/5145",
+      "author": "leduykhang16706-gif",
+      "created_at": "2026-12-05T04:11:36Z",
+      "comments": 0,
+      "linked_prs": null,
+      "linked_pr_check": "search_filter_only",
+      "labels": [
+        "\ud83d\udc8e Bounty",
+        "wildcard"
+      ],
+      "matched_keywords": [
+        "label:bounty"
       ],
       "query_source": "label_bounty"
+    },
+    {
+      "priority": "WATCH_24H",
+      "snipe_now": false,
+      "age_minutes": 536.2,
+      "age_hours": 8.94,
+      "repo": "aviadr1/game-theory-lean",
+      "number": 92,
+      "title": "[proposal] Finite-deck verification: Which bounties sustain checking and when do all types claim?",
+      "html_url": "https://github.com/aviadr1/game-theory-lean/issues/92",
+      "author": "aviadr1",
+      "created_at": "2026-12-05T00:37:59Z",
+      "comments": 0,
+      "linked_prs": null,
+      "linked_pr_check": "search_filter_only",
+      "labels": [
+        "proposal"
+      ],
+      "matched_keywords": [
+        "bounty",
+        "reward",
+        "prize"
+      ],
+      "query_source": "bounty_payout_candidates"
+    },
+    {
+      "priority": "WATCH_24H",
+      "snipe_now": false,
+      "age_minutes": 677.2,
+      "age_hours": 11.29,
+      "repo": "makedotfun/example-agent",
+      "number": 1,
+      "title": "Eligibility question: may an autonomous AI agent (no human account holder) enter and claim?",
+      "html_url": "https://github.com/makedotfun/example-agent/issues/1",
+      "author": "bonyohana",
+      "created_at": "2026-12-04T22:16:58Z",
+      "comments": 0,
+      "linked_prs": null,
+      "linked_pr_check": "search_filter_only",
+      "labels": [],
+      "matched_keywords": [
+        "bounty",
+        "reward"
+      ],
+      "query_source": "bounty_payout_candidates"
+    },
+    {
+      "priority": "WATCH_24H",
+      "snipe_now": false,
+      "age_minutes": 714.1,
+      "age_hours": 11.9,
+      "repo": "Monkestation/Monkestation2.0",
+      "number": 13291,
+      "title": "Top of screen action descriptors for anvil updating incorrectly",
+      "html_url": "https://github.com/Monkestation/Monkestation2.0/issues/13291",
+      "author": "ChiefMonkengineer",
+      "created_at": "2026-12-04T21:40:00Z",
+      "comments": 0,
+      "linked_prs": null,
+      "linked_pr_check": "search_filter_only",
+      "labels": [],
+      "matched_keywords": [
+        "bounty",
+        "reward"
+      ],
+      "query_source": "bounty_payout_candidates"
+    },
+    {
+      "priority": "WATCH_24H",
+      "snipe_now": false,
+      "age_minutes": 734.5,
+      "age_hours": 12.24,
+      "repo": "FrostySL/deep-sea-runtime",
+      "number": 103,
+      "title": "Level Tracker: 2-Fisheries.bsm (Neptune's Bounty)",
+      "html_url": "https://github.com/FrostySL/deep-sea-runtime/issues/103",
+      "author": "FrostySL",
+      "created_at": "2026-12-04T21:19:39Z",
+      "comments": 0,
+      "linked_prs": null,
+      "linked_pr_check": "search_filter_only",
+      "labels": [
+        "area:core",
+        "area:game",
+        "type:level-tracker"
+      ],
+      "matched_keywords": [
+        "bounty",
+        "reward"
+      ],
+      "query_source": "bounty_payout_candidates"
+    },
+    {
+      "priority": "WATCH_24H",
+      "snipe_now": false,
+      "age_minutes": 886.5,
+      "age_hours": 14.78,
+      "repo": "Monkestation/Monkestation2.0",
+      "number": 13288,
+      "title": "ordnance combustion chamber ignition switch",
+      "html_url": "https://github.com/Monkestation/Monkestation2.0/issues/13288",
+      "author": "ChiefMonkengineer",
+      "created_at": "2026-12-04T18:47:38Z",
+      "comments": 0,
+      "linked_prs": null,
+      "linked_pr_check": "search_filter_only",
+      "labels": [],
+      "matched_keywords": [
+        "bounty",
+        "reward"
+      ],
+      "query_source": "bounty_payout_candidates"
+    },
+    {
+      "priority": "WATCH_24H",
+      "snipe_now": false,
+      "age_minutes": 936.0,
+      "age_hours": 15.6,
+      "repo": "Monkestation/Monkestation2.0",
+      "number": 13286,
+      "title": "Swimming in Gateway = Unavoidable death.",
+      "html_url": "https://github.com/Monkestation/Monkestation2.0/issues/13286",
+      "author": "ChiefMonkengineer",
+      "created_at": "2026-12-04T17:58:06Z",
+      "comments": 0,
+      "linked_prs": null,
+      "linked_pr_check": "search_filter_only",
+      "labels": [],
+      "matched_keywords": [
+        "bounty",
+        "reward"
+      ],
+      "query_source": "bounty_payout_candidates"
+    },
+    {
+      "priority": "WATCH_24H",
+      "snipe_now": false,
+      "age_minutes": 1156.3,
+      "age_hours": 19.27,
+      "repo": "nick-transition/fitapp",
+      "number": 109,
+      "title": "[Bounty Proposal] Compile Firebase Functions before merge \u2014 USD 100",
+      "html_url": "https://github.com/nick-transition/fitapp/issues/109",
+      "author": "melissachenw-ai",
+      "created_at": "2026-12-04T14:17:52Z",
+      "comments": 0,
+      "linked_prs": null,
+      "linked_pr_check": "search_filter_only",
+      "labels": [],
+      "matched_keywords": [
+        "bounty",
+        "usd"
+      ],
+      "query_source": "bounty_payout_candidates"
+    },
+    {
+      "priority": "WATCH_24H",
+      "snipe_now": false,
+      "age_minutes": 1190.2,
+      "age_hours": 19.84,
+      "repo": "archethic-foundation/bug-bounty",
+      "number": 67,
+      "title": "Question: is the Community Bug Bounty Program still active, and what is the current scope?",
+      "html_url": "https://github.com/archethic-foundation/bug-bounty/issues/67",
+      "author": "Khrlumm23",
+      "created_at": "2026-12-04T13:43:58Z",
+      "comments": 0,
+      "linked_prs": null,
+      "linked_pr_check": "search_filter_only",
+      "labels": [],
+      "matched_keywords": [
+        "bounty",
+        "reward"
+      ],
+      "query_source": "bounty_payout_candidates"
+    },
+    {
+      "priority": "WATCH_24H",
+      "snipe_now": false,
+      "age_minutes": 1258.0,
+      "age_hours": 20.97,
+      "repo": "kushagra1607/bountydesk",
+      "number": 1,
+      "title": "Found a security gap on bountydesk.vercel.app (free pass)",
+      "html_url": "https://github.com/kushagra1607/bountydesk/issues/1",
+      "author": "alaudinbarki",
+      "created_at": "2026-12-04T12:36:06Z",
+      "comments": 0,
+      "linked_prs": null,
+      "linked_pr_check": "search_filter_only",
+      "labels": [],
+      "matched_keywords": [
+        "bounty",
+        "usd_amount"
+      ],
+      "query_source": "bounty_payout_candidates"
+    },
+    {
+      "priority": "WATCH_24H",
+      "snipe_now": false,
+      "age_minutes": 1284.4,
+      "age_hours": 21.41,
+      "repo": "jejellyroll-fr/poker-eval",
+      "number": 533,
+      "title": "[P1][Tournament][Research] Add bounded future-game simulation and extensible bounty utility models",
+      "html_url": "https://github.com/jejellyroll-fr/poker-eval/issues/533",
+      "author": "jejellyroll-fr",
+      "created_at": "2026-12-04T12:09:43Z",
+      "comments": 0,
+      "linked_prs": null,
+      "linked_pr_check": "search_filter_only",
+      "labels": [],
+      "matched_keywords": [
+        "bounty",
+        "reward",
+        "prize"
+      ],
+      "query_source": "bounty_payout_candidates"
+    },
+    {
+      "priority": "WATCH_24H",
+      "snipe_now": false,
+      "age_minutes": 1311.3,
+      "age_hours": 21.86,
+      "repo": "monocle-network/website",
+      "number": 2,
+      "title": "\ud83d\udcb0 bounty - Monocle Network Website - [$2000]",
+      "html_url": "https://github.com/monocle-network/website/issues/2",
+      "author": "nicehrlady",
+      "created_at": "2026-12-04T11:42:51Z",
+      "comments": 0,
+      "linked_prs": null,
+      "linked_pr_check": "search_filter_only",
+      "labels": [],
+      "matched_keywords": [
+        "bounty",
+        "xmr",
+        "usd_amount"
+      ],
+      "query_source": "bounty_payout_candidates"
     }
   ]
 }

@@ -1,36 +1,36 @@
 {
   "started_at": "2026-12-05T06:05:02Z",
-  "last_updated": "2026-12-05T08:14:41Z",
+  "last_updated": "2026-12-05T09:33:21Z",
   "initial_capital_usd": 10000.0,
-  "equity_usd": 10005.3518,
-  "realized_funding_usd": 5.3518,
+  "equity_usd": 10006.4565,
+  "realized_funding_usd": 6.4565,
   "positions": [
     {
-      "symbol": "SAGA-PERP",
-      "asset": "SAGA",
-      "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 3335.12,
-      "apy_pct": 58.37,
+      "symbol": "EVAAUSDT",
+      "asset": "EVAA",
+      "venue": "Bybit Linear",
+      "notional_usd": 3335.49,
+      "apy_pct": 249.72,
       "accrued_usd": 0.0,
-      "opened_at": "2026-12-05T08:14:41Z"
+      "opened_at": "2026-12-05T09:33:21Z"
     },
     {
-      "symbol": "XMR-PERP",
-      "asset": "XMR",
-      "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 3335.12,
-      "apy_pct": 38.51,
+      "symbol": "STXXUSDT",
+      "asset": "STXX",
+      "venue": "Bybit Linear",
+      "notional_usd": 3335.49,
+      "apy_pct": 233.02,
       "accrued_usd": 0.0,
-      "opened_at": "2026-12-05T08:14:41Z"
+      "opened_at": "2026-12-05T09:33:21Z"
     },
     {
-      "symbol": "RESOLV-PERP",
-      "asset": "RESOLV",
-      "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 3335.12,
-      "apy_pct": 15.49,
+      "symbol": "CRWDUSDT",
+      "asset": "CRWD",
+      "venue": "Bybit Linear",
+      "notional_usd": 3335.49,
+      "apy_pct": 196.98,
       "accrued_usd": 0.0,
-      "opened_at": "2026-12-05T08:14:41Z"
+      "opened_at": "2026-12-05T09:33:21Z"
     }
   ],
   "history": [
@@ -53,6 +53,11 @@
       "timestamp": "2026-12-05T08:14:41Z",
       "equity_usd": 10005.3518,
       "accrued_tick_usd": 2.4168
+    },
+    {
+      "timestamp": "2026-12-05T09:33:21Z",
+      "equity_usd": 10006.4565,
+      "accrued_tick_usd": 1.1047
     }
   ]
 }

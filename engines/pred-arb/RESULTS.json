@@ -1,143 +1,55 @@
 {
   "engine": "pred-arb",
-  "updated_at": "2026-12-05T08:14:43Z",
+  "updated_at": "2026-12-05T09:33:34Z",
   "venues_status": {
-    "polymarket": "OK (27 opps)",
+    "polymarket": "ERR: The read operation timed out",
     "manifold": "OK (4 opps)"
   },
-  "total_opportunities": 31,
+  "total_opportunities": 4,
   "top_opportunities": [
     {
-      "venue": "Polymarket (USDC)",
-      "type": "Bonding (NO @ 0.988)",
-      "question": "Will the price of Bitcoin be above $50,000 on December 5?",
-      "prob_pct": 98.8,
-      "days_left": 0.4,
-      "apy_pct": 1215.31,
-      "edge_pct": 1.215,
-      "volume": 292746.0,
-      "url": "https://polymarket.com/event/bitcoin-above-50k-on-december-5-2026"
+      "venue": "Manifold (Signal)",
+      "type": "Bonding (NO @ 0.950)",
+      "question": "Will there be a serious attempt by the GOP to overturn the election?",
+      "prob_pct": 94.98,
+      "days_left": 36.6,
+      "apy_pct": 52.72,
+      "edge_pct": 5.287,
+      "volume": 110819.0,
+      "url": "https://manifold.markets/JimAusman/will-there-be-a-serious-attempt-by"
     },
     {
-      "venue": "Polymarket (USDC)",
+      "venue": "Manifold (Signal)",
+      "type": "Bonding (NO @ 0.970)",
+      "question": "All Millennium Prize Problems solved before EOY?",
+      "prob_pct": 97.0,
+      "days_left": 26.6,
+      "apy_pct": 42.44,
+      "edge_pct": 3.093,
+      "volume": 3177209.0,
+      "url": "https://manifold.markets/jim/all-millennium-prize-problems-solve-StuCLzyLzz"
+    },
+    {
+      "venue": "Manifold (Signal)",
+      "type": "Bonding (NO @ 0.950)",
+      "question": "By the end of 2026, will we have transparency into any useful internal pattern within a Large Language Model whose semantics would have been unfamiliar to AI and cognitive science in 2006?",
+      "prob_pct": 95.04,
+      "days_left": 57.9,
+      "apy_pct": 32.89,
+      "edge_pct": 5.22,
+      "volume": 595865.0,
+      "url": "https://manifold.markets/EliezerYudkowsky/by-the-end-of-2026-will-we-have-tra"
+    },
+    {
+      "venue": "Manifold (Signal)",
       "type": "Bonding (NO @ 0.990)",
-      "question": "Bitcoin Up or Down on December 5?",
+      "question": "Did Donald Trump have sex with Bill Clinton?",
       "prob_pct": 99.0,
-      "days_left": 0.4,
-      "apy_pct": 1010.71,
+      "days_left": 27.5,
+      "apy_pct": 13.4,
       "edge_pct": 1.01,
-      "volume": 80702.0,
-      "url": "https://polymarket.com/event/btc-updown-1d-1796403600"
-    },
-    {
-      "venue": "Polymarket (USDC)",
-      "type": "Bonding (YES @ 0.979)",
-      "question": "Israel x Iran ceasefire continues through December 6?",
-      "prob_pct": 97.85,
-      "days_left": 1.9,
-      "apy_pct": 430.23,
-      "edge_pct": 2.197,
-      "volume": 279330.0,
-      "url": "https://polymarket.com/event/israel-x-iran-ceasefire-continues-through-december-6"
-    },
-    {
-      "venue": "Polymarket (USDC)",
-      "type": "Bonding (NO @ 0.981)",
-      "question": "Will Bitcoin reach $58,000 November 30-December 6?",
-      "prob_pct": 98.1,
-      "days_left": 1.9,
-      "apy_pct": 379.1,
-      "edge_pct": 1.937,
-      "volume": 81225.0,
-      "url": "https://polymarket.com/event/will-bitcoin-reach-58k-november-30-december-6-2026"
-    },
-    {
-      "venue": "Polymarket (USDC)",
-      "type": "Bonding (YES @ 0.966)",
-      "question": "Will the Fed increase interest rates by 25 bps after the December 2026 meeting?",
-      "prob_pct": 96.55,
-      "days_left": 4.7,
-      "apy_pct": 280.14,
-      "edge_pct": 3.573,
-      "volume": 22264985.0,
-      "url": "https://polymarket.com/event/will-the-fed-increase-interest-rates-by-25-bps-after-the-december-2026-meeting-20260729232808636"
-    },
-    {
-      "venue": "Polymarket (USDC)",
-      "type": "Bonding (NO @ 0.992)",
-      "question": "Will Bitcoin reach $60,000 November 30-December 6?",
-      "prob_pct": 99.15,
-      "days_left": 1.9,
-      "apy_pct": 167.8,
-      "edge_pct": 0.857,
-      "volume": 122839.0,
-      "url": "https://polymarket.com/event/will-bitcoin-reach-60k-november-30-december-6-2026-from-december-2"
-    },
-    {
-      "venue": "Polymarket (USDC)",
-      "type": "Bonding (NO @ 0.982)",
-      "question": "Will there be no change in Fed interest rates after the December 2026 meeting?",
-      "prob_pct": 98.15,
-      "days_left": 4.7,
-      "apy_pct": 147.77,
-      "edge_pct": 1.885,
-      "volume": 27578619.0,
-      "url": "https://polymarket.com/event/will-there-be-no-change-in-fed-interest-rates-after-the-december-2026-meeting-20260729232808635"
-    },
-    {
-      "venue": "Polymarket (USDC)",
-      "type": "Bonding (YES @ 0.982)",
-      "question": "Another Fed rate hike in 2026?",
-      "prob_pct": 98.2,
-      "days_left": 4.9,
-      "apy_pct": 137.55,
-      "edge_pct": 1.833,
-      "volume": 3502280.0,
-      "url": "https://polymarket.com/event/another-fed-rate-hike-in-2026"
-    },
-    {
-      "venue": "Polymarket (USDC)",
-      "type": "Bonding (NO @ 0.987)",
-      "question": "Will the Fed increase interest rates by 50+ bps after the December 2026 meeting?",
-      "prob_pct": 98.65,
-      "days_left": 4.7,
-      "apy_pct": 107.29,
-      "edge_pct": 1.368,
-      "volume": 19811269.0,
-      "url": "https://polymarket.com/event/will-the-fed-increase-interest-rates-by-50-bps-after-the-december-2026-meeting-20260729232808637"
-    },
-    {
-      "venue": "Polymarket (USDC)",
-      "type": "Bonding (NO @ 0.934)",
-      "question": "Will Jensen Huang be arrested by December 31, 2026?",
-      "prob_pct": 93.4,
-      "days_left": 26.9,
-      "apy_pct": 96.01,
-      "edge_pct": 7.066,
-      "volume": 388119.0,
-      "url": "https://polymarket.com/event/will-jensen-huang-be-arrested-by-december-31-2026"
-    },
-    {
-      "venue": "Polymarket (USDC)",
-      "type": "Bonding (NO @ 0.939)",
-      "question": "Will Bitcoin dip to $20,000 by December 31, 2026?",
-      "prob_pct": 93.85,
-      "days_left": 26.9,
-      "apy_pct": 89.03,
-      "edge_pct": 6.553,
-      "volume": 991742.0,
-      "url": "https://polymarket.com/event/will-bitcoin-dip-to-20000-by-december-31-2026-121-885-178-397-354-236-731-159-857"
-    },
-    {
-      "venue": "Polymarket (USDC)",
-      "type": "Bonding (NO @ 0.949)",
-      "question": "Will Bitcoin dip to $15,000 by December 31, 2026?",
-      "prob_pct": 94.85,
-      "days_left": 26.9,
-      "apy_pct": 73.77,
-      "edge_pct": 5.43,
-      "volume": 5367890.0,
-      "url": "https://polymarket.com/event/will-bitcoin-dip-to-15000-by-december-31-2026-416-954-417-853-885-363-335-458-585-275-615-269-479-379-516-218-918-374-598-429-212"
+      "volume": 929350.0,
+      "url": "https://manifold.markets/Slazac/did-donald-trump-have-sex-with-bill"
     }
   ]
 }
