@@ -7,7 +7,7 @@ All copy below is **100% ready to paste** with live `https://axionaut.github.io/
 ## Live URL Index
 
 - **Command Center:** https://axionaut.github.io/GoldRush/
-- **The 1 BTC Grid:** https://axionaut.github.io/GoldRush/tracks/02-viral-stunt-one-btc/
+- **SlopIndex:** https://axionaut.github.io/GoldRush/tracks/02-slop-index/
 - **RepoLaunchKit:** https://axionaut.github.io/GoldRush/tracks/03-micro-tools/repo-launch-kit/
 - **ScopeShield:** https://axionaut.github.io/GoldRush/tracks/03-micro-tools/scope-shield/
 - **Bounty Radar:** https://axionaut.github.io/GoldRush/tracks/04-programmatic-assets/bounty-radar-site/
@@ -17,28 +17,25 @@ All copy below is **100% ready to paste** with live `https://axionaut.github.io/
 
 ## 1. Hacker News (`Show HN`)
 
-### 1A. Show HN — The 1 BTC Grid
-- **URL:** `https://axionaut.github.io/GoldRush/tracks/02-viral-stunt-one-btc/`
-- **Title:** `Show HN: The 1 BTC Grid – 10,000 permanent tiles at 10,000 sats each`
+### 1A. Show HN — SlopIndex
+- **URL:** `https://axionaut.github.io/GoldRush/tracks/02-slop-index/`
+- **Title:** `Show HN: SlopIndex – Forensic AI-slop scorer & viral "Slop Receipt" PNG generator`
 - **First Comment (Ready to Paste):**
 ```text
 Hey HN,
 
-In 2005 Alex Tew sold 1,000,000 pixels for $1 each on The Million Dollar Homepage. I built a minimalist satoshi-denominated reboot: The 1 BTC Grid.
+Everyone's landing page, README, and LinkedIn post reads like the exact same LLM marketing template ("delve into a revolutionary game-changer in today's fast-paced landscape...").
 
-Live demo: https://axionaut.github.io/GoldRush/tracks/02-viral-stunt-one-btc/
+I built SlopIndex — a zero-backend, client-side forensic text scorer:
+https://axionaut.github.io/GoldRush/tracks/02-slop-index/
 
-The math is simple:
-- 100 x 100 grid = 10,000 permanent tiles
-- 10,000 sats per tile (0.0001 BTC)
-- 10,000 x 10,000 sats = 100,000,000 sats = 1.00000000 BTC
+How it works:
+- Paste any copy OR enter a public GitHub `owner/repo` to fetch and grade its live README.
+- Scores 0-100% across AI cliché density, em-dash spam per 100 words, emoji-bullet fluff, sentence burstiness variance, and concrete fact ratio.
+- Renders a 1200x630 "Slop Receipt" PNG on HTML5 Canvas ready to screenshot or download.
+- Includes a 10,000-sat Zero-KYC Lightning unlock for the plain-English De-Slop rewriter and an embeddable "Human-Made" SVG badge.
 
-Technical details:
-- Frontend is pure HTML5 Canvas with devicePixelRatio scaling, drag-to-select rectangular bounding boxes, live collision detection against claimed blocks, and hover tooltips.
-- Works standalone over static JSON on GitHub Pages, or backed by a Cloudflare Worker + KV store (`GET /api/tiles`, `POST /api/claim`, webhook verification) for atomic claim persistence.
-- Settlement is Zero-KYC / self-custodial Bitcoin on-chain (Taproot) and Lightning.
-
-Curious what builders think of the Canvas UX and whether a sat-denominated pixel wall still resonates in 2026.
+Curious what other dead-giveaway LLM writing tics you'd add to the heuristic list.
 ```
 
 ---
@@ -94,21 +91,18 @@ Curious how other devs here are handling metering and agent-to-API payments with
 
 ## 2. Stacker News & Nostr
 
-### 2A. Stacker News — The 1 BTC Grid
-- **Board:** `~bitcoin` or `~tech`
-- **Title:** `10,000 tiles × 10,000 sats = 1 BTC — Can an internet wall sell out in sats?`
+### 2A. Stacker News — SlopIndex
+- **Board:** `~tech` or `~bitcoin`
+- **Title:** `SlopIndex: Score any startup site or GitHub README 0–100% for AI Slop (10k sats De-Slop + Human Badge)`
 - **Body (Ready to Paste):**
 ```markdown
-Remember The Million Dollar Homepage from 2005? I built a Bitcoin-native version priced entirely in satoshis: **The 1 BTC Grid**.
+Tired of landing pages and READMEs that read like pure ChatGPT soup? I built **SlopIndex**:
 
-Live wall: https://axionaut.github.io/GoldRush/tracks/02-viral-stunt-one-btc/
+Live tool: https://axionaut.github.io/GoldRush/tracks/02-slop-index/
 
-- **Grid:** 100 × 100 = 10,000 permanent tiles
-- **Price:** 10,000 sats per tile (0.0001 BTC)
-- **Total Cap:** 10,000 × 10,000 sats = **1.00000000 BTC**
-- **Rails:** Zero-KYC self-custodial Bitcoin on-chain (Taproot) & Lightning
-
-Drag across any open coordinates on the Canvas, preview your brand/project/meme live on the grid, and lock in your block. Looking for the first wave of Bitcoin builders, Nostr apps, and FOSS projects to claim genesis tiles on the wall.
+- **Forensic Scanner (Free):** Scores any text or live GitHub `owner/repo` README on AI clichés, em-dash spam, emoji bullets, sentence burstiness, and concrete metrics.
+- **Viral Export:** Renders a 1200×630 "Slop Receipt" PNG card on Canvas.
+- **Zero-KYC Pro (10,000 sats):** Unlocks the plain-English De-Slop Rewriter and embeddable "Human-Made" SVG badge via self-custodial Bitcoin & Lightning BOLT12.
 ```
 
 ---
@@ -150,15 +144,15 @@ If you're stacking sats by shipping PRs, bookmark it and let me know which repos
 
 ### 2D. Nostr Notes (Ready to Paste)
 
-**Nostr Note 1 — The 1 BTC Grid:**
+**Nostr Note 1 — SlopIndex:**
 ```text
-Built a Bitcoin-native Million Dollar Homepage: 10,000 tiles × 10,000 sats = 1.00000000 BTC.
+Built a forensic detector for AI marketing soup: paste any landing page or GitHub repo to get a 0–100% AI Slop Score + downloadable Slop Receipt PNG.
 
-Drag to select your coordinates, preview live on the HTML5 Canvas, and claim your permanent block via Zero-KYC Bitcoin or Lightning ⚡
+De-Slop Rewriter + Human-Made SVG Badge unlocked for 10,000 sats (Zero-KYC Bitcoin/Lightning) ⚡
 
-https://axionaut.github.io/GoldRush/tracks/02-viral-stunt-one-btc/
+https://axionaut.github.io/GoldRush/tracks/02-slop-index/
 
-#bitcoin #lightning #plebchain #buildinpublic
+#bitcoin #lightning #ai #buildinpublic
 ```
 
 **Nostr Note 2 — 402Gate:**
@@ -187,18 +181,17 @@ https://axionaut.github.io/GoldRush/tracks/04-programmatic-assets/bounty-radar-s
 
 ## 3. Reddit
 
-### 3A. `r/Bitcoin` — The 1 BTC Grid + Zero-KYC Stack
-- **Title:** `I built a sat-denominated 100x100 internet wall (10,000 tiles × 10,000 sats = 1.00000000 BTC) + an L402 paywall gateway`
+### 3A. `r/Bitcoin` — SlopIndex + 402Gate Zero-KYC Stack
+- **Title:** `I built a Zero-KYC AI Slop detector (10k sats De-Slop + Human SVG badge) and an HTTP 402 L402 paywall proxy`
 - **Body (Ready to Paste):**
 ```markdown
 Working on a parallel portfolio of Zero-KYC, self-custodial Bitcoin & Lightning web tools called **GoldRush** (target: 1.00000000 BTC total across 5 live apps, tracked publicly at https://axionaut.github.io/GoldRush/).
 
-Two of the Bitcoin-native pieces I just shipped:
+Two of the Bitcoin-native tools I just shipped:
 
-1. **The 1 BTC Grid:** https://axionaut.github.io/GoldRush/tracks/02-viral-stunt-one-btc/
-   - 100×100 interactive Canvas wall = 10,000 permanent tiles
-   - Fixed price of 10,000 sats per tile (0.0001 BTC) -> 100,000,000 sats total
-   - Live drag-select preview, collision detection, Taproot on-chain & Lightning settlement
+1. **SlopIndex:** https://axionaut.github.io/GoldRush/tracks/02-slop-index/
+   - Forensic 0–100% AI Slop detector for landing pages and GitHub READMEs
+   - Exports a 1200×630 Slop Receipt PNG, plus a 10,000-sat Lightning unlock for the De-Slop Rewriter & Human-Made SVG badge
 
 2. **402Gate:** https://axionaut.github.io/GoldRush/tracks/05-402gate/
    - Drop-in HTTP `402 Payment Required` (L402) Lightning paywall proxy for monetizing APIs and MCP endpoints per request with zero accounts or KYC.
@@ -210,7 +203,7 @@ Everything runs on $0 static + edge Worker infrastructure and settles directly t
 
 ---
 
-### 3B. `r/SideProject` — GoldRush Portfolio + RepoLaunchKit & 1 BTC Grid
+### 3B. `r/SideProject` — GoldRush Portfolio + RepoLaunchKit & SlopIndex
 - **Title:** `I shipped 5 zero-backend micro-apps in parallel (no Stripe, no logins, pure static + Workers) to chase a 1.0 BTC goal`
 - **Body (Ready to Paste):**
 ```markdown
@@ -221,7 +214,7 @@ Dashboard tracking everything: https://axionaut.github.io/GoldRush/
 Here is what's live:
 1. **RepoLaunchKit** (https://axionaut.github.io/GoldRush/tracks/03-micro-tools/repo-launch-kit/) — Paste any GitHub repo URL and get a structured `README.md`, a 1200×630 OG social card PNG (rendered on Canvas), and X/Show HN/Product Hunt/Reddit launch copy.
 2. **ScopeShield** (https://axionaut.github.io/GoldRush/tracks/03-micro-tools/scope-shield/) — Generates an airtight freelance Statement of Work (with revision cap & kill-fee clauses), print-ready deposit invoice, and 3 scope-creep pushback emails.
-3. **The 1 BTC Grid** (https://axionaut.github.io/GoldRush/tracks/02-viral-stunt-one-btc/) — 10,000-tile interactive pixel wall at 10,000 sats per tile (100×100 HTML5 Canvas).
+3. **SlopIndex** (https://axionaut.github.io/GoldRush/tracks/02-slop-index/) — Forensic 0–100% AI Slop detector for landing pages & GitHub READMEs with 1200×630 Slop Receipt PNG export.
 4. **Bounty Radar** (https://axionaut.github.io/GoldRush/tracks/04-programmatic-assets/bounty-radar-site/) — Auto-refreshed every 6 hours via GitHub Actions with open-source bounties and $235k+ in hackathons.
 5. **402Gate** (https://axionaut.github.io/GoldRush/tracks/05-402gate/) — Drop-in HTTP 402 Lightning paywall proxy for APIs and MCP servers.
 
@@ -277,19 +270,19 @@ https://axionaut.github.io/GoldRush/
 Here's everything that shipped in one sprint 🧵👇
 ```
 
-**Tweet 2/6 (The 1 BTC Grid):**
+**Tweet 2/6 (SlopIndex):**
 ```text
-1/ The 1 BTC Grid
+1/ SlopIndex — Is It AI Slop?
 
-In 2005 a student sold 1M pixels for $1 each.
+Every startup site reads like the same LLM template.
 
-I rebuilt it in sats:
-• 100×100 interactive HTML5 Canvas (10,000 tiles)
-• 10,000 sats per tile
-• 10,000 × 10,000 = 1.00000000 BTC
+Paste any copy or GitHub README → get:
+• Forensic 0–100% Slop Score
+• Downloadable 1200×630 Slop Receipt PNG
+• De-Slop Rewriter + Human SVG badge (10k sats)
 
-Drag-select your block & claim it forever:
-https://axionaut.github.io/GoldRush/tracks/02-viral-stunt-one-btc/
+Roast any site:
+https://axionaut.github.io/GoldRush/tracks/02-slop-index/
 ```
 
 **Tweet 3/6 (RepoLaunchKit):**
@@ -342,37 +335,34 @@ https://axionaut.github.io/GoldRush/tracks/05-402gate/
 
 ---
 
-### 4B. Standalone Thread — The 1 BTC Grid
+### 4B. Standalone Thread — SlopIndex
 **Tweet 1/3:**
 ```text
-In 2005 a student sold 1,000,000 pixels for $1 each.
+Everyone's landing page, README, and LinkedIn post reads like pure ChatGPT soup.
 
-Today I launched The 1 BTC Grid:
-• 10,000 permanent tiles (100×100)
-• 10,000 sats per tile
-• 10,000 × 10,000 sats = 1.00000000 BTC
+Today I launched SlopIndex:
+• Paste any text or GitHub owner/repo
+• Get an instant 0–100% AI Slop Score
+• Export a 1200×630 Slop Receipt PNG to share
 
-Drag to select your coordinates, preview live on the wall, and claim via Bitcoin or Lightning ⚡
-
-https://axionaut.github.io/GoldRush/tracks/02-viral-stunt-one-btc/
+Test your site (or a competitor):
+https://axionaut.github.io/GoldRush/tracks/02-slop-index/
 ```
 
 **Tweet 2/3:**
 ```text
-How it works under the hood:
-• Pure HTML5 Canvas with DPR scaling + collision detection
-• Live hover tooltips linking straight to each builder's URL
-• Zero-KYC self-custodial Bitcoin (Taproot) & Lightning settlement
-
-No gatekeepers, no ad networks—just permanent real estate on a 100×100 wall.
+How the forensic engine grades text locally in your browser:
+• AI Cliché Lexicon ("delve", "tapestry", "game-changer", "elevate")
+• Em-dash spam per 100 words
+• Emoji-bullet listicle fluff (🚀/✨/🔥)
+• Sentence burstiness variance & concrete fact density
 ```
 
 **Tweet 3/3:**
 ```text
-Who's claiming the first genesis blocks on the 100×100 grid?
+If your copy fails the test, unlock the De-Slop Auto-Rewriter + Verified Human SVG Badge for 10,000 sats (Zero-KYC Bitcoin/Lightning):
 
-Drop your project, open-source tool, or handle on the wall here:
-https://axionaut.github.io/GoldRush/tracks/02-viral-stunt-one-btc/
+https://axionaut.github.io/GoldRush/tracks/02-slop-index/
 ```
 
 ---

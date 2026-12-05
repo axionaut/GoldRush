@@ -43,10 +43,10 @@ def build_track_mappings(vault: dict[str, Any]) -> list[tuple[Path, dict[str, st
 
     specs = [
         (
-            REPO_ROOT / "tracks" / "02-viral-stunt-one-btc" / "config.js",
+            REPO_ROOT / "tracks" / "02-slop-index" / "config.js",
             {
                 **common,
-                "SITE_URL": site_urls.get("one_btc_grid"),
+                "SITE_URL": site_urls.get("slop_index"),
             },
         ),
         (
