@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>GoldRush Mission Control — 1.00000000 BTC Portfolio</title>
+    <title>GoldRush — Live Results &amp; 1.00000000 BTC Tracker</title>
     <style>
       :root {
         --bg: #06080d;
@@ -41,7 +41,6 @@
         color: var(--amber);
       }
 
-      /* Full-width Mission Control shell */
       .mc-shell {
         width: 100%;
         max-width: none;
@@ -51,7 +50,7 @@
         gap: 16px;
       }
 
-      /* Top Telemetry Strip */
+      /* Top Full-Width Telemetry Strip */
       .telemetry-strip {
         width: 100%;
         background: var(--panel);
@@ -124,15 +123,9 @@
       }
 
       @keyframes pulse {
-        0% {
-          box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.75);
-        }
-        70% {
-          box-shadow: 0 0 0 8px rgba(16, 185, 129, 0);
-        }
-        100% {
-          box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
-        }
+        0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.75); }
+        70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
       }
 
       .telemetry-center {
@@ -241,15 +234,15 @@
       }
 
       .btn-sm {
-        padding: 5px 10px;
-        font-size: 11px;
+        padding: 6px 11px;
+        font-size: 11.5px;
       }
 
-      /* Main 2-Column Full-Width Workspace */
+      /* Full-Width 2-Column Workspace */
       .mc-grid {
         width: 100%;
         display: grid;
-        grid-template-columns: minmax(0, 1.72fr) minmax(380px, 1fr);
+        grid-template-columns: minmax(0, 1.75fr) minmax(360px, 1fr);
         gap: 16px;
         align-items: start;
       }
@@ -278,7 +271,7 @@
         margin: 0;
       }
 
-      /* Track Cards Grid */
+      /* Shipped Live Apps Grid */
       .tracks-grid {
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
@@ -296,6 +289,13 @@
         gap: 12px;
       }
 
+      .card-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
       .card-tag {
         font-size: 11px;
         font-weight: 700;
@@ -304,8 +304,18 @@
         color: var(--amber);
       }
 
+      .status-live {
+        font-size: 10px;
+        font-weight: 700;
+        padding: 2px 7px;
+        border-radius: 999px;
+        background: rgba(16, 185, 129, 0.14);
+        border: 1px solid rgba(16, 185, 129, 0.4);
+        color: #6ee7b7;
+      }
+
       .card h2 {
-        margin: 5px 0;
+        margin: 6px 0 5px;
         font-size: 16px;
       }
 
@@ -316,14 +326,22 @@
         line-height: 1.48;
       }
 
-      .card-actions {
+      .card-foot {
         display: flex;
-        flex-wrap: wrap;
-        gap: 7px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
       }
 
-      /* Live Intelligence 2-Up Grid */
-      .intel-grid {
+      .card-earned {
+        font-size: 11.5px;
+        font-weight: 700;
+        color: var(--muted);
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* Results 2-Up Grid */
+      .results-grid {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 14px;
@@ -399,32 +417,50 @@
         font-variant-numeric: tabular-nums;
       }
 
-      .pill-badge.score {
-        background: rgba(56, 189, 248, 0.14);
-        color: var(--blue);
-        border-color: rgba(56, 189, 248, 0.35);
+      .ledger-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 12px;
       }
 
-      /* Right Sticky Live Operations Stream */
+      .ledger-table th,
+      .ledger-table td {
+        padding: 8px 6px;
+        border-bottom: 1px solid var(--border);
+        text-align: left;
+      }
+
+      .ledger-table th {
+        font-size: 10.5px;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--muted);
+      }
+
+      /* Right Sticky Real-Time Operations Stream */
       .stream-panel {
         position: sticky;
         top: 14px;
-        height: calc(100vh - 140px);
-        min-height: 540px;
+        height: calc(100vh - 135px);
+        min-height: 520px;
+        min-width: 0;
+        overflow: hidden;
         background: var(--panel);
         border: 1px solid var(--border);
         border-radius: var(--radius);
         padding: 15px 16px;
         display: flex;
         flex-direction: column;
-        gap: 12px;
+        gap: 11px;
       }
 
       .stream-header {
         display: flex;
+        flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
-        gap: 10px;
+        gap: 8px;
+        min-width: 0;
       }
 
       .stream-header h2 {
@@ -433,6 +469,7 @@
         display: flex;
         align-items: center;
         gap: 8px;
+        min-width: 0;
       }
 
       .filter-pills {
@@ -478,24 +515,12 @@
         gap: 5px;
       }
 
-      .stream-item.cat-commit {
-        border-left-color: var(--blue);
-      }
-      .stream-item.cat-action {
-        border-left-color: var(--purple);
-      }
-      .stream-item.cat-bounty {
-        border-left-color: var(--green);
-      }
-      .stream-item.cat-scout {
-        border-left-color: var(--blue);
-      }
-      .stream-item.cat-treasury {
-        border-left-color: var(--amber);
-      }
-      .stream-item.cat-deploy {
-        border-left-color: var(--green);
-      }
+      .stream-item.cat-commit { border-left-color: var(--blue); }
+      .stream-item.cat-action { border-left-color: var(--purple); }
+      .stream-item.cat-bounty,
+      .stream-item.cat-deploy { border-left-color: var(--green); }
+      .stream-item.cat-scout { border-left-color: var(--blue); }
+      .stream-item.cat-treasury { border-left-color: var(--amber); }
 
       .stream-top {
         display: flex;
@@ -516,11 +541,11 @@
         color: var(--amber);
       }
 
-      .tag-cat.commit { color: var(--blue); }
+      .tag-cat.commit,
+      .tag-cat.scout { color: var(--blue); }
       .tag-cat.action { color: var(--purple); }
       .tag-cat.bounty,
       .tag-cat.deploy { color: var(--green); }
-      .tag-cat.scout { color: var(--blue); }
 
       .stream-time {
         color: var(--muted);
@@ -560,134 +585,23 @@
       .status-queued { background: rgba(247, 147, 26, 0.16); color: var(--amber); }
       .status-failure { background: rgba(248, 113, 113, 0.16); color: var(--red); }
 
-      /* Markdown Reader Drawer */
-      .drawer-backdrop {
-        position: fixed;
-        inset: 0;
-        z-index: 60;
-        background: rgba(3, 5, 10, 0.78);
-        backdrop-filter: blur(5px);
-        display: none;
-        justify-content: flex-end;
-      }
-
-      .drawer-backdrop.open {
-        display: flex;
-      }
-
-      .drawer {
-        width: min(860px, 96vw);
-        height: 100vh;
-        background: var(--panel);
-        border-left: 1px solid var(--border);
-        display: flex;
-        flex-direction: column;
-        box-shadow: -20px 0 60px rgba(0, 0, 0, 0.65);
-      }
-
-      .drawer-head {
-        padding: 14px 20px;
-        border-bottom: 1px solid var(--border);
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-      }
-
-      .drawer-head h3 {
-        margin: 0;
-        font-size: 15px;
-        color: var(--amber);
-      }
-
-      .drawer-actions {
-        display: flex;
-        gap: 8px;
-      }
-
-      .drawer-body {
-        flex: 1;
-        overflow-y: auto;
-        padding: 20px 24px 36px;
-        font-size: 13.5px;
-        line-height: 1.65;
-        color: var(--text);
-      }
-
-      .drawer-body h1,
-      .drawer-body h2,
-      .drawer-body h3 {
-        color: var(--amber);
-        margin-top: 20px;
-        margin-bottom: 8px;
-      }
-      .drawer-body code {
-        background: var(--panel-2);
-        padding: 2px 6px;
-        border-radius: 4px;
-        font-size: 12px;
-        color: #fde68a;
-      }
-      .drawer-body pre {
-        background: #06080d;
-        border: 1px solid var(--border);
-        border-radius: 8px;
-        padding: 12px;
-        overflow-x: auto;
-      }
-      .drawer-body table {
-        width: 100%;
-        border-collapse: collapse;
-        margin: 12px 0;
-        font-size: 12px;
-      }
-      .drawer-body th,
-      .drawer-body td {
-        border: 1px solid var(--border);
-        padding: 7px 9px;
-        text-align: left;
-      }
-      .drawer-body th {
-        background: var(--panel-2);
-        color: var(--amber);
-      }
-      .drawer-body blockquote {
-        margin: 10px 0;
-        padding: 8px 12px;
-        border-left: 3px solid var(--btc);
-        background: var(--panel-2);
-        color: var(--muted);
-      }
-
       @media (max-width: 1120px) {
-        .telemetry-strip {
-          grid-template-columns: 1fr;
-        }
-        .telemetry-right {
-          justify-content: flex-start;
-        }
-        .mc-grid {
-          grid-template-columns: 1fr;
-        }
-        .stream-panel {
-          position: static;
-          height: 520px;
-        }
-        .intel-grid {
-          grid-template-columns: 1fr;
-        }
+        .telemetry-strip { grid-template-columns: 1fr; }
+        .telemetry-right { justify-content: flex-start; }
+        .mc-grid { grid-template-columns: 1fr; }
+        .stream-panel { position: static; height: 520px; }
+        .results-grid { grid-template-columns: 1fr; }
       }
     </style>
   </head>
   <body>
     <div class="mc-shell">
-      <!-- Top Full-Width Telemetry Strip -->
       <header class="telemetry-strip">
         <div class="brand">
           <div class="btc-badge">₿</div>
           <div>
             <h1>
-              GoldRush Mission Control
+              GoldRush
               <span class="live-pill"><span class="live-dot"></span> LIVE</span>
             </h1>
             <p class="sub" id="btcSpotLine">Fetching live BTC/USD spot rate...</p>
@@ -721,137 +635,151 @@
         <div class="telemetry-right">
           <span class="badge-kyc">Zero-KYC · Phoenix BTC + BOLT12</span>
           <span class="poll-meta" id="pollMeta">Refresh in 30s</span>
-          <button type="button" class="btn btn-sm" id="refreshNowBtn">Refresh Now</button>
+          <button type="button" class="btn btn-sm" id="refreshNowBtn">Refresh</button>
         </div>
       </header>
 
-      <!-- Full-Width 2-Column Mission Control -->
       <main class="mc-grid">
-        <!-- Left: All Tracks + Live Bounties + Live Scout Signals -->
         <div class="left-col">
+          <!-- 6 Live Revenue Products (Results Only) -->
           <section>
             <div class="section-head">
-              <h2 class="section-title">Active Revenue Tracks (5 Live Channels + Treasury)</h2>
-              <span class="poll-meta">Click any markdown doc to inspect in-page</span>
+              <h2 class="section-title">Live Revenue Products (6 Active Channels)</h2>
             </div>
             <div class="tracks-grid">
               <article class="card">
                 <div>
-                  <div class="card-tag">Track 1 · Direct Payouts</div>
-                  <h2>Bounties &amp; Hackathons</h2>
-                  <p>Zero-KYC Lightning targets, verified GitHub bounty scanner, and top-3 PR attack plan.</p>
+                  <div class="card-top">
+                    <span class="card-tag">SlopIndex · 10k sats</span>
+                    <span class="status-live">LIVE</span>
+                  </div>
+                  <h2>SlopIndex</h2>
+                  <p>Forensic AI-slop detector (0–100%), downloadable 1200×630 Slop Receipt PNG, De-Slop Rewriter &amp; Human SVG Badge.</p>
                 </div>
-                <div class="card-actions">
-                  <button type="button" class="btn btn-primary btn-sm md-open" data-md="tracks/01-bounties-and-hackathons/ZERO_KYC_TARGETS.md" data-title="Zero-KYC Lightning Targets">Zero-KYC Targets</button>
-                  <button type="button" class="btn btn-sm md-open" data-md="tracks/01-bounties-and-hackathons/ATTACK_PLAN.md" data-title="Bounty Attack Plan">Attack Plan</button>
-                  <button type="button" class="btn btn-sm md-open" data-md="tracks/01-bounties-and-hackathons/LIVE_BOUNTIES.md" data-title="Live Open Bounties">All Bounties</button>
-                </div>
-              </article>
-
-              <article class="card">
-                <div>
-                  <div class="card-tag">Track 2 · Viral AI Forensic Tool</div>
-                  <h2>SlopIndex — Is It AI Slop?</h2>
-                  <p>Expose LLM cliché &amp; em-dash spam (0–100%), export 1200×630 Slop Receipts, and unlock De-Slop + Human SVG Badge (10k sats).</p>
-                </div>
-                <div class="card-actions">
-                  <a class="btn btn-primary btn-sm" href="tracks/02-slop-index/index.html" target="_blank" rel="noopener noreferrer">Open App</a>
-                  <button type="button" class="btn btn-sm md-open" data-md="tracks/02-slop-index/LAUNCH_KIT.md" data-title="SlopIndex Launch Kit">Launch Kit</button>
+                <div class="card-foot">
+                  <span class="card-earned" data-track-earned="02-slop-index">0 sats</span>
+                  <a class="btn btn-primary btn-sm" href="tracks/02-slop-index/index.html" target="_blank" rel="noopener noreferrer">Open App ↗</a>
                 </div>
               </article>
 
               <article class="card">
                 <div>
-                  <div class="card-tag">Track 3A · Micro-Tool (25k sats)</div>
+                  <div class="card-top">
+                    <span class="card-tag">RepoLaunchKit · 25k sats</span>
+                    <span class="status-live">LIVE</span>
+                  </div>
                   <h2>RepoLaunchKit</h2>
-                  <p>GitHub repo URL -> README.md, 1200×630 OG PNG card, X thread, Show HN &amp; Product Hunt pack.</p>
+                  <p>Paste any GitHub URL -> instant README.md, 1200×630 OG PNG card, X thread, Show HN &amp; Product Hunt pack.</p>
                 </div>
-                <div class="card-actions">
-                  <a class="btn btn-primary btn-sm" href="tracks/03-micro-tools/repo-launch-kit/index.html" target="_blank" rel="noopener noreferrer">Open App</a>
-                  <button type="button" class="btn btn-sm md-open" data-md="tracks/03-micro-tools/repo-launch-kit/LAUNCH_KIT.md" data-title="RepoLaunchKit Launch Kit">Launch Kit</button>
+                <div class="card-foot">
+                  <span class="card-earned" data-track-earned="03-repo-launch-kit">0 sats</span>
+                  <a class="btn btn-primary btn-sm" href="tracks/03-micro-tools/repo-launch-kit/index.html" target="_blank" rel="noopener noreferrer">Open App ↗</a>
                 </div>
               </article>
 
               <article class="card">
                 <div>
-                  <div class="card-tag">Track 3B · Micro-Tool (20k sats)</div>
+                  <div class="card-top">
+                    <span class="card-tag">ScopeShield · 20k sats</span>
+                    <span class="status-live">LIVE</span>
+                  </div>
                   <h2>ScopeShield</h2>
-                  <p>Freelance Scope-Creep Shield: print-ready SOW, Deposit Invoice &amp; Pushback Email templates.</p>
+                  <p>Instant print-ready freelance Statement of Work, itemized Deposit Invoice &amp; scope-creep pushback emails.</p>
                 </div>
-                <div class="card-actions">
-                  <a class="btn btn-primary btn-sm" href="tracks/03-micro-tools/scope-shield/index.html" target="_blank" rel="noopener noreferrer">Open App</a>
-                  <button type="button" class="btn btn-sm md-open" data-md="tracks/03-micro-tools/scope-shield/LAUNCH_KIT.md" data-title="ScopeShield Launch Kit">Launch Kit</button>
-                </div>
-              </article>
-
-              <article class="card">
-                <div>
-                  <div class="card-tag">Track 4 · Programmatic SEO</div>
-                  <h2>Bounty Radar Directory</h2>
-                  <p>Auto-refreshed every 6h via GitHub Actions. Monetized via 250,000 sats/wk Zero-KYC sponsor slot.</p>
-                </div>
-                <div class="card-actions">
-                  <a class="btn btn-primary btn-sm" href="tracks/04-programmatic-assets/bounty-radar-site/index.html" target="_blank" rel="noopener noreferrer">Open Site</a>
-                  <button type="button" class="btn btn-sm md-open" data-md="tracks/04-programmatic-assets/bounty-radar-site/LAUNCH_KIT.md" data-title="Bounty Radar Launch Kit">Launch Kit</button>
+                <div class="card-foot">
+                  <span class="card-earned" data-track-earned="03-scope-shield">0 sats</span>
+                  <a class="btn btn-primary btn-sm" href="tracks/03-micro-tools/scope-shield/index.html" target="_blank" rel="noopener noreferrer">Open App ↗</a>
                 </div>
               </article>
 
               <article class="card">
                 <div>
-                  <div class="card-tag">Track 5 · HTTP 402 (50k sats)</div>
+                  <div class="card-top">
+                    <span class="card-tag">Bounty Radar · 250k sats/wk</span>
+                    <span class="status-live">LIVE</span>
+                  </div>
+                  <h2>Bounty Radar</h2>
+                  <p>Auto-refreshed every 6h directory of live open-source &amp; Lightning bounties + \$235k+ hackathons.</p>
+                </div>
+                <div class="card-foot">
+                  <span class="card-earned" data-track-earned="04-bounty-radar">0 sats</span>
+                  <a class="btn btn-primary btn-sm" href="tracks/04-programmatic-assets/bounty-radar-site/index.html" target="_blank" rel="noopener noreferrer">Open App ↗</a>
+                </div>
+              </article>
+
+              <article class="card">
+                <div>
+                  <div class="card-top">
+                    <span class="card-tag">402Gate · 50k sats</span>
+                    <span class="status-live">LIVE</span>
+                  </div>
                   <h2>402Gate (L402 Proxy)</h2>
                   <p>Drop-in HTTP 402 Lightning paywall reverse proxy + interactive 402 simulator for APIs &amp; MCP servers.</p>
                 </div>
-                <div class="card-actions">
-                  <a class="btn btn-primary btn-sm" href="tracks/05-402gate/index.html" target="_blank" rel="noopener noreferrer">Open App</a>
-                  <button type="button" class="btn btn-sm md-open" data-md="tracks/05-402gate/LAUNCH_KIT.md" data-title="402Gate Launch Kit">Launch Kit</button>
+                <div class="card-foot">
+                  <span class="card-earned" data-track-earned="05-402gate">0 sats</span>
+                  <a class="btn btn-primary btn-sm" href="tracks/05-402gate/index.html" target="_blank" rel="noopener noreferrer">Open App ↗</a>
                 </div>
               </article>
 
               <article class="card">
                 <div>
-                  <div class="card-tag">Treasury · Scout · Growth</div>
-                  <h2>Vault Handover &amp; Playbooks</h2>
-                  <p>Self-custodial handover report, continuous idea inspirations, and zero-placeholder launch posts.</p>
+                  <div class="card-top">
+                    <span class="card-tag">TelemetryAudit · 15k sats</span>
+                    <span class="status-live">LIVE</span>
+                  </div>
+                  <h2>TelemetryAudit</h2>
+                  <p>Scan any GitHub repo or manifest for hidden analytics/trackers, export Privacy Receipt PNG &amp; strip script.</p>
                 </div>
-                <div class="card-actions">
-                  <button type="button" class="btn btn-primary btn-sm md-open" data-md="treasury/HANDOVER.md" data-title="Treasury Handover Report">Handover</button>
-                  <button type="button" class="btn btn-sm md-open" data-md="DISTRIBUTION_QUEUE.md" data-title="Ready-to-Post Launch Copy">Launch Posts</button>
-                  <button type="button" class="btn btn-sm md-open" data-md="scout/INSPIRATIONS_AND_IDEAS.md" data-title="Ideas &amp; Inspirations">Ideas</button>
+                <div class="card-foot">
+                  <span class="card-earned" data-track-earned="06-telemetry-audit">0 sats</span>
+                  <a class="btn btn-primary btn-sm" href="tracks/06-telemetry-audit/index.html" target="_blank" rel="noopener noreferrer">Open App ↗</a>
                 </div>
               </article>
             </div>
           </section>
 
-          <!-- Live Bounties + Live Scout Signals -->
-          <section class="intel-grid">
+          <!-- Payout Ledger + Live Open Bounties -->
+          <section class="results-grid">
             <div class="panel-box">
               <div class="section-head" style="margin-bottom: 0;">
-                <h2 class="section-title">Top Verified Open Bounties</h2>
-                <button type="button" class="btn btn-sm md-open" data-md="tracks/01-bounties-and-hackathons/LIVE_BOUNTIES.md" data-title="All Live Bounties">View All</button>
+                <h2 class="section-title">Recorded Payout Ledger</h2>
+                <span class="poll-meta" id="ledgerTotalEntries">0 entries</span>
+              </div>
+              <table class="ledger-table">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Track</th>
+                    <th>Source</th>
+                    <th>Amount</th>
+                  </tr>
+                </thead>
+                <tbody id="ledgerBody">
+                  <tr>
+                    <td colspan="4" style="color: var(--muted);">No payouts settled yet.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="panel-box">
+              <div class="section-head" style="margin-bottom: 0;">
+                <h2 class="section-title">Open Paid Bounties (Direct Issues)</h2>
+                <span class="poll-meta" id="bountyFeedCount">0 open</span>
               </div>
               <div class="feed-list" id="liveBountiesFeed">
                 <div class="poll-meta">Loading live bounties...</div>
               </div>
             </div>
-
-            <div class="panel-box">
-              <div class="section-head" style="margin-bottom: 0;">
-                <h2 class="section-title">Fresh Scout Signals (HN &amp; GitHub)</h2>
-                <button type="button" class="btn btn-sm md-open" data-md="scout/LIVE_SIGNALS.md" data-title="Live Scout Signals">View All</button>
-              </div>
-              <div class="feed-list" id="liveScoutFeed">
-                <div class="poll-meta">Loading scout signals...</div>
-              </div>
-            </div>
           </section>
         </div>
 
-        <!-- Right: Sticky Real-Time Operations Stream -->
+        <!-- Right: Sticky Live Operations Stream -->
         <aside class="stream-panel" aria-label="Live Operations Stream">
           <div class="stream-header">
             <h2>
-              Live Operations Stream
+              Live Updates
               <span class="live-pill"><span class="live-dot"></span> 30s</span>
             </h2>
             <span class="poll-meta" id="streamCount">0 events</span>
@@ -859,7 +787,7 @@
 
           <div class="filter-pills" id="streamFilters">
             <button type="button" class="chip active" data-filter="all">All</button>
-            <button type="button" class="chip" data-filter="agent">Agent Updates</button>
+            <button type="button" class="chip" data-filter="agent">Updates</button>
             <button type="button" class="chip" data-filter="commit">Commits</button>
             <button type="button" class="chip" data-filter="action">Automation</button>
           </div>
@@ -869,20 +797,6 @@
           </div>
         </aside>
       </main>
-    </div>
-
-    <!-- Markdown Reader Drawer -->
-    <div class="drawer-backdrop" id="mdDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
-      <div class="drawer">
-        <div class="drawer-head">
-          <h3 id="drawerTitle">Document</h3>
-          <div class="drawer-actions">
-            <a class="btn btn-sm" id="drawerRawLink" href="#" target="_blank" rel="noopener noreferrer">Open Raw File</a>
-            <button type="button" class="btn btn-sm" id="closeDrawerBtn">Close</button>
-          </div>
-        </div>
-        <div class="drawer-body" id="drawerBody">Loading...</div>
-      </div>
     </div>
 
     <script>
@@ -909,16 +823,13 @@
           progressFill: document.getElementById("progressFill"),
           pollMeta: document.getElementById("pollMeta"),
           refreshNowBtn: document.getElementById("refreshNowBtn"),
+          ledgerBody: document.getElementById("ledgerBody"),
+          ledgerTotalEntries: document.getElementById("ledgerTotalEntries"),
           liveBountiesFeed: document.getElementById("liveBountiesFeed"),
-          liveScoutFeed: document.getElementById("liveScoutFeed"),
+          bountyFeedCount: document.getElementById("bountyFeedCount"),
           streamFilters: document.getElementById("streamFilters"),
           streamList: document.getElementById("streamList"),
           streamCount: document.getElementById("streamCount"),
-          mdDrawer: document.getElementById("mdDrawer"),
-          drawerTitle: document.getElementById("drawerTitle"),
-          drawerRawLink: document.getElementById("drawerRawLink"),
-          drawerBody: document.getElementById("drawerBody"),
-          closeDrawerBtn: document.getElementById("closeDrawerBtn"),
         };
 
         function escapeHtml(str) {
@@ -977,10 +888,41 @@
             })}`;
             els.valPct.textContent = `${pct.toFixed(2)}%`;
             els.progressFill.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+
+            // Update per-track earnings pills if present
+            const byTrack = statusData.by_track || {};
+            document.querySelectorAll("[data-track-earned]").forEach((el) => {
+              const key = el.getAttribute("data-track-earned");
+              const info = byTrack[key];
+              if (info && Number(info.btc_equivalent) > 0) {
+                const sats = Math.round(Number(info.btc_equivalent) * 1e8);
+                el.textContent = `${sats.toLocaleString("en-US")} sats`;
+                el.style.color = "#6ee7b7";
+              } else {
+                el.textContent = "0 sats";
+              }
+            });
+
+            // Update ledger table
+            const recent = Array.isArray(statusData.recent_entries) ? statusData.recent_entries : [];
+            els.ledgerTotalEntries.textContent = `${statusData.entry_count || 0} entries`;
+            if (recent.length > 0) {
+              els.ledgerBody.innerHTML = recent
+                .map((r) => `
+                  <tr>
+                    <td>${escapeHtml((r.timestamp || "").slice(0, 10))}</td>
+                    <td>${escapeHtml(r.track || "")}</td>
+                    <td>${escapeHtml(r.source || "")}</td>
+                    <td style="color:var(--amber);font-weight:700;">${escapeHtml(r.amount)} ${escapeHtml(r.currency)}</td>
+                  </tr>`)
+                .join("");
+            } else {
+              els.ledgerBody.innerHTML = `<tr><td colspan="4" style="color:var(--muted);">No payouts settled yet.</td></tr>`;
+            }
           }
 
           if (btcPrice > 0) {
-            const src = livePrice ? "Coinbase Live" : "Cached STATUS.json";
+            const src = livePrice ? "Coinbase Live" : "Cached";
             els.btcSpotLine.textContent = `BTC/USD $${btcPrice.toLocaleString("en-US", {
               minimumFractionDigits: 2,
               maximumFractionDigits: 2,
@@ -988,14 +930,11 @@
           }
         }
 
-        async function refreshBountiesAndScout() {
-          const [bountyData, scoutData] = await Promise.all([
-            fetchJsonSafe("tracks/01-bounties-and-hackathons/live_bounties.json"),
-            fetchJsonSafe("scout/ideas.json"),
-          ]);
-
+        async function refreshBounties() {
+          const bountyData = await fetchJsonSafe("tracks/01-bounties-and-hackathons/live_bounties.json");
           if (bountyData && Array.isArray(bountyData.items)) {
-            const top = bountyData.items.slice(0, 7);
+            els.bountyFeedCount.textContent = `${bountyData.items.length} open`;
+            const top = bountyData.items.slice(0, 6);
             els.liveBountiesFeed.innerHTML = top
               .map(
                 (item) => `
@@ -1005,22 +944,6 @@
                     <div class="feed-row-sub">${escapeHtml(item.repo)} · ${escapeHtml(item.source || "GitHub")} · ${escapeHtml(item.updated || "")}</div>
                   </div>
                   <span class="pill-badge">${escapeHtml(item.reward || "Open")}</span>
-                </a>`
-              )
-              .join("");
-          }
-
-          if (scoutData && Array.isArray(scoutData.signals)) {
-            const topSignals = scoutData.signals.slice(0, 7);
-            els.liveScoutFeed.innerHTML = topSignals
-              .map(
-                (sig) => `
-                <a class="feed-row" href="${escapeHtml(sig.url)}" target="_blank" rel="noopener noreferrer">
-                  <div class="feed-row-main">
-                    <div class="feed-row-title">${escapeHtml(sig.title)}</div>
-                    <div class="feed-row-sub">${escapeHtml(sig.source_label || sig.source)} · ${escapeHtml(sig.suggested_rail || "BTC/LN")}</div>
-                  </div>
-                  <span class="pill-badge score">${escapeHtml(sig.score ?? 0)}/100</span>
                 </a>`
               )
               .join("");
@@ -1044,11 +967,10 @@
 
           els.streamList.innerHTML = filtered
             .map((ev) => {
-              const linkIsMd = ev.link && ev.link.endsWith(".md");
-              const linkHtml = ev.link
-                ? linkIsMd
-                  ? `<button type="button" class="btn btn-sm md-open" data-md="${escapeHtml(ev.link)}" data-title="${escapeHtml(ev.title)}">Inspect Doc →</button>`
-                  : `<a class="stream-link" href="${escapeHtml(ev.link)}" target="_blank" rel="noopener noreferrer">Open →</a>`
+              // Strictly skip markdown doc links from user-facing stream; only link live apps, commits, or workflow runs
+              const showLink = ev.link && !ev.link.endsWith(".md");
+              const linkHtml = showLink
+                ? `<a class="stream-link" href="${escapeHtml(ev.link)}" target="_blank" rel="noopener noreferrer">Open ↗</a>`
                 : "";
 
               const statusPill = ev.status
@@ -1157,132 +1079,6 @@
           renderStream();
         }
 
-        function renderMarkdownSimple(md) {
-          const lines = String(md || "").replace(/\r\n/g, "\n").split("\n");
-          let html = "";
-          let inCode = false;
-          let inTable = false;
-          let inList = false;
-
-          const closeBlocks = () => {
-            if (inTable) {
-              html += "</tbody></table>";
-              inTable = false;
-            }
-            if (inList) {
-              html += "</ul>";
-              inList = false;
-            }
-          };
-
-          const inlineFmt = (s) =>
-            escapeHtml(s)
-              .replace(/`([^`]+)`/g, "<code>$1</code>")
-              .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
-              .replace(/\[([^\]]+)\]\(((?:https?:\/\/|\/|\.\/|[a-zA-Z0-9_-][a-zA-Z0-9_./-]*\.(?:md|html|json|txt|xml))[^)]*)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
-
-          for (let i = 0; i < lines.length; i += 1) {
-            const line = lines[i];
-            if (line.startsWith("```")) {
-              closeBlocks();
-              if (!inCode) {
-                inCode = true;
-                html += "<pre><code>";
-              } else {
-                inCode = false;
-                html += "</code></pre>";
-              }
-              continue;
-            }
-            if (inCode) {
-              html += escapeHtml(line) + "\n";
-              continue;
-            }
-
-            if (line.trim().startsWith("|") && line.trim().endsWith("|")) {
-              if (inList) {
-                html += "</ul>";
-                inList = false;
-              }
-              const cells = line
-                .trim()
-                .slice(1, -1)
-                .split("|")
-                .map((c) => c.trim());
-              if (cells.every((c) => /^:?-{2,}:?$/.test(c))) {
-                continue;
-              }
-              if (!inTable) {
-                inTable = true;
-                html += "<table><thead><tr>" + cells.map((c) => `<th>${inlineFmt(c)}</th>`).join("") + "</tr></thead><tbody>";
-              } else {
-                html += "<tr>" + cells.map((c) => `<td>${inlineFmt(c)}</td>`).join("") + "</tr>";
-              }
-              continue;
-            }
-
-            if (inTable) {
-              html += "</tbody></table>";
-              inTable = false;
-            }
-
-            if (/^#{1,3}\s+/.test(line)) {
-              if (inList) { html += "</ul>"; inList = false; }
-              const level = line.match(/^(#{1,3})/)[1].length;
-              html += `<h${level}>${inlineFmt(line.replace(/^#{1,3}\s+/, ""))}</h${level}>`;
-            } else if (/^[-*]\s+/.test(line.trim())) {
-              if (!inList) {
-                inList = true;
-                html += "<ul>";
-              }
-              html += `<li>${inlineFmt(line.trim().replace(/^[-*]\s+/, ""))}</li>`;
-            } else if (line.trim().startsWith(">")) {
-              if (inList) { html += "</ul>"; inList = false; }
-              html += `<blockquote>${inlineFmt(line.trim().replace(/^>\s?/, ""))}</blockquote>`;
-            } else if (line.trim() === "---") {
-              closeBlocks();
-              html += '<hr style="border:0;border-top:1px solid var(--border);margin:14px 0;">';
-            } else if (line.trim() === "") {
-              closeBlocks();
-            } else {
-              if (inList) { html += "</ul>"; inList = false; }
-              html += `<p>${inlineFmt(line)}</p>`;
-            }
-          }
-          closeBlocks();
-          return html;
-        }
-
-        async function openMarkdownDrawer(path, title) {
-          els.drawerTitle.textContent = title || path;
-          els.drawerRawLink.href = path;
-          els.drawerBody.innerHTML = "Loading document...";
-          els.mdDrawer.classList.add("open");
-          try {
-            const res = await fetch(path, { cache: "no-store" });
-            if (!res.ok) throw new Error(`HTTP ${res.status}`);
-            const text = await res.text();
-            els.drawerBody.innerHTML = renderMarkdownSimple(text);
-          } catch (err) {
-            els.drawerBody.innerHTML = `<p>Could not load <code>${escapeHtml(path)}</code> inline. Use <strong>Open Raw File</strong> above.</p>`;
-          }
-        }
-
-        document.addEventListener("click", (evt) => {
-          const mdBtn = evt.target.closest(".md-open");
-          if (mdBtn) {
-            openMarkdownDrawer(mdBtn.dataset.md, mdBtn.dataset.title);
-          }
-        });
-
-        els.closeDrawerBtn.addEventListener("click", () => els.mdDrawer.classList.remove("open"));
-        els.mdDrawer.addEventListener("click", (evt) => {
-          if (evt.target === els.mdDrawer) els.mdDrawer.classList.remove("open");
-        });
-        document.addEventListener("keydown", (evt) => {
-          if (evt.key === "Escape") els.mdDrawer.classList.remove("open");
-        });
-
         els.streamFilters.addEventListener("click", (evt) => {
           const btn = evt.target.closest(".chip");
           if (!btn) return;
@@ -1298,7 +1094,7 @@
           els.pollMeta.textContent = "Syncing...";
           await Promise.all([
             refreshTreasuryAndSpot(),
-            refreshBountiesAndScout(),
+            refreshBounties(),
             refreshLiveStream(),
           ]);
           const nowTime = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });

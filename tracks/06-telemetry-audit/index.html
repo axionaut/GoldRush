@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TelemetryAudit — Dependency Telemetry Scanner &amp; Strip-Tracker Receipt</title>
+    <meta
+      name="description"
+      content="Scan any GitHub repo, package.json, requirements.txt, pyproject.toml, or HTML snippet for 30+ telemetry, session-replay, and ad-pixel SDKs. Export a 1200x630 Privacy Hygiene Receipt PNG."
+    />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://axionaut.github.io/GoldRush/tracks/06-telemetry-audit/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="TelemetryAudit — Dependency Telemetry &amp; Tracker Scanner" />
+    <meta
+      property="og:description"
+      content="Audit any repo or dependency manifest for hidden telemetry, session-replay, and ad pixels in 1 second. Download a 1200x630 Privacy Hygiene Receipt PNG and unlock the Strip-Telemetry Script for 15,000 sats."
+    />
+    <meta property="og:url" content="https://axionaut.github.io/GoldRush/tracks/06-telemetry-audit/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="TelemetryAudit — Zero-Telemetry Privacy Hygiene Scanner" />
+    <meta
+      name="twitter:description"
+      content="Forensic dependency telemetry scanner + 1200x630 Privacy Hygiene Receipt PNG generator + Zero-KYC 15k-sat Strip-Telemetry Remediation Script."
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "TelemetryAudit",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Web",
+        "url": "https://axionaut.github.io/GoldRush/tracks/06-telemetry-audit/",
+        "description": "Forensic dependency and snippet telemetry scanner, 1200x630 Privacy Hygiene Receipt PNG generator, and Strip-Telemetry remediation script with Zero-KYC Bitcoin Lightning unlock.",
+        "offers": {
+          "@type": "Offer",
+          "price": "15000",
+          "priceCurrency": "SATS"
+        }
+      }
+    </script>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="stamp-icon">0-T</div>
+          <div>
+            <h1>TelemetryAudit — Dependency Telemetry Scanner</h1>
+            <p>Forensic SDK, session-replay &amp; ad-pixel detector · Export 1200×630 Privacy Hygiene Receipts · Zero-KYC Bitcoin Pro</p>
+          </div>
+        </div>
+        <div class="top-actions">
+          <span class="pill" id="proStatusPill">Free Scanner · 15,000 sats Pro</span>
+          <button type="button" class="btn btn-primary btn-sm" id="openProBtn">Unlock Strip Plan + Badge (15k sats)</button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <!-- Left: Input + Live GitHub Fetch + Pro Strip-Telemetry Plan -->
+        <section class="panel">
+          <h2>
+            <span>1. Paste Manifest / Snippet or Fetch a Live GitHub Repo</span>
+            <span class="row">
+              <button type="button" class="btn btn-sm" id="loadBloatedBtn">Load Tracker-Heavy App</button>
+              <button type="button" class="btn btn-sm" id="loadCleanBtn">Load Clean Repo</button>
+            </span>
+          </h2>
+
+          <form class="repo-bar" id="repoFetchForm">
+            <input type="text" id="repoInput" placeholder="Optional: GitHub owner/repo (e.g. posthog/posthog-js or vercel/next.js)" />
+            <button type="submit" class="btn btn-sm">Fetch Manifest</button>
+          </form>
+
+          <input type="text" id="labelInput" placeholder="Target repo or app name (shown on your Receipt)" value="bloated-saas-starter" />
+
+          <textarea
+            id="manifestInput"
+            class="mono-input"
+            placeholder="Paste package.json, requirements.txt, pyproject.toml, or HTML <script> tracking snippets here..."
+          ></textarea>
+
+          <div class="pro-box locked" id="stripBox">
+            <h2>
+              <span>Strip-Telemetry Remediation Script + Zero-Telemetry SVG Badge</span>
+              <span class="pill" id="stripDiffPill">0% -> 100%</span>
+            </h2>
+            <div class="pro-content" id="proContent">
+              <textarea class="code-out" id="stripOutput" readonly style="margin-top:8px; min-height:150px;"></textarea>
+              <div class="row" style="margin-top:8px;">
+                <button type="button" class="btn btn-sm" id="copyStripBtn">Copy Strip Script</button>
+                <button type="button" class="btn btn-sm" id="copyBadgeBtn">Copy Zero-Telemetry SVG Badge</button>
+              </div>
+              <textarea class="code-out" id="svgBadgeCode" readonly style="margin-top:8px;"></textarea>
+            </div>
+            <div class="pro-lock-banner" id="proLockBanner">
+              <span><strong>Pro Locked:</strong> Unlock exact uninstall commands, env opt-out flags, checklist &amp; Zero-Telemetry SVG badge.</span>
+              <button type="button" class="btn btn-primary btn-sm" id="unlockInlineBtn">Unlock (15,000 sats)</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Right: Privacy Hygiene Report + 1200x630 Receipt PNG -->
+        <section class="panel">
+          <h2>
+            <span>2. Privacy Hygiene Audit &amp; 1200×630 Receipt</span>
+            <span class="row">
+              <button type="button" class="btn btn-primary btn-sm" id="downloadPngBtn">Download 1200×630 Receipt PNG</button>
+              <button type="button" class="btn btn-sm" id="copyShareBtn">Copy X/Twitter Receipt</button>
+            </span>
+          </h2>
+
+          <div class="meter-card">
+            <div class="score-big bad" id="scoreBig">0%</div>
+            <div>
+              <div class="verdict-title" id="verdictTitle">Paste manifest to audit</div>
+              <div class="verdict-sub" id="verdictSub">Runs 100% locally in your browser unless you fetch a GitHub repo.</div>
+            </div>
+            <div class="grade-box" id="gradeBox">—</div>
+          </div>
+
+          <div class="stats-row">
+            <div class="stat-mini">
+              <div class="lbl">Trackers Found</div>
+              <div class="val" id="statFindings">0</div>
+            </div>
+            <div class="stat-mini">
+              <div class="lbl">High Severity</div>
+              <div class="val" id="statHigh">0</div>
+            </div>
+            <div class="stat-mini">
+              <div class="lbl">Penalty Pts</div>
+              <div class="val" id="statPenalty">0</div>
+            </div>
+            <div class="stat-mini">
+              <div class="lbl">Ecosystem</div>
+              <div class="val" id="statEco">npm</div>
+            </div>
+          </div>
+
+          <div class="flags-list" id="flagsList"></div>
+
+          <div class="receipt-wrap">
+            <canvas id="receiptCanvas" width="1200" height="630"></canvas>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Zero-KYC Unlock Modal -->
+    <div class="modal-backdrop" id="proModal" role="dialog" aria-modal="true" aria-labelledby="proModalTitle">
+      <div class="modal">
+        <div class="modal-head">
+          <h3 id="proModalTitle">Unlock TelemetryAudit Pro (15,000 sats)</h3>
+          <button type="button" class="btn btn-sm" id="closeModalBtn">Close</button>
+        </div>
+        <p style="margin:0; font-size:12.5px; color:var(--muted);">
+          Zero-KYC, zero signup. Pay <strong>15,000 sats (0.00015 BTC)</strong> via Lightning BOLT12 or on-chain Bitcoin to unlock the full Strip-Telemetry Remediation Script &amp; Zero-Telemetry Verified SVG Badge forever.
+        </p>
+
+        <div class="ln-box">
+          <div style="font-weight:700; color:var(--gold); margin-bottom:4px;">Lightning BOLT12 Offer (15,000 sats)</div>
+          <div id="lnDisplay"></div>
+          <button type="button" class="btn btn-sm" id="copyLnBtn" style="margin-top:8px;">Copy Lightning Offer</button>
+        </div>
+
+        <a class="btn btn-primary" id="btcUriLink" href="#">Pay 0.00015 BTC via Bitcoin Wallet</a>
+
+        <form id="licenseForm" class="row">
+          <input type="text" id="licenseInput" placeholder="Enter unlock code (test with GOLDRUSH-DEMO)" style="flex:1;" />
+          <button type="submit" class="btn btn-sm">Activate</button>
+        </form>
+        <div id="licenseMsg" style="font-size:12px; color:var(--muted);"></div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="config.js"></script>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

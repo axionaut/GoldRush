@@ -8,7 +8,8 @@ All targets below pay directly via **Bitcoin Lightning (BOLT11 / Zaps)** or **di
 
 ## Ranked Top Active Zero-KYC Targets
 
-### 1. `CodyTseng/jumble#157` — Option to hide posts from followed accounts when browsing a relay set *(Best Immediate Lightning Execution Target)*
+### 1. [DEAD / SKIPPED] `CodyTseng/jumble#157` — Option to hide posts from followed accounts when browsing a relay set
+- **Status Update (2026-12-05):** **DO NOT TARGET.** Verified by cloning & testing: `bitcoinuser` explicitly commented `"No bounties will be paid."`, `CreatePullRequest` is restricted on the repo, and the codebase requires Node `>=24.22.1` + Electron native bindings (incompatible with local Node `v20.12.2`).
 - **GitHub Issue:** https://github.com/CodyTseng/jumble/issues/157
 - **Lightning Bounties Page:** https://app.lightningbounties.com/issue/dc34224d-d9d5-4f57-bdc4-bb5c5fed63da
 - **Repository / Platform:** `CodyTseng/jumble` (TypeScript / React / Nostr web client) via **Lightning Bounties**

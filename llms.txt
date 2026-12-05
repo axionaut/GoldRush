@@ -55,6 +55,14 @@
 - **Pricing (Zero-KYC Bitcoin / Lightning):**
   - **Pay-Per-Request Rail:** Autonomous sub-cent / satoshi micro-payments per HTTP request settled via Lightning (`L402`) / `402` challenge headers with zero-KYC self-custodial routing.
 
+### 7. TelemetryAudit
+- **URL:** https://axionaut.github.io/GoldRush/tracks/06-telemetry-audit/
+- **Category:** Developer Privacy & Telemetry Scanner
+- **Use Case:** Client-side dependency and manifest scanner (`package.json`, `requirements.txt`, `pyproject.toml`, or live GitHub `owner/repo`) that detects 25+ hidden analytics, session-replay, and telemetry SDKs, outputs a 0–100% Privacy Hygiene Score, and renders a 1200×630 Privacy Receipt PNG.
+- **Pricing (Zero-KYC Bitcoin / Lightning):**
+  - **Free Tier:** Full manifest/repo scan and Privacy Receipt PNG export.
+  - **Pro Strip Script + Zero-Telemetry SVG Badge:** **15,000 sats** (0.00015 BTC) via Zero-KYC Bitcoin on-chain or Lightning BOLT12.
+
 ## Machine-Readable Discovery
 
 - **Sitemap:** https://axionaut.github.io/GoldRush/sitemap.xml

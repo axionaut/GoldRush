@@ -82,6 +82,13 @@ def build_track_mappings(vault: dict[str, Any]) -> list[tuple[Path, dict[str, st
                 "SITE_URL": site_urls.get("gate_402"),
             },
         ),
+        (
+            REPO_ROOT / "tracks" / "06-telemetry-audit" / "config.js",
+            {
+                **common,
+                "SITE_URL": site_urls.get("telemetry_audit"),
+            },
+        ),
     ]
 
     cleaned: list[tuple[Path, dict[str, str]]] = []
