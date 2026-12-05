@@ -1,0 +1,12 @@
+name = "gate402-proxy"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+
+[vars]
+PRICE_SATS = "100"
+BTC_ADDRESS = "bc1q_REPLACE_WITH_YOUR_SELF_CUSTODY_BTC_ADDRESS"
+LIGHTNING_ADDRESS = "you@phoenixwallet.me"
+# Set your origin API or MCP server URL below (or via `npx wrangler secret put UPSTREAM_URL`):
+# UPSTREAM_URL = "https://api.example.com"
+# Always set a strong signing secret in production:
+# npx wrangler secret put GATE_SECRET

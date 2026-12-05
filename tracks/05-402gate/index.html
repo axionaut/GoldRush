@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>402Gate — Zero-KYC HTTP 402 Bitcoin Lightning / L402 Paywall Proxy</title>
+    <meta
+      name="description"
+      content="Drop-in Cloudflare Worker HTTP 402 paywall reverse proxy for APIs and MCP servers. Monetize endpoints per call in Bitcoin Lightning sats with zero KYC and 0% platform fees."
+    />
+    <link rel="canonical" href="https://axionaut.github.io/GoldRush/tracks/05-402gate/" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="402Gate" />
+    <meta property="og:title" content="402Gate — Zero-KYC HTTP 402 Bitcoin Lightning / L402 Paywall Proxy" />
+    <meta
+      property="og:description"
+      content="Put an HTTP 402 Bitcoin Lightning L402 paywall in front of any REST API or MCP server in 60 seconds on Cloudflare Workers."
+    />
+    <meta property="og:url" content="https://axionaut.github.io/GoldRush/tracks/05-402gate/" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="402Gate — Zero-KYC HTTP 402 Lightning Paywall Proxy" />
+    <meta
+      name="twitter:description"
+      content="Interactive L402 HTTP 402 simulator, 1-click Cloudflare Worker proxy configurator, and 50,000 sats Multi-Route Pro Starter Kit."
+    />
+    <meta name="twitter:url" content="https://axionaut.github.io/GoldRush/tracks/05-402gate/" />
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "402Gate",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Cloudflare Workers, Web",
+        "url": "https://axionaut.github.io/GoldRush/tracks/05-402gate/",
+        "description": "Zero-KYC HTTP 402 Bitcoin Lightning / L402 paywall reverse proxy and Cloudflare Worker starter kit.",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "402Gate OSS Single-Route Proxy",
+            "price": "0",
+            "priceCurrency": "BTC"
+          },
+          {
+            "@type": "Offer",
+            "name": "402Gate Pro Multi-Route Starter Kit",
+            "price": "0.0005",
+            "priceCurrency": "BTC"
+          }
+        ]
+      }
+    </script>
+
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">⚡</div>
+        <div>
+          <div class="brand-title-row">
+            <h1>402Gate</h1>
+            <span class="tag-pill">L402 / HTTP 402</span>
+          </div>
+          <p class="subtitle">Zero-KYC Bitcoin Lightning Paywall Proxy for APIs &amp; MCP Servers</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <span id="proStatusBadge" class="status-pill status-locked">OSS Free Proxy</span>
+        <a href="#configurator" class="btn btn-ghost btn-sm">Proxy Generator</a>
+        <button id="openProModalBtn" type="button" class="btn btn-primary btn-sm">
+          Pro Multi-Route Kit • 50,000 sats
+        </button>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero-strip">
+        <div class="hero-copy">
+          <div class="eyebrow">GOLDRUSH EXPERIMENT #5 • SELF-CUSTODY L402 RAIL</div>
+          <h2>Turn any API or AI endpoint into a Bitcoin-native paid rail in 60 seconds.</h2>
+          <p>
+            No Stripe, no OAuth accounts, no platform cut. Deploy a single Cloudflare Worker in front of your
+            <code>UPSTREAM_URL</code>, return standard <code>HTTP 402 Payment Required</code> L402 challenges, and settle
+            machine-to-machine calls directly to your Lightning or BTC address.
+          </p>
+          <div class="hero-metrics">
+            <div class="metric">
+              <span class="metric-label">Platform Fee</span>
+              <span class="metric-val gold">0%</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">KYC Required</span>
+              <span class="metric-val emerald">Zero</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Edge Runtime</span>
+              <span class="metric-val">Cloudflare Worker</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Auth Standard</span>
+              <span class="metric-val">L402 HMAC-SHA256</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pro-callout-card">
+          <div class="pro-callout-head">
+            <span class="pro-badge">PRO STARTER KIT</span>
+            <span class="price-chip">50,000 sats</span>
+          </div>
+          <h3>Multi-Route Pricing + Rate Limiter</h3>
+          <p>
+            Need per-route satoshi pricing (<code>/v1/ai</code> vs <code>/v1/search</code>), sliding-window rate limits,
+            and macaroon replay protection? Unlock the downloadable Pro Worker bundle with Lightning or On-Chain BTC.
+          </p>
+          <div class="pro-callout-actions">
+            <button id="heroOpenProBtn" type="button" class="btn btn-primary">
+              Get Pro Kit (50,000 sats)
+            </button>
+            <button id="heroTryDemoBtn" type="button" class="btn btn-ghost">
+              Try Demo Code
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 1: Interactive HTTP 402 Simulator -->
+      <section class="panel" id="simulator">
+        <div class="panel-header">
+          <div>
+            <span class="step-label">LIVE PROTOCOL SANDBOX</span>
+            <h2>Interactive HTTP 402 Simulator</h2>
+            <p class="panel-desc">
+              Test the exact L402 handshake locally in your browser: hit a gated endpoint, inspect the
+              <code>402 Payment Required</code> challenge, then mint a Web Crypto HMAC-SHA256 L402 token and retry.
+            </p>
+          </div>
+          <button id="simResetBtn" type="button" class="btn btn-ghost btn-sm">Reset Sandbox</button>
+        </div>
+
+        <div class="sim-controls">
+          <div class="field">
+            <label for="simMethod">Method</label>
+            <select id="simMethod">
+              <option value="POST">POST</option>
+              <option value="GET">GET</option>
+            </select>
+          </div>
+
+          <div class="field field-grow">
+            <label for="simEndpoint">Simulated Gated Endpoint</label>
+            <input id="simEndpoint" type="text" value="/v1/ai-summary" placeholder="/v1/ai-summary" />
+          </div>
+
+          <div class="field">
+            <label for="simPreset">Presets</label>
+            <select id="simPreset">
+              <option value="/v1/ai-summary|/v1/ai-summary|POST">/v1/ai-summary (POST)</option>
+              <option value="/v1/data|/v1/data|GET">/v1/data (GET)</option>
+              <option value="/mcp/tools/call|/mcp/tools/call|POST">/mcp/tools/call (POST)</option>
+            </select>
+          </div>
+
+          <div class="sim-btns">
+            <button id="simHitBtn" type="button" class="btn btn-amber">
+              1. Hit Gated Endpoint
+            </button>
+            <button id="simPayRetryBtn" type="button" class="btn btn-emerald" disabled>
+              2. Simulate L402 Payment &amp; Retry
+            </button>
+          </div>
+        </div>
+
+        <div class="sim-grid">
+          <div class="terminal-card">
+            <div class="terminal-bar">
+              <span class="terminal-title">HTTP Wire Exchange</span>
+              <span id="simStatusBadge" class="http-badge http-idle">READY</span>
+            </div>
+            <pre id="simWireOutput" class="code-box">// Click "1. Hit Gated Endpoint" to send an unauthenticated request to 402Gate.</pre>
+          </div>
+
+          <div class="terminal-card">
+            <div class="terminal-bar">
+              <span class="terminal-title">JSON Payload &amp; L402 Token</span>
+              <button id="simCopyTokenBtn" type="button" class="btn-mini" disabled>Copy Auth Header</button>
+            </div>
+            <pre id="simJsonOutput" class="code-box">{
+  "hint": "Awaiting simulated request..."
+}</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: 1-Click Proxy Config Generator -->
+      <section class="panel" id="configurator">
+        <div class="panel-header">
+          <div>
+            <span class="step-label">ZERO-KYC EDGE DEPLOY</span>
+            <h2>1-Click Proxy Config Generator</h2>
+            <p class="panel-desc">
+              Configure your upstream API or MCP server, satoshi price per request, and Lightning destination. Copy the
+              generated <code>wrangler.toml</code>, deploy command, and <code>curl</code> verification suite.
+            </p>
+          </div>
+        </div>
+
+        <div class="config-layout">
+          <div class="config-form">
+            <div class="field">
+              <label for="cfgUpstream">Upstream API / MCP URL</label>
+              <input
+                id="cfgUpstream"
+                type="url"
+                value="https://api.yourdomain.com"
+                placeholder="https://api.yourdomain.com"
+              />
+            </div>
+
+            <div class="grid-2">
+              <div class="field">
+                <label for="cfgPriceSats">Price per Call (sats)</label>
+                <input id="cfgPriceSats" type="number" min="1" step="1" value="100" />
+              </div>
+              <div class="field">
+                <label for="cfgWorkerName">Worker Name</label>
+                <input id="cfgWorkerName" type="text" value="gate402-proxy" placeholder="gate402-proxy" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="cfgLightning">Lightning Address / BOLT12 Offer</label>
+              <input id="cfgLightning" type="text" placeholder="you@phoenixwallet.me" />
+            </div>
+
+            <div class="field">
+              <label for="cfgBtcAddress">On-Chain BTC Address (optional fallback)</label>
+              <input id="cfgBtcAddress" type="text" placeholder="bc1q..." />
+            </div>
+
+            <div class="field">
+              <label for="cfgGatewayDomain">Deployed Worker URL (for curl snippets)</label>
+              <input
+                id="cfgGatewayDomain"
+                type="url"
+                value="https://gate402-proxy.your-subdomain.workers.dev"
+                placeholder="https://gate402-proxy.your-subdomain.workers.dev"
+              />
+            </div>
+          </div>
+
+          <div class="config-outputs">
+            <div class="terminal-card">
+              <div class="terminal-bar">
+                <span class="terminal-title">wrangler.toml</span>
+                <button id="copyWranglerBtn" type="button" class="btn-mini">Copy</button>
+              </div>
+              <pre id="outWrangler" class="code-box"></pre>
+            </div>
+
+            <div class="terminal-card">
+              <div class="terminal-bar">
+                <span class="terminal-title">worker.js Deploy Commands ($0 Cloudflare Free Tier)</span>
+                <button id="copyDeployBtn" type="button" class="btn-mini">Copy</button>
+              </div>
+              <pre id="outDeploy" class="code-box"></pre>
+            </div>
+
+            <div class="terminal-card">
+              <div class="terminal-bar">
+                <span class="terminal-title">curl Verification Commands</span>
+                <button id="copyCurlBtn" type="button" class="btn-mini">Copy</button>
+              </div>
+              <pre id="outCurl" class="code-box"></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>402Gate • GoldRush Experiment #5 • Zero-KYC Self-Custody Bitcoin Infrastructure</span>
+      <span class="footer-links">
+        <a href="LAUNCH_KIT.md">Launch Kit</a> •
+        <a href="worker.js">worker.js</a> •
+        <a href="wrangler.toml">wrangler.toml</a>
+      </span>
+    </footer>
+
+    <!-- Pro Multi-Route Starter Kit Modal -->
+    <div id="proModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="proModalTitle">
+      <div class="modal-card">
+        <div class="modal-head">
+          <div>
+            <span class="pro-badge">ZERO-KYC STARTER KIT</span>
+            <h2 id="proModalTitle">402Gate Pro Multi-Route Kit — 50,000 sats</h2>
+          </div>
+          <button id="closeProModalBtn" type="button" class="icon-close" aria-label="Close modal">✕</button>
+        </div>
+
+        <p class="modal-sub">
+          Includes a production multi-route Cloudflare Worker with per-endpoint satoshi pricing, sliding-window IP rate
+          limiting, and macaroon replay protection. Pay directly in BTC/Lightning — no email or account required.
+        </p>
+
+        <div class="pro-features">
+          <div class="feature-item">✓ Multi-route pricing table (<code>/v1/ai</code>, <code>/v1/search</code>, <code>/mcp/*</code>)</div>
+          <div class="feature-item">✓ Sliding-window rate limiter &amp; replay-safe L402 nonce cache</div>
+          <div class="feature-item">✓ Ready-to-deploy <code>worker-pro.js</code> + <code>wrangler.pro.toml</code> bundle</div>
+        </div>
+
+        <div class="pay-rails">
+          <div class="rail-box">
+            <div class="rail-label">1. Lightning / BOLT12 Offer (50,000 sats)</div>
+            <div class="rail-row">
+              <code id="proLightningVal" class="rail-code"></code>
+              <button id="copyProLightningBtn" type="button" class="btn-mini">Copy</button>
+            </div>
+          </div>
+
+          <div class="rail-box">
+            <div class="rail-label">2. On-Chain Bitcoin (0.0005 BTC)</div>
+            <div class="rail-row">
+              <code id="proBtcVal" class="rail-code"></code>
+              <button id="copyProBtcBtn" type="button" class="btn-mini">Copy</button>
+            </div>
+            <div class="rail-uri-row">
+              <a id="proBtcUriLink" href="#" class="uri-link">Open bitcoin: URI in Wallet</a>
+              <a id="proBtcPayBtn" href="#" target="_blank" rel="noopener noreferrer" class="uri-link hidden">
+                Open BTCPay / LNbits Checkout
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="unlock-box">
+          <label for="proLicenseInput">Enter Unlock / License Code (try <code>GOLDRUSH-DEMO</code>)</label>
+          <div class="unlock-row">
+            <input
+              id="proLicenseInput"
+              type="text"
+              placeholder="GOLDRUSH-DEMO"
+              autocomplete="off"
+            />
+            <button id="unlockProBtn" type="button" class="btn btn-primary">Unlock Kit</button>
+          </div>
+          <div id="proUnlockMsg" class="unlock-msg" role="status" aria-live="polite"></div>
+        </div>
+
+        <div id="proDownloadsPanel" class="downloads-panel hidden">
+          <div class="downloads-header">
+            <strong>Pro Bundle Unlocked!</strong>
+            <span>1-Click Download Ready</span>
+          </div>
+          <div class="downloads-actions">
+            <button id="downloadProWorkerBtn" type="button" class="btn btn-emerald">
+              Download Multi-Route Worker + Config (.js)
+            </button>
+            <button id="downloadProTomlBtn" type="button" class="btn btn-ghost">
+              Download wrangler.pro.toml
+            </button>
+            <button id="downloadProBundleJsonBtn" type="button" class="btn btn-ghost">
+              Download Full Bundle (.json)
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

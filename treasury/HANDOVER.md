@@ -1,6 +1,6 @@
 # GoldRush Treasury Handover & Audit Report
 
-- **Generated (UTC):** `2026-12-05T04:27:26Z`
+- **Generated (UTC):** `2026-12-05T05:00:33Z`
 - **Ledger Updated (UTC):** `2026-12-05T03:51:06Z`
 - **Target:** `1.00000000 BTC` (`100,000,000 sats`)
 
@@ -16,7 +16,7 @@
 | **USDC** | `0.00 USDC` |
 | **Combined BTC Equivalent** | `0.00000000 BTC` (`0 sats`) |
 | **Combined USD Equivalent** | `$0.00` |
-| **Live BTC/USD Rate Used** | `$44,494.21` (`source: coinbase`) |
+| **Live BTC/USD Rate Used** | `$44,483.82` (`source: coinbase`) |
 | **Progress to 1.00000000 BTC** | `0.00%` |
 | **Remaining to Target** | `1.00000000 BTC` (`100,000,000 sats`) |
 

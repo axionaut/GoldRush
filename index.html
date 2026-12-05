@@ -240,9 +240,9 @@
             <p>Verified GitHub bounty scanner (spam/bot-trap filtered), active hackathons, and top-3 PR attack plan.</p>
           </div>
           <div class="card-actions">
-            <a class="btn btn-primary" href="tracks/01-bounties-and-hackathons/ATTACK_PLAN.md">Attack Plan</a>
+            <a class="btn btn-primary" href="tracks/01-bounties-and-hackathons/ZERO_KYC_TARGETS.md">Zero-KYC Targets</a>
+            <a class="btn" href="tracks/01-bounties-and-hackathons/ATTACK_PLAN.md">Attack Plan</a>
             <a class="btn" href="tracks/01-bounties-and-hackathons/LIVE_BOUNTIES.md">Live Bounties</a>
-            <a class="btn" href="tracks/01-bounties-and-hackathons/RADAR.md">Radar</a>
           </div>
         </article>
 
@@ -296,14 +296,26 @@
 
         <article class="card">
           <div>
-            <div class="card-tag">Treasury &amp; Continuous Scout</div>
-            <h2>Vault Handover &amp; Idea Radar</h2>
-            <p>Single self-custodial vault sync, audit handover report, and 4-hour automated idea &amp; inspiration scout.</p>
+            <div class="card-tag">Track 5 · HTTP 402 Paywall (50k sats)</div>
+            <h2>402Gate (L402 Proxy)</h2>
+            <p>Drop-in HTTP 402 Lightning paywall reverse proxy + live 402 simulator for APIs &amp; MCP servers.</p>
+          </div>
+          <div class="card-actions">
+            <a class="btn btn-primary" href="tracks/05-402gate/index.html">Open App</a>
+            <a class="btn" href="tracks/05-402gate/LAUNCH_KIT.md">Launch Kit</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="card-tag">Treasury, Scout &amp; Distribution</div>
+            <h2>Vault Handover &amp; Growth</h2>
+            <p>Single self-custodial vault sync, audit handover report, 4-hour idea scout, and ready-to-post launch copy.</p>
           </div>
           <div class="card-actions">
             <a class="btn btn-primary" href="treasury/HANDOVER.md">Handover Report</a>
+            <a class="btn" href="DISTRIBUTION_QUEUE.md">Launch Posts</a>
             <a class="btn" href="scout/INSPIRATIONS_AND_IDEAS.md">Ideas &amp; Inspirations</a>
-            <a class="btn" href="scout/LIVE_SIGNALS.md">Live Signals</a>
           </div>
         </article>
       </section>
@@ -311,8 +323,8 @@
       <section class="checklist">
         <h3>Central Treasury &amp; Deployment Checklist (Zero-KYC)</h3>
         <ol>
-          <li>Put your self-custodial BTC, Lightning, and USDC addresses into <code>treasury/vault.config.json</code>.</li>
-          <li>Wire all 4 tracks to your central vault in one command: <code>python treasury/sync_rails.py</code>.</li>
+          <li>Put your self-custodial BTC and Lightning addresses into <code>treasury/vault.config.json</code>.</li>
+          <li>Wire all 5 tracks to your central vault in one command: <code>python treasury/sync_rails.py</code>.</li>
           <li>Deploy the static/Worker apps for $0 (see each track's <code>LAUNCH_KIT.md</code>).</li>
           <li>Record incoming payouts anytime with <code>python treasury/treasury.py record ...</code> and inspect <code>treasury/HANDOVER.md</code> for sweep &amp; handover.</li>
         </ol>
