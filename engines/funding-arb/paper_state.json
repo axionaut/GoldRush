@@ -1,36 +1,36 @@
 {
   "started_at": "2026-12-05T06:05:02Z",
-  "last_updated": "2026-12-05T06:13:26Z",
+  "last_updated": "2026-12-05T07:18:14Z",
   "initial_capital_usd": 10000.0,
-  "equity_usd": 10000.3661,
-  "realized_funding_usd": 0.3661,
+  "equity_usd": 10002.935,
+  "realized_funding_usd": 2.935,
   "positions": [
     {
       "symbol": "STXXUSDT",
       "asset": "STXX",
       "venue": "Bybit Linear",
-      "notional_usd": 3333.46,
-      "apy_pct": 291.3,
-      "accrued_usd": 0.1553,
-      "opened_at": "2026-12-05T06:13:26Z"
+      "notional_usd": 3334.31,
+      "apy_pct": 289.92,
+      "accrued_usd": 1.3471,
+      "opened_at": "2026-12-05T07:18:14Z"
     },
     {
       "symbol": "CRWDUSDT",
       "asset": "CRWD",
       "venue": "Bybit Linear",
-      "notional_usd": 3333.46,
-      "apy_pct": 209.21,
-      "accrued_usd": 0.1116,
-      "opened_at": "2026-12-05T06:13:26Z"
+      "notional_usd": 3334.31,
+      "apy_pct": 206.02,
+      "accrued_usd": 0.9585,
+      "opened_at": "2026-12-05T07:18:14Z"
     },
     {
-      "symbol": "SOXLUSDT",
-      "asset": "SOXL",
+      "symbol": "SMCIUSDT",
+      "asset": "SMCI",
       "venue": "Bybit Linear",
-      "notional_usd": 3333.46,
-      "apy_pct": 186.14,
-      "accrued_usd": 0.0993,
-      "opened_at": "2026-12-05T06:13:26Z"
+      "notional_usd": 3334.31,
+      "apy_pct": 178.83,
+      "accrued_usd": 0.0,
+      "opened_at": "2026-12-05T07:18:14Z"
     }
   ],
   "history": [
@@ -43,6 +43,11 @@
       "timestamp": "2026-12-05T06:13:26Z",
       "equity_usd": 10000.3661,
       "accrued_tick_usd": 0.3661
+    },
+    {
+      "timestamp": "2026-12-05T07:18:14Z",
+      "equity_usd": 10002.935,
+      "accrued_tick_usd": 2.5689
     }
   ]
 }

@@ -15,6 +15,8 @@ ENGINES = [
     ("defi-yield", ROOT_DIR / "engines" / "defi-yield" / "scanner.py"),
     ("pred-arb", ROOT_DIR / "engines" / "pred-arb" / "scanner.py"),
     ("triangular-arb", ROOT_DIR / "engines" / "triangular-arb" / "scanner.py"),
+    ("bug-hunter", ROOT_DIR / "engines" / "bug-hunter" / "scanner.py"),
+    ("seed-hunter", ROOT_DIR / "engines" / "seed-hunter" / "scanner.py"),
 ]
 
 
@@ -63,6 +65,20 @@ def main() -> int:
         if ta.get("cycles"):
             top = ta["cycles"][0]
             parts.append(f"Tri #1: {top['gross_pct']:+.3f}% ({top['venue']})")
+    except Exception:
+        pass
+
+    try:
+        bh = json.loads((ROOT_DIR / "engines" / "bug-hunter" / "RESULTS.json").read_text(encoding="utf-8"))
+        parts.append(f"BugHunter: {bh.get('total_zero_kyc_targets', 0)}/{bh.get('scopes_scanned', 0)} scopes ({len(bh.get('verified_findings', []))} findings)")
+    except Exception:
+        pass
+
+    try:
+        sh = json.loads((ROOT_DIR / "engines" / "seed-hunter" / "RESULTS.json").read_text(encoding="utf-8"))
+        op_cost = sh.get("live_l2_gas_costs", {}).get("optimism", {}).get("total_flash_arb_cost_usd")
+        if op_cost is not None:
+            parts.append(f"SeedHunter: OP flash ${op_cost:.6f}/tx")
     except Exception:
         pass
 

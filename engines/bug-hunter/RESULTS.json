@@ -1,0 +1,457 @@
+{
+  "engine": "bug-hunter",
+  "updated_utc": "2026-12-05T07:18:45Z",
+  "runtime_sec": 5.23,
+  "scopes_scanned": 440,
+  "total_zero_kyc_targets": 34,
+  "sources_status": {
+    "code4rena": "HTTP 403: Forbidden",
+    "sherlock": "OK (0 running)",
+    "immunefi": "OK (27 open-source zero-KYC / 217 total)",
+    "cantina": "OK (7 zero-KYC live / 223 total)"
+  },
+  "repos_audited": [
+    {
+      "name": "alchemix-finance/v3",
+      "repo_url": "https://github.com/alchemix-finance/v3",
+      "bounty_program": "Immunefi - Alchemix (up to $150,000 USD, zero-KYC)",
+      "commit": "dab2c58",
+      "audited_utc": "2026-12-05T07:03:00Z",
+      "core_sol_files_scanned": 76,
+      "checks_run": [
+        "reentrancy_lowlevel_call",
+        "unprotected_initialize",
+        "oracle_latestRoundData",
+        "raw_erc20_transfer",
+        "erc4626_share_math",
+        "div_before_mul",
+        "delegatecall_selfdestruct_tx_origin"
+      ],
+      "files_manually_inspected": [
+        "src/AlchemistV3.sol",
+        "src/Transmuter.sol",
+        "src/AlchemistETHVault.sol",
+        "src/AlchemistAllocator.sol",
+        "src/MYTStrategy.sol",
+        "src/AlTokenV3.sol",
+        "src/router/AlchemistRouter.sol",
+        "src/utils/PermissionedProxy.sol",
+        "src/strategies/OraclePricedSwapStrategy.sol",
+        "src/strategies/Re7ETHMidasStrategy.sol",
+        "src/strategies/StakeDAOWETHStrategy.sol",
+        "src/strategies/WstETHEthereumStrategy.sol"
+      ],
+      "findings_count": 0,
+      "status": "CLEAN_MITIGATED"
+    },
+    {
+      "name": "lidofinance/lend",
+      "repo_url": "https://github.com/lidofinance/lend",
+      "bounty_program": "Immunefi - Lido Lend (up to $2,000,000 USD, zero-KYC)",
+      "commit": "e378ad7",
+      "audited_utc": "2026-12-05T07:03:00Z",
+      "core_sol_files_scanned": 26,
+      "checks_run": [
+        "reentrancy_lowlevel_call",
+        "unprotected_initialize",
+        "ecrecover_raw",
+        "erc4626_share_math",
+        "delegatecall_selfdestruct_tx_origin"
+      ],
+      "files_manually_inspected": [
+        "src/LidoLend.sol",
+        "src/libraries/SafeTransferLib.sol",
+        "src/libraries/SharesMathLib.sol"
+      ],
+      "findings_count": 0,
+      "status": "CLEAN_MITIGATED"
+    },
+    {
+      "name": "enzymefinance/protocol-onyx",
+      "repo_url": "https://github.com/enzymefinance/protocol-onyx",
+      "bounty_program": "Immunefi - Enzyme Onyx (up to $200,000 USD, zero-KYC)",
+      "commit": "d8a522d",
+      "audited_utc": "2026-12-05T07:03:00Z",
+      "core_sol_files_scanned": 77,
+      "checks_run": [
+        "oracle_latestRoundData",
+        "raw_erc20_transfer",
+        "div_before_mul",
+        "access_control_forwarders",
+        "delegatecall_selfdestruct_tx_origin"
+      ],
+      "files_manually_inspected": [
+        "src/shares/Shares.sol",
+        "src/infra/oracles/OneToOneAggregator.sol",
+        "src/components/roles/OpenAccessLimitedCallForwarder.sol",
+        "src/components/roles/LimitedAccessLimitedCallForwarder.sol",
+        "src/components/value/position-trackers/LinearCreditDebtTracker.sol",
+        "src/components/fees/management-fee-trackers/ContinuousFlatRateManagementFeeTracker.sol"
+      ],
+      "findings_count": 0,
+      "status": "CLEAN_MITIGATED"
+    }
+  ],
+  "verified_findings": [],
+  "active_contests": [
+    {
+      "name": "Sky",
+      "url": "https://immunefi.com/bug-bounty/sky/information/",
+      "prize_pool": 10000000,
+      "payout": "Up to $10,000,000 USD",
+      "source": "Immunefi",
+      "deadline": "ongoing",
+      "status": "live",
+      "kyc_required": false,
+      "github_repos": [
+        "https://github.com/sky-ecosystem/dss",
+        "https://github.com/dapphub/ds-weth",
+        "https://github.com/sky-ecosystem/median",
+        "https://github.com/sky-ecosystem/osm",
+        "https://github.com/sky-ecosystem/rwa-toolkit"
+      ]
+    },
+    {
+      "name": "Spark",
+      "url": "https://immunefi.com/bug-bounty/sparklend/information/",
+      "prize_pool": 5000000,
+      "payout": "Up to $5,000,000 USD",
+      "source": "Immunefi",
+      "deadline": "ongoing",
+      "status": "live",
+      "kyc_required": false,
+      "github_repos": [
+        "https://github.com/sparkdotfi/spark-dev-docs",
+        "https://github.com/marsfoundation/xchain-ssr-oracle",
+        "https://github.com/marsfoundation/spark-alm-controller",
+        "https://github.com/marsfoundation/aave-v3-core",
+        "https://github.com/marsfoundation/spark-docs"
+      ]
+    },
+    {
+      "name": "Morpho",
+      "url": "https://cantina.xyz/bounties/35a5f0a1-2ffd-432c-8f3b-77d169add8c3",
+      "prize_pool": 2500000,
+      "payout": "$2,500,000 USDC",
+      "source": "Cantina",
+      "deadline": "ongoing",
+      "status": "live",
+      "kyc_required": false,
+      "github_repos": [
+        "https://github.com/morpho-org/sdks"
+      ]
+    },
+    {
+      "name": "Lido Lend",
+      "url": "https://immunefi.com/bug-bounty/lido-lend/information/",
+      "prize_pool": 2000000,
+      "payout": "Up to $2,000,000 USD",
+      "source": "Immunefi",
+      "deadline": "ongoing",
+      "status": "live",
+      "kyc_required": false,
+      "github_repos": [
+        "https://github.com/lidofinance/lend-markets",
+        "https://github.com/lidofinance/lend",
+        "https://github.com/lidofinance/lend-irm",
+        "https://github.com/lidofinance/lend-guardian-daemon"
+      ]
+    },
+    {
+      "name": "Lido",
+      "url": "https://immunefi.com/bug-bounty/lido/information/",
+      "prize_pool": 2000000,
+      "payout": "Up to $2,000,000 USD",
+      "source": "Immunefi",
+      "deadline": "ongoing",
+      "status": "live",
+      "kyc_required": false,
+      "github_repos": [
+        "https://github.com/lidofinance/core",
+        "https://github.com/lidofinance/aave-delivery-infrastructure",
+        "https://github.com/lidofinance/governance-crosschain-bridges",
+        "https://github.com/lidofinance/lido-l2",
+        "https://github.com/lidofinance/lido-l2-with-steth"
+      ]
+    },
+    {
+      "name": "Pendle Bounty",
+      "url": "https://cantina.xyz/bounties/fb1f1c54-0cb9-4201-8791-fb1e78e6e600",
+      "prize_pool": 2000000,
+      "payout": "$2,000,000 USDC",
+      "source": "Cantina",
+      "deadline": "ongoing",
+      "status": "live",
+      "kyc_required": false,
+      "github_repos": []
+    },
+    {
+      "name": "PancakeSwap",
+      "url": "https://immunefi.com/bug-bounty/pancakeswap/information/",
+      "prize_pool": 1000000,
+      "payout": "Up to $1,000,000 USD",
+      "source": "Immunefi",
+      "deadline": "ongoing",
+      "status": "live",
+      "kyc_required": false,
+      "github_repos": [
+        "https://github.com/pancakeswap/infinity-universal-router",
+        "https://github.com/pancakeswap/pancake-v3-contracts",
+        "https://github.com/pancakeswap/infinity-core",
+        "https://github.com/pancakeswap/infinity-periphery",
+        "https://github.com/pancakeswap/pancake-swap-periphery"
+      ]
+    },
+    {
+      "name": "Monad Consensus & Execution Bug Bounty",
+      "url": "https://cantina.xyz/bounties/31f19cea-dda2-4568-8f99-27dafd120c97",
+      "prize_pool": 1000000,
+      "payout": "$1,000,000 USDC",
+      "source": "Cantina",
+      "deadline": "ongoing",
+      "status": "live",
+      "kyc_required": false,
+      "github_repos": [
+        "https://github.com/category-labs/monad",
+        "https://github.com/category-labs/monad-bft"
+      ]
+    },
+    {
+      "name": "Raydium",
+      "url": "https://immunefi.com/bug-bounty/raydium/information/",
+      "prize_pool": 505000,
+      "payout": "Up to $505,000 USD",
+      "source": "Immunefi",
+      "deadline": "ongoing",
+      "status": "live",
+      "kyc_required": false,
+      "github_repos": [
+        "https://github.com/raydium-io/raydium-amm-v3",
+        "https://github.com/raydium-io/raydium-amm",
+        "https://github.com/raydium-io/raydium-cp-swap"
+      ]
+    },
+    {
+      "name": "Instadapp",
+      "url": "https://immunefi.com/bug-bounty/instadapp/information/",
+      "prize_pool": 500000,
+      "payout": "Up to $500,000 USD",
+      "source": "Immunefi",
+      "deadline": "ongoing",
+      "status": "live",
+      "kyc_required": false,
+      "github_repos": [
+        "https://github.com/Instadapp/dsa-contracts",
+        "https://github.com/Instadapp/avocado-contracts-public",
+        "https://github.com/Instadapp/fluid-contracts-public",
+        "https://github.com/Instadapp/inst-governance"
+      ]
+    },
+    {
+      "name": "Metric",
+      "url": "https://immunefi.com/bug-bounty/metric/information/",
+      "prize_pool": 500000,
+      "payout": "Up to $500,000 USD",
+      "source": "Immunefi",
+      "deadline": "ongoing",
+      "status": "live",
+      "kyc_required": false,
+      "github_repos": [
+        "https://github.com/Metricxyz/periphery-contracts",
+        "https://github.com/Metricxyz/pool-contracts",
+        "https://github.com/Metricxyz/oracle-contracts"
+      ]
+    },
+    {
+      "name": "Pendle Boros Bounty",
+      "url": "https://cantina.xyz/bounties/aa966ff2-4740-49da-af4a-40f85e2e82a3",
+      "prize_pool": 500000,
+      "payout": "$500,000 USDC",
+      "source": "Cantina",
+      "deadline": "ongoing",
+      "status": "live",
+      "kyc_required": false,
+      "github_repos": []
+    },
+    {
+      "name": "DeFi Saver",
+      "url": "https://immunefi.com/bug-bounty/defisaver/information/",
+      "prize_pool": 350000,
+      "payout": "Up to $350,000 USD",
+      "source": "Immunefi",
+      "deadline": "ongoing",
+      "status": "live",
+      "kyc_required": false,
+      "github_repos": [
+        "https://github.com/defisaver/defisaver-v3-contracts"
+      ]
+    },
+    {
+      "name": "Marinade",
+      "url": "https://immunefi.com/bug-bounty/marinade/information/",
+      "prize_pool": 250000,
+      "payout": "Up to $250,000 USD",
+      "source": "Immunefi",
+      "deadline": "ongoing",
+      "status": "live",
+      "kyc_required": false,
+      "github_repos": [
+        "https://github.com/marinade-finance/liquid-staking-program"
+      ]
+    },
+    {
+      "name": "Concrete",
+      "url": "https://cantina.xyz/bounties/e54ee88c-df96-4f80-a6c1-0723548312ab",
+      "prize_pool": 250000,
+      "payout": "$250,000 USDC",
+      "source": "Cantina",
+      "deadline": "ongoing",
+      "status": "live",
+      "kyc_required": false,
+      "github_repos": [
+        "https://github.com/Blueprint-Finance/concrete-earn-v2-bug-bounty",
+        "https://github.com/Blueprint-Finance/concrete-asset-cx-bug-bounty"
+      ]
+    },
+    {
+      "name": "Hydration",
+      "url": "https://immunefi.com/bug-bounty/hydration/information/",
+      "prize_pool": 222222,
+      "payout": "Up to $222,222 USD",
+      "source": "Immunefi",
+      "deadline": "ongoing",
+      "status": "live",
+      "kyc_required": false,
+      "github_repos": [
+        "https://github.com/galacticcouncil/HydraDX-node",
+        "https://github.com/galacticcouncil/apps",
+        "https://github.com/galacticcouncil/Hydradx-ui",
+        "https://github.com/galacticcouncil/hydration-node"
+      ]
+    },
+    {
+      "name": "Aster",
+      "url": "https://immunefi.com/bug-bounty/aster/information/",
+      "prize_pool": 200000,
+      "payout": "Up to $200,000 USD",
+      "source": "Immunefi",
+      "deadline": "ongoing",
+      "status": "live",
+      "kyc_required": false,
+      "github_repos": [
+        "https://github.com/asterdex/api-docs"
+      ]
+    },
+    {
+      "name": "Enzyme Blue",
+      "url": "https://immunefi.com/bug-bounty/enzymefinance/information/",
+      "prize_pool": 200000,
+      "payout": "Up to $200,000 USD",
+      "source": "Immunefi",
+      "deadline": "ongoing",
+      "status": "live",
+      "kyc_required": false,
+      "github_repos": [
+        "https://github.com/enzymefinance/protocol"
+      ]
+    },
+    {
+      "name": "Enzyme Onyx",
+      "url": "https://immunefi.com/bug-bounty/enzyme-onyx/information/",
+      "prize_pool": 200000,
+      "payout": "Up to $200,000 USD",
+      "source": "Immunefi",
+      "deadline": "ongoing",
+      "status": "live",
+      "kyc_required": false,
+      "github_repos": [
+        "https://github.com/enzymefinance/protocol-onyx",
+        "https://github.com/enzymefinance/protocol-onyx-dev"
+      ]
+    },
+    {
+      "name": "Alchemix",
+      "url": "https://immunefi.com/bug-bounty/alchemix-1/information/",
+      "prize_pool": 150000,
+      "payout": "Up to $150,000 USD",
+      "source": "Immunefi",
+      "deadline": "ongoing",
+      "status": "live",
+      "kyc_required": false,
+      "github_repos": [
+        "https://github.com/alchemix-finance/v3"
+      ]
+    },
+    {
+      "name": "GMTrade",
+      "url": "https://immunefi.com/bug-bounty/gmtrade/information/",
+      "prize_pool": 100000,
+      "payout": "Up to $100,000 USD",
+      "source": "Immunefi",
+      "deadline": "ongoing",
+      "status": "live",
+      "kyc_required": false,
+      "github_repos": [
+        "https://github.com/gmsol-labs/gmx-solana"
+      ]
+    },
+    {
+      "name": "Threshold Network",
+      "url": "https://immunefi.com/bug-bounty/thresholdnetwork/information/",
+      "prize_pool": 100000,
+      "payout": "Up to $100,000 USD",
+      "source": "Immunefi",
+      "deadline": "ongoing",
+      "status": "live",
+      "kyc_required": false,
+      "github_repos": [
+        "https://github.com/keep-network/tbtc-v2"
+      ]
+    },
+    {
+      "name": "Zest Protocol V2",
+      "url": "https://immunefi.com/bug-bounty/zest-protocol-v2/information/",
+      "prize_pool": 100000,
+      "payout": "Up to $100,000 USD",
+      "source": "Immunefi",
+      "deadline": "ongoing",
+      "status": "live",
+      "kyc_required": false,
+      "github_repos": [
+        "https://github.com/Zest-Protocol/zest-v2-contracts"
+      ]
+    },
+    {
+      "name": "Harvest Finance",
+      "url": "https://immunefi.com/bug-bounty/harvest/information/",
+      "prize_pool": 100000,
+      "payout": "Up to $100,000 USD",
+      "source": "Immunefi",
+      "deadline": "ongoing",
+      "status": "live",
+      "kyc_required": false,
+      "github_repos": [
+        "https://github.com/harvestfi/harvest-strategy",
+        "https://github.com/harvestfi/harvest-strategy-polygon",
+        "https://github.com/harvestfi/harvest-strategy-arbitrum"
+      ]
+    },
+    {
+      "name": "Obyte",
+      "url": "https://immunefi.com/bug-bounty/obyte/information/",
+      "prize_pool": 50000,
+      "payout": "Up to $50,000 USD",
+      "source": "Immunefi",
+      "deadline": "ongoing",
+      "status": "live",
+      "kyc_required": false,
+      "github_repos": [
+        "https://github.com/byteball/ocore",
+        "https://github.com/byteball/obyte-gui-wallet",
+        "https://github.com/byteball/counterstake-bridge",
+        "https://github.com/byteball/obyte-cascading-donations",
+        "https://github.com/byteball/prediction-markets-aa"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "updated_utc": "2026-12-05T07:18:00Z",
+  "operating_mode": "FAST_ITERATION_BUSY_OFFICE",
+  "experiments": [
+    {
+      "id": "EXP-001",
+      "name": "Static Regex Audits on Blue-Chip Immunefi Giants (Alchemix v3, Lido Lend, Enzyme Onyx)",
+      "status": "KILLED",
+      "capital_required_usd": 0,
+      "empirical_result": "Audited 179 core .sol files in .scratch/audits/; strong reentrancy/initializer/oracle/inflation guards present; 0 findings. Mature TVL giants have near-0% regex bug density.",
+      "next_action": "Stopped shallow regex scanning on mature TVL giants; rotated to deep stateful invariant auditing on newer/complex Cantina scopes."
+    },
+    {
+      "id": "EXP-002",
+      "name": "Public Crypto Bounty Batch-Execution (Lightning Bounties, Ubiquity DevPool, Monero Bounties)",
+      "status": "KILLED",
+      "capital_required_usd": 0,
+      "empirical_result": "Screened 23 LB issues + 79 Ubiquity issues + 30 Monero issues + GitHub search -> 0 passed gates (bot auto-closes, 4-26 competing PRs, stale issues, or Bun/Node>=22/24/Swift/Kotlin/Go mismatches).",
+      "next_action": "Killed batch-scraping old public bounty boards; replaced with zero-cost <2h fresh uncontested issue sniping only."
+    },
+    {
+      "id": "EXP-003",
+      "name": "Beefy Finance Permissionless harvest() Keeper on Base",
+      "status": "KILLED",
+      "capital_required_usd": 1,
+      "empirical_result": "Empirically verified on Base receipts: callFee 0.01% returned $0.003-$0.010 WETH while 1.76M-3.28M gas cost $0.015-$0.028. Guaranteed net loss.",
+      "next_action": "Permanent skip."
+    },
+    {
+      "id": "EXP-004",
+      "name": "CoW Protocol Solver & KYC-Gated Grant Rounds (Superteam / Octant / Gitcoin)",
+      "status": "KILLED",
+      "capital_required_usd": 0,
+      "empirical_result": "CoW requires $50k-$100k+ bond + company KYC; Superteam Earn / Octant / Gitcoin require KYC/KYB compliance before payout.",
+      "next_action": "Permanent skip under Zero-KYC rule."
+    },
+    {
+      "id": "EXP-005",
+      "name": "Prediction Market Scanner (Polymarket / Manifold)",
+      "status": "TELEMETRY_ONLY",
+      "capital_required_usd": 0,
+      "empirical_result": "Polymarket times out from this IP (runs on US GH Actions); Manifold uses play-money Mana ($0 cash value).",
+      "next_action": "Keep Manifold out of cash assumptions; track Polymarket telemetry only."
+    },
+    {
+      "id": "EXP-006",
+      "name": "Delta-Neutral Perp Funding Arbitrage (Hyperliquid / Bybit)",
+      "status": "TELEMETRY_ONLY",
+      "capital_required_usd": 25,
+      "empirical_result": "Hyperliquid returns HTTP 200 locally (zero-KYC DEX) and Bybit public API returns rates, but $0 liquid capital yields $0 and Bybit top RWA equity pairs require CEX/KYC + spot hedges.",
+      "next_action": "Keep paper portfolio live; activate real Hyperliquid execution only after >=$10-$50 USDC seed lands."
+    },
+    {
+      "id": "EXP-007",
+      "name": "0%-Fee L2 Atomic Flash-Loan Receiver (Optimism $0.0006/tx & Base $0.003/tx)",
+      "status": "TELEMETRY_ONLY",
+      "capital_required_usd": 2,
+      "empirical_result": "Verified Balancer v2/v3, Morpho Blue, and SparkLend charge 0% flash fee and Optimism costs $0.000604/tx, but cannot deploy or send txs at strict $0.00 ETH and Tier-1 DEX arbs are MEV-saturated.",
+      "next_action": "Hold ready for ~$2 L2 ETH seed targeting niche/new L2 isolated vaults rather than WETH/USDC pools."
+    },
+    {
+      "id": "EXP-008",
+      "name": "Bug-Hunter & Seed-Hunter Live Telemetry Scanners",
+      "status": "ACTIVE",
+      "capital_required_usd": 0,
+      "empirical_result": "engines/bug-hunter/scanner.py scans 440+ Immunefi/Cantina/Sherlock scopes in ~6.6s; engines/seed-hunter/scanner.py benchmarks 6 chains RPC + protocol fees in ~12s.",
+      "next_action": "Patched Cantina asset['reference'] parser; wired both into engines/run_all.py."
+    },
+    {
+      "id": "EXP-009",
+      "name": "Concrete ($250k USDC Zero-KYC Cantina) Deep Stateful Vault Audit + Foundry Toolchain Probe",
+      "status": "QUEUED",
+      "capital_required_usd": 0,
+      "empirical_result": "Pending Sprint 2 Stateful Vault Auditor subagent execution.",
+      "next_action": "Clone Blueprint-Finance/concrete-earn-v2-bug-bounty & concrete-asset-cx-bug-bounty into .scratch/audits/, inspect async vault/queue/fee state transitions, and check forge availability."
+    },
+    {
+      "id": "EXP-010",
+      "name": "Unconventional Zero-Capital Edge & Non-Traditional Income Idea Lab Sweep",
+      "status": "QUEUED",
+      "capital_required_usd": 0,
+      "empirical_result": "Pending Sprint 2 Idea Lab subagent execution.",
+      "next_action": "Generate and empirically probe 5 novel zero-KYC, non-CAPTCHA, people-free mechanisms not yet tested (avoiding all KILLED paths)."
+    },
+    {
+      "id": "EXP-011",
+      "name": "Fresh (<2h) Zero-Competition Issue Sniper",
+      "status": "QUEUED",
+      "capital_required_usd": 0,
+      "empirical_result": "Pending automated cron integration (only triggers when open issue age <2h, comments==0, linked_prs==0, Python/Node20 compatible).",
+      "next_action": "Run lightweight sniper in hourly cycle instead of scanning stale pools."
+    }
+  ]
+}

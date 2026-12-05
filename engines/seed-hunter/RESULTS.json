@@ -1,0 +1,372 @@
+{
+  "engine": "seed-hunter",
+  "updated_utc": "2026-12-05T07:18:51Z",
+  "scan_duration_sec": 6.65,
+  "spot_prices_usd": {
+    "ETH": 1406.085,
+    "SOL": 57.79,
+    "POL": 0.0612,
+    "BTC": 44909.055
+  },
+  "live_l2_gas_costs": {
+    "base": {
+      "chain": "base",
+      "native_token": "ETH",
+      "native_price_usd": 1406.085,
+      "reachable": true,
+      "rpc_used": "https://mainnet.base.org",
+      "block_number": 66323783,
+      "gas_price_gwei": 0.006,
+      "flash_arb_gas_units": 350000,
+      "l2_exec_cost_native": 2.1e-06,
+      "l1_data_fee_native_350b": 3e-09,
+      "total_flash_arb_cost_native": 2.103e-06,
+      "total_flash_arb_cost_usd": 0.002957,
+      "txs_per_1_usd": 338.2,
+      "aave_v3_flash_fee_bps": 5,
+      "balancer_v2_flash_fee_pct": 0.0,
+      "morpho_blue_deployed": true,
+      "sparklend_flash_fee_bps": null
+    },
+    "optimism": {
+      "chain": "optimism",
+      "native_token": "ETH",
+      "native_price_usd": 1406.085,
+      "reachable": true,
+      "rpc_used": "https://mainnet.optimism.io",
+      "block_number": 160428177,
+      "gas_price_gwei": 0.001196,
+      "flash_arb_gas_units": 350000,
+      "l2_exec_cost_native": 4.19e-07,
+      "l1_data_fee_native_350b": 5e-09,
+      "total_flash_arb_cost_native": 4.23e-07,
+      "total_flash_arb_cost_usd": 0.000595,
+      "txs_per_1_usd": 1680.0,
+      "aave_v3_flash_fee_bps": 5,
+      "balancer_v2_flash_fee_pct": 0.0,
+      "morpho_blue_deployed": null,
+      "sparklend_flash_fee_bps": null
+    },
+    "arbitrum": {
+      "chain": "arbitrum",
+      "native_token": "ETH",
+      "native_price_usd": 1406.085,
+      "reachable": true,
+      "rpc_used": "https://arb1.arbitrum.io/rpc",
+      "block_number": 530370186,
+      "gas_price_gwei": 0.020062,
+      "flash_arb_gas_units": 350000,
+      "l2_exec_cost_native": 7.022e-06,
+      "l1_data_fee_native_350b": 0.0,
+      "total_flash_arb_cost_native": 7.022e-06,
+      "total_flash_arb_cost_usd": 0.009873,
+      "txs_per_1_usd": 101.3,
+      "aave_v3_flash_fee_bps": 5,
+      "balancer_v2_flash_fee_pct": 0.0,
+      "morpho_blue_deployed": true,
+      "sparklend_flash_fee_bps": null
+    },
+    "polygon": {
+      "chain": "polygon",
+      "native_token": "POL",
+      "native_price_usd": 0.0612,
+      "reachable": true,
+      "rpc_used": "https://polygon-bor-rpc.publicnode.com",
+      "block_number": 98499761,
+      "gas_price_gwei": 273.364715,
+      "flash_arb_gas_units": 350000,
+      "l2_exec_cost_native": 0.09567765,
+      "l1_data_fee_native_350b": 0.0,
+      "total_flash_arb_cost_native": 0.09567765,
+      "total_flash_arb_cost_usd": 0.005855,
+      "txs_per_1_usd": 170.8,
+      "aave_v3_flash_fee_bps": 5,
+      "balancer_v2_flash_fee_pct": 0.0,
+      "morpho_blue_deployed": null,
+      "sparklend_flash_fee_bps": null
+    },
+    "ethereum": {
+      "chain": "ethereum",
+      "native_token": "ETH",
+      "native_price_usd": 1406.085,
+      "reachable": true,
+      "rpc_used": "https://ethereum-rpc.publicnode.com",
+      "block_number": 26562429,
+      "gas_price_gwei": 0.369306,
+      "flash_arb_gas_units": 350000,
+      "l2_exec_cost_native": 0.000129257,
+      "l1_data_fee_native_350b": 0.0,
+      "total_flash_arb_cost_native": 0.000129257,
+      "total_flash_arb_cost_usd": 0.181747,
+      "txs_per_1_usd": 5.5,
+      "aave_v3_flash_fee_bps": 5,
+      "balancer_v2_flash_fee_pct": 0.0,
+      "morpho_blue_deployed": true,
+      "sparklend_flash_fee_bps": 0
+    },
+    "solana": {
+      "chain": "solana",
+      "native_token": "SOL",
+      "native_price_usd": 57.79,
+      "reachable": true,
+      "official_rpc_status": "http_403_from_host_probe_publicnode_used",
+      "rpc_used": "https://solana-rpc.publicnode.com",
+      "slot": 477690153,
+      "base_fee_lamports": 5000,
+      "median_priority_microlamports_per_cu": 0,
+      "est_flash_arb_cost_sol": 5e-06,
+      "total_flash_arb_cost_usd": 0.000289,
+      "txs_per_1_usd": 3460.8
+    }
+  },
+  "protocol_tvls_usd": {
+    "aave-v3": 12688054810.0,
+    "morpho-blue": 7973487042.0,
+    "sparklend": 2594879701.0,
+    "kamino-lend": 988008030.0,
+    "compound-v3": 881176912.0,
+    "balancer-v2": 11498575.0,
+    "balancer-v3": 2926356.0,
+    "beefy": 66594606.0
+  },
+  "mechanisms": [
+    {
+      "name": "Balancer v2/v3 & Morpho Blue 0%-Fee Flash-Loan Arb (Base / Arbitrum / Optimism)",
+      "category": "flash_loan_arbitrage",
+      "kyc_required": false,
+      "captcha_gated": false,
+      "min_capital_usd": 1.0,
+      "autonomous_today": false,
+      "reality_check": "Permissionless and 0% flash-loan fee verified on-chain (Balancer Vault getFlashLoanFeePercentage()=0.0%; Morpho Blue flashLoan()=0%). However, cannot run at strict $0.00: requires ~$0.50-$2.00 ETH gas seed on L2 to deploy receiver contract and submit txs. Major bottleneck is MEV competition (co-located searchers using private Sequencer/Flashbots/Builder flows capture >99% of simple 2-hop DEX arbs from public RPCs).",
+      "verification_data": {
+        "base_350k_gas_usd": 0.002957,
+        "optimism_350k_gas_usd": 0.000595,
+        "arbitrum_350k_gas_usd": 0.009873,
+        "balancer_v2_tvl_usd": 11498575.0,
+        "balancer_v3_tvl_usd": 2926356.0,
+        "morpho_blue_tvl_usd": 7973487042.0
+      }
+    },
+    {
+      "name": "Aave v3 & SparkLend Flash-Loan Arb / Liquidations (Base / Arbitrum / OP / ETH)",
+      "category": "flash_loan_arbitrage_and_liquidation",
+      "kyc_required": false,
+      "captcha_gated": false,
+      "min_capital_usd": 1.0,
+      "autonomous_today": false,
+      "reality_check": "On-chain FLASHLOAN_PREMIUM_TOTAL() verified at 5 bps (0.05%) on Aave v3 across Base, Arbitrum, Optimism, Polygon, and Ethereum, and 0 bps (0.0%) on SparkLend (Ethereum). Requires ~$1-$2 L2 gas seed (or ~$5+ on ETH L1) and custom smart contract; oracle-backrun MEV bots capture standard Aave liquidations within 1 block.",
+      "verification_data": {
+        "aave_v3_tvl_usd": 12688054810.0,
+        "sparklend_tvl_usd": 2594879701.0,
+        "aave_fee_bps_base": 5,
+        "sparklend_fee_bps_eth": 0
+      }
+    },
+    {
+      "name": "Solana Flash-Loan Arb / Liquidations (Kamino Lend / Solend / Marginfi)",
+      "category": "flash_loan_arbitrage",
+      "kyc_required": false,
+      "captcha_gated": false,
+      "min_capital_usd": 0.6,
+      "autonomous_today": false,
+      "reality_check": "Default api.mainnet-beta.solana.com returned HTTP 403 from this host, while solana-rpc.publicnode.com is reachable. Base tx fee is 5,000 lamports (~$0.0003), but account rent + Jito MEV bundle tips require ~0.01 SOL (~$0.57) seed and sub-50ms Jito searcher infrastructure to compete.",
+      "verification_data": {
+        "solana_est_tx_usd": 0.000289,
+        "kamino_lend_tvl_usd": 988008030.0,
+        "rpc_status": "publicnode_ok_official_403"
+      }
+    },
+    {
+      "name": "UniswapX Permissionless Filler (Base / Arbitrum / Ethereum)",
+      "category": "permissionless_keeper_filler",
+      "kyc_required": false,
+      "captcha_gated": false,
+      "min_capital_usd": 2.0,
+      "autonomous_today": false,
+      "reality_check": "api.uniswap.org/v2/orders is publicly readable without CAPTCHA or API key (HTTP 200), and UniswapX Reactors require no bond or KYC. However, fillers compete on sub-second Dutch-auction latency against market makers; requires L2 gas seed + flash-loan reactor wrapper.",
+      "verification_data": {
+        "base_http_status": 200,
+        "base_open_orders": 0,
+        "arb_http_status": 200,
+        "arb_open_orders": 0,
+        "captcha_gated": false
+      }
+    },
+    {
+      "name": "Beefy Finance Vault harvest() Keepers (Base / Arbitrum)",
+      "category": "permissionless_keeper_filler",
+      "kyc_required": false,
+      "captcha_gated": false,
+      "min_capital_usd": 1.0,
+      "autonomous_today": false,
+      "reality_check": "harvest() is permissionless on sampled Base vaults, but empirical Base mainnet receipts (e.g., 0x13eb5e... and 0x0547cf...) show caller payout (callFee) is 0.01% of harvested WETH (~$0.003-$0.010) while harvest() burns 1.76M-3.28M gas (~$0.015-$0.028 at 0.006 gwei). Negative EV on standard vaults; subsidized by Beefy's official keeper.",
+      "verification_data": {
+        "beefy_tvl_usd": 66594606.0,
+        "http_status": 200,
+        "active_base_vaults": 136,
+        "active_arbitrum_vaults": 36
+      }
+    },
+    {
+      "name": "CoW Protocol Solver",
+      "category": "permissionless_keeper_filler",
+      "kyc_required": true,
+      "captcha_gated": false,
+      "min_capital_usd": 50000.0,
+      "autonomous_today": false,
+      "reality_check": "Not zero-capital and not zero-KYC: CoW DAO solver admission requires $50k-$100k+ stablecoin/ETH bond + 500k-1M COW tokens and company KYC for the DAO bonding pool. Additionally /api/v1/auction returned HTTP 403 to unauthenticated requests.",
+      "verification_data": {
+        "version_http_status": 200,
+        "version": "v2.390.4@160b68e6bdc18fd5e432a77e53045235fc4e7d08",
+        "auction_http_status": 403
+      }
+    },
+    {
+      "name": "Monero Bounties (bounties.monero.social)",
+      "category": "zero_kyc_bounty",
+      "kyc_required": false,
+      "captcha_gated": false,
+      "min_capital_usd": 0.0,
+      "autonomous_today": true,
+      "reality_check": "True $0.00 capital, zero KYC, non-CAPTCHA public JSON API. Pays directly in XMR to a self-custodial Monero address upon merged PR / deliverable acceptance. Requires maintainer acceptance (and concept ACK for some upstream repos).",
+      "verification_data": {
+        "http_status": 200,
+        "sampled_posts": 25,
+        "open_count": 8,
+        "started_count": 17,
+        "sample_open_titles": [
+          "1.000\u0271 | Port the Haveno API library from typescript to dart",
+          "1.206\u0271 | Make a \"YOU WOULDN'T DOWNLOAD A VIDEO\" remix for monero",
+          "3.600\u0271 | Freeze interactions bot notifier"
+        ],
+        "captcha_gated": false
+      }
+    },
+    {
+      "name": "Lightning Bounties + GitHub Zero-KYC Sats Issues",
+      "category": "zero_kyc_bounty",
+      "kyc_required": false,
+      "captcha_gated": false,
+      "min_capital_usd": 0.0,
+      "autonomous_today": true,
+      "reality_check": "True $0.00 capital, zero KYC, settles via BOLT11 Lightning invoice after GitHub PR merge. Discovery runs cleanly via GitHub Search API (app.lightningbounties.com/api/bounties is 404, homepage is HTTP 200 without Turnstile). Claiming requires GitHub OAuth.",
+      "verification_data": {
+        "site_http_status": 200,
+        "github_search_http_status": 200,
+        "open_unassigned_issues_count": 19,
+        "captcha_gated": false
+      }
+    },
+    {
+      "name": "BuidlGuidl ETH Developer Streams",
+      "category": "zero_kyc_grant",
+      "kyc_required": false,
+      "captcha_gated": false,
+      "min_capital_usd": 0.0,
+      "autonomous_today": false,
+      "reality_check": "Zero retail KYC (wallet/ENS/GitHub proof-of-work) and public JSON API (HTTP 200). On-chain ETH streams require completing SpeedRunEthereum challenges and peer/cohort vetting.",
+      "verification_data": {
+        "http_status": 200,
+        "builders_count": 1358,
+        "builders_with_streams": 115,
+        "captcha_gated": false
+      }
+    },
+    {
+      "name": "Giveth Direct Crypto Project Donations",
+      "category": "zero_kyc_grant",
+      "kyc_required": false,
+      "captcha_gated": false,
+      "min_capital_usd": 0.0,
+      "autonomous_today": false,
+      "reality_check": "Zero KYC to list an open-source project and receive direct on-chain donations; public GraphQL API works cleanly. Requires shipping real public goods + attracting donors; matching rounds may require Gitcoin Passport / verification.",
+      "verification_data": {
+        "http_status": 200,
+        "total_projects": 7830,
+        "captcha_gated": false
+      }
+    },
+    {
+      "name": "OpenSats & HRF Bitcoin Development Fund",
+      "category": "zero_kyc_grant",
+      "kyc_required": true,
+      "captcha_gated": false,
+      "min_capital_usd": 0.0,
+      "autonomous_today": false,
+      "reality_check": "Both accept pseudonymous initial applications and pay in BTC/Lightning, but require human open-source track record + weeks/months of committee review. OpenSats (US 501c3) requires post-approval tax forms (W-9/W-8BEN) before disbursement.",
+      "verification_data": {
+        "opensats": {
+          "http_status": 200,
+          "captcha_gated": false
+        },
+        "hrf": {
+          "http_status": 200,
+          "captcha_gated": false
+        }
+      }
+    },
+    {
+      "name": "Octant & Gitcoin Grants Matching Rounds",
+      "category": "kyc_gated_grant",
+      "kyc_required": true,
+      "captcha_gated": false,
+      "min_capital_usd": 0.0,
+      "autonomous_today": false,
+      "reality_check": "Octant requires mandatory KYC/KYB before round disbursement. Gitcoin matching rounds frequently require grantee KYC/KYB and Passport stamps (and its v2 indexer host failed DNS).",
+      "verification_data": {
+        "octant": {
+          "http_status": 200,
+          "current_epoch": 18,
+          "captcha_gated": false
+        },
+        "gitcoin_indexer": {
+          "http_status": 502
+        }
+      }
+    },
+    {
+      "name": "Protocol Guild",
+      "category": "vetted_core_dev_stream",
+      "kyc_required": false,
+      "captcha_gated": false,
+      "min_capital_usd": 0.0,
+      "autonomous_today": false,
+      "reality_check": "On-chain token split contracts with no retail KYC, but membership is strictly limited to peer-vetted Ethereum L1 core R&D maintainers.",
+      "verification_data": {
+        "eligibility": "vetted_ethereum_l1_core_contributors_only"
+      }
+    },
+    {
+      "name": "Superteam Earn (Bounties & Agent API)",
+      "category": "kyc_gated_bounty",
+      "kyc_required": true,
+      "captcha_gated": false,
+      "min_capital_usd": 0.0,
+      "autonomous_today": false,
+      "reality_check": "Has a live public listings API and an Agent API (/api/agents/listings/live, requires auth), but USDC/SOL payouts require mandatory human KYC + compliance form completion before release.",
+      "verification_data": {
+        "public_listings_http_status": 200,
+        "sample_listings_count": 8,
+        "agent_api_http_status_unauth": 401,
+        "captcha_gated": false
+      }
+    }
+  ],
+  "recommended_autonomous_paths": [
+    {
+      "rank": 1,
+      "path": "Zero-Capital ($0.00) Code/Security Bounties -> Lightning & Monero",
+      "why": "Only true $0.00, zero-KYC, non-CAPTCHA paths executable autonomously today: scan bounties.monero.social API + GitHub Lightning Bounties, ship verified PRs, earn XMR or BOLT11 sats to self-custodial wallet, then bridge ~$2 into Base/OP ETH."
+    },
+    {
+      "rank": 2,
+      "path": "Micro-Seeded ($1-$2 ETH on Base or Optimism) On-Chain Flash-Loan & Long-Tail Liquidation Bot",
+      "why": "Once $1-$2 of ETH gas is earned from Track 1 / Bounties, Optimism and Base allow 350k-gas 0%-fee Morpho Blue / Balancer flash-loan transactions for ~$0.001-$0.005/tx (200-1,000+ txs per $1). Target long-tail/new L2 lending markets or niche multi-hop arbs rather than Tier-1 WETH/USDC pools dominated by co-located MEV searchers."
+    },
+    {
+      "rank": 3,
+      "path": "Skip Negative-EV / KYC-Gated Traps",
+      "why": "Avoid Beefy Base harvest() keepers (callFee 0.01% < gas cost), CoW Swap solvers ($50k+ bond + KYC), Superteam Earn / Octant / Gitcoin matching rounds (KYC/KYB gated for payouts)."
+    }
+  ]
+}
