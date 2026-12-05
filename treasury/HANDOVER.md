@@ -1,24 +1,23 @@
 # GoldRush Treasury Handover & Audit Report
 
-- **Generated (UTC):** `2026-12-05T05:00:33Z`
+- **Generated (UTC):** `2026-12-05T06:08:57Z`
 - **Ledger Updated (UTC):** `2026-12-05T03:51:06Z`
-- **Target:** `1.00000000 BTC` (`100,000,000 sats`)
+- **Active Milestone:** `Task #1 (1.0 BTC)`
 
 ---
 
-## 1. Executive Balance Summary
+## 1. Executive Multi-Currency Vault Summary
 
 | Metric | Value |
 |---|---|
 | **On-Chain BTC** | `0.00000000 BTC` |
 | **Lightning / Sats** | `0 sats` (`0.00000000 BTC`) |
-| **Direct USD / Bounty Grants** | `$0.00` |
+| **USD** | `$0.00` |
+| **INR** | `INR 0.00` |
 | **USDC** | `0.00 USDC` |
-| **Combined BTC Equivalent** | `0.00000000 BTC` (`0 sats`) |
-| **Combined USD Equivalent** | `$0.00` |
-| **Live BTC/USD Rate Used** | `$44,483.82` (`source: coinbase`) |
-| **Progress to 1.00000000 BTC** | `0.00%` |
-| **Remaining to Target** | `1.00000000 BTC` (`100,000,000 sats`) |
+| **Combined Value (USD / INR / BTC)** | `$0.00` / `INR 0.00` / `0.00000000 BTC` |
+| **Live Rates Used** | `BTC/USD $44,543.69` (`coinbase`) · `USD/INR 92.98` (`coinbase`) |
+| **Task #1 Progress (1.0 BTC)** | `0.00%` |
 
 ---
 
