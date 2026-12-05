@@ -5,7 +5,7 @@
 window.BOUNTY_RADAR_CONFIG = {
   SITE_NAME: "Bounty Radar",
   SITE_TAGLINE: "Live Crypto, Lightning & Open-Source Bounties + $235k+ Hackathons",
-  SITE_URL: "https://bountyradar.example.com",
+  SITE_URL: "https://axionaut.github.io/GoldRush/tracks/04-programmatic-assets/bounty-radar-site/",
   DATA_URL: "data/bounties.json",
 
   // Featured Sponsor Slot Pricing & Zero-KYC Checkout Links
