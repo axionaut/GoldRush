@@ -1,36 +1,36 @@
 {
   "started_at": "2026-12-05T06:05:02Z",
-  "last_updated": "2026-12-05T07:18:14Z",
+  "last_updated": "2026-12-05T08:14:41Z",
   "initial_capital_usd": 10000.0,
-  "equity_usd": 10002.935,
-  "realized_funding_usd": 2.935,
+  "equity_usd": 10005.3518,
+  "realized_funding_usd": 5.3518,
   "positions": [
     {
-      "symbol": "STXXUSDT",
-      "asset": "STXX",
-      "venue": "Bybit Linear",
-      "notional_usd": 3334.31,
-      "apy_pct": 289.92,
-      "accrued_usd": 1.3471,
-      "opened_at": "2026-12-05T07:18:14Z"
-    },
-    {
-      "symbol": "CRWDUSDT",
-      "asset": "CRWD",
-      "venue": "Bybit Linear",
-      "notional_usd": 3334.31,
-      "apy_pct": 206.02,
-      "accrued_usd": 0.9585,
-      "opened_at": "2026-12-05T07:18:14Z"
-    },
-    {
-      "symbol": "SMCIUSDT",
-      "asset": "SMCI",
-      "venue": "Bybit Linear",
-      "notional_usd": 3334.31,
-      "apy_pct": 178.83,
+      "symbol": "SAGA-PERP",
+      "asset": "SAGA",
+      "venue": "Hyperliquid (Zero-KYC DEX)",
+      "notional_usd": 3335.12,
+      "apy_pct": 58.37,
       "accrued_usd": 0.0,
-      "opened_at": "2026-12-05T07:18:14Z"
+      "opened_at": "2026-12-05T08:14:41Z"
+    },
+    {
+      "symbol": "XMR-PERP",
+      "asset": "XMR",
+      "venue": "Hyperliquid (Zero-KYC DEX)",
+      "notional_usd": 3335.12,
+      "apy_pct": 38.51,
+      "accrued_usd": 0.0,
+      "opened_at": "2026-12-05T08:14:41Z"
+    },
+    {
+      "symbol": "RESOLV-PERP",
+      "asset": "RESOLV",
+      "venue": "Hyperliquid (Zero-KYC DEX)",
+      "notional_usd": 3335.12,
+      "apy_pct": 15.49,
+      "accrued_usd": 0.0,
+      "opened_at": "2026-12-05T08:14:41Z"
     }
   ],
   "history": [
@@ -48,6 +48,11 @@
       "timestamp": "2026-12-05T07:18:14Z",
       "equity_usd": 10002.935,
       "accrued_tick_usd": 2.5689
+    },
+    {
+      "timestamp": "2026-12-05T08:14:41Z",
+      "equity_usd": 10005.3518,
+      "accrued_tick_usd": 2.4168
     }
   ]
 }
