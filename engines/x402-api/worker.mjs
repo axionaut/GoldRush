@@ -789,6 +789,7 @@ async function getSnapshotBundle(url, fetchFn) {
 export const PAID_ROUTES = {
   "/v1/funding-arb": {
     path: "/v1/funding-arb",
+    category: "finance",
     title: "Perp Funding Rate Arbitrage Feed",
     description:
       "Live perpetual funding rates, annualized cash-and-carry APYs, and breakeven days across Hyperliquid and Bybit Linear.",
@@ -821,6 +822,7 @@ export const PAID_ROUTES = {
   },
   "/v1/defi-yield": {
     path: "/v1/defi-yield",
+    category: "defi",
     title: "Institutional USDC DeFi Yield Feed",
     description:
       "Live stablecoin and USDC DeFi yield rankings filtered by TVL threshold across Base, Ethereum, Solana, and L2s.",
@@ -853,6 +855,7 @@ export const PAID_ROUTES = {
   },
   "/v1/l2-gas": {
     path: "/v1/l2-gas",
+    category: "blockchain",
     title: "Live L2 Gas & Flash-Loan Cost Matrix",
     description:
       "Live RPC gas prices, flash-arbitrage execution USD costs, txs per $1, and Aave v3 / Balancer v2 / Morpho Blue flash-loan fee metadata across Base, Optimism, Arbitrum, Polygon, and Ethereum.",
@@ -881,6 +884,7 @@ export const PAID_ROUTES = {
   },
   "/v1/spot-arb": {
     path: "/v1/spot-arb",
+    category: "finance",
     title: "Cross-Venue Spot Spread & Stablecoin Peg Monitor",
     description:
       "Live cross-venue bid/ask spreads across Coinbase, Kraken, and Hyperliquid plus stablecoin peg deviation telemetry.",
@@ -908,6 +912,7 @@ export const PAID_ROUTES = {
   },
   "/v1/bounties": {
     path: "/v1/bounties",
+    category: "security",
     title: "Zero-KYC Bug Bounty & Autonomous Earning Radar",
     description:
       "Curated zero-KYC, non-CAPTCHA smart contract bug bounties (Immunefi, Cantina) and zero-capital autonomous bounty paths.",
@@ -940,6 +945,7 @@ export const PAID_ROUTES = {
   },
   "/v1/snapshot": {
     path: "/v1/snapshot",
+    category: "finance",
     title: "Unified GoldRush Multi-Engine Telemetry Bundle",
     description:
       "Combined snapshot across funding-arb, defi-yield, l2-gas, spot-arb, and zero-KYC bounties in a single x402 call.",
@@ -1035,6 +1041,106 @@ export function buildPaymentRequirements(
       name: "USD Coin",
       version: "2",
     },
+  };
+}
+
+export function buildOpenApiDocument(requestUrl, config) {
+  const priceUsd = (Number(config.amount || DEFAULT_PRICE_USDC_UNITS) / 1e6).toFixed(6);
+  const paths = {
+    "/health": {
+      get: {
+        operationId: "get_health",
+        security: [],
+        summary: "Service health and x402 configuration status",
+        responses: {
+          200: { description: "Service health JSON" },
+        },
+      },
+    },
+    "/.well-known/x402": {
+      get: {
+        operationId: "get_x402_discovery",
+        security: [],
+        summary: "x402 discovery manifest",
+        responses: {
+          200: { description: "x402 discovery JSON" },
+        },
+      },
+    },
+    "/llms.txt": {
+      get: {
+        operationId: "get_llms_txt",
+        security: [],
+        summary: "Plaintext LLM & agent usage guide",
+        responses: {
+          200: { description: "Markdown guide" },
+        },
+      },
+    },
+  };
+
+  for (const routeSpec of Object.values(PAID_ROUTES)) {
+    const operationId = `get_${routeSpec.path.replace(/^\/v1\//, "").replace(/-/g, "_")}`;
+    const parameters = Object.entries(routeSpec.queryParamsSchema || {}).map(
+      ([name, prop]) => ({
+        in: "query",
+        name,
+        required: false,
+        description: prop.description || "",
+        schema: {
+          type: prop.type || "string",
+          ...(prop.examples ? { examples: prop.examples } : {}),
+        },
+      })
+    );
+
+    paths[routeSpec.path] = {
+      get: {
+        operationId,
+        summary: routeSpec.title,
+        description: routeSpec.description,
+        tags: routeSpec.tags,
+        "x-payment-info": {
+          price: {
+            mode: "fixed",
+            currency: "USD",
+            amount: priceUsd,
+          },
+          protocols: [{ x402: {} }],
+        },
+        ...(parameters.length > 0 ? { parameters } : {}),
+        responses: {
+          200: {
+            description: "Paid telemetry JSON response",
+            content: {
+              "application/json": {
+                schema: {
+                  type: "object",
+                },
+                example: routeSpec.exampleOutput,
+              },
+            },
+          },
+          402: {
+            description: "Payment Required (x402 v2 challenge)",
+          },
+        },
+      },
+    };
+  }
+
+  return {
+    openapi: "3.1.0",
+    info: {
+      title: SERVICE_NAME,
+      version: "1.0.0",
+      description:
+        "Machine-to-machine live perpetual funding arbitrage, DeFi USDC yield, L2 flash-arb gas matrix, cross-venue spot spreads, and zero-KYC bug bounty telemetry over HTTP 402 (x402 v2).",
+      "x-guidance":
+        "All /v1/* GET endpoints are protected by x402 v2 ($0.005 USDC on Base eip155:8453, gasless settlement via PayAI). Call any /v1/* route without payment to receive the HTTP 402 PAYMENT-REQUIRED challenge, sign an EIP-3009 transferWithAuthorization, and retry with PAYMENT-SIGNATURE.",
+    },
+    servers: [{ url: requestUrl.origin }],
+    paths,
   };
 }
 
@@ -1150,10 +1256,17 @@ export function createHandler({ fetchImpl } = {}) {
       });
     }
 
+    if (request.method === "GET" && url.pathname === "/openapi.json") {
+      return jsonResponse(buildOpenApiDocument(url, config), 200, {
+        "Cache-Control": "public, max-age=300",
+      });
+    }
+
     if (request.method === "GET" && (url.pathname === "/" || url.pathname === "/.well-known/x402")) {
       const resources = Object.values(PAID_ROUTES).map((routeSpec) => {
         const resourceUrl = `${url.origin}${routeSpec.path}`;
         return {
+          url: resourceUrl,
           resource: resourceUrl,
           type: "http",
           method: "GET",
@@ -1163,6 +1276,11 @@ export function createHandler({ fetchImpl } = {}) {
           mimeType: "application/json",
           serviceName: SERVICE_NAME,
           tags: routeSpec.tags,
+          metadata: {
+            provider: "GoldRush",
+            category: routeSpec.category || "finance",
+            tags: routeSpec.tags,
+          },
           accepts: [
             buildPaymentRequirements(routeSpec, resourceUrl, config, {
               version: 2,
@@ -1210,6 +1328,7 @@ export function createHandler({ fetchImpl } = {}) {
         `- Gasless Facilitator: ${config.facilitatorUrl}`,
         `- PayTo: ${config.payTo.address}`,
         `- Machine Discovery JSON: ${url.origin}/.well-known/x402`,
+        `- OpenAPI 3.1 Spec: ${url.origin}/openapi.json`,
         `- Health Check: ${url.origin}/health`,
         "",
         "## Paid Endpoints",

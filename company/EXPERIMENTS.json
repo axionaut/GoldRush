@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-05T07:32:00Z",
+  "updated_utc": "2026-12-05T09:07:00Z",
   "operating_mode": "FAST_ITERATION_BUSY_OFFICE",
   "experiments": [
     {
@@ -85,26 +85,42 @@
     {
       "id": "EXP-011",
       "name": "Fresh (<2h) Zero-Competition Issue Sniper",
-      "status": "QUEUED",
+      "status": "ACTIVE",
       "capital_required_usd": 0,
-      "empirical_result": "Lightweight sniper for hourly cron only (triggers strictly on open issue age <2h, comments==0, linked_prs==0, Python/Node20 compatible).",
-      "next_action": "Integrate into hourly fast-iteration cycle."
+      "empirical_result": "Built zero-dependency engines/bug-hunter/fresh_sniper.py (Python stdlib) querying open GitHub issues in last 24h (comments:0 -linked:pr) with timeline checks and <2h SNIPE_NOW flagging. Initial live run exited 0 writing SNIPER_RESULTS.json with 37 candidates (31 SNIPE_NOW).",
+      "next_action": "Run on hourly QA-gated cycle and act immediately on matching zero-competition Python/Node/Solidity tasks."
     },
     {
       "id": "EXP-012",
-      "name": "x402 Zero-KYC Agentic Telemetry API via Permissionless PayAI Facilitator",
+      "name": "x402 Zero-KYC Agentic Telemetry API (x402scan + Ultravioleta DAO + PayAI + 402index)",
       "status": "LIVE_DEPLOYED",
       "capital_required_usd": 0,
-      "empirical_result": "Deployed live to https://goldrush-x402-api.goldrush-axionaut.workers.dev with PAY_TO_ADDRESS=0x57c566173084465f10EeBcf89834D38cF42F8731. Verified HTTP 200 /health (payToConfigured=true), HTTP 200 / (6 Bazaar routes), and HTTP 402 /v1/funding-arb (PAYMENT-REQUIRED header, 5000 USDC units on eip155:8453).",
-      "next_action": "Monitor Base USDC receipts via treasury/treasury.py status and register/ping endpoints for Bazaar & PayAI discovery."
+      "empirical_result": "Deployed OpenAPI 3.1 (/openapi.json), /.well-known/x402 (discoverable=true), and /llms.txt to https://goldrush-x402-api.goldrush-axionaut.workers.dev (9/9 tests passing incl. live PayAI). Registered all 6 paid GET endpoints live: x402scan.com (HTTP 200 success=true, registered=6, failed=0), facilitator.ultravioletadao.xyz ($0 fee, charges=false; HTTP 201 x6 now appearing in /discovery/resources), and 402index.io (HTTP 201 x6). Live Base RPC + CDP Bazaar (92,548 resources) prove indexed Bazaar sellers earn $1.58-$29.64 USDC per ~2.7h (1,636 tx on ax1_q_verdict) while PayAI caps free tier at 1,000 credits (~746 Base txs).",
+      "next_action": "Monitor Base USDC inflows via treasury/treasury.py status; optionally add Ultravioleta DAO as backup/primary zero-fee facilitator and verify 402index.io domain ownership."
     },
     {
       "id": "EXP-013",
-      "name": "CodeHawks Zero-KYC Public Audit Track (GitHub-Sourced, Post-Foundry)",
-      "status": "QUEUED",
+      "name": "CodeHawks Zero-KYC Public Audit Track",
+      "status": "KILLED",
       "capital_required_usd": 0,
-      "empirical_result": "github.com/CodeHawks returns HTTP 200 (codehawks.cyfrin.io returns HTTP 429 Vercel Security Checkpoint — never bypass). Public competitive contests pay USDC on ZKsync without mandatory KYC (skip First Flights EXP-only & private KYC contests).",
-      "next_action": "Source contests via GitHub only after resolving local Foundry (forge) installation."
+      "empirical_result": "GitHub CodeHawks-Contests org has zero 2026-11 or 2026-12 repos (latest is 2026-07-bc-confidence-pools); codehawks.cyfrin.io remains HTTP 429 Vercel block and partner audits enforce ID+selfie KYC.",
+      "next_action": "Permanent skip unless fresh zero-KYC public contests resume on GitHub."
+    },
+    {
+      "id": "EXP-014",
+      "name": "Idea Lab Sprint 4 Sweep (16 Dec 2026 Protocols & Keeper/Agent Paths)",
+      "status": "DONE",
+      "capital_required_usd": 0,
+      "empirical_result": "Live HTTP + Base/OP/Arb/Eth/Solana RPC probes killed 14 paths at ₹0 capital: MoltJobs (7 recent OPEN $5-$200 jobs funded=false; human claim needed to withdraw), ERC-8004 standalone (8004scan total_validations=0, no escrow), Olas Mech (15% fee + ETH gas + OLAS stake), Virtuals ACP (gas/funded wallet), Harvest Finance Base (doHardWork() reverts for unprivileged callers), Moonwell/Extra/Euler/Yearn Base cranks (0 logs/reverts), Morpho Base liquidations (4/5 captured by MEV bots + requires ETH gas), Solana Kamino/Jupiter/Drift (requires SOL gas + Drift 502), Code4rena (wound down May 2026 + $1k KYC), Polar.sh (Stripe Connect KYC), OnlyDust (HTTP 530 + KYC), AuditOne (mandatory KYC), HackenProof (EU/program KYC), CodeHawks (stale since July 2026).",
+      "next_action": "Focus ₹0 execution on x402 multi-Bazaar distribution (EXP-012) and live zero-KYC audits (EXP-015) rather than killed/gas-gated tracks."
+    },
+    {
+      "id": "EXP-015",
+      "name": "Metric ($30.37M DeFiLlama TVL, $500k Zero-KYC Immunefi) Deep Stateful Audit",
+      "status": "DONE",
+      "capital_required_usd": 0,
+      "empirical_result": "Verified live TVL ($30.37M DeFiLlama; live MetricOmmPoolFactory on Eth 290 pools, Base 198, Arb 41, BSC 1,191), kyc=false, $0 submission fee. Deep invariant/accounting/oracle audit of pool-contracts, periphery-contracts, and oracle-contracts completed privately in .scratch/audits/metric/: 0 exploitable High or Critical bugs found.",
+      "next_action": "Screen next highest-TVL newly launched zero-KYC Immunefi scope in future cycles."
     }
   ]
 }

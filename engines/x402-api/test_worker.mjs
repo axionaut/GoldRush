@@ -250,11 +250,35 @@ test("GET /health and GET / return free discovery metadata and payTo configurati
   assert.equal(wellKnownRes.status, 200);
   const wellKnown = await wellKnownRes.json();
   assert.equal(wellKnown.resources.length, Object.keys(PAID_ROUTES).length);
+  for (const item of wellKnown.resources) {
+    assert.equal(item.url, item.resource);
+    assert.equal(item.metadata.provider, "GoldRush");
+    assert.ok(item.metadata.category);
+  }
+
+  const openApiRes = await worker.fetch(makeRequest("/openapi.json"), makeEnv());
+  assert.equal(openApiRes.status, 200);
+  const openApi = await openApiRes.json();
+  assert.equal(openApi.openapi, "3.1.0");
+  assert.equal(openApi.info.title, "GoldRush x402 Telemetry API");
+  assert.ok(openApi.info["x-guidance"]);
+  assert.equal(openApi.servers[0].url, "https://api.goldrush.example.com");
+  assert.deepEqual(openApi.paths["/health"].get.security, []);
+  for (const path of Object.keys(PAID_ROUTES)) {
+    const op = openApi.paths[path]?.get;
+    assert.ok(op, `OpenAPI must include GET ${path}`);
+    assert.equal(op["x-payment-info"].price.mode, "fixed");
+    assert.equal(op["x-payment-info"].price.currency, "USD");
+    assert.equal(op["x-payment-info"].price.amount, "0.005000");
+    assert.deepEqual(op["x-payment-info"].protocols, [{ x402: {} }]);
+    assert.ok(op.responses["200"] && op.responses["402"]);
+  }
 
   const llmsRes = await worker.fetch(makeRequest("/llms.txt"), makeEnv());
   assert.equal(llmsRes.status, 200);
   const llmsText = await llmsRes.text();
   assert.ok(llmsText.includes("/.well-known/x402"));
+  assert.ok(llmsText.includes("/openapi.json"));
   assert.ok(llmsText.includes("/v1/funding-arb"));
 
   const unconfiguredHealth = await worker.fetch(makeRequest("/health"), {});
