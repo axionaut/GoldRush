@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import re
 import sys
 import urllib.error
 import urllib.request
@@ -23,6 +24,8 @@ HANDOVER_PATH = TREASURY_DIR / "HANDOVER.md"
 
 COINBASE_SPOT_URL = "https://api.coinbase.com/v2/prices/BTC-USD/spot"
 COINBASE_FX_URL = "https://api.coinbase.com/v2/exchange-rates?currency=USD"
+BASE_RPC_URL = "https://mainnet.base.org"
+BASE_USDC_CONTRACT = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
 FALLBACK_BTC_USD = 100000.0
 FALLBACK_USD_INR = 84.0
 HTTP_TIMEOUT_SECONDS = 8
@@ -143,6 +146,51 @@ def fetch_usd_inr_rate() -> tuple[float, str]:
     return FALLBACK_USD_INR, "fallback"
 
 
+def fetch_base_usdc_balance(address: str) -> tuple[float, str]:
+    """Fetch live Base ERC-20 USDC balance for the configured receive address."""
+    addr = str(address or "").strip()
+    if not re.fullmatch(r"0x[a-fA-F0-9]{40}", addr):
+        return 0.0, "unconfigured"
+
+    calldata = "0x70a08231" + addr[2:].lower().rjust(64, "0")
+    body = json.dumps(
+        {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "method": "eth_call",
+            "params": [{"to": BASE_USDC_CONTRACT, "data": calldata}, "latest"],
+        }
+    ).encode("utf-8")
+    req = urllib.request.Request(
+        BASE_RPC_URL,
+        data=body,
+        headers={
+            "Content-Type": "application/json",
+            "Accept": "application/json",
+            "User-Agent": "GoldRush-Treasury/1.0",
+        },
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=HTTP_TIMEOUT_SECONDS) as resp:
+            payload = json.loads(resp.read().decode("utf-8"))
+            raw_hex = str(payload.get("result") or "")
+            if raw_hex.startswith("0x"):
+                raw_units = int(raw_hex, 16)
+                return round(raw_units / 1_000_000.0, 6), "base_rpc"
+    except (
+        urllib.error.URLError,
+        urllib.error.HTTPError,
+        TimeoutError,
+        OSError,
+        KeyError,
+        ValueError,
+        TypeError,
+    ):
+        pass
+    return 0.0, "unavailable"
+
+
 def entry_to_btc(amount: float, currency: str, btc_price: float, usd_inr: float = FALLBACK_USD_INR) -> float:
     """Convert an entry amount in BTC/SATS/USD/INR/USDC to BTC equivalent."""
     cur = currency.upper()
@@ -231,6 +279,9 @@ def compute_metrics(
     price_source: str,
     usd_inr: float = FALLBACK_USD_INR,
     fx_source: str = "fallback",
+    usdc_address: str = "",
+    onchain_usdc: float = 0.0,
+    usdc_source: str = "unconfigured",
 ) -> dict[str, Any]:
     """Compute unified balances across BTC, SATS, USD, INR, and USDC."""
     entries: list[dict[str, Any]] = ledger.get("entries", [])
@@ -242,9 +293,11 @@ def compute_metrics(
             "sats": int(ledger.get("totals", {}).get("sats", 0)),
             "usd": round(float(ledger.get("totals", {}).get("usd", 0.0)), 2),
             "inr": round(float(ledger.get("totals", {}).get("inr", 0.0)), 2),
-            "usdc": round(float(ledger.get("totals", {}).get("usdc", 0.0)), 2),
+            "usdc": round(float(ledger.get("totals", {}).get("usdc", 0.0)), 6),
         }
     )
+
+    totals["usdc"] = round(max(float(totals["usdc"]), float(onchain_usdc)), 6)
 
     btc_total = float(totals["btc"])
     sats_total = int(totals["sats"])
@@ -295,11 +348,16 @@ def compute_metrics(
         "combined": {
             "btc_equivalent": round(combined_btc, 8),
             "sats_equivalent": combined_sats,
-            "usd_equivalent": round(combined_usd, 2),
+            "usd_equivalent": round(combined_usd, 4),
             "inr_equivalent": round(combined_inr, 2),
             "remaining_btc": round(remaining_btc, 8),
             "remaining_sats": remaining_sats,
             "progress_percent": round(progress_pct, 4),
+        },
+        "onchain_base_usdc": {
+            "address": usdc_address,
+            "balance": round(onchain_usdc, 6),
+            "source": usdc_source,
         },
         "entry_count": len(entries),
         "by_track": by_track,
@@ -504,7 +562,7 @@ def print_status(metrics: dict[str, Any]) -> None:
         f"Progress: {bar} {combined['progress_percent']:.2f}% of {metrics['target_btc']:.8f} BTC"
     )
     print(
-        f"Combined: ${combined['usd_equivalent']:,.2f} USD | INR {combined['inr_equivalent']:,.2f} | "
+        f"Combined: ${combined['usd_equivalent']:,.4f} USD | INR {combined['inr_equivalent']:,.2f} | "
         f"{combined['btc_equivalent']:.8f} BTC ({combined['sats_equivalent']:,} sats)"
     )
     print(
@@ -513,8 +571,13 @@ def print_status(metrics: dict[str, Any]) -> None:
     )
     print(
         f"Raw     : {totals['btc']:.8f} BTC | {totals['sats']:,} sats | "
-        f"${totals['usd']:,.2f} USD | INR {totals['inr']:,.2f} | {totals['usdc']:,.2f} USDC"
+        f"${totals['usd']:,.2f} USD | INR {totals['inr']:,.2f} | {totals['usdc']:,.6f} USDC"
     )
+    base_info = metrics.get("onchain_base_usdc") or {}
+    if base_info.get("address"):
+        print(
+            f"BaseUSDC: {base_info['balance']:,.6f} USDC ({base_info.get('source', 'unknown')}) @ {base_info['address']}"
+        )
     print(
         f"Remain  : {combined['remaining_btc']:.8f} BTC ({combined['remaining_sats']:,} sats)"
     )
@@ -541,9 +604,14 @@ def print_status(metrics: dict[str, Any]) -> None:
 def cmd_status(_args: argparse.Namespace) -> int:
     """Handle `treasury.py status`."""
     ledger = load_ledger()
+    vault = load_json(VAULT_CONFIG_PATH, default={})
+    usdc_address = str(vault.get("usdc_address") or "").strip()
     btc_price, price_source = fetch_btc_price()
     usd_inr, fx_source = fetch_usd_inr_rate()
-    metrics = compute_metrics(ledger, btc_price, price_source, usd_inr, fx_source)
+    onchain_usdc, usdc_source = fetch_base_usdc_balance(usdc_address)
+    metrics = compute_metrics(
+        ledger, btc_price, price_source, usd_inr, fx_source, usdc_address, onchain_usdc, usdc_source
+    )
     write_status_file(metrics)
     print_status(metrics)
     return 0
@@ -553,9 +621,13 @@ def cmd_handover(_args: argparse.Namespace) -> int:
     """Handle `treasury.py handover`."""
     ledger = load_ledger()
     vault = load_json(VAULT_CONFIG_PATH, default={})
+    usdc_address = str(vault.get("usdc_address") or "").strip()
     btc_price, price_source = fetch_btc_price()
     usd_inr, fx_source = fetch_usd_inr_rate()
-    metrics = compute_metrics(ledger, btc_price, price_source, usd_inr, fx_source)
+    onchain_usdc, usdc_source = fetch_base_usdc_balance(usdc_address)
+    metrics = compute_metrics(
+        ledger, btc_price, price_source, usd_inr, fx_source, usdc_address, onchain_usdc, usdc_source
+    )
     write_status_file(metrics)
     write_handover_file(ledger, metrics, vault)
     print(f"Generated {HANDOVER_PATH}")
