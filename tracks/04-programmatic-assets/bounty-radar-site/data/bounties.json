@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-12-05T06:18:26Z",
-  "updated_at_display": "2026-12-05 06:18 UTC",
+  "updated_at": "2026-12-05T12:14:54Z",
+  "updated_at_display": "2026-12-05 12:14 UTC",
   "source": "live_bounties.json",
   "stats": {
-    "total_active_prize_pool_usd": 235295.0,
+    "total_active_prize_pool_usd": 236205.0,
     "hackathon_pool_usd": 235000,
-    "bounty_pool_usd": 295.0,
-    "live_bounties_count": 13,
+    "bounty_pool_usd": 1205.0,
+    "live_bounties_count": 11,
     "hackathons_count": 5,
-    "algora_count": 5,
-    "crypto_count": 0,
-    "github_count": 13
+    "algora_count": 6,
+    "crypto_count": 3,
+    "github_count": 11
   },
   "hackathons": [
     {
@@ -91,6 +91,23 @@
   ],
   "bounties": [
     {
+      "id": "bounty-102ec2aa7a5f",
+      "type": "bounty",
+      "repo": "ilhamraduanbis-source/toyol-digital",
+      "title": "\ud83e\udddf Toyol Radar \u2014 calon ganjaran untuk disahkan",
+      "reward": "$1,000",
+      "reward_usd": 1000.0,
+      "labels": [],
+      "categories": [
+        "github",
+        "algora"
+      ],
+      "platform": "Algora",
+      "updated": "2026-12-05",
+      "url": "https://github.com/ilhamraduanbis-source/toyol-digital/issues/1",
+      "source": "live_bounties.json"
+    },
+    {
       "id": "bounty-f847fbc61777",
       "type": "bounty",
       "repo": "Nexussyn/ai-growth-platform",
@@ -111,28 +128,6 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-d67b67d84c4c",
-      "type": "bounty",
-      "repo": "golang-cafe/job-board",
-      "title": "[FEATURE] add ability to upload CV for developer profile",
-      "reward": "$50",
-      "reward_usd": 50.0,
-      "labels": [
-        "enhancement",
-        "ui",
-        "ux",
-        "backend"
-      ],
-      "categories": [
-        "github",
-        "algora"
-      ],
-      "platform": "Algora",
-      "updated": "2026-12-05",
-      "url": "https://github.com/golang-cafe/job-board/issues/74",
-      "source": "live_bounties.json"
-    },
-    {
       "id": "bounty-72c326bbb60c",
       "type": "bounty",
       "repo": "xpex-systems-ai/GXEON-Wallet-Command-Center",
@@ -150,32 +145,35 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-e2ad51943031",
+      "id": "bounty-15fbc1a2f9fd",
       "type": "bounty",
       "repo": "arakoodev/EdgeChains",
-      "title": "BOUNTY: add support for qdrant vector database in javascript sdk",
-      "reward": "$30",
-      "reward_usd": 30.0,
-      "labels": [
-        "\ud83d\udc8e Bounty"
-      ],
-      "categories": [
-        "github",
-        "algora"
-      ],
-      "platform": "Algora",
-      "updated": "2026-12-05",
-      "url": "https://github.com/arakoodev/EdgeChains/issues/273",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-4314a3a193fb",
-      "type": "bounty",
-      "repo": "arakoodev/EdgeChains",
-      "title": "BOUNTY: add support for Google Palm2 API in javascript/typescript",
+      "title": "BOUNTY: integrate AWS Comprehend as a utility to redact data",
       "reward": "$25",
       "reward_usd": 25.0,
       "labels": [
+        "\ud83d\udc8e Bounty",
+        "$50"
+      ],
+      "categories": [
+        "github",
+        "algora"
+      ],
+      "platform": "Algora",
+      "updated": "2026-12-05",
+      "url": "https://github.com/arakoodev/EdgeChains/issues/290",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-2cae9942c4fd",
+      "type": "bounty",
+      "repo": "tryabby/abby",
+      "title": "Vue Integration",
+      "reward": "$20",
+      "reward_usd": 20.0,
+      "labels": [
+        "enhancement",
+        "hacktoberfest",
         "\ud83d\udc8e Bounty"
       ],
       "categories": [
@@ -184,139 +182,119 @@
       ],
       "platform": "Algora",
       "updated": "2026-12-05",
-      "url": "https://github.com/arakoodev/EdgeChains/issues/279",
+      "url": "https://github.com/tryabby/abby/issues/68",
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-b25d78c92fca",
+      "id": "bounty-b8e18b08044d",
       "type": "bounty",
-      "repo": "Emmanuel-Ugochukwu1/auditpulse-core",
-      "title": "feat: add SARIF output format for CI/CD integration",
+      "repo": "speakers-in-tech/conference-data",
+      "title": "Add QCon to the conference data tracker",
       "reward": "$10",
       "reward_usd": 10.0,
-      "labels": [],
-      "categories": [
-        "github"
+      "labels": [
+        "\ud83d\udc8e Bounty"
       ],
-      "platform": "GitHub Bounty",
+      "categories": [
+        "github",
+        "algora"
+      ],
+      "platform": "Algora",
       "updated": "2026-12-05",
-      "url": "https://github.com/Emmanuel-Ugochukwu1/auditpulse-core/issues/1",
+      "url": "https://github.com/speakers-in-tech/conference-data/issues/11",
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-6fe70d0fd5ff",
-      "type": "bounty",
-      "repo": "Emmanuel-Ugochukwu1/auditpulse-core",
-      "title": "test: add test fixtures for edge-case TTL and storage expirations",
-      "reward": "$10",
-      "reward_usd": 10.0,
-      "labels": [],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-05",
-      "url": "https://github.com/Emmanuel-Ugochukwu1/auditpulse-core/issues/3",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-672bc21f67c1",
-      "type": "bounty",
-      "repo": "Emmanuel-Ugochukwu1/auditpulse-core",
-      "title": "enhancement: improve detection across complex Soroban macro expansions",
-      "reward": "$10",
-      "reward_usd": 10.0,
-      "labels": [],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-05",
-      "url": "https://github.com/Emmanuel-Ugochukwu1/auditpulse-core/issues/2",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-2d032a00b422",
+      "id": "bounty-c18a8578dbc5",
       "type": "bounty",
       "repo": "Ayush441-python/AUREN",
-      "title": "[Bug Bounty] \"Broad selloff\" also misses Bonds, Cash/Stablecoins and Gold & Commodities groups (complement to #282)",
-      "reward": "$10",
-      "reward_usd": 10.0,
+      "title": "[Bug Bounty] Failed wallet lookup replaces the current portfolio with a \u201cLow Risk\u201d score of 0",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
       "labels": [],
       "categories": [
         "github"
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-05",
-      "url": "https://github.com/Ayush441-python/AUREN/issues/606",
+      "url": "https://github.com/Ayush441-python/AUREN/issues/623",
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-efeed0a2b662",
+      "id": "bounty-3e645ca7cb7a",
       "type": "bounty",
-      "repo": "ejspeed-cmd/crash-bot",
-      "title": "Evaluate a crash-game strategy with reproducible zero-stake testing",
+      "repo": "bad-antics/lateralus-lang",
+      "title": "[bounty] Numerical integration accepts negative subdivision counts",
       "reward": "Unspecified",
       "reward_usd": 0.0,
       "labels": [
-        "enhancement",
-        "bets",
+        "bug"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-05",
+      "url": "https://github.com/bad-antics/lateralus-lang/issues/1687",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-8893a2507a55",
+      "type": "bounty",
+      "repo": "agent402-dev/agent402-toolkit",
+      "title": "Example: pre-pay check of an x402 endpoint in a CrewAI agent",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "\ud83d\udcb0 Reward"
+      ],
+      "categories": [
+        "github",
+        "crypto"
+      ],
+      "platform": "Opire",
+      "updated": "2026-12-05",
+      "url": "https://github.com/agent402-dev/agent402-toolkit/issues/2",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-a04abe2b0737",
+      "type": "bounty",
+      "repo": "agent402-dev/agent402-toolkit",
+      "title": "Example: pre-pay check of an x402 endpoint in a Mastra agent",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "\ud83d\udcb0 Reward"
+      ],
+      "categories": [
+        "github",
+        "crypto"
+      ],
+      "platform": "Opire",
+      "updated": "2026-12-05",
+      "url": "https://github.com/agent402-dev/agent402-toolkit/issues/3",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-5fe2ab3a4085",
+      "type": "bounty",
+      "repo": "blitzcrieg1/agentmetry",
+      "title": "Decide whether destructive-delete-burst should check actor_type",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "question",
+        "detection-rule",
         "bounty"
       ],
       "categories": [
-        "github"
+        "github",
+        "crypto"
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-05",
-      "url": "https://github.com/ejspeed-cmd/crash-bot/issues/2",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-55097b2af4e0",
-      "type": "bounty",
-      "repo": "Ayush441-python/AUREN",
-      "title": "[Bug Bounty] Classic Risk Passport PNG paints a 0.1% holding 25 pixels beyond the allocation bar",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-05",
-      "url": "https://github.com/Ayush441-python/AUREN/issues/608",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-8180d0ff319e",
-      "type": "bounty",
-      "repo": "alwaystrueio/devx-bounties",
-      "title": "[Bounty] Make the installer-recipe gate retry transient failures instead of reporting healthy recipes broken",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-05",
-      "url": "https://github.com/alwaystrueio/devx-bounties/issues/5",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-9a37a961eb42",
-      "type": "bounty",
-      "repo": "alwaystrueio/devx-bounties",
-      "title": "[Bounty] Reject a Kupo-only Evolution scaffold unless a compatible provider is configured",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-05",
-      "url": "https://github.com/alwaystrueio/devx-bounties/issues/3",
+      "url": "https://github.com/blitzcrieg1/agentmetry/issues/28",
       "source": "live_bounties.json"
     }
   ]
