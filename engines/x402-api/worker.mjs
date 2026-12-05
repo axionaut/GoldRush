@@ -958,6 +958,7 @@ export const PAID_ROUTES = {
 export function buildBazaarExtension(routeSpec) {
   return {
     info: {
+      discoverable: true,
       input: {
         type: "http",
         method: "GET",
@@ -1149,7 +1150,7 @@ export function createHandler({ fetchImpl } = {}) {
       });
     }
 
-    if (request.method === "GET" && url.pathname === "/") {
+    if (request.method === "GET" && (url.pathname === "/" || url.pathname === "/.well-known/x402")) {
       const resources = Object.values(PAID_ROUTES).map((routeSpec) => {
         const resourceUrl = `${url.origin}${routeSpec.path}`;
         return {
@@ -1178,6 +1179,8 @@ export function createHandler({ fetchImpl } = {}) {
         service: SERVICE_NAME,
         protocol: "x402",
         x402Version: 2,
+        discoveryUrl: `${url.origin}/.well-known/x402`,
+        llmsTxtUrl: `${url.origin}/llms.txt`,
         facilitator: config.facilitatorUrl,
         pricing: {
           priceUsd: "0.005",
@@ -1193,6 +1196,37 @@ export function createHandler({ fetchImpl } = {}) {
           ? null
           : "PAY_TO_ADDRESS secret is not configured; using burn placeholder for 402 schema preview only. Set PAY_TO_ADDRESS (Base EVM address) before accepting live settlements.",
         resources,
+      });
+    }
+
+    if (request.method === "GET" && url.pathname === "/llms.txt") {
+      const lines = [
+        `# ${SERVICE_NAME}`,
+        "",
+        `> Machine-to-machine paid market, DeFi yield, L2 gas, and zero-KYC security bounty telemetry over HTTP 402 (x402 v2).`,
+        "",
+        `- Protocol: x402 v2 (exact, EIP-3009 USDC on Base ${config.network})`,
+        `- Price: $0.005 USDC (${config.amount} units of ${config.asset}) per GET request`,
+        `- Gasless Facilitator: ${config.facilitatorUrl}`,
+        `- PayTo: ${config.payTo.address}`,
+        `- Machine Discovery JSON: ${url.origin}/.well-known/x402`,
+        `- Health Check: ${url.origin}/health`,
+        "",
+        "## Paid Endpoints",
+        ...Object.values(PAID_ROUTES).map((r) => {
+          const qs = new URLSearchParams(r.exampleQueryParams || {}).toString();
+          const ex = qs ? `${url.origin}${r.path}?${qs}` : `${url.origin}${r.path}`;
+          return `- GET ${r.path}: ${r.description} Example: ${ex}`;
+        }),
+        "",
+      ];
+      return new Response(lines.join("\n"), {
+        status: 200,
+        headers: {
+          "Content-Type": "text/plain; charset=utf-8",
+          "Cache-Control": "public, max-age=300",
+          ...CORS_HEADERS,
+        },
       });
     }
 

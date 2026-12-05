@@ -239,11 +239,23 @@ test("GET /health and GET / return free discovery metadata and payTo configurati
     assert.equal(item.accepts[0].asset, USDC_BASE_ADDRESS);
     assert.equal(item.accepts[0].amount, "5000");
     assert.equal(item.accepts[0].payTo, TEST_PAY_TO);
+    assert.equal(item.extensions.bazaar.info.discoverable, true);
     assert.equal(
       item.extensions.bazaar.schema.$schema,
       "https://json-schema.org/draft/2020-12/schema"
     );
   }
+
+  const wellKnownRes = await worker.fetch(makeRequest("/.well-known/x402"), makeEnv());
+  assert.equal(wellKnownRes.status, 200);
+  const wellKnown = await wellKnownRes.json();
+  assert.equal(wellKnown.resources.length, Object.keys(PAID_ROUTES).length);
+
+  const llmsRes = await worker.fetch(makeRequest("/llms.txt"), makeEnv());
+  assert.equal(llmsRes.status, 200);
+  const llmsText = await llmsRes.text();
+  assert.ok(llmsText.includes("/.well-known/x402"));
+  assert.ok(llmsText.includes("/v1/funding-arb"));
 
   const unconfiguredHealth = await worker.fetch(makeRequest("/health"), {});
   const unconfiguredData = await unconfiguredHealth.json();
