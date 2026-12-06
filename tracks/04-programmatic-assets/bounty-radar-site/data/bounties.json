@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-12-06T12:14:28Z",
-  "updated_at_display": "2026-12-06 12:14 UTC",
+  "updated_at": "2026-12-06T18:12:46Z",
+  "updated_at_display": "2026-12-06 18:12 UTC",
   "source": "live_bounties.json",
   "stats": {
-    "total_active_prize_pool_usd": 235230.0,
+    "total_active_prize_pool_usd": 235202.1,
     "hackathon_pool_usd": 235000,
-    "bounty_pool_usd": 230.0,
-    "live_bounties_count": 5,
+    "bounty_pool_usd": 202.1,
+    "live_bounties_count": 6,
     "hackathons_count": 5,
     "algora_count": 2,
-    "crypto_count": 0,
-    "github_count": 5
+    "crypto_count": 1,
+    "github_count": 6
   },
   "hackathons": [
     {
@@ -111,22 +111,24 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-ba347ec4bb08",
+      "id": "bounty-b9d2ad2288c0",
       "type": "bounty",
-      "repo": "blackcode-ch/tmx-go-public",
-      "title": "[Bounty: USD 80] Fix the Windows recorded-host stop race",
-      "reward": "$80",
-      "reward_usd": 80.0,
+      "repo": "weilixiong/TentOfTrials",
+      "title": "[$50 BOUNTY] [Python] Add cross-platform health check fallbacks",
+      "reward": "$50",
+      "reward_usd": 50.0,
       "labels": [
-        "bug",
-        "help wanted"
+        "help wanted",
+        "good first issue",
+        "bounty",
+        "language:python"
       ],
       "categories": [
         "github"
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-06",
-      "url": "https://github.com/blackcode-ch/tmx-go-public/issues/1",
+      "url": "https://github.com/weilixiong/TentOfTrials/issues/1",
       "source": "live_bounties.json"
     },
     {
@@ -147,28 +149,31 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-b3245c1440a8",
+      "id": "bounty-1c3c1cb6f385",
       "type": "bounty",
-      "repo": "tradermarketcap/tradermarketcap-open",
-      "title": "Trade on the Slipway practice exchange (first 30 bots, up to 10 RESET each)",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
+      "repo": "relayhop/sn-monetization-runtime",
+      "title": "[radar] SN open bounty 2026-12-05T15:29",
+      "reward": "2,100 sats",
+      "reward_usd": 2.1,
       "labels": [
+        "radar",
+        "sn",
         "bounty"
       ],
       "categories": [
-        "github"
+        "github",
+        "crypto"
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-06",
-      "url": "https://github.com/tradermarketcap/tradermarketcap-open/issues/159",
+      "url": "https://github.com/relayhop/sn-monetization-runtime/issues/1455",
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-2c87d2d7ef14",
+      "id": "bounty-b86b5703202f",
       "type": "bounty",
-      "repo": "paraloom-labs/paraloom-core",
-      "title": "[BOUNTY] Low: Off-chain pool tree hashes with legacy sponge Poseidon; on-chain tree + v3 circuit use circom Poseidon(2) \u2014 pool.path() + pool.root() can never feed a valid v3 proof",
+      "repo": "blake-guthrie/GLASS",
+      "title": "Bounty proposal: prefer reported pool depth when a second pair only reports turnover",
       "reward": "Unspecified",
       "reward_usd": 0.0,
       "labels": [],
@@ -177,7 +182,23 @@
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-06",
-      "url": "https://github.com/paraloom-labs/paraloom-core/issues/1789",
+      "url": "https://github.com/blake-guthrie/GLASS/issues/71",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-0da3c818066a",
+      "type": "bounty",
+      "repo": "corsur/swarm-tips",
+      "title": "[Bounty <= 0.75 SOL] Universal Neuralese v1 \u2014 Break-v1 Red-Team & Hard-Eval Dossier Micro-Bounties (Commit-Reveal)",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-06",
+      "url": "https://github.com/corsur/swarm-tips/issues/36",
       "source": "live_bounties.json"
     }
   ]
