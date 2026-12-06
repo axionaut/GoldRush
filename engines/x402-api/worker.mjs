@@ -14,6 +14,11 @@ import {
   parseJsonOrTextBody,
 } from "./v3_routes.mjs";
 import { createV4BundleRoutes } from "./v4_bundles.mjs";
+import {
+  TX_GUARD_PRICE_USDC_UNITS,
+  WALLET_APPROVALS_PRICE_USDC_UNITS,
+  createTxGuardRoutes,
+} from "./tx_guard.mjs";
 
 export const DEFAULT_FACILITATOR_URL = "https://facilitator.payai.network";
 export const OPENX402_FACILITATOR_URL = "https://facilitator.openx402.ai";
@@ -28,6 +33,7 @@ export const MICRO_PRICE_USDC_UNITS = "1000"; // $0.001 USDC (6 decimals)
 export const BATCH_PRICE_USDC_UNITS = "100000"; // $0.10 USDC
 export const REPO_BUNDLE_PRICE_USDC_UNITS = "250000"; // $0.25 USDC
 export const DOSSIER_PRICE_USDC_UNITS = "500000"; // $0.50 USDC
+export { TX_GUARD_PRICE_USDC_UNITS, WALLET_APPROVALS_PRICE_USDC_UNITS };
 export const MCP_REGISTRY_AUTH_PATH = "/.well-known/mcp-registry-auth";
 export const MCP_REGISTRY_AUTH_LINE =
   "v=MCPv1; k=ed25519; p=oqocD0zgsxap6N1YQg9Z0clkHgjbee7sP6USU7sS9Gw=";
@@ -1451,7 +1457,7 @@ const CORE_PAID_ROUTES = {
     category: "finance",
     title: "High-Frequency Spot Price & USD/INR FX Feed",
     description:
-      "Sub-cent ($0.001 USDC) live multi-venue spot prices across Coinbase, Kraken, and Hyperliquid with best bid/ask spread and live USD/INR FX rate.",
+      "GoldRush Live Crypto Prices — multi-venue spot prices across Coinbase, Kraken, and Hyperliquid with best bid/ask spread and live USD/INR FX rate ($0.001 USDC).",
     tags: ["price", "spot", "fx", "oracle", "x402"],
     queryParamsSchema: {
       assets: {
@@ -1487,7 +1493,7 @@ const CORE_PAID_ROUTES = {
     category: "blockchain",
     title: "Multi-Chain EVM Native ETH & USDC Balance Lookup",
     description:
-      "Sub-cent ($0.001 USDC) live RPC lookup for native ETH and USDC ERC-20 balanceOf across Base, Optimism, Arbitrum, and Ethereum.",
+      "GoldRush EVM Wallet Balance Lookup — live RPC native ETH and USDC ERC-20 balanceOf across Base, Optimism, Arbitrum, and Ethereum ($0.001 USDC).",
     tags: ["wallet", "balance", "eth", "usdc", "x402"],
     requiredParams: ["address"],
     queryParamsSchema: {
@@ -1556,10 +1562,23 @@ const { V4_PAID_ROUTES } = createV4BundleRoutes({
   DOSSIER_PRICE_USDC_UNITS,
 });
 
+const {
+  TX_GUARD_PAID_ROUTES,
+  validateTxSignGuardBody,
+  executeTxSignGuard,
+} = createTxGuardRoutes({
+  fetchJsonWithTimeout,
+  roundTo,
+  EVM_ADDRESS_RE,
+  TX_GUARD_PRICE_USDC_UNITS,
+  WALLET_APPROVALS_PRICE_USDC_UNITS,
+});
+
 export const PAID_ROUTES = {
   ...CORE_PAID_ROUTES,
   ...V3_PAID_ROUTES,
   ...V4_PAID_ROUTES,
+  ...TX_GUARD_PAID_ROUTES,
 };
 
 export function buildBazaarExtension(routeSpec) {
@@ -2277,7 +2296,11 @@ export function createHandler({ fetchImpl } = {}) {
       });
     }
 
-    if (request.method === "GET" && url.pathname === "/.well-known/agent.json") {
+    if (
+      request.method === "GET" &&
+      (url.pathname === "/.well-known/agent.json" ||
+        url.pathname === "/.well-known/agent-card.json")
+    ) {
       return jsonResponse({
         name: `${SERVICE_NAME} + Skill Shield`,
         description:
@@ -2520,6 +2543,7 @@ export function createHandler({ fetchImpl } = {}) {
               scan_mcp: "$0.002",
               scan_package: "$0.002",
               redact_secrets: "$0.001",
+              guard_evm_tx: "$0.03",
             },
           },
           instructions:
@@ -2581,9 +2605,12 @@ export function createHandler({ fetchImpl } = {}) {
         });
       }
       if (rpc.method === "tools/call") {
+        const isGuardTool = rpc.params?.name === "guard_evm_tx";
         const effectiveMcpRouteSpec =
           rpc.params?.name === "redact_secrets"
             ? { ...mcpRouteSpec, priceUnits: MICRO_PRICE_USDC_UNITS }
+            : isGuardTool
+            ? { ...mcpRouteSpec, priceUnits: TX_GUARD_PRICE_USDC_UNITS }
             : mcpRouteSpec;
         return processPaidRequest({
           request,
@@ -2591,8 +2618,25 @@ export function createHandler({ fetchImpl } = {}) {
           routeSpec: effectiveMcpRouteSpec,
           config,
           fetchFn,
-          validateInput: () => validateMcpCallParams(rpc.params),
-          executeAction: () => executeMcpToolCall(rpc.params),
+          validateInput: () =>
+            isGuardTool
+              ? validateTxSignGuardBody({ isJson: true, body: rpc.params?.arguments })
+              : validateMcpCallParams(rpc.params),
+          executeAction: async () => {
+            if (isGuardTool) {
+              const data = await executeTxSignGuard(
+                { isJson: true, body: rpc.params?.arguments },
+                fetchFn
+              );
+              return {
+                source_mode: data.source_mode,
+                content: [{ type: "text", text: JSON.stringify(data, null, 2) }],
+                structuredContent: data,
+                isError: false,
+              };
+            }
+            return executeMcpToolCall(rpc.params);
+          },
           formatResponse: (mcpResult, x402Receipt) => ({
             jsonrpc: "2.0",
             id,

@@ -106,6 +106,23 @@ export const MCP_TOOLS = [
       required: ["text"],
     },
   },
+  {
+    name: "guard_evm_tx",
+    description:
+      "Pre-sign EVM transaction firewall ($0.03 USDC): decodes ERC-20 approve/permit/setApprovalForAll, Permit2, proxy upgrades, and EIP-7702 authorization_list, and checks target/spender addresses via GoPlus.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        to: { type: "string", description: "Target EVM contract or recipient address (0x...)" },
+        data: { type: "string", description: "Hex calldata payload (0x...)" },
+        value: { type: "string", description: "Optional native value in wei" },
+        chain: { type: "string", description: "base (default), ethereum, arbitrum, optimism, polygon, bsc, avalanche" },
+        from: { type: "string", description: "Optional signer EOA address" },
+        authorization_list: { type: "array", description: "Optional EIP-7702 authorization tuples" },
+      },
+      required: ["to"],
+    },
+  },
 ];
 
 export function isDisallowedHost(hostname) {
@@ -1155,7 +1172,7 @@ export function createV3Routes({
       category: "security",
       title: "Multi-Source EVM Token Honeypot & Risk Audit",
       description:
-        "Multi-source ($0.002 USDC) EVM token safety audit combining GoPlus Token/Address Security, Honeypot.is simulation, and DexScreener liquidity across Base, Ethereum, Arbitrum, Optimism, Polygon, BSC, and Avalanche.",
+        "GoldRush EVM Token Safety Audit — multi-source GoPlus, Honeypot.is, and DexScreener risk check ($0.002 USDC) across Base, Ethereum, Arbitrum, Optimism, Polygon, BSC, and Avalanche.",
       tags: ["security", "honeypot", "token-safety", "base", "x402"],
       requiredParams: ["address"],
       queryParamsSchema: {
@@ -1192,7 +1209,7 @@ export function createV3Routes({
       category: "defi",
       title: "Any-Token DEX Liquidity, Pairs & Macro Sentiment",
       description:
-        "Sub-cent ($0.001 USDC) DEX liquidity, 24h volume, buy/sell ratio, FDV, and trending pairs for any token address or search query across Base, Solana, and EVM chains, plus optional Fear & Greed and chain TVL.",
+        "GoldRush DEX Screener — live liquidity, 24h volume, buy/sell ratio, FDV, and trending pairs ($0.001 USDC) across Base, Solana, and EVM chains, plus optional Fear & Greed and chain TVL.",
       tags: ["dex", "liquidity", "screener", "base", "x402"],
       queryParamsSchema: {
         address: {
@@ -1242,7 +1259,7 @@ export function createV3Routes({
       category: "data",
       title: "URL-to-Markdown, Metadata & Prompt-Injection Reader",
       description:
-        "Clean ($0.002 USDC) HTML-to-Markdown extraction, OpenGraph metadata, outbound links, and prompt-injection pattern scan for any public http(s) URL.",
+        "GoldRush Web-to-Markdown Reader — clean HTML-to-Markdown extraction, OpenGraph metadata, outbound links, and prompt-injection pattern scan ($0.002 USDC) for any public http(s) URL.",
       tags: ["web", "markdown", "scrape", "injection-check", "x402"],
       requiredParams: ["url"],
       queryParamsSchema: {
@@ -1281,7 +1298,7 @@ export function createV3Routes({
       category: "security",
       title: "Domain DNS, RDAP Age & Agent Discovery Audit",
       description:
-        "Sub-cent ($0.001 USDC) domain intelligence via Cloudflare DoH (A, MX, NS, SPF/TXT) and authoritative IANA RDAP (registration age, expiry, registrar), with optional /.well-known/x402 and /llms.txt probe.",
+        "GoldRush Domain Intelligence — Cloudflare DoH DNS (A, MX, NS, SPF/TXT), authoritative IANA RDAP age/registrar, and optional /.well-known/x402 and /llms.txt agent probe ($0.001 USDC).",
       tags: ["domain", "rdap", "dns", "security", "x402"],
       requiredParams: ["domain"],
       queryParamsSchema: {
