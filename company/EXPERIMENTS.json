@@ -148,11 +148,11 @@
     },
     {
       "id": "EXP-019",
-      "name": "SkillShield Self-Serve SaaS Storefront (Base USDC $5/$19) & Twyne Private Security Audit",
+      "name": "SkillShield Self-Serve SaaS Storefront (Gumroad Card/PayPal $19 + Base USDC $5/$19) & Twyne Private Security Audit",
       "status": "LIVE_DEPLOYED",
       "capital_required_usd": 0,
-      "empirical_result": "Following explicit user authorization to sell a fully autonomous digital product/service, built engines/skillshield-api/{worker.mjs, test_worker.mjs} (4/4 tests passing) and pivoted skillshield/index.html into a 100% self-contained live SaaS storefront on GitHub Pages (with robots.txt + sitemap.xml + JSON-LD Offers) featuring 4-mode live security previews, 1-click Base USDC MetaMask/EIP-681 checkout ($5 Dossier / $19 Pro Pack), direct Base Mainnet RPC receipt verification, and automated JSON + printable PDF certificate fulfillment (bypassing temporary Cloudflare OAuth write HTTP 401 blocker). Completed private zero-KYC audit of Twyne (Immunefi $50k, twyne-contracts-v1 commit beb4bf15 & aave-v3-aToken-wrapper vs Ethereum block 26569165): 0 High/Critical findings verified; Hermetica ($100k) queued next.",
-      "next_action": "Publish SkillShield across awesome-mcp/developer registries, reconnect Cloudflare plugin to deploy headless engines/skillshield-api/ + pending v3_routes.mjs patch, and audit Hermetica ($100k)."
+      "empirical_result": "Built engines/skillshield-api/{worker.mjs, test_worker.mjs} (4/4 tests passing), packaged tested SkillShield-Pro-v1.0.zip (7,165 bytes: zero-dep skillshield.mjs CLI, GitHub Actions skillshield-ci.yml, README, RULES.md), and published live on Gumroad at https://axionaut.gumroad.com/l/amyws ($19 Card/Apple Pay/PayPal, product_id UfxN6lOcHz3pkm0dTlLCcA==, unique license key per sale active, HTTP 200 live). Wired both Gumroad checkout + /v2/licenses/verify unlock and direct Base Mainnet USDC checkout + RPC receipt verification into skillshield/index.html (100% self-contained on GitHub Pages with robots.txt + sitemap.xml). Completed private zero-KYC audit of Twyne (Immunefi $50k, twyne-contracts-v1 commit beb4bf15 & aave-v3-aToken-wrapper vs Ethereum block 26569165): 0 High/Critical findings verified; Hermetica ($100k) queued next.",
+      "next_action": "Publish npm CLI + technical launch posts to drive developer traffic into SkillShield Pro ($19 Gumroad) & x402 API, reconnect Cloudflare plugin when convenient for headless Worker deployment, and audit Hermetica ($100k)."
     }
   ]
 }

@@ -187,7 +187,26 @@
         </div>
 
         <aside class="card no-print">
-          <h2 style="margin:0 0 12px;font-size:17px;">Instant Base USDC Checkout</h2>
+          <h2 style="margin:0 0 10px;font-size:17px;">Pay with Card / Apple Pay / PayPal</h2>
+          <a
+            class="btn btn-primary"
+            href="https://axionaut.gumroad.com/l/amyws"
+            target="_blank"
+            rel="noopener noreferrer"
+            style="display:block;width:100%;text-align:center;"
+          >
+            Buy SkillShield Pro — $19 (Gumroad)
+          </a>
+          <div class="status-line">Instant download: CLI ZIP + GitHub Actions workflow + unique license key.</div>
+          <div style="margin-top:10px;">
+            <input id="gumroadKeyInput" placeholder="Paste Gumroad license key (XXXX-XXXX-...)" />
+            <button class="btn btn-secondary" id="verifyGumroadBtn" style="width:100%;margin-top:8px;">
+              Unlock with Gumroad License Key
+            </button>
+            <div id="gumroadStatus" class="status-line"></div>
+          </div>
+
+          <h2 style="margin:18px 0 10px;padding-top:14px;border-top:1px solid var(--border);font-size:16px;">Or Pay with Crypto (Base USDC)</h2>
           <div class="tier-grid">
             <div class="tier-box selected" id="tierReportBtn">
               <div style="font-size:12px;color:var(--muted);">Single Audit Dossier</div>
@@ -283,6 +302,7 @@
           contract: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
         };
 
+        const GUMROAD_PRODUCT_ID = "UfxN6lOcHz3pkm0dTlLCcA==";
         let activeMode = "skill";
         let activeTier = "report";
         let lastUnlockedReport = null;
@@ -306,6 +326,9 @@
           printPdfBtn: document.getElementById("printPdfBtn"),
           tierReportBtn: document.getElementById("tierReportBtn"),
           tierProBtn: document.getElementById("tierProBtn"),
+          gumroadKeyInput: document.getElementById("gumroadKeyInput"),
+          verifyGumroadBtn: document.getElementById("verifyGumroadBtn"),
+          gumroadStatus: document.getElementById("gumroadStatus"),
           walletPayBtn: document.getElementById("walletPayBtn"),
           walletStatus: document.getElementById("walletStatus"),
           copyAddrBtn: document.getElementById("copyAddrBtn"),
@@ -510,16 +533,16 @@
             ${rows || `<div class="finding SAFE"><strong>SAFE:</strong> Zero critical/high risks detected. Unlock $5 cert to generate compliance proof.</div>`}`;
         });
 
-        async function verifyAndUnlock(txHash) {
-          els.verifyStatus.textContent = "Verifying Base Mainnet USDC receipt...";
-          const proof = await verifyBaseUsdcTx(txHash, TIER_UNITS[activeTier]);
-          if (!proof.ok) { els.verifyStatus.textContent = `Verification failed: ${proof.error}`; return; }
-          const rep = await runScan();
-          if (rep.error) { els.verifyStatus.textContent = `Scan error: ${rep.error}`; return; }
-          const certId = `SS-${proof.tx_hash.slice(2, 10).toUpperCase()}-${activeTier.toUpperCase()}`;
-          lastUnlockedReport = { ok: true, certificate_id: certId, tier: activeTier, issued_at: new Date().toISOString(), receipt_proof: proof, full_report: rep };
-          els.verifyStatus.textContent = `Unlocked $${proof.usd_paid} USDC (${certId})`;
-          els.certBadge.textContent = `${certId} · Block #${proof.block_number} · Paid $${proof.usd_paid} USDC`;
+        function renderUnlockedReport({ certId, badgeText, tier, proof, rep, proKeyLabel }) {
+          lastUnlockedReport = {
+            ok: true,
+            certificate_id: certId,
+            tier,
+            issued_at: new Date().toISOString(),
+            receipt_proof: proof,
+            full_report: rep,
+          };
+          els.certBadge.textContent = badgeText;
           els.fullFindings.innerHTML = rep.findings.length
             ? rep.findings.map((f) => `
               <div class="finding ${esc(f.severity)}">
@@ -534,13 +557,64 @@
           } else {
             els.sanitizedWrap.classList.add("hidden");
           }
-          if (activeTier === "pro") {
+          if (tier === "pro") {
             els.proCurlWrap.classList.remove("hidden");
-            els.proCurlCmd.textContent = `# Verified License: ${proof.tx_hash}\n# Live x402 MCP & REST Gateway (20 Base USDC endpoints):\ncurl -s https://goldrush-x402-api.goldrush-axionaut.workers.dev/.well-known/mcp.json\ncurl -s https://goldrush-x402-api.goldrush-axionaut.workers.dev/openapi.json`;
+            els.proCurlCmd.textContent = `# Verified License: ${proKeyLabel}\n# Live x402 MCP & REST Gateway (20 Base USDC endpoints):\ncurl -s https://goldrush-x402-api.goldrush-axionaut.workers.dev/.well-known/mcp.json\ncurl -s https://goldrush-x402-api.goldrush-axionaut.workers.dev/openapi.json`;
           } else {
             els.proCurlWrap.classList.add("hidden");
           }
           els.fulfilledBox.classList.remove("hidden");
+        }
+
+        async function verifyAndUnlock(txHash) {
+          els.verifyStatus.textContent = "Verifying Base Mainnet USDC receipt...";
+          const proof = await verifyBaseUsdcTx(txHash, TIER_UNITS[activeTier]);
+          if (!proof.ok) { els.verifyStatus.textContent = `Verification failed: ${proof.error}`; return; }
+          const rep = await runScan();
+          if (rep.error) { els.verifyStatus.textContent = `Scan error: ${rep.error}`; return; }
+          const certId = `SS-${proof.tx_hash.slice(2, 10).toUpperCase()}-${activeTier.toUpperCase()}`;
+          els.verifyStatus.textContent = `Unlocked $${proof.usd_paid} USDC (${certId})`;
+          renderUnlockedReport({
+            certId,
+            badgeText: `${certId} · Block #${proof.block_number} · Paid $${proof.usd_paid} USDC`,
+            tier: activeTier,
+            proof,
+            rep,
+            proKeyLabel: proof.tx_hash,
+          });
+        }
+
+        async function verifyGumroadLicense() {
+          const key = els.gumroadKeyInput.value.trim();
+          if (!key) { els.gumroadStatus.textContent = "Paste your Gumroad license key first."; return; }
+          els.gumroadStatus.textContent = "Verifying license key with Gumroad...";
+          try {
+            const res = await fetch("https://api.gumroad.com/v2/licenses/verify", {
+              method: "POST",
+              headers: { "Content-Type": "application/x-www-form-urlencoded" },
+              body: new URLSearchParams({ product_id: GUMROAD_PRODUCT_ID, license_key: key }),
+              signal: AbortSignal.timeout(7000),
+            });
+            const data = await res.json();
+            if (!data?.success || data?.purchase?.refunded || data?.purchase?.chargebacked) {
+              els.gumroadStatus.textContent = `Invalid or refunded license key${data?.message ? `: ${data.message}` : "."}`;
+              return;
+            }
+            const rep = await runScan();
+            if (rep.error) { els.gumroadStatus.textContent = `Scan error: ${rep.error}`; return; }
+            const certId = `SS-GR-${key.replace(/[^A-Za-z0-9]/g, "").slice(0, 8).toUpperCase()}-PRO`;
+            els.gumroadStatus.textContent = `Unlocked Pro via Gumroad (${certId})`;
+            renderUnlockedReport({
+              certId,
+              badgeText: `${certId} · Gumroad Pro Verified`,
+              tier: "pro",
+              proof: { provider: "gumroad", product_id: GUMROAD_PRODUCT_ID, uses: data.uses ?? 1 },
+              rep,
+              proKeyLabel: key,
+            });
+          } catch (err) {
+            els.gumroadStatus.textContent = `License check blocked in browser (${err.message}). Your Gumroad ZIP includes the offline skillshield.mjs CLI for full unlimited scans.`;
+          }
         }
 
         els.walletPayBtn.addEventListener("click", async () => {
@@ -564,6 +638,7 @@
         });
 
         els.verifyTxBtn.addEventListener("click", () => verifyAndUnlock(els.txHashInput.value.trim()));
+        els.verifyGumroadBtn.addEventListener("click", verifyGumroadLicense);
         els.downloadJsonBtn.addEventListener("click", () => {
           if (!lastUnlockedReport) return;
           const a = document.createElement("a");
