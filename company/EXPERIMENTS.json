@@ -183,8 +183,8 @@
       "name": "x402 v4.2 Pre-Sign Tx Guard, Wallet Approvals & A2A Agent Card",
       "status": "READY_FOR_DEPLOY",
       "capital_required_usd": 0,
-      "empirical_result": "Built engines/x402-api/tx_guard.mjs (POST /v1/tx-sign-guard $0.03 USDC + GET /v1/wallet-approvals $0.02 USDC + MCP guard_evm_tx tool + /.well-known/agent-card.json alias) and expanded test_worker.mjs (12/12 offline tests PASS, exit 0). Live Cloudflare Worker deploy blocked on expired Cloudflare MCP token (HTTP 403/9109 on /accounts and HTTP 401/10000 on /workers/scripts) and missing local wrangler auth.",
-      "next_action": "Reconnect Cloudflare plugin or set CLOUDFLARE_API_TOKEN, deploy goldrush-x402-api v4.2 live, and register the 2 new routes across PayAPI Market / x402scan / 402index."
+      "empirical_result": "Built engines/x402-api/tx_guard.mjs (POST /v1/tx-sign-guard $0.03 USDC + GET /v1/wallet-approvals $0.02 USDC + MCP guard_evm_tx tool + /.well-known/agent-card.json alias) and expanded test_worker.mjs (12/12 offline tests PASS, exit 0). Deployed the 6 clean title-first 402 descriptions + /.well-known/agent-card.json alias live to Cloudflare Worker goldrush-x402-api via Cloudflare MCP PUT (deployment_id d2e47b069b1f414981e621b04b2ea797, 2026-12-06T10:31:23.878528Z; verified HTTP 200 on /.well-known/agent-card.json and clean HTTP 402 descriptions on /v1/price, /v1/dex-screener, /v1/token-safety, /v1/web-markdown). New module tx_guard.mjs (27,440 B) is pushed to main (b70d65d) awaiting clean wrangler deploy because Cloudflare MCP sandbox blocks external fetch() and global _npx cache lacks cloudflare/resources/ai/finetunes.",
+      "next_action": "Upload full 6-module bundle including tx_guard.mjs once clean wrangler auth/CLI is available, then list /v1/tx-sign-guard ($0.03) & /v1/wallet-approvals ($0.02) on PayAPI Market (passing explicit name), x402scan, and 402index."
     },
     {
       "id": "EXP-024",

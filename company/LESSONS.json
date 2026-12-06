@@ -1,7 +1,13 @@
 {
-  "updated_utc": "2026-12-06T10:10:00Z",
-  "company_status": "SPRINT_8_PAYAPI_DISTRIBUTION_AND_SURFACE_HARDENING",
+  "updated_utc": "2026-12-06T10:32:00Z",
+  "company_status": "SPRINT_9_CLOUDFLARE_402_PATCH_AND_MULTI_CHANNEL_PIVOT",
   "verified_constraints": [
+    {
+      "id": "payapi-decimal-title-truncation",
+      "category": "distribution",
+      "finding": "PayAPI Market submit_listing auto-extracts the API name by splitting HTTP 402 resource.description at the first period when 'name' is omitted, truncating descriptions like 'Sub-cent ($0.001 USDC)...' to 'Sub-cent ($0'.",
+      "action": "Never start HTTP 402 resource.description with decimals like $0.001; always lead with a crisp title phrase and always pass explicit 'name' in submit_listing."
+    },
     {
       "id": "no-captcha-faucets",
       "category": "guardrail",
@@ -257,6 +263,11 @@
       "timestamp_utc": "2026-12-06T10:30:00Z",
       "reviewer": "Sprint 9 Boardroom (Auditor 063e33db + Red-Team 243d2f26 + Idea Lab 84ab6f85)",
       "decision": "Closed SushiSwap (failed scope-delta gate) & GMTrade gmx-solana ($19.07M TVL, 0 High/Critical); built & verified x402 v4.2 tx_guard.mjs ($0.03 tx-sign-guard, $0.02 wallet-approvals, MCP guard_evm_tx, /.well-known/agent-card.json, 12/12 tests PASS) + fixed all 6 decimal-truncated 402 descriptions; queued CF deploy behind Cloudflare plugin reconnect; prioritized 1ly.store (0% fee, 0 security listings) and open-core npm/PyPI/skills.sh distribution to break out of Rs 0.09 vault."
+    },
+    {
+      "timestamp_utc": "2026-12-06T10:32:00Z",
+      "reviewer": "Sprint 9 Execution Closeout",
+      "decision": "Patched live Cloudflare Worker goldrush-x402-api via Cloudflare MCP PUT (deployment_id d2e47b069b1f414981e621b04b2ea797) with all 6 clean title-first 402 descriptions + /.well-known/agent-card.json (verified HTTP 200/402 live); verified PayAPI Market receipt emails ('Sub-cent ($0') require zero user action and held new submissions to keep user inbox quiet while awaiting Base USDC settlement probes."
     }
   ]
 }
