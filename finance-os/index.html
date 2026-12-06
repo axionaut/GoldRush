@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Freelance Hourly Rate, Day Rate &amp; Tax Reserve Calculator | Freelance Finance OS</title>
+  <meta name="description" content="Calculate your real freelance hourly rate, day rate, weekly retainer, 3-tier project pricing, and monthly tax reserve in seconds — 100% free, zero signup.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Free Freelance Hourly Rate &amp; Tax Reserve Calculator — Freelance Finance OS">
+  <meta property="og:description" content="Stop undercharging. Calculate your exact hourly rate, 3-tier project quotes, and tax set-aside free online — or grab the 6-tab Excel/Sheets + Offline Invoice Studio kit.">
+  <meta property="og:url" content="https://axionaut.github.io/GoldRush/finance-os/">
+  <meta property="og:image" content="https://axionaut.github.io/GoldRush/assets/covers/freelance-finance-os-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Free Freelance Rate &amp; Tax Reserve Calculator">
+  <meta name="twitter:description" content="Instant freelance hourly rate, day rate &amp; monthly tax calculator. No signup required.">
+  <meta name="twitter:image" content="https://axionaut.github.io/GoldRush/assets/covers/freelance-finance-os-cover.png">
+  <link rel="canonical" href="https://axionaut.github.io/GoldRush/finance-os/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Freelance Hourly Rate & Tax Reserve Calculator",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Web",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "url": "https://axionaut.github.io/GoldRush/finance-os/"
+  }
+  </script>
+  <style>
+    :root{--bg:#09111a;--panel:#101c28;--card:#172536;--text:#f8fafc;--muted:#94a3b8;--mint:#10b981;--gold:#f59e0b;--border:#26374b}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(circle at top right,#0f2d2c 0%,var(--bg) 52%);color:var(--text);line-height:1.5}
+    .nav{max-width:1120px;margin:0 auto;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--border)}
+    .brand{font-weight:800;font-size:16px;color:var(--mint);text-decoration:none;letter-spacing:.4px}
+    .nav-links{display:flex;gap:16px;flex-wrap:wrap;font-size:13px}
+    .nav-links a{color:var(--muted);text-decoration:none}
+    .nav-links a:hover{color:#fff}
+    .wrap{max-width:1120px;margin:26px auto 60px;padding:0 20px}
+    .promo{background:linear-gradient(90deg,rgba(16,185,129,.18),rgba(245,158,11,.15));border:1px solid rgba(16,185,129,.45);border-radius:10px;padding:11px 16px;margin-bottom:22px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px}
+    .promo code{background:#09111a;padding:3px 8px;border-radius:6px;color:var(--gold);font-weight:700}
+    h1{font-size:clamp(26px,4vw,40px);line-height:1.15;margin:0 0 10px}
+    .sub{color:var(--muted);font-size:16px;max-width:740px;margin:0 0 26px}
+    .grid{display:grid;grid-template-columns:1fr 1.15fr;gap:22px}
+    @media(max-width:900px){.grid{grid-template-columns:1fr}}
+    .panel{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:22px}
+    .field{margin-bottom:14px}
+    .field label{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:6px}
+    .field label strong{color:#fff}
+    input[type="number"],select{width:100%;padding:10px 12px;border-radius:8px;border:1px solid var(--border);background:#09111a;color:#fff;font-size:15px;font-weight:600}
+    .kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .kpi{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:15px}
+    .kpi small{color:var(--muted);display:block;font-size:12px}
+    .kpi strong{font-size:26px;color:var(--mint);display:block;margin-top:4px}
+    .kpi.gold strong{color:var(--gold)}
+    .tiers{margin-top:16px;border:1px solid var(--border);border-radius:12px;overflow:hidden}
+    .tier-row{display:flex;justify-content:space-between;padding:11px 14px;background:var(--card);border-bottom:1px solid var(--border);font-size:14px}
+    .tier-row:last-child{border-bottom:none}
+    .offers{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;margin-top:34px}
+    .offer{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:22px;display:flex;flex-direction:column;justify-content:space-between}
+    .offer.featured{border-color:var(--mint);box-shadow:0 0 0 1px rgba(16,185,129,.25)}
+    .badge{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700;background:rgba(16,185,129,.16);color:var(--mint);margin-bottom:10px}
+    .badge.gold{background:rgba(245,158,11,.16);color:var(--gold)}
+    .price{font-size:30px;font-weight:800;margin:8px 0}
+    .btn{display:inline-block;text-align:center;text-decoration:none;padding:11px 16px;border-radius:9px;font-weight:700;font-size:14px;margin-top:14px}
+    .btn-primary{background:var(--mint);color:#042f2e}
+    .btn-gold{background:var(--gold);color:#1e1b4b}
+    .btn-outline{border:1px solid var(--border);color:#fff;background:var(--card)}
+    ul.clean{padding-left:18px;color:var(--muted);font-size:14px;margin:10px 0 0}
+    footer{margin-top:46px;padding-top:20px;border-top:1px solid var(--border);color:var(--muted);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+    footer a{color:var(--mint);text-decoration:none}
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <a class="brand" href="../index.html">AXIONAUT TOOLS &middot; FINANCE OS</a>
+    <div class="nav-links">
+      <a href="#calculator">Rate Calculator</a>
+      <a href="#templates">Templates &amp; OS</a>
+      <a href="../career-kit/index.html">Offer Comparator</a>
+      <a href="../skillshield/index.html">SkillShield Pro</a>
+      <a href="https://axionaut.gumroad.com" target="_blank" rel="noopener noreferrer">Gumroad Store</a>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <div class="promo">
+      <div><strong>Launch Week Offer:</strong> Take <strong>25% OFF</strong> any toolkit on Gumroad with promo code <code>LAUNCH25</code> at checkout.</div>
+      <a class="btn btn-gold" style="margin-top:0;padding:7px 13px" href="https://axionaut.gumroad.com/l/solo-pro-career-bundle/LAUNCH25" target="_blank" rel="noopener noreferrer">Claim Bundle ($18.75 w/ code) &rarr;</a>
+    </div>
+
+    <h1>Freelance Hourly Rate, Day Rate &amp; Tax Reserve Calculator</h1>
+    <p class="sub">Most freelancers forget non-billable weeks, business overhead, and self-employment tax when setting prices. Dial in your numbers below to see your break-even floor, recommended target hourly rate, day rate, and 3-tier project quotes — 100% client-side with zero signup.</p>
+
+    <section id="calculator" class="grid">
+      <div class="panel">
+        <div class="field">
+          <label><span>Currency</span><strong id="lblCur">USD ($)</strong></label>
+          <select id="curSelect" onchange="recalc()">
+            <option value="$|USD">USD ($)</option>
+            <option value="€|EUR">EUR (€)</option>
+            <option value="£|GBP">GBP (£)</option>
+            <option value="₹|INR">INR (₹)</option>
+            <option value="CA$|CAD">CAD (CA$)</option>
+            <option value="A$|AUD">AUD (A$)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label><span>Target Annual Net Take-Home Income</span><strong id="lblNet">$85,000</strong></label>
+          <input id="inNet" type="number" value="85000" min="1000" step="1000" oninput="recalc()">
+        </div>
+        <div class="field">
+          <label><span>Billable Hours per Week</span><strong id="lblHrs">25 hrs/wk</strong></label>
+          <input id="inHrs" type="number" value="25" min="1" max="80" oninput="recalc()">
+        </div>
+        <div class="field">
+          <label><span>Billable Weeks per Year (after vacation/sick days)</span><strong id="lblWks">46 wks</strong></label>
+          <input id="inWks" type="number" value="46" min="1" max="52" oninput="recalc()">
+        </div>
+        <div class="field">
+          <label><span>Monthly Business Overhead (tools, insurance, gear)</span><strong id="lblOvh">$450/mo</strong></label>
+          <input id="inOvh" type="number" value="450" min="0" step="50" oninput="recalc()">
+        </div>
+        <div class="field">
+          <label><span>Effective Tax Reserve Rate (%)</span><strong id="lblTax">25%</strong></label>
+          <input id="inTax" type="number" value="25" min="0" max="65" oninput="recalc()">
+        </div>
+        <div class="field">
+          <label><span>Profit / Safety Buffer (%)</span><strong id="lblBuf">15%</strong></label>
+          <input id="inBuf" type="number" value="15" min="0" max="50" oninput="recalc()">
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="kpis">
+          <div class="kpi"><small>Recommended Target Hourly Rate</small><strong id="outHourly">$0/hr</strong></div>
+          <div class="kpi"><small>Recommended Day Rate (8 hrs)</small><strong id="outDay">$0</strong></div>
+          <div class="kpi"><small>Weekly Retainer Rate</small><strong id="outWeek">$0</strong></div>
+          <div class="kpi gold"><small>Monthly Tax Set-Aside Target</small><strong id="outTaxMo">$0/mo</strong></div>
+          <div class="kpi"><small>Break-Even Survival Floor</small><strong id="outFloor">$0/hr</strong></div>
+          <div class="kpi"><small>Pre-Tax Annual Revenue Needed</small><strong id="outGross">$0</strong></div>
+        </div>
+
+        <div class="tiers">
+          <div class="tier-row"><span>Essential Sprint Quote (10 hrs)</span><strong id="tier1">$0</strong></div>
+          <div class="tier-row"><span>Standard Project Quote (25 hrs)</span><strong id="tier2">$0</strong></div>
+          <div class="tier-row"><span>Priority / Rush Scope (40 hrs + 25%)</span><strong id="tier3">$0</strong></div>
+          <div class="tier-row"><span>Monthly Retainer (20 hrs, 5% partner discount)</span><strong id="tier4">$0/mo</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="templates" class="offers">
+      <div class="offer">
+        <div>
+          <span class="badge">FREE STARTER ($0+)</span>
+          <h3>Rate &amp; Budget Excel / Google Sheets</h3>
+          <div class="price">$0+</div>
+          <p style="color:var(--muted);font-size:14px">Grab the formula-driven 2-tab Excel &amp; Google Sheets starter workbook so you can save scenarios offline forever.</p>
+          <ul class="clean">
+            <li>2 tabs: Rate Calculator + Quick Monthly Budget</li>
+            <li>3-tier project pricing formulas ready to import</li>
+            <li>Pay $0 or leave any tip on Gumroad</li>
+          </ul>
+        </div>
+        <a class="btn btn-outline" href="https://axionaut.gumroad.com/l/free-freelance-rate-calc" target="_blank" rel="noopener noreferrer">Download Free Spreadsheet &rarr;</a>
+      </div>
+
+      <div class="offer featured">
+        <div>
+          <span class="badge">BESTSELLER KIT</span>
+          <h3>Freelance &amp; Solo-Business Finance OS</h3>
+          <div class="price">$19 <small style="font-size:14px;color:var(--muted);font-weight:500">(or $14.25 w/ LAUNCH25)</small></div>
+          <p style="color:var(--muted);font-size:14px">Complete 6-tab Excel/Sheets cashflow &amp; quarterly tax workbook + offline white-label PDF invoice studio + 6 client email/SOW templates.</p>
+          <ul class="clean">
+            <li>6-tab Workbook w/ live Monthly Bar Chart &amp; Tax Reserve</li>
+            <li>Offline HTML Printable PDF Invoice &amp; Runway Studio</li>
+            <li>SOW, Proposal, Deposit &amp; 3-Step Overdue Scripts</li>
+          </ul>
+        </div>
+        <a class="btn btn-primary" href="https://axionaut.gumroad.com/l/freelance-finance-os/LAUNCH25" target="_blank" rel="noopener noreferrer">Get Finance OS (25% Off Applied) &rarr;</a>
+      </div>
+
+      <div class="offer">
+        <div>
+          <span class="badge gold">SAVE 26% BUNDLE</span>
+          <h3>Complete Solo-Pro &amp; Career Bundle</h3>
+          <div class="price">$25 <small style="font-size:14px;color:var(--muted);font-weight:500">(or $18.75 w/ LAUNCH25)</small></div>
+          <p style="color:var(--muted);font-size:14px">Includes both <strong>Freelance Finance OS ($19)</strong> AND the <strong>Job Offer &amp; Career Accelerator System ($15)</strong> in one download.</p>
+          <ul class="clean">
+            <li>ATS Resume &amp; Cover Letter Offline PDF Builder</li>
+            <li>3-Offer Net Comp &amp; Funnel Excel Command Center</li>
+            <li>35-Question STAR &amp; Salary Negotiation Playbook</li>
+          </ul>
+        </div>
+        <a class="btn btn-gold" href="https://axionaut.gumroad.com/l/solo-pro-career-bundle/LAUNCH25" target="_blank" rel="noopener noreferrer">Get Both Kits Bundle &rarr;</a>
+      </div>
+    </section>
+
+    <footer>
+      <div>Built for independent consultants, freelancers &amp; solo founders. Runs 100% locally in your browser.</div>
+      <div>More tools: <a href="../career-kit/index.html">Offer &amp; Salary Comparator</a> &middot; <a href="../skillshield/index.html">SkillShield Pro</a> &middot; <a href="../index.html">GoldRush Home</a></div>
+    </footer>
+  </main>
+
+  <script>
+    function recalc() {
+      const [sym, code] = document.getElementById('curSelect').value.split('|');
+      const net = Math.max(0, parseFloat(document.getElementById('inNet').value) || 0);
+      const hrs = Math.max(1, parseFloat(document.getElementById('inHrs').value) || 1);
+      const wks = Math.max(1, parseFloat(document.getElementById('inWks').value) || 1);
+      const ovhYr = Math.max(0, parseFloat(document.getElementById('inOvh').value) || 0) * 12;
+      const tax = Math.min(0.85, Math.max(0, (parseFloat(document.getElementById('inTax').value) || 0) / 100));
+      const buf = Math.max(0, (parseFloat(document.getElementById('inBuf').value) || 0) / 100);
+
+      document.getElementById('lblCur').textContent = code + ' (' + sym + ')';
+      document.getElementById('lblNet').textContent = sym + Math.round(net).toLocaleString('en-US');
+      document.getElementById('lblHrs').textContent = hrs + ' hrs/wk';
+      document.getElementById('lblWks').textContent = wks + ' wks';
+      document.getElementById('lblOvh').textContent = sym + Math.round(ovhYr / 12).toLocaleString('en-US') + '/mo';
+      document.getElementById('lblTax').textContent = Math.round(tax * 100) + '%';
+      document.getElementById('lblBuf').textContent = Math.round(buf * 100) + '%';
+
+      const billableHrs = hrs * wks;
+      const floor = (net + ovhYr) / billableHrs;
+      const gross = ((net + ovhYr) * (1 + buf)) / (1 - tax);
+      const hourly = gross / billableHrs;
+      const taxMo = (gross * tax) / 12;
+
+      const f0 = n => sym + Math.round(n).toLocaleString('en-US');
+      document.getElementById('outHourly').textContent = f0(hourly) + '/hr';
+      document.getElementById('outDay').textContent = f0(hourly * 8);
+      document.getElementById('outWeek').textContent = f0(hourly * hrs);
+      document.getElementById('outTaxMo').textContent = f0(taxMo) + '/mo';
+      document.getElementById('outFloor').textContent = f0(floor) + '/hr';
+      document.getElementById('outGross').textContent = f0(gross);
+      document.getElementById('tier1').textContent = f0(hourly * 10);
+      document.getElementById('tier2').textContent = f0(hourly * 25);
+      document.getElementById('tier3').textContent = f0(hourly * 40 * 1.25);
+      document.getElementById('tier4').textContent = f0(hourly * 20 * 0.95) + '/mo';
+    }
+    recalc();
+  </script>
+</body>
+</html>

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Job Offer &amp; Total Compensation Comparator | Career Accelerator System</title>
+  <meta name="description" content="Compare two job offers side-by-side across base salary, sign-on bonus, annual bonus %, equity, remote commute savings, and effective tax rate — 100% free, zero signup.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Free Job Offer &amp; Total Compensation Comparator — Career Accelerator">
+  <meta property="og:description" content="See which job offer actually pays more after taxes, equity, bonuses, and remote commute savings. Free interactive calculator + full ATS Resume Studio.">
+  <meta property="og:url" content="https://axionaut.github.io/GoldRush/career-kit/">
+  <meta property="og:image" content="https://axionaut.github.io/GoldRush/assets/covers/career-accelerator-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Free Job Offer &amp; Total Compensation Comparator">
+  <meta name="twitter:description" content="Compare base, equity, bonuses, remote savings &amp; net take-home side-by-side before negotiating.">
+  <meta name="twitter:image" content="https://axionaut.github.io/GoldRush/assets/covers/career-accelerator-cover.png">
+  <link rel="canonical" href="https://axionaut.github.io/GoldRush/career-kit/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Job Offer & Total Compensation Comparator",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "url": "https://axionaut.github.io/GoldRush/career-kit/"
+  }
+  </script>
+  <style>
+    :root{--bg:#0b1120;--panel:#111827;--card:#1e293b;--text:#f8fafc;--muted:#94a3b8;--amber:#f59e0b;--mint:#10b981;--border:#2b3a4f}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(circle at top left,#1e293b 0%,var(--bg) 52%);color:var(--text);line-height:1.5}
+    .nav{max-width:1120px;margin:0 auto;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--border)}
+    .brand{font-weight:800;font-size:16px;color:var(--amber);text-decoration:none;letter-spacing:.4px}
+    .nav-links{display:flex;gap:16px;flex-wrap:wrap;font-size:13px}
+    .nav-links a{color:var(--muted);text-decoration:none}
+    .nav-links a:hover{color:#fff}
+    .wrap{max-width:1120px;margin:26px auto 60px;padding:0 20px}
+    .promo{background:linear-gradient(90deg,rgba(245,158,11,.18),rgba(16,185,129,.14));border:1px solid rgba(245,158,11,.45);border-radius:10px;padding:11px 16px;margin-bottom:22px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px}
+    .promo code{background:#0b1120;padding:3px 8px;border-radius:6px;color:var(--amber);font-weight:700}
+    h1{font-size:clamp(26px,4vw,40px);line-height:1.15;margin:0 0 10px}
+    .sub{color:var(--muted);font-size:16px;max-width:740px;margin:0 0 24px}
+    .winner-banner{background:rgba(16,185,129,.15);border:1px solid rgba(16,185,129,.45);border-radius:12px;padding:14px 18px;margin-bottom:20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+    .cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+    @media(max-width:860px){.cols{grid-template-columns:1fr}}
+    .panel{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:22px}
+    .panel.win{border-color:var(--mint);box-shadow:0 0 0 1px rgba(16,185,129,.3)}
+    .panel h2{margin:0 0 14px;font-size:18px;display:flex;justify-content:space-between;align-items:center}
+    .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+    label{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
+    input{width:100%;padding:9px 11px;border-radius:8px;border:1px solid var(--border);background:#0b1120;color:#fff;font-size:14px;font-weight:600}
+    .res-box{margin-top:14px;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px}
+    .res-row{display:flex;justify-content:space-between;padding:5px 0;font-size:14px;border-bottom:1px solid rgba(255,255,255,.06)}
+    .res-row:last-child{border-bottom:none}
+    .offers{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-top:34px}
+    .offer{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:22px;display:flex;flex-direction:column;justify-content:space-between}
+    .offer.featured{border-color:var(--amber)}
+    .badge{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700;background:rgba(245,158,11,.18);color:var(--amber);margin-bottom:8px}
+    .price{font-size:30px;font-weight:800;margin:8px 0}
+    .btn{display:inline-block;text-align:center;text-decoration:none;padding:11px 16px;border-radius:9px;font-weight:700;font-size:14px;margin-top:14px}
+    .btn-amber{background:var(--amber);color:#111827}
+    .btn-mint{background:var(--mint);color:#042f2e}
+    ul.clean{padding-left:18px;color:var(--muted);font-size:14px;margin:10px 0 0}
+    footer{margin-top:46px;padding-top:20px;border-top:1px solid var(--border);color:var(--muted);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+    footer a{color:var(--amber);text-decoration:none}
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <a class="brand" href="../index.html">AXIONAUT TOOLS &middot; CAREER ACCELERATOR</a>
+    <div class="nav-links">
+      <a href="#comparator">Offer Comparator</a>
+      <a href="#kit">Full Career Kit</a>
+      <a href="../finance-os/index.html">Freelance Rate Calculator</a>
+      <a href="../skillshield/index.html">SkillShield Pro</a>
+      <a href="https://axionaut.gumroad.com" target="_blank" rel="noopener noreferrer">Gumroad Store</a>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <div class="promo">
+      <div><strong>Launch Week Offer:</strong> Apply <code>LAUNCH25</code> for <strong>25% OFF</strong> the Career Accelerator System or Complete Bundle.</div>
+      <a class="btn btn-amber" style="margin-top:0;padding:7px 13px" href="https://axionaut.gumroad.com/l/career-accelerator-kit/LAUNCH25" target="_blank" rel="noopener noreferrer">Get Career Kit ($11.25 w/ code) &rarr;</a>
+    </div>
+
+    <h1>Job Offer &amp; Total Compensation Comparator</h1>
+    <p class="sub">Never compare job offers by base salary alone. Plug in bonuses, annual equity, remote commute savings, and effective tax rate to see real recurring net take-home side-by-side before you negotiate.</p>
+
+    <div class="winner-banner">
+      <div><strong id="winHeadline">Winner: Offer B</strong> &mdash; <span id="winSub" style="color:var(--muted)">Higher recurring net take-home</span></div>
+      <div style="font-weight:800;color:var(--mint)" id="winDelta">+$0/yr net</div>
+    </div>
+
+    <section id="comparator" class="cols">
+      <div class="panel" id="panelA">
+        <h2><span>Offer A</span><input id="aName" value="Acme Corp (Senior Role)" style="width:62%;font-size:13px;padding:6px 10px" oninput="compare()"></h2>
+        <div class="row2">
+          <div><label>Base Salary ($/yr)</label><input id="aBase" type="number" value="145000" oninput="compare()"></div>
+          <div><label>Sign-On Bonus (Yr 1, $)</label><input id="aSign" type="number" value="15000" oninput="compare()"></div>
+        </div>
+        <div class="row2">
+          <div><label>Annual Bonus (%)</label><input id="aBonus" type="number" value="10" oninput="compare()"></div>
+          <div><label>Annual Equity / RSU ($/yr)</label><input id="aEq" type="number" value="18000" oninput="compare()"></div>
+        </div>
+        <div class="row2">
+          <div><label>Remote Savings ($/yr)</label><input id="aRem" type="number" value="4800" oninput="compare()"></div>
+          <div><label>Effective Tax Rate (%)</label><input id="aTax" type="number" value="27" oninput="compare()"></div>
+        </div>
+        <div class="res-box">
+          <div class="res-row"><span>Year-1 Gross Total Comp</span><strong id="aYr1">$0</strong></div>
+          <div class="res-row"><span>Recurring Gross Comp (Yr 2+)</span><strong id="aRec">$0</strong></div>
+          <div class="res-row"><span>Est. Recurring Net Take-Home</span><strong id="aNet" style="color:var(--amber)">$0</strong></div>
+        </div>
+      </div>
+
+      <div class="panel" id="panelB">
+        <h2><span>Offer B</span><input id="bName" value="Beacon AI (Lead Role)" style="width:62%;font-size:13px;padding:6px 10px" oninput="compare()"></h2>
+        <div class="row2">
+          <div><label>Base Salary ($/yr)</label><input id="bBase" type="number" value="155000" oninput="compare()"></div>
+          <div><label>Sign-On Bonus (Yr 1, $)</label><input id="bSign" type="number" value="5000" oninput="compare()"></div>
+        </div>
+        <div class="row2">
+          <div><label>Annual Bonus (%)</label><input id="bBonus" type="number" value="15" oninput="compare()"></div>
+          <div><label>Annual Equity / RSU ($/yr)</label><input id="bEq" type="number" value="25000" oninput="compare()"></div>
+        </div>
+        <div class="row2">
+          <div><label>Remote Savings ($/yr)</label><input id="bRem" type="number" value="0" oninput="compare()"></div>
+          <div><label>Effective Tax Rate (%)</label><input id="bTax" type="number" value="29" oninput="compare()"></div>
+        </div>
+        <div class="res-box">
+          <div class="res-row"><span>Year-1 Gross Total Comp</span><strong id="bYr1">$0</strong></div>
+          <div class="res-row"><span>Recurring Gross Comp (Yr 2+)</span><strong id="bRec">$0</strong></div>
+          <div class="res-row"><span>Est. Recurring Net Take-Home</span><strong id="bNet" style="color:var(--mint)">$0</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="kit" class="offers">
+      <div class="offer featured">
+        <div>
+          <span class="badge">COMPLETE JOB SYSTEM</span>
+          <h3>Job Offer &amp; Career Accelerator System</h3>
+          <div class="price">$15 <small style="font-size:14px;color:var(--muted);font-weight:500">(or $11.25 w/ LAUNCH25)</small></div>
+          <p style="color:var(--muted);font-size:14px">Everything you need to pass ATS filters, organize warm referrals, ace behavioral rounds, and counter-offer confidently.</p>
+          <ul class="clean">
+            <li>Offline HTML ATS Resume &amp; Cover Letter PDF Builder</li>
+            <li>4-Tab Excel/Sheets Pipeline, Networking CRM &amp; 3-Offer Comparator</li>
+            <li>35 STAR Questions + 40 AI Prompts + 5 Counter-Offer Scripts</li>
+          </ul>
+        </div>
+        <a class="btn btn-amber" href="https://axionaut.gumroad.com/l/career-accelerator-kit/LAUNCH25" target="_blank" rel="noopener noreferrer">Download Career Accelerator (25% Off) &rarr;</a>
+      </div>
+
+      <div class="offer">
+        <div>
+          <span class="badge" style="background:rgba(16,185,129,.18);color:var(--mint)">SAVE 26% BUNDLE</span>
+          <h3>Complete Solo-Pro &amp; Career Bundle</h3>
+          <div class="price">$25 <small style="font-size:14px;color:var(--muted);font-weight:500">(or $18.75 w/ LAUNCH25)</small></div>
+          <p style="color:var(--muted);font-size:14px">Get both the <strong>Career Accelerator System ($15)</strong> AND <strong>Freelance Finance OS ($19)</strong> for tracking consulting/side-income too.</p>
+          <ul class="clean">
+            <li>Full 6-Tab Finance OS + Quarterly Tax &amp; Invoice Tracker</li>
+            <li>Offline Printable PDF Invoice Studio + 6 Client Templates</li>
+            <li>Lifetime offline access, zero recurring subscriptions</li>
+          </ul>
+        </div>
+        <a class="btn btn-mint" href="https://axionaut.gumroad.com/l/solo-pro-career-bundle/LAUNCH25" target="_blank" rel="noopener noreferrer">Get Complete Bundle &rarr;</a>
+      </div>
+    </section>
+
+    <footer>
+      <div>100% client-side — your salary inputs never leave your browser.</div>
+      <div>More tools: <a href="../finance-os/index.html">Freelance Rate Calculator</a> &middot; <a href="../skillshield/index.html">SkillShield Pro</a> &middot; <a href="../index.html">GoldRush Home</a></div>
+    </footer>
+  </main>
+
+  <script>
+    function calcOffer(p) {
+      const base = Math.max(0, parseFloat(document.getElementById(p + 'Base').value) || 0);
+      const sign = Math.max(0, parseFloat(document.getElementById(p + 'Sign').value) || 0);
+      const bonPct = Math.max(0, (parseFloat(document.getElementById(p + 'Bonus').value) || 0) / 100);
+      const eq = Math.max(0, parseFloat(document.getElementById(p + 'Eq').value) || 0);
+      const rem = Math.max(0, parseFloat(document.getElementById(p + 'Rem').value) || 0);
+      const tax = Math.min(0.75, Math.max(0, (parseFloat(document.getElementById(p + 'Tax').value) || 0) / 100));
+      const rec = base + (base * bonPct) + eq + rem;
+      const yr1 = rec + sign;
+      const net = ((base + (base * bonPct) + eq) * (1 - tax)) + rem;
+      return { yr1, rec, net };
+    }
+    const f = n => '$' + Math.round(n).toLocaleString('en-US');
+    function compare() {
+      const a = calcOffer('a');
+      const b = calcOffer('b');
+      document.getElementById('aYr1').textContent = f(a.yr1);
+      document.getElementById('aRec').textContent = f(a.rec);
+      document.getElementById('aNet').textContent = f(a.net);
+      document.getElementById('bYr1').textContent = f(b.yr1);
+      document.getElementById('bRec').textContent = f(b.rec);
+      document.getElementById('bNet').textContent = f(b.net);
+
+      const nameA = document.getElementById('aName').value || 'Offer A';
+      const nameB = document.getElementById('bName').value || 'Offer B';
+      const diff = Math.abs(a.net - b.net);
+      document.getElementById('panelA').classList.toggle('win', a.net >= b.net);
+      document.getElementById('panelB').classList.toggle('win', b.net > a.net);
+      document.getElementById('winHeadline').textContent = a.net === b.net ? 'Dead Even on Recurring Net' : 'Winner: ' + (a.net > b.net ? nameA : nameB);
+      document.getElementById('winSub').textContent = a.net === b.net ? 'Compare Year-1 sign-on or equity upside' : 'Higher estimated recurring after-tax take-home + remote savings';
+      document.getElementById('winDelta').textContent = '+' + f(diff) + '/yr net advantage';
+    }
+    compare();
+  </script>
+</body>
+</html>
