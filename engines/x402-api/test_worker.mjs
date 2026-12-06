@@ -1756,6 +1756,68 @@ test("Skill Shield POST routes, free /v1/demo, /mcp JSON-RPC, and PayAI 403 fall
     assert.equal(mcpLifeBody.id, 9);
     if (expectedKey) assert.ok(Array.isArray(mcpLifeBody.result[expectedKey]));
   }
+
+  // 1ly-HealthCheck bare ?proxy_key probe without required params returns 200 healthcheck
+  const hcRes = await proxyHandler(
+    makeRequest("/v1/token-safety?proxy_key=test-1ly-secret"),
+    makeEnv({ ONELY_PROXY_SECRET: "test-1ly-secret" })
+  );
+  assert.equal(hcRes.status, 200);
+  const hcBody = await hcRes.json();
+  assert.equal(hcBody.healthcheck, true);
+  assert.equal(hcBody.route, "/v1/token-safety");
+
+  // Agent card includes A2A metadata; POST / and POST /a2a handle A2A message/send
+  const cardRes = await proxyHandler(
+    makeRequest("/.well-known/agent-card.json"),
+    makeEnv()
+  );
+  assert.equal(cardRes.status, 200);
+  const cardBody = await cardRes.json();
+  assert.equal(cardBody.protocolVersion, "0.3.0");
+  assert.equal(cardBody.provider.organization, "Axionaut / GoldRush");
+
+  for (const a2aPath of ["/", "/a2a"]) {
+    const a2aRes = await proxyHandler(
+      makeRequest(a2aPath, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          jsonrpc: "2.0",
+          id: "a2a-1",
+          method: "message/send",
+          params: {
+            message: {
+              role: "user",
+              messageId: "m1",
+              parts: [{ kind: "text", text: "Check safety status" }],
+            },
+          },
+        }),
+      }),
+      makeEnv()
+    );
+    assert.equal(a2aRes.status, 200);
+    const a2aBody = await a2aRes.json();
+    assert.equal(a2aBody.id, "a2a-1");
+    assert.equal(a2aBody.result.kind, "message");
+    assert.ok(a2aBody.result.parts[0].text.includes("GoldRush SkillShield A2A Agent"));
+  }
+
+  // Crawler discovery aliases and trailing-slash MCP
+  for (const discoPath of ["/.well-known/x402.json", "/robots.txt", "/sitemap.xml"]) {
+    const dRes = await proxyHandler(makeRequest(discoPath), makeEnv());
+    assert.equal(dRes.status, 200);
+  }
+  const slashMcpRes = await proxyHandler(
+    makeRequest("/mcp/", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ jsonrpc: "2.0", id: 11, method: "initialize" }),
+    }),
+    makeEnv()
+  );
+  assert.equal(slashMcpRes.status, 200);
 });
 
 test(

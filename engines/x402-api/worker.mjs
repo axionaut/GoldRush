@@ -14,6 +14,7 @@ import {
   parseJsonOrTextBody,
 } from "./v3_routes.mjs";
 import { createV4BundleRoutes } from "./v4_bundles.mjs";
+import { scanSkillMarkdown } from "./skill_shield.mjs";
 import {
   TX_GUARD_PRICE_USDC_UNITS,
   WALLET_APPROVALS_PRICE_USDC_UNITS,
@@ -2038,6 +2039,29 @@ async function processPaidRequest({
     if (typeof validateInput === "function") {
       const validationError = validateInput();
       if (validationError) {
+        if (
+          request.method === "GET" &&
+          [...url.searchParams.keys()].every((k) => k === "proxy_key")
+        ) {
+          return jsonResponse(
+            {
+              ok: true,
+              healthcheck: true,
+              route: routeSpec.path,
+              title: routeSpec.title,
+              description: routeSpec.description,
+              exampleQueryParams: routeSpec.exampleQueryParams || {},
+              x402: {
+                settled: true,
+                payment_rail: "1ly-proxy",
+                network: config.network,
+                pay_to: config.payTo.address,
+              },
+            },
+            200,
+            { "X-GoldRush-Payment-Rail": "1ly-proxy" }
+          );
+        }
         return jsonResponse(
           { error: "invalid_request", message: validationError },
           400
@@ -2355,11 +2379,20 @@ export function createHandler({ fetchImpl } = {}) {
         url.pathname === "/.well-known/agent-card.json")
     ) {
       return jsonResponse({
+        protocolVersion: "0.3.0",
         name: `${SERVICE_NAME} + Skill Shield`,
         description:
           "Autonomous zero-API-key EVM token safety, repo CVE/secret audit, contract trust dossier, and MCP Skill Shield agent utility paid via Base USDC x402 v2.",
-        url: url.origin,
+        url: `${url.origin}/a2a`,
         version: "4.0.0",
+        provider: {
+          organization: "Axionaut / GoldRush",
+          url: "https://axionaut.github.io/GoldRush/",
+        },
+        documentationUrl: "https://axionaut.github.io/GoldRush/skillshield/",
+        homepage: "https://axionaut.github.io/GoldRush/",
+        repository: "https://github.com/axionaut/GoldRush",
+        license: "MIT",
         capabilities: {
           streaming: false,
           pushNotifications: false,
@@ -2376,6 +2409,103 @@ export function createHandler({ fetchImpl } = {}) {
           inputModes: ["application/json"],
           outputModes: ["application/json"],
         })),
+      });
+    }
+
+    if (
+      request.method === "POST" &&
+      (url.pathname === "/" || url.pathname === "/a2a")
+    ) {
+      let parsed;
+      try {
+        parsed = await parseJsonOrTextBody(request);
+      } catch (err) {
+        return jsonResponse(
+          {
+            jsonrpc: "2.0",
+            id: null,
+            error: { code: -32700, message: err.message || "Parse error" },
+          },
+          400
+        );
+      }
+      const rpc = parsed.body && typeof parsed.body === "object" ? parsed.body : {};
+      const id = rpc.id ?? "1";
+      const method = String(rpc.method || "");
+      if (method === "message/send" || method === "tasks/send") {
+        const parts = Array.isArray(rpc?.params?.message?.parts)
+          ? rpc.params.message.parts
+          : [];
+        const userText =
+          parts
+            .map((p) => (typeof p?.text === "string" ? p.text : ""))
+            .filter(Boolean)
+            .join("\n")
+            .trim() || "GoldRush A2A health check";
+        const scan = await scanSkillMarkdown(userText, {
+          sourceName: "a2a_message",
+        });
+        return jsonResponse({
+          jsonrpc: "2.0",
+          id,
+          result: {
+            kind: "message",
+            messageId: `goldrush-${Date.now()}`,
+            role: "agent",
+            parts: [
+              {
+                kind: "text",
+                text: `GoldRush SkillShield A2A Agent: scanned message (verdict=${scan.verdict}, risk_score=${scan.risk_score}, findings=${scan.finding_count}). Paid x402 API ($0.001-$0.50 Base USDC): ${url.origin}/.well-known/x402 | MCP: ${url.origin}/mcp`,
+              },
+            ],
+          },
+        });
+      }
+      return jsonResponse({
+        jsonrpc: "2.0",
+        id,
+        error: { code: -32601, message: `Unsupported A2A method: ${method || "unknown"}` },
+      });
+    }
+
+    if (request.method === "GET" && url.pathname === "/robots.txt") {
+      return new Response(
+        `User-agent: *\nAllow: /\nSitemap: ${url.origin}/sitemap.xml\n`,
+        {
+          status: 200,
+          headers: {
+            "Content-Type": "text/plain; charset=utf-8",
+            "Cache-Control": "public, max-age=3600",
+            ...CORS_HEADERS,
+          },
+        }
+      );
+    }
+
+    if (request.method === "GET" && url.pathname === "/sitemap.xml") {
+      const sitemapPaths = [
+        "/",
+        "/health",
+        "/openapi.json",
+        "/llms.txt",
+        "/.well-known/x402",
+        "/.well-known/agent-card.json",
+        "/mcp",
+      ];
+      const xml =
+        `<?xml version="1.0" encoding="UTF-8"?>\n` +
+        `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
+        sitemapPaths
+          .map((p) => `  <url><loc>${url.origin}${p}</loc></url>`)
+          .join("\n") +
+        `\n</urlset>\n`;
+      return new Response(xml, {
+        status: 200,
+        headers: {
+          "Content-Type": "application/xml; charset=utf-8",
+          "Cache-Control": "public, max-age=3600",
+          ...CORS_HEADERS,
+        },
       });
     }
 
@@ -2408,7 +2538,12 @@ export function createHandler({ fetchImpl } = {}) {
       });
     }
 
-    if (request.method === "GET" && (url.pathname === "/" || url.pathname === "/.well-known/x402")) {
+    if (
+      request.method === "GET" &&
+      (url.pathname === "/" ||
+        url.pathname === "/.well-known/x402" ||
+        url.pathname === "/.well-known/x402.json")
+    ) {
       const resourceCatalog = Object.values(PAID_ROUTES).map((routeSpec) => {
         const resourceUrl = `${url.origin}${routeSpec.path}`;
         const routeAmount = getRoutePriceUnits(routeSpec, config);
@@ -2575,7 +2710,7 @@ export function createHandler({ fetchImpl } = {}) {
       }
     }
 
-    if (url.pathname === "/mcp") {
+    if (url.pathname === "/mcp" || url.pathname === "/mcp/") {
       if (request.method === "GET") {
         return jsonResponse({
           ok: true,

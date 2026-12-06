@@ -1,7 +1,13 @@
 {
-  "updated_utc": "2026-12-06T11:31:00Z",
-  "company_status": "SPRINT_11_WORKER_PROTOCOL_HARDENED_AND_A2A_REGISTERED",
+  "updated_utc": "2026-12-06T12:00:00Z",
+  "company_status": "SPRINT_12_A2A_CONFORMANCE_AND_1LY_HEALTHCHECK_FIXED",
   "verified_constraints": [
+    {
+      "id": "a2a-and-1ly-healthcheck-conformance",
+      "category": "distribution",
+      "finding": "Directory indexers probe aggressively: 1ly-HealthCheck/1.0 strips user inputs when polling ?proxy_key URLs (400 hides links from /api/discover), and a2aregistry.org marks agents 0% uptime if JSON-RPC message/send at card.url returns 404.",
+      "action": "Always return HTTP 200 metadata/healthcheck on bare proxy_key GET probes without query params, and implement A2A message/send + tasks/send JSON-RPC 2.0 at card.url."
+    },
     {
       "id": "1ly-store-fees-and-solana-payout",
       "category": "distribution",
@@ -284,6 +290,11 @@
       "timestamp_utc": "2026-12-06T11:31:00Z",
       "reviewer": "Sprint 11 Boardroom (Red-Team 17d2bae6 + Idea Lab c73b303d + Execution)",
       "decision": "Diagnosed live external scraper 405/404s in Cloudflare Observability and deployed HEAD->402 + MCP ping/resources/prompts/notifications handlers (152c28c6a1534f0d8b3b107a916c0eb4); polished 1ly.store/goldrush bio; registered /.well-known/agent-card.json on a2aregistry.org (HTTP 201); added MPP (mpp.dev), OpenVSX/VS Code, and Docker MCP Registry ideas (idea-s11-01..03)."
+    },
+    {
+      "timestamp_utc": "2026-12-06T12:00:00Z",
+      "reviewer": "Sprint 12 Boardroom (Red-Team d26c9341 + Directory Auditor 60b9688c + Execution)",
+      "decision": "Audited PayAPI (0), 1ly (2/4 visible due to 400 healthcheck), Official MCP Registry + Glama (1 synced), x402scan/402index (19 routes), and a2aregistry (404 conformance). Fixed bare proxy_key 1ly healthchecks (200), added A2A v0.3.0 card + POST / & /a2a message/send handler, /.well-known/x402.json, /robots.txt, /sitemap.xml, and /mcp/ trailing-slash; deployed live to Cloudflare (b4b4628e679348af8d40fdc799c158e3) and refreshed 1ly.store + a2aregistry.org."
     }
   ]
 }

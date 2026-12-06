@@ -217,6 +217,14 @@
       "capital_required_usd": 0,
       "empirical_result": "Cloudflare Observability telemetry revealed external US/NL/DE clients hitting HTTP 405 on HEAD /v1/* and HTTP 404 on POST /mcp ping/resources/list. Added HEAD -> HTTP 402 (+ PAYMENT-REQUIRED header) and MCP ping/resources/list/prompts/list/notifications/* handlers in engines/x402-api/worker.mjs (12/12 unit tests PASS) and deployed live via Cloudflare MCP with keep_bindings secret preservation (deployment_id 152c28c6a1534f0d8b3b107a916c0eb4). Polished 1ly.store/goldrush bio via PATCH /api/v1/profile (HTTP 200) and registered /.well-known/agent-card.json on a2aregistry.org (HTTP 201, searchable via GET /api/agents?search=goldrush).",
       "next_action": "Monitor inbound MCP/x402 calls, evaluate Docker MCP Registry remote-server PR (idea-s11-03) and MPP wrapper (idea-s11-01)."
+    },
+    {
+      "id": "EXP-028",
+      "name": "A2A message/send Conformance, 1ly-HealthCheck 200 & Crawler Discovery Aliases",
+      "status": "LIVE_DEPLOYED",
+      "capital_required_usd": 0,
+      "empirical_result": "Sprint 12 Red-Team + Cloudflare Observability logs surfaced: (1) 1ly-HealthCheck/1.0 hitting 400 on /v1/token-safety & /v1/web-markdown bare ?proxy_key probes; (2) a2aregistry.org failing message/send with 404 (0% uptime) & missing A2A metadata; (3) bots hitting 404 on /.well-known/x402.json, /robots.txt, /sitemap.xml, and /mcp/. Shipped all 5 fixes in worker.mjs + test_worker.mjs (12/12 tests PASS) and deployed live to Cloudflare (deployment_id b4b4628e679348af8d40fdc799c158e3; verified HTTP 200 on all 9 live routes), patched 1ly.store links, and refreshed a2aregistry.org (HTTP 200, protocolVersion=0.3.0).",
+      "next_action": "Verify 1ly.store/api/discover shows all 4 links and a2aregistry.org task_conformance.passed flips true on next health check; queue Official MCP Registry v0.1 refresh + Docker MCP catalog spec."
     }
   ]
 }
