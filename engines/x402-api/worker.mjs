@@ -2472,6 +2472,34 @@ export function createHandler({ fetchImpl } = {}) {
       });
     }
 
+    if (request.method === "GET" && url.pathname === "/a2a") {
+      return jsonResponse({
+        ok: true,
+        protocol: "a2a",
+        protocolVersion: "0.3.0",
+        name: `${SERVICE_NAME} + Skill Shield`,
+        endpoint: `${url.origin}/a2a`,
+        agentCard: `${url.origin}/.well-known/agent-card.json`,
+        methods: ["message/send", "tasks/send"],
+      });
+    }
+
+    if (request.method === "GET" && url.pathname === "/favicon.ico") {
+      const svg =
+        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">` +
+        `<rect width="64" height="64" rx="14" fill="#0f172a"/>` +
+        `<path d="M32 10l18 7v14c0 12-7.8 21.8-18 25-10.2-3.2-18-13-18-25V17l18-7z" fill="#10b981"/>` +
+        `</svg>`;
+      return new Response(svg, {
+        status: 200,
+        headers: {
+          "Content-Type": "image/svg+xml",
+          "Cache-Control": "public, max-age=86400",
+          ...CORS_HEADERS,
+        },
+      });
+    }
+
     if (request.method === "GET" && url.pathname === "/robots.txt") {
       return new Response(
         `User-agent: *\nAllow: /\nSitemap: ${url.origin}/sitemap.xml\n`,

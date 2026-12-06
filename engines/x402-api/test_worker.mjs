@@ -121,6 +121,32 @@ function createMockFetch({
       return new Response("upstream error", { status: 503 });
     }
 
+    if (urlStr === "https://lint-target.example.com/v1/paid") {
+      const prB64 = Buffer.from(
+        JSON.stringify({
+          x402Version: 2,
+          accepts: [{ scheme: "exact", network: BASE_NETWORK_CAIP2, asset: USDC_BASE_ADDRESS, amount: "1000", payTo: TEST_PAY_TO }],
+        }),
+        "utf8"
+      ).toString("base64");
+      return new Response(JSON.stringify({ error: "Payment required" }), {
+        status: 402,
+        headers: { "Content-Type": "application/json", "PAYMENT-REQUIRED": prB64 },
+      });
+    }
+    if (urlStr === "https://lint-target.example.com/.well-known/x402") {
+      return new Response(JSON.stringify({ x402Version: 2, resources: ["https://lint-target.example.com/v1/paid"] }), { status: 200 });
+    }
+    if (urlStr === "https://lint-target.example.com/.well-known/agent-card.json") {
+      return new Response(JSON.stringify({ protocolVersion: "0.3.0", name: "Demo", url: "https://lint-target.example.com/a2a" }), { status: 200 });
+    }
+    if (urlStr === "https://lint-target.example.com/llms.txt") {
+      return new Response("# Demo API\nClean agent documentation.", { status: 200 });
+    }
+    if (urlStr === "https://lint-target.example.com/mcp") {
+      return new Response(JSON.stringify({ jsonrpc: "2.0", id: 1, result: { tools: [{ name: "ping", description: "Ping endpoint" }] } }), { status: 200 });
+    }
+
     if (urlStr.includes("api.rugcheck.xyz/v1/tokens/")) {
       return new Response(
         JSON.stringify({
@@ -639,7 +665,7 @@ test("GET /health and GET / return free discovery metadata and payTo configurati
   assert.equal(openApi.servers[0].url, "https://api.goldrush.example.com");
   assert.deepEqual(openApi.paths["/health"].get.security, []);
   assert.deepEqual(openApi.paths["/v1/demo"].post.security, []);
-  assert.equal(Object.keys(PAID_ROUTES).length, 23);
+  assert.equal(Object.keys(PAID_ROUTES).length, 24);
   for (const path of Object.keys(PAID_ROUTES)) {
     assert.ok(PAID_ROUTES[path].tags.length <= 5, `${path} exceeds 5 tags`);
     const httpMethod = (PAID_ROUTES[path].method || "GET").toLowerCase();
@@ -1907,6 +1933,48 @@ test("Skill Shield POST routes, free /v1/demo, /mcp JSON-RPC, and PayAI 403 fall
     );
     assert.equal(r.status, 200);
   }
+
+  // $0.05 agent-endpoint-lint: 402 unauth, 200 proxy + PASS score, bare healthcheck, and SSRF 400
+  const lintTarget = encodeURIComponent("https://lint-target.example.com/v1/paid");
+  const lint402Res = await proxyHandler(
+    makeRequest(`/v1/agent-endpoint-lint?url=${lintTarget}`),
+    makeEnv()
+  );
+  assert.equal(lint402Res.status, 402);
+  const lint402Body = await lint402Res.json();
+  assert.equal(lint402Body.accepts[0].amount, "50000");
+
+  const lintHcRes = await proxyHandler(
+    makeRequest("/v1/agent-endpoint-lint?proxy_key=test-1ly-secret"),
+    makeEnv({ ONELY_PROXY_SECRET: "test-1ly-secret" })
+  );
+  assert.equal(lintHcRes.status, 200);
+  assert.equal((await lintHcRes.json()).healthcheck, true);
+
+  const lintOkRes = await proxyHandler(
+    makeRequest(`/v1/agent-endpoint-lint?url=${lintTarget}&proxy_key=test-1ly-secret`),
+    makeEnv({ ONELY_PROXY_SECRET: "test-1ly-secret" })
+  );
+  assert.equal(lintOkRes.status, 200);
+  const lintOkBody = await lintOkRes.json();
+  assert.equal(lintOkBody.engine, "agent-endpoint-lint");
+  assert.equal(lintOkBody.verdict, "PASS");
+  assert.equal(lintOkBody.score, 100);
+  assert.equal(lintOkBody.discovery.well_known_x402, true);
+  assert.equal(lintOkBody.discovery.a2a_agent_card, true);
+
+  const ssrfRes = await proxyHandler(
+    makeRequest("/v1/agent-endpoint-lint?url=http://127.0.0.1/secret&proxy_key=test-1ly-secret"),
+    makeEnv({ ONELY_PROXY_SECRET: "test-1ly-secret" })
+  );
+  assert.equal(ssrfRes.status, 400);
+
+  // GET /a2a and GET /favicon.ico return 200
+  const getA2aRes = await proxyHandler(makeRequest("/a2a"), makeEnv());
+  assert.equal(getA2aRes.status, 200);
+  assert.equal((await getA2aRes.json()).protocol, "a2a");
+  const favRes = await proxyHandler(makeRequest("/favicon.ico"), makeEnv());
+  assert.equal(favRes.status, 200);
 });
 
 test(

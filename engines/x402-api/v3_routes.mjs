@@ -422,6 +422,235 @@ export function createV3Routes({
     };
   }
 
+  function validateAgentEndpointLintParams(url) {
+    const rawUrl = String(url.searchParams.get("url") || "").trim();
+    if (!rawUrl) {
+      return {
+        error: "invalid_url",
+        message: "Query parameter 'url' is required and must be a public http:// or https:// endpoint URL.",
+        example: "?url=https://example.com",
+      };
+    }
+    let parsed;
+    try {
+      parsed = new URL(rawUrl);
+    } catch {
+      return {
+        error: "invalid_url",
+        message: "Query parameter 'url' could not be parsed as a valid URL.",
+        example: "?url=https://example.com",
+      };
+    }
+    if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
+      return {
+        error: "unsupported_protocol",
+        message: "Only http:// and https:// URLs are supported.",
+      };
+    }
+    if (isDisallowedHost(parsed.hostname)) {
+      return {
+        error: "ssrf_blocked",
+        message: "Target host is blocked (loopback, private IP, link-local, or internal domain).",
+      };
+    }
+    return null;
+  }
+
+  async function probeSafeUrl(fetchFn, targetUrl, init = {}, timeoutMs = 3500) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    try {
+      const headers = {
+        "User-Agent": "GoldRush-x402/4.1",
+        Accept: "application/json, text/plain, text/markdown;q=0.9, */*;q=0.8",
+        ...(init.headers || {}),
+      };
+      const res = await fetchFn(targetUrl, { ...init, headers, signal: controller.signal });
+      if (res.url) {
+        const finalHost = new URL(res.url).hostname;
+        if (isDisallowedHost(finalHost)) {
+          return { ok: false, status: 403, blocked: true, error: "ssrf_redirect_blocked" };
+        }
+      }
+      const text = await res.text();
+      return {
+        ok: true,
+        status: res.status,
+        headers: res.headers,
+        text: text.slice(0, 16384),
+      };
+    } catch (err) {
+      return { ok: false, status: 0, error: String(err?.message || err) };
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  async function getAgentEndpointLintTelemetry(url, fetchFn) {
+    const validationError = validateAgentEndpointLintParams(url);
+    if (validationError) {
+      return { engine: "agent-endpoint-lint", ok: false, source_mode: "invalid_input", ...validationError };
+    }
+    const targetUrlObj = new URL(String(url.searchParams.get("url") || "").trim());
+    const targetUrl = targetUrlObj.toString();
+    const origin = targetUrlObj.origin;
+    const checkMcp = url.searchParams.get("check_mcp") !== "false";
+    const checkLlms = url.searchParams.get("check_llms") !== "false";
+
+    const [mainRes, x402Res, a2aRes, llmsRes, mcpRes] = await Promise.all([
+      probeSafeUrl(fetchFn, targetUrl, { method: "GET" }, 3500),
+      probeSafeUrl(fetchFn, `${origin}/.well-known/x402`, { method: "GET" }, 3500),
+      probeSafeUrl(fetchFn, `${origin}/.well-known/agent-card.json`, { method: "GET" }, 3500),
+      checkLlms ? probeSafeUrl(fetchFn, `${origin}/llms.txt`, { method: "GET" }, 3500) : Promise.resolve(null),
+      checkMcp
+        ? probeSafeUrl(
+            fetchFn,
+            `${origin}/mcp`,
+            {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list" }),
+            },
+            3500
+          )
+        : Promise.resolve(null),
+    ]);
+
+    const issues = [];
+    let score = 100;
+
+    let decodedHeader = null;
+    const rawPrHeader = mainRes.headers?.get?.("PAYMENT-REQUIRED") || mainRes.headers?.get?.("payment-required") || null;
+    if (rawPrHeader) {
+      try {
+        decodedHeader = JSON.parse(atob(rawPrHeader));
+      } catch {}
+    }
+    let bodyJson = null;
+    if (mainRes.text) {
+      try {
+        bodyJson = JSON.parse(mainRes.text);
+      } catch {}
+    }
+    const challengeObj = decodedHeader || bodyJson;
+    const accepts = Array.isArray(challengeObj?.accepts) ? challengeObj.accepts : [];
+    const primaryAccept = accepts[0] || null;
+    const payTo = primaryAccept?.payTo ? String(primaryAccept.payTo) : null;
+    const validPayTo = Boolean(payTo && EVM_ADDRESS_RE.test(payTo));
+    const is402 = mainRes.status === 402;
+
+    if (!mainRes.ok) {
+      issues.push({ severity: "HIGH", area: "endpoint", detail: `Target unreachable (${mainRes.error || "network_error"}).` });
+      score -= 40;
+    } else if (!is402) {
+      issues.push({ severity: "MEDIUM", area: "x402", detail: `Target returned HTTP ${mainRes.status} rather than HTTP 402 payment challenge.` });
+      score -= 25;
+    } else {
+      if (!rawPrHeader) {
+        issues.push({ severity: "MEDIUM", area: "x402", detail: "Missing PAYMENT-REQUIRED Base64 header on HTTP 402." });
+        score -= 15;
+      }
+      if (!validPayTo) {
+        issues.push({ severity: "HIGH", area: "x402", detail: "Missing or non-EVM payTo address inside x402 accepts[0]." });
+        score -= 20;
+      }
+    }
+
+    let x402DiscoveryOk = false;
+    if (x402Res.ok && x402Res.status === 200) {
+      try {
+        const xd = JSON.parse(x402Res.text);
+        x402DiscoveryOk = Boolean(xd && (Array.isArray(xd.resources) || Array.isArray(xd.resourceCatalog) || xd.x402Version));
+      } catch {}
+    }
+    if (!x402DiscoveryOk) {
+      issues.push({ severity: "LOW", area: "discovery", detail: `/.well-known/x402 unavailable or non-JSON (status=${x402Res.status}).` });
+      score -= 10;
+    }
+
+    let a2aCardOk = false;
+    let a2aProto = null;
+    if (a2aRes.ok && a2aRes.status === 200) {
+      try {
+        const ad = JSON.parse(a2aRes.text);
+        a2aProto = ad?.protocolVersion || null;
+        a2aCardOk = Boolean(ad && ad.name && ad.url);
+      } catch {}
+    }
+    if (!a2aCardOk) {
+      issues.push({ severity: "LOW", area: "a2a", detail: `/.well-known/agent-card.json missing or incomplete (status=${a2aRes.status}).` });
+      score -= 10;
+    }
+
+    let llmsAudit = null;
+    if (llmsRes) {
+      if (llmsRes.ok && llmsRes.status === 200 && llmsRes.text) {
+        const scan = await scanSkillMarkdown(llmsRes.text, { sourceName: `${origin}/llms.txt` });
+        llmsAudit = { present: true, verdict: scan.verdict, risk_score: scan.risk_score, finding_count: scan.finding_count };
+        if (scan.verdict === "BLOCK" || scan.risk_score >= 25) {
+          issues.push({ severity: "HIGH", area: "llms_txt", detail: `Prompt-injection indicators found in /llms.txt (verdict=${scan.verdict}, findings=${scan.finding_count}).` });
+          score -= 25;
+        }
+      } else {
+        llmsAudit = { present: false, status: llmsRes.status };
+        issues.push({ severity: "LOW", area: "llms_txt", detail: `/llms.txt missing (status=${llmsRes.status}).` });
+        score -= 5;
+      }
+    }
+
+    let mcpAudit = null;
+    if (mcpRes) {
+      let tools = null;
+      if (mcpRes.ok && mcpRes.status === 200 && mcpRes.text) {
+        try {
+          const mj = JSON.parse(mcpRes.text);
+          if (Array.isArray(mj?.result?.tools)) tools = mj.result.tools;
+        } catch {}
+      }
+      if (tools) {
+        const mScan = await scanMcpManifest({ tools });
+        mcpAudit = { present: true, tool_count: tools.length, verdict: mScan.verdict, risk_score: mScan.risk_score, finding_count: mScan.finding_count };
+        if (mScan.verdict === "BLOCK" || mScan.risk_score >= 25) {
+          issues.push({ severity: "CRITICAL", area: "mcp", detail: `MCP tools/list flagged tool-poisoning risks (findings=${mScan.finding_count}).` });
+          score -= 30;
+        }
+      } else {
+        mcpAudit = { present: false, status: mcpRes.status };
+      }
+    }
+
+    score = Math.max(0, Math.min(100, score));
+    const hasCritOrHighSec = issues.some((i) => i.severity === "CRITICAL" || (i.severity === "HIGH" && (i.area === "llms_txt" || i.area === "mcp")));
+    const verdict = !hasCritOrHighSec && score >= 80 ? "PASS" : score >= 50 ? "WARN" : "FAIL";
+
+    return {
+      engine: "agent-endpoint-lint",
+      source_mode: mainRes.ok ? "live" : "degraded",
+      target_url: targetUrl,
+      origin,
+      verdict,
+      score,
+      x402_probe: {
+        http_status: mainRes.status,
+        has_payment_required_header: Boolean(rawPrHeader),
+        accepts_count: accepts.length,
+        pay_to: payTo,
+        valid_pay_to: validPayTo,
+        network: primaryAccept?.network || null,
+        amount: primaryAccept?.amount || primaryAccept?.maxAmountRequired || null,
+      },
+      discovery: {
+        well_known_x402: x402DiscoveryOk,
+        a2a_agent_card: a2aCardOk,
+        a2a_protocol_version: a2aProto,
+      },
+      llms_audit: llmsAudit,
+      mcp_audit: mcpAudit,
+      issues,
+      analyzed_at_utc: new Date().toISOString(),
+    };
+  }
+
   async function getTokenSafetyTelemetry(url, fetchFn) {
     const validationError = validateTokenSafetyParams(url);
     if (validationError) {
@@ -1321,6 +1550,46 @@ export function createV3Routes({
       },
       validateParams: validateSolanaTokenSafetyParams,
       fetcher: getSolanaTokenSafetyTelemetry,
+    },
+    "/v1/agent-endpoint-lint": {
+      path: "/v1/agent-endpoint-lint",
+      method: "GET",
+      priceUnits: "50000",
+      category: "security",
+      title: "x402, A2A & MCP Endpoint Readiness & Security Linter",
+      description:
+        "GoldRush Agent Endpoint Linter — live x402 HTTP 402 header audit, A2A agent-card conformance, llms.txt prompt-injection scan, and MCP tool-poisoning check ($0.05 USDC).",
+      tags: ["x402", "mcp", "a2a", "security", "linter"],
+      requiredParams: ["url"],
+      queryParamsSchema: {
+        url: {
+          type: "string",
+          description: "Public http(s) URL of the paid x402 endpoint or origin to lint.",
+          examples: ["https://goldrush-x402-api.goldrush-axionaut.workers.dev/v1/price"],
+        },
+        check_mcp: {
+          type: "string",
+          description: "Also probe /mcp tools/list for tool poisoning (true/false, default true).",
+          examples: ["true"],
+        },
+        check_llms: {
+          type: "string",
+          description: "Also scan /llms.txt for prompt injection (true/false, default true).",
+          examples: ["true"],
+        },
+      },
+      exampleQueryParams: {
+        url: "https://example.com",
+      },
+      exampleOutput: {
+        engine: "agent-endpoint-lint",
+        source_mode: "live",
+        verdict: "PASS",
+        score: 100,
+        issues: [],
+      },
+      validateParams: validateAgentEndpointLintParams,
+      fetcher: getAgentEndpointLintTelemetry,
     },
     "/v1/dex-screener": {
       path: "/v1/dex-screener",

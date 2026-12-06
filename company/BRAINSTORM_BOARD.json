@@ -416,8 +416,8 @@
       "distribution_channel": "PayAPI Market, 1ly.store, x402scan, 402index, mpp.dev (0 competing agent-lint services).",
       "payment_rail": "Base USDC (eip155:8453) x402 v2.",
       "expected_value_rating": "HIGH (50x unit price vs $0.001 endpoints)",
-      "red_team_verdict": "QUEUED_FOR_VERIFY: Built directly from lessons learned fixing GoldRush's own 402/A2A/1ly conformance.",
-      "status": "QUEUED"
+      "red_team_verdict": "PASSED & SHIPPED LIVE: Built GET /v1/agent-endpoint-lint ($0.05 Base USDC) reusing isDisallowedHost + scanSkillMarkdown + scanMcpManifest, deployed live to CF, and registered across 402index, x402scan, Ultravioleta & 1ly.store.",
+      "status": "LIVE_DEPLOYED"
     },
     {
       "id": "idea-s14-02",
@@ -429,6 +429,30 @@
       "payment_rail": "Base USDC (eip155:8453) x402 v2.",
       "expected_value_rating": "HIGH",
       "red_team_verdict": "QUEUED_FOR_VERIFY: Zero live upgrade-diff tools among 144 mpp.dev services or 1ly.store.",
+      "status": "QUEUED"
+    },
+    {
+      "id": "idea-s15-01",
+      "lane": "Lane B - Zero-KYC Supply-Chain x402 API",
+      "author_role": "Sprint 15 Red-Team & Fresh Auditor (cd379bd8)",
+      "category": "live-pkg-typosquat-and-cve-guard",
+      "pitch": "GET/POST /v1/pkg-typosquat-guard ($0.02 x402 / $0.05 1ly): Fuses live registry.npmjs.org/<pkg>/latest, pypi.org/pypi/<pkg>/json, and api.osv.dev/v1/query to flag <7d packages, typosquats, install scripts, and known CVEs beyond static package.json linting.",
+      "distribution_channel": "1ly.store, PayAPI Market, x402scan, 402index, SkillShield GitHub Action upgrades.",
+      "payment_rail": "Base USDC (eip155:8453) x402 v2 & 1ly.store.",
+      "expected_value_rating": "HIGH",
+      "red_team_verdict": "QUEUED_FOR_VERIFY: Confirmed npmjs, PyPI JSON, and OSV.dev return live HTTP 200 with zero API keys.",
+      "status": "QUEUED"
+    },
+    {
+      "id": "idea-s15-02",
+      "lane": "Lane B - Zero-KYC Developer Browser Extension",
+      "author_role": "Sprint 15 Red-Team & Fresh Auditor (cd379bd8)",
+      "category": "firefox-amo-skillshield-extension",
+      "pitch": "Firefox AMO Open-Core SkillShield Extension ($0 publish fee, zero KYC vs $5 Chrome store): highlights prompt-injection/malicious scripts on raw SKILL.md & GitHub repos and links 1-click into $5/$19 SkillShield Pro.",
+      "distribution_channel": "addons.mozilla.org (AMO) organic search.",
+      "payment_rail": "Gumroad LAUNCH25 ($14.25-$19) + Base USDC ($5/$19).",
+      "expected_value_rating": "MEDIUM_HIGH",
+      "red_team_verdict": "QUEUED: Requires AMO account/API keys for WebExtension upload.",
       "status": "QUEUED"
     }
   ]
