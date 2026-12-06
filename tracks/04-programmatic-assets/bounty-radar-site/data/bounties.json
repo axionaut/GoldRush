@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-12-05T18:12:40Z",
-  "updated_at_display": "2026-12-05 18:12 UTC",
+  "updated_at": "2026-12-06T00:31:19Z",
+  "updated_at_display": "2026-12-06 00:31 UTC",
   "source": "live_bounties.json",
   "stats": {
-    "total_active_prize_pool_usd": 237202.1,
+    "total_active_prize_pool_usd": 236150.0,
     "hackathon_pool_usd": 235000,
-    "bounty_pool_usd": 2202.1,
-    "live_bounties_count": 10,
+    "bounty_pool_usd": 1150.0,
+    "live_bounties_count": 4,
     "hackathons_count": 5,
     "algora_count": 3,
-    "crypto_count": 1,
-    "github_count": 10
+    "crypto_count": 0,
+    "github_count": 4
   },
   "hackathons": [
     {
@@ -108,69 +108,6 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-190fb37448eb",
-      "type": "bounty",
-      "repo": "fyne-io/fyne",
-      "title": "Android apps are lagging when enter text and scrolling",
-      "reward": "$500",
-      "reward_usd": 500.0,
-      "labels": [
-        "bug",
-        "OS:Android",
-        "Bounty"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-05",
-      "url": "https://github.com/fyne-io/fyne/issues/1062",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-4d5338a6419c",
-      "type": "bounty",
-      "repo": "warpspeedopen-source/warpspeed-bounties",
-      "title": "[PAID BOUNTY - $440] Messenger Group Chat Poll Creation & Voting UI",
-      "reward": "$440",
-      "reward_usd": 440.0,
-      "labels": [
-        "help wanted",
-        "bounty",
-        "paid",
-        "open",
-        "typescript",
-        "ui"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-05",
-      "url": "https://github.com/warpspeedopen-source/warpspeed-bounties/issues/3",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-5d1197d0af77",
-      "type": "bounty",
-      "repo": "coreguard-global/CoreGuard",
-      "title": "[Security] Prover/verifier service leakage checklist + contribution call",
-      "reward": "$100",
-      "reward_usd": 100.0,
-      "labels": [
-        "help wanted",
-        "security",
-        "bounty"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-05",
-      "url": "https://github.com/coreguard-global/CoreGuard/issues/192",
-      "source": "live_bounties.json"
-    },
-    {
       "id": "bounty-f847fbc61777",
       "type": "bounty",
       "repo": "Nexussyn/ai-growth-platform",
@@ -208,65 +145,10 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-99183401fc13",
+      "id": "bounty-b82e16ae2cf7",
       "type": "bounty",
       "repo": "bad-antics/lateralus-lang",
-      "title": "[bounty] linear_regression halves the slope after translating two x coordinates by 2**53",
-      "reward": "$10",
-      "reward_usd": 10.0,
-      "labels": [],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-05",
-      "url": "https://github.com/bad-antics/lateralus-lang/issues/1694",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-1c3c1cb6f385",
-      "type": "bounty",
-      "repo": "relayhop/sn-monetization-runtime",
-      "title": "[radar] SN open bounty 2026-12-05T15:29",
-      "reward": "2,100 sats",
-      "reward_usd": 2.1,
-      "labels": [
-        "radar",
-        "sn",
-        "bounty"
-      ],
-      "categories": [
-        "github",
-        "crypto"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-05",
-      "url": "https://github.com/relayhop/sn-monetization-runtime/issues/1455",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-ac8e6327bbfd",
-      "type": "bounty",
-      "repo": "dev-kp-eloper/BountyScout",
-      "title": "\ud83c\udfaf Bounty Alert: 5 New Opportunityies found",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [
-        "bounty-alert"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-05",
-      "url": "https://github.com/dev-kp-eloper/BountyScout/issues/1830",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-fcbb41aa534b",
-      "type": "bounty",
-      "repo": "sunlabuiuc/PyHealth",
-      "title": "Bounty board",
+      "title": "[bounty] LQL GROUP BY returns one null group for distinct nested field values",
       "reward": "Unspecified",
       "reward_usd": 0.0,
       "labels": [],
@@ -275,7 +157,7 @@
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-05",
-      "url": "https://github.com/sunlabuiuc/PyHealth/issues/1489",
+      "url": "https://github.com/bad-antics/lateralus-lang/issues/1700",
       "source": "live_bounties.json"
     }
   ]
