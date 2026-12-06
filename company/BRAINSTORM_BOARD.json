@@ -287,7 +287,7 @@
       "distribution_channel": "PayAPI Market, x402scan, 402index, Official MCP Registry.",
       "payment_rail": "Base USDC (eip155:8453) x402 v2.",
       "expected_value_rating": "HIGH ($150-$1,200/mo at 5x-50x unit price)",
-      "status": "QUEUED"
+      "status": "BUILT_AWAITING_CF_DEPLOY"
     },
     {
       "id": "idea-s8-07",
@@ -309,7 +309,43 @@
       "distribution_channel": "Immunefi zero-KYC private disclosure.",
       "payment_rail": "ETH / USDC zero-KYC Immunefi bounty.",
       "expected_value_rating": "FAT_TAIL_HIGH ($10k-$200k on verified High/Critical)",
-      "status": "QUEUED_OPPORTUNISTIC"
+      "status": "DONE_0_FINDINGS"
+    },
+    {
+      "id": "idea-s9-01",
+      "lane": "Lane B - Zero-KYC Protocol / MCP / Marketplace Cash-Flow",
+      "author_role": "Unconventional Idea Lab Scout (Sprint 9)",
+      "category": "agent-commerce-storefront",
+      "pitch": "1ly.store Dual Human+Agent USDC Storefront (0% Founding Fee): List GoldRush x402 APIs ($0.001-$0.50) AND SkillShield Pro digital packs ($5/$19) on 1ly.store via wallet-only sign-in or @1ly/mcp-server (1ly_create_store / 1ly_create_link). Unblocks Gumroad discover_eligible=false and India payout minimums.",
+      "distribution_channel": "https://1ly.store/api/discover, https://1ly.store/api/explore, @1ly/mcp-server (1ly_search/1ly_call), and direct 1ly.store links.",
+      "payment_rail": "Base USDC (eip155:8453) & Solana USDC (0% founding seller fee, zero KYC) -> 0x57c566173084465f10EeBcf89834D38cF42F8731.",
+      "expected_value_rating": "HIGH ($100-$600/mo; 433 total products, 0 security/skill competitors)",
+      "red_team_verdict": "PASSED: Live probe verified 0% founding fee, zero KYC, and 0 competing security/skill listings.",
+      "status": "QUEUED_NEXT"
+    },
+    {
+      "id": "idea-s9-02",
+      "lane": "Lane B - Zero-KYC AI-Agent Package & CI Distribution",
+      "author_role": "Unconventional Idea Lab Scout (Sprint 9)",
+      "category": "npx-uvx-skills-ci-funnel",
+      "pitch": "Open-Core Agent-Tool Funnel (npm npx / PyPI uvx / skills.sh / GitHub Marketplace Action / mcp.so): Claim unclaimed PyPI slugs (eip7702, token-safety, agent-firewall), publish stdio+x402 MCP/CLI wrapper + free GitHub Action + SKILL.md pack.",
+      "distribution_channel": "registry.npmjs.org (npx), pypi.org (uvx), skills.sh, mcp.so/submit, GitHub Marketplace Actions.",
+      "payment_rail": "Base USDC (eip155:8453) x402 v2 + SkillShield Pro CI Pack ($14.25-$19) -> 0x57c566173084465f10EeBcf89834D38cF42F8731.",
+      "expected_value_rating": "HIGH ($150-$900/mo compounding developer & agent pull with zero social media)",
+      "red_team_verdict": "PASSED: Proven 729-5,180 downloads/mo among npm security MCP peers; 0 GoldRush listings on skills.sh/mcp.so.",
+      "status": "QUEUED_NEXT"
+    },
+    {
+      "id": "idea-s9-03",
+      "lane": "Lane B - Zero-KYC x402 & A2A Discovery Arbitration",
+      "author_role": "Unconventional Idea Lab Scout (Sprint 9)",
+      "category": "x402-a2a-multi-directory-sync",
+      "pitch": "x402-list.com Uptime Directory + A2A Agent-Card Discovery (a2a-registry.org & /.well-known/agent-card.json alias).",
+      "distribution_channel": "https://x402-list.com/submit, https://a2a-registry.org/submit, /.well-known/agent-card.json.",
+      "payment_rail": "Base USDC (eip155:8453) x402 v2.",
+      "expected_value_rating": "MEDIUM_HIGH",
+      "red_team_verdict": "PARTIAL_BLOCKED: Added /.well-known/agent-card.json in worker.mjs (awaiting CF deploy); live probe proved x402-list.com charges a $1.00 USDC free_host_fee_required on workers.dev -> skipped at INR 0 budget.",
+      "status": "BLOCKED_FEE_ON_WORKERS_DEV"
     }
   ]
 }

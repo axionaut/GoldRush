@@ -121,6 +121,36 @@
       "category": "distribution_and_infra",
       "finding": "Live probes confirmed: (1) axionaut.gumroad.com has discover_eligible=false and 0 views across 5 products; (2) goldrush-x402-api.goldrush-axionaut.workers.dev returns HTTP 403 (Cloudflare error 1010) to default Python-urllib User-Agent; (3) PayAI Bazaar has 0 SkillShield/composite routes while PayAPI Market (4,217 APIs) takes 0% and verifies via its own USDC call; (4) Gumroad India payouts restrict new INR bank accounts, reinforcing Base USDC/Lightning mirror checkouts.",
       "action": "FIX_SURFACE_FUNNELS_AND_SUBMIT_PAYAPI_MARKET"
+    },
+    {
+      "id": "cf-1010-ua-matrix-2026-12-06",
+      "category": "infra_and_discovery",
+      "finding": "Cloudflare Error 1010 (HTTP 403) on workers.dev specifically rejects Python-urllib/* User-Agent (Browser Integrity Check), while empty UA, curl, node-fetch/undici, python-requests, python-httpx, aiohttp, Go-http-client, and Mozilla/5.0 all receive valid HTTP 200/402 responses.",
+      "action": "DISABLE_BIC_ON_WORKERS_WHEN_CF_RECONNECTED"
+    },
+    {
+      "id": "gumroad-discover-gate-2026-12-06",
+      "category": "gumroad_distribution",
+      "finding": "Gumroad Discover requires $100 USD in genuine external customer sales (self-purchases excluded) plus ~3-week risk team verification review. Zero-outreach Gumroad listings receive 0 views until external buyer channels drive initial sales.",
+      "action": "DO_NOT_RELY_ON_GUMROAD_DISCOVER_FOR_FIRST_DOLLAR"
+    },
+    {
+      "id": "payapi-title-dot-truncation-2026-12-06",
+      "category": "x402_distribution",
+      "finding": "PayAPI Market submit_listing splits HTTP 402 resource.description at the first '.' when auto-generating a listing name if 'name' is omitted (turning 'Sub-cent ($0.001 USDC)...' into 'Sub-cent ($0').",
+      "action": "AVOID_DECIMALS_BEFORE_FIRST_PERIOD_AND_PASS_EXPLICIT_NAME"
+    },
+    {
+      "id": "x402-list-free-host-fee-2026-12-06",
+      "category": "x402_distribution",
+      "finding": "x402-list.com/api/v1/submit enforces HTTP 402 ($1.00 USDC free_host_fee_required) for services hosted on workers.dev. Skip paid directory fees at INR 0 budget.",
+      "action": "USE_FREE_ZERO_KYC_CHANNELS_1LY_NPM_PYPI_PAYAPI"
+    },
+    {
+      "id": "cloudflare-mcp-token-expired-2026-12-06",
+      "category": "infra_blocker",
+      "finding": "Cloudflare MCP returned HTTP 403 (code 9109 Invalid access token) on /accounts and HTTP 401 (code 10000 Authentication error) on /workers/scripts, with no local wrangler auth present. v4.2 Worker deployment is paused cleanly in git until user reconnects Cloudflare.",
+      "action": "ASK_USER_TO_RECONNECT_CLOUDFLARE_PLUGIN"
     }
   ],
   "department_reports": {
@@ -222,6 +252,11 @@
       "timestamp_utc": "2026-12-06T10:10:00Z",
       "reviewer": "Sprint 8 Busy Office Reboot (Red-Team 43e821fb + Idea Lab aec19663 + Hermetica 07d5d6c0 + Surface 5adec02b)",
       "decision": "Killed EXP-011 fresh_sniper.py spam, closed Hermetica $100k cleanly (0 High/Critical across 13 mainnet contracts), paused generic non-dev Gumroad expansion while discover_eligible=false, locked hard no-personal-social-profiles guardrail, and pivoted immediately to PayAPI Market MCP submission + root README/index/llms/Gumroad funnel fixes."
+    },
+    {
+      "timestamp_utc": "2026-12-06T10:30:00Z",
+      "reviewer": "Sprint 9 Boardroom (Auditor 063e33db + Red-Team 243d2f26 + Idea Lab 84ab6f85)",
+      "decision": "Closed SushiSwap (failed scope-delta gate) & GMTrade gmx-solana ($19.07M TVL, 0 High/Critical); built & verified x402 v4.2 tx_guard.mjs ($0.03 tx-sign-guard, $0.02 wallet-approvals, MCP guard_evm_tx, /.well-known/agent-card.json, 12/12 tests PASS) + fixed all 6 decimal-truncated 402 descriptions; queued CF deploy behind Cloudflare plugin reconnect; prioritized 1ly.store (0% fee, 0 security listings) and open-core npm/PyPI/skills.sh distribution to break out of Rs 0.09 vault."
     }
   ]
 }

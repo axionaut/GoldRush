@@ -175,8 +175,24 @@
       "name": "PayAPI Market 0%-Fee Listing & Brand Surface SEO/Conversion Fixes",
       "status": "ACTIVE",
       "capital_required_usd": 0,
-      "empirical_result": "Red-Team + Live Surface Engineer uncovered: (1) PayAPI Market (4,217 verified APIs, 0% fee) has 0 GoldRush listings; (2) index.html hid storefront links behind Promise.all(); (3) root README.md returned 404; (4) llms.txt lacked Sprint 6/7 tools; (5) Gumroad amyws description had broken http://SKILL.md auto-link and no bundle cross-sells.",
-      "next_action": "Submit top 5 routes to PayAPI Market MCP, ship root README.md + index/llms/skillshield/calculator SEO/mobile fixes, and upgrade all 5 Gumroad descriptions."
+      "empirical_result": "Submitted 4 live GoldRush routes (/v1/token-safety, /v1/dex-screener, /v1/web-markdown, /v1/price) to PayAPI Market MCP (accepted pending_review for live Base USDC test call; hourly IP cap retry_after_seconds=2567). PayAPI confirmation emails truncated description at first decimal ('Sub-cent ($0'); fixed all 6 leading 402 descriptions in worker.mjs + v3_routes.mjs. Red-Team Critic verified: Gumroad Discover is locked behind $100 genuine external sales + ~3-week risk review (0 views/0 sales), search engines have 0 indexed axionaut.github.io/GoldRush pages, and skillshield/index.html + sitemap.xml updated to lead with Card/Apple Pay.",
+      "next_action": "Monitor PayAPI Market live Base USDC settlement probe, submit remaining high-ticket routes once IP window resets, and list on 1ly.store."
+    },
+    {
+      "id": "EXP-023",
+      "name": "x402 v4.2 Pre-Sign Tx Guard, Wallet Approvals & A2A Agent Card",
+      "status": "READY_FOR_DEPLOY",
+      "capital_required_usd": 0,
+      "empirical_result": "Built engines/x402-api/tx_guard.mjs (POST /v1/tx-sign-guard $0.03 USDC + GET /v1/wallet-approvals $0.02 USDC + MCP guard_evm_tx tool + /.well-known/agent-card.json alias) and expanded test_worker.mjs (12/12 offline tests PASS, exit 0). Live Cloudflare Worker deploy blocked on expired Cloudflare MCP token (HTTP 403/9109 on /accounts and HTTP 401/10000 on /workers/scripts) and missing local wrangler auth.",
+      "next_action": "Reconnect Cloudflare plugin or set CLOUDFLARE_API_TOKEN, deploy goldrush-x402-api v4.2 live, and register the 2 new routes across PayAPI Market / x402scan / 402index."
+    },
+    {
+      "id": "EXP-024",
+      "name": "SushiSwap ($200k) & GMTrade ($100k) Zero-KYC Scope-Delta Audit",
+      "status": "DONE",
+      "capital_required_usd": 0,
+      "empirical_result": "SushiSwap ($200k max, $68.5M TVL, zero-KYC) failed scope-delta gate (all 3 assets added Oct 2025, no Dec 6 contract delta). GMTrade gmx-solana ($100k max, $19.07M live Solana TVL, active Nov 21-30 post-audit commits on rent.rs/gt.rs/gt_bank.rs) passed gate and underwent full private invariant audit in .scratch/audits/EXP-024_audit_report.md: 0 High/Critical vulnerabilities found.",
+      "next_action": "Archive cleanly; keep fresh_sniper.py / EXP-011 KILLED and only trigger audits on <72h unscoped >=$1M TVL deployments."
     }
   ]
 }

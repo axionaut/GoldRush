@@ -16,8 +16,10 @@ import worker, {
   OPENX402_FACILITATOR_URL,
   PAID_ROUTES,
   REPO_BUNDLE_PRICE_USDC_UNITS,
+  TX_GUARD_PRICE_USDC_UNITS,
   UNCONFIGURED_PAY_TO_PLACEHOLDER,
   USDC_BASE_ADDRESS,
+  WALLET_APPROVALS_PRICE_USDC_UNITS,
   createHandler,
   decodeBase64Json,
   encodeBase64Json,
@@ -311,6 +313,35 @@ function createMockFetch({
       );
     }
 
+    if (urlStr.includes("api.gopluslabs.io/api/v2/token_approval_security")) {
+      const isRisky = urlStr.toLowerCase().includes("bad0000000000000000000000000000000000bad");
+      return new Response(
+        JSON.stringify({
+          result: isRisky
+            ? [
+                {
+                  token_address: USDC_BASE_ADDRESS,
+                  token_symbol: "USDC",
+                  approved_list: [
+                    {
+                      approved_contract: "0x000000000022d473030f116ddee9f6b43ac78ba3",
+                      approved_amount: "Unlimited",
+                      address_info: { contract_name: "Permit2", malicious_behavior: [] },
+                    },
+                    {
+                      approved_contract: "0xbad0000000000000000000000000000000000bad",
+                      approved_amount: "Unlimited",
+                      address_info: { contract_name: "Drainer", phishing_activities: "1" },
+                    },
+                  ],
+                },
+              ]
+            : [],
+        }),
+        { status: 200 }
+      );
+    }
+
     if (urlStr.includes("api.honeypot.is/v2/IsHoneypot")) {
       const isScam = urlStr.toLowerCase().includes("bad0000000000000000000000000000000000bad");
       return new Response(
@@ -577,7 +608,7 @@ test("GET /health and GET / return free discovery metadata and payTo configurati
   assert.equal(openApi.servers[0].url, "https://api.goldrush.example.com");
   assert.deepEqual(openApi.paths["/health"].get.security, []);
   assert.deepEqual(openApi.paths["/v1/demo"].post.security, []);
-  assert.equal(Object.keys(PAID_ROUTES).length, 20);
+  assert.equal(Object.keys(PAID_ROUTES).length, 22);
   for (const path of Object.keys(PAID_ROUTES)) {
     assert.ok(PAID_ROUTES[path].tags.length <= 5, `${path} exceeds 5 tags`);
     const httpMethod = (PAID_ROUTES[path].method || "GET").toLowerCase();
@@ -599,12 +630,17 @@ test("GET /health and GET / return free discovery metadata and payTo configurati
   assert.equal(mcpCardRes.status, 200);
   const mcpCard = await mcpCardRes.json();
   assert.equal(mcpCard.transport.type, "streamable-http");
-  assert.equal(mcpCard.tools.length, 4);
+  assert.equal(mcpCard.tools.length, 5);
 
   const agentCardRes = await worker.fetch(makeRequest("/.well-known/agent.json"), makeEnv());
   assert.equal(agentCardRes.status, 200);
   const agentCard = await agentCardRes.json();
   assert.equal(agentCard.skills.length, Object.keys(PAID_ROUTES).length);
+
+  const agentCardAliasRes = await worker.fetch(makeRequest("/.well-known/agent-card.json"), makeEnv());
+  assert.equal(agentCardAliasRes.status, 200);
+  const agentCardAlias = await agentCardAliasRes.json();
+  assert.equal(agentCardAlias.skills.length, Object.keys(PAID_ROUTES).length);
 
   const llmsRes = await worker.fetch(makeRequest("/llms.txt"), makeEnv());
   assert.equal(llmsRes.status, 200);
@@ -1328,7 +1364,8 @@ test("Skill Shield POST routes, free /v1/demo, /mcp JSON-RPC, and PayAI 403 fall
   );
   assert.equal(listRes.status, 200);
   const listBody = await listRes.json();
-  assert.equal(listBody.result.tools.length, 4);
+  assert.equal(listBody.result.tools.length, 5);
+  assert.ok(listBody.result.tools.some((t) => t.name === "guard_evm_tx"));
 
   const call402Res = await handler(
     makeRequest("/mcp", {
@@ -1420,6 +1457,155 @@ test("Skill Shield POST routes, free /v1/demo, /mcp JSON-RPC, and PayAI 403 fall
   assert.equal(dossierBody.engine, "contract-trust-dossier");
   assert.equal(dossierBody.verification.sourcify_status, "exact_match");
   assert.equal(dossierBody.protocol_tvl.current_tvl_usd, 18500000000);
+
+  // Pre-sign tx-sign-guard ($0.03) + wallet-approvals ($0.02) + MCP guard_evm_tx
+  const sig30k = encodeBase64Json(makeSamplePaymentPayload({ accepted: { scheme: "exact", network: BASE_NETWORK_CAIP2, amount: TX_GUARD_PRICE_USDC_UNITS, asset: USDC_BASE_ADDRESS, payTo: TEST_PAY_TO, maxTimeoutSeconds: 300 } }));
+  const sig20k = encodeBase64Json(makeSamplePaymentPayload({ accepted: { scheme: "exact", network: BASE_NETWORK_CAIP2, amount: WALLET_APPROVALS_PRICE_USDC_UNITS, asset: USDC_BASE_ADDRESS, payTo: TEST_PAY_TO, maxTimeoutSeconds: 300 } }));
+
+  const badGuardRes = await handler(
+    makeRequest("/v1/tx-sign-guard", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "PAYMENT-SIGNATURE": sig30k },
+      body: JSON.stringify({ to: "invalid-addr", data: "0x" }),
+    }),
+    makeEnv()
+  );
+  assert.equal(badGuardRes.status, 400);
+
+  const unlimitedApproveRes = await handler(
+    makeRequest("/v1/tx-sign-guard", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "PAYMENT-SIGNATURE": sig30k },
+      body: JSON.stringify({
+        chain: "base",
+        to: USDC_BASE_ADDRESS,
+        data: "0x095ea7b3000000000000000000000000000000000022d473030f116ddee9f6b43ac78ba3ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      }),
+    }),
+    makeEnv()
+  );
+  assert.equal(unlimitedApproveRes.status, 200);
+  const unlimitedBody = await unlimitedApproveRes.json();
+  assert.equal(unlimitedBody.verdict, "WARN");
+  assert.equal(unlimitedBody.decoded_action, "approve(address,uint256)");
+  assert.equal(unlimitedBody.decoded_args.unlimited, true);
+
+  const setApprovalAllRes = await handler(
+    makeRequest("/v1/tx-sign-guard", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "PAYMENT-SIGNATURE": sig30k },
+      body: JSON.stringify({
+        chain: "base",
+        to: "0x3333333333333333333333333333333333333333",
+        data: "0xa22cb465000000000000000000000000bad0000000000000000000000000000000000bad0000000000000000000000000000000000000000000000000000000000000001",
+      }),
+    }),
+    makeEnv()
+  );
+  assert.equal(setApprovalAllRes.status, 200);
+  const setApprovalBody = await setApprovalAllRes.json();
+  assert.equal(setApprovalBody.verdict, "BLOCK");
+  assert.ok(setApprovalBody.flags.some((f) => f.id === "nft_set_approval_for_all"));
+  assert.ok(setApprovalBody.flags.some((f) => f.id === "malicious_address_hit"));
+
+  const upgradeRes = await handler(
+    makeRequest("/v1/tx-sign-guard", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "PAYMENT-SIGNATURE": sig30k },
+      body: JSON.stringify({
+        chain: "base",
+        to: "0x4444444444444444444444444444444444444444",
+        data: "0x3659cfe60000000000000000000000005555555555555555555555555555555555555555",
+        authorization_list: [{ address: "0x6666666666666666666666666666666666666666", nonce: 0 }],
+      }),
+    }),
+    makeEnv()
+  );
+  assert.equal(upgradeRes.status, 200);
+  const upgradeBody = await upgradeRes.json();
+  assert.equal(upgradeBody.verdict, "BLOCK");
+  assert.ok(upgradeBody.flags.some((f) => f.id === "proxy_upgrade_call"));
+  assert.ok(upgradeBody.flags.some((f) => f.id === "eip7702_eoa_delegation"));
+
+  const cleanTransferRes = await handler(
+    makeRequest("/v1/tx-sign-guard", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "PAYMENT-SIGNATURE": sig30k },
+      body: JSON.stringify({
+        chain: "base",
+        to: USDC_BASE_ADDRESS,
+        data: "0xa9059cbb000000000000000000000000333333333333333333333333333333333333333300000000000000000000000000000000000000000000000000000000000f4240",
+      }),
+    }),
+    makeEnv()
+  );
+  assert.equal(cleanTransferRes.status, 200);
+  assert.equal((await cleanTransferRes.json()).verdict, "ALLOW");
+
+  const mcpGuardRes = await handler(
+    makeRequest("/mcp", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "PAYMENT-SIGNATURE": sig30k },
+      body: JSON.stringify({
+        jsonrpc: "2.0",
+        id: 40,
+        method: "tools/call",
+        params: {
+          name: "guard_evm_tx",
+          arguments: {
+            chain: "base",
+            to: USDC_BASE_ADDRESS,
+            data: "0x095ea7b3000000000000000000000000000000000022d473030f116ddee9f6b43ac78ba3ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          },
+        },
+      }),
+    }),
+    makeEnv()
+  );
+  assert.equal(mcpGuardRes.status, 200);
+  const mcpGuardBody = await mcpGuardRes.json();
+  assert.equal(mcpGuardBody.result.structuredContent.engine, "tx-sign-guard");
+  assert.equal(mcpGuardBody.result.structuredContent.verdict, "WARN");
+
+  const badWalletReq = await handler(
+    makeRequest("/v1/wallet-approvals?address=not-hex", {
+      headers: { "PAYMENT-SIGNATURE": sig20k },
+    }),
+    makeEnv()
+  );
+  assert.equal(badWalletReq.status, 400);
+
+  const riskyWalletRes = await handler(
+    makeRequest("/v1/wallet-approvals?address=0xbad0000000000000000000000000000000000bad&chain=base", {
+      headers: { "PAYMENT-SIGNATURE": sig20k },
+    }),
+    makeEnv()
+  );
+  assert.equal(riskyWalletRes.status, 200);
+  const riskyWalletBody = await riskyWalletRes.json();
+  assert.equal(riskyWalletBody.engine, "wallet-approvals");
+  assert.equal(riskyWalletBody.verdict, "BLOCK");
+  assert.equal(riskyWalletBody.total_approvals, 2);
+  assert.equal(riskyWalletBody.malicious_spenders, 1);
+
+  const fallbackWalletHandler = createHandler({
+    fetchImpl: async (url, init = {}) => {
+      if (String(url).includes("token_approval_security")) {
+        return new Response(JSON.stringify({ error: "upstream_down" }), { status: 500 });
+      }
+      return createMockFetch()(url, init);
+    },
+  });
+  const fallbackWalletRes = await fallbackWalletHandler(
+    makeRequest(`/v1/wallet-approvals?address=${TEST_PAY_TO}&chain=base`, {
+      headers: { "PAYMENT-SIGNATURE": sig20k },
+    }),
+    makeEnv()
+  );
+  assert.equal(fallbackWalletRes.status, 200);
+  const fallbackWalletBody = await fallbackWalletRes.json();
+  assert.equal(fallbackWalletBody.data_source, "base_rpc_permit2_fallback");
+  assert.equal(fallbackWalletBody.total_approvals, 2);
 
   // OpenX402 HTTP 200 address_not_registered cascades cleanly to Ultravioleta DAO
   const addrNotRegCalls = [];
