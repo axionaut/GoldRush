@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-12-06T00:31:19Z",
-  "updated_at_display": "2026-12-06 00:31 UTC",
+  "updated_at": "2026-12-06T06:18:05Z",
+  "updated_at_display": "2026-12-06 06:18 UTC",
   "source": "live_bounties.json",
   "stats": {
-    "total_active_prize_pool_usd": 236150.0,
+    "total_active_prize_pool_usd": 239725.0,
     "hackathon_pool_usd": 235000,
-    "bounty_pool_usd": 1150.0,
-    "live_bounties_count": 4,
+    "bounty_pool_usd": 4725.0,
+    "live_bounties_count": 11,
     "hackathons_count": 5,
-    "algora_count": 3,
-    "crypto_count": 0,
-    "github_count": 4
+    "algora_count": 5,
+    "crypto_count": 1,
+    "github_count": 11
   },
   "hackathons": [
     {
@@ -91,20 +91,78 @@
   ],
   "bounties": [
     {
-      "id": "bounty-102ec2aa7a5f",
+      "id": "bounty-defd25cc671c",
       "type": "bounty",
-      "repo": "ilhamraduanbis-source/toyol-digital",
-      "title": "\ud83e\udddf Toyol Radar \u2014 calon ganjaran untuk disahkan",
-      "reward": "$1,000",
-      "reward_usd": 1000.0,
-      "labels": [],
-      "categories": [
-        "github",
-        "algora"
+      "repo": "aLexzzz430/Cognitive-OS",
+      "title": "[ Bounty $3k ] [ Research ] Collect and compare AI-generated AGI architecture proposals",
+      "reward": "$3,000",
+      "reward_usd": 3000.0,
+      "labels": [
+        "reward",
+        "bounty",
+        "research"
       ],
-      "platform": "Algora",
-      "updated": "2026-12-05",
-      "url": "https://github.com/ilhamraduanbis-source/toyol-digital/issues/1",
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-06",
+      "url": "https://github.com/aLexzzz430/Cognitive-OS/issues/5",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-2c255cf03fe1",
+      "type": "bounty",
+      "repo": "microg/GmsCore",
+      "title": "[BOUNTY] WearOS Support [$2340]",
+      "reward": "$1,340",
+      "reward_usd": 1340.0,
+      "labels": [
+        "enhancement",
+        "bounty"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-06",
+      "url": "https://github.com/microg/GmsCore/issues/2843",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-735bc6416df4",
+      "type": "bounty",
+      "repo": "SPLURT-Station/S.P.L.U.R.T-tg",
+      "title": "[BOUNTY] Genital size completion/respriting $100+",
+      "reward": "$100",
+      "reward_usd": 100.0,
+      "labels": [
+        "bounty"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-06",
+      "url": "https://github.com/SPLURT-Station/S.P.L.U.R.T-tg/issues/109",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-1e91a70a0137",
+      "type": "bounty",
+      "repo": "react/react",
+      "title": "Bug: Suspense fallback remounts on hydration after use(browser()) + client use(promise)",
+      "reward": "$100",
+      "reward_usd": 100.0,
+      "labels": [
+        "Status: Unconfirmed"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-06",
+      "url": "https://github.com/react/react/issues/37620",
       "source": "live_bounties.json"
     },
     {
@@ -145,19 +203,100 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-b82e16ae2cf7",
+      "id": "bounty-b8e18b08044d",
+      "type": "bounty",
+      "repo": "speakers-in-tech/conference-data",
+      "title": "Add QCon to the conference data tracker",
+      "reward": "$10",
+      "reward_usd": 10.0,
+      "labels": [
+        "\ud83d\udc8e Bounty"
+      ],
+      "categories": [
+        "github",
+        "algora"
+      ],
+      "platform": "Algora",
+      "updated": "2026-12-06",
+      "url": "https://github.com/speakers-in-tech/conference-data/issues/11",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-8f1543808de8",
       "type": "bounty",
       "repo": "bad-antics/lateralus-lang",
-      "title": "[bounty] LQL GROUP BY returns one null group for distinct nested field values",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
+      "title": "[bounty] Bloom optimal_params exceeds documented target false-positive rate",
+      "reward": "$10",
+      "reward_usd": 10.0,
       "labels": [],
       "categories": [
         "github"
       ],
       "platform": "GitHub Bounty",
-      "updated": "2026-12-05",
-      "url": "https://github.com/bad-antics/lateralus-lang/issues/1700",
+      "updated": "2026-12-06",
+      "url": "https://github.com/bad-antics/lateralus-lang/issues/1706",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-75e6e6300998",
+      "type": "bounty",
+      "repo": "PG-AGI/toingg-jarvis",
+      "title": "[Feature]:  Cross-platform packaging and native installers for Windows, Linux, and macOS",
+      "reward": "$5",
+      "reward_usd": 5.0,
+      "labels": [
+        "enhancement",
+        "approved",
+        "reward eligible",
+        "\ud83d\udc8e Bounty",
+        "$5"
+      ],
+      "categories": [
+        "github",
+        "algora"
+      ],
+      "platform": "Algora",
+      "updated": "2026-12-06",
+      "url": "https://github.com/PG-AGI/toingg-jarvis/issues/13",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-521c352d4998",
+      "type": "bounty",
+      "repo": "siccfo/sic-escrow",
+      "title": "Bounty 3 of 3 (task 4): Agent quickstart - 5 USDC",
+      "reward": "$5",
+      "reward_usd": 5.0,
+      "labels": [
+        "bounty"
+      ],
+      "categories": [
+        "github",
+        "crypto"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-06",
+      "url": "https://github.com/siccfo/sic-escrow/issues/3",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-d4680a9bd3ae",
+      "type": "bounty",
+      "repo": "Feel-ix-343/markdown-oxide",
+      "title": "Unresolved reference when using `[[` and `]]`",
+      "reward": "$5",
+      "reward_usd": 5.0,
+      "labels": [
+        "good first issue",
+        "devin"
+      ],
+      "categories": [
+        "github",
+        "algora"
+      ],
+      "platform": "Algora",
+      "updated": "2026-12-06",
+      "url": "https://github.com/Feel-ix-343/markdown-oxide/issues/269",
       "source": "live_bounties.json"
     }
   ]
