@@ -2647,8 +2647,20 @@ export function createHandler({ fetchImpl } = {}) {
           },
         });
       }
-      if (rpc.method === "notifications/initialized") {
+      if (rpc.method && String(rpc.method).startsWith("notifications/")) {
         return new Response(null, { status: 204, headers: CORS_HEADERS });
+      }
+      if (rpc.method === "ping") {
+        return jsonResponse({ jsonrpc: "2.0", id, result: {} });
+      }
+      if (rpc.method === "resources/list") {
+        return jsonResponse({ jsonrpc: "2.0", id, result: { resources: [] } });
+      }
+      if (rpc.method === "resources/templates/list") {
+        return jsonResponse({ jsonrpc: "2.0", id, result: { resourceTemplates: [] } });
+      }
+      if (rpc.method === "prompts/list") {
+        return jsonResponse({ jsonrpc: "2.0", id, result: { prompts: [] } });
       }
       if (rpc.method === "tools/list") {
         return jsonResponse({
@@ -2721,14 +2733,21 @@ export function createHandler({ fetchImpl } = {}) {
     }
 
     const expectedMethod = (routeSpec.method || "GET").toUpperCase();
+    if (request.method === "HEAD") {
+      const challengeRes = buildChallengeResponse(routeSpec, url, config);
+      return new Response(null, {
+        status: challengeRes.status,
+        headers: challengeRes.headers,
+      });
+    }
     if (request.method !== expectedMethod) {
       return jsonResponse(
         {
           error: "Method Not Allowed",
-          allowed: [expectedMethod, "OPTIONS"],
+          allowed: [expectedMethod, "HEAD", "OPTIONS"],
         },
         405,
-        { Allow: `${expectedMethod}, OPTIONS` }
+        { Allow: `${expectedMethod}, HEAD, OPTIONS` }
       );
     }
 

@@ -209,6 +209,14 @@
       "capital_required_usd": 0,
       "empirical_result": "Created root action.yml, scripts/skillshield_action.mjs (zero-dep Node 20 scanner wrapping engines/x402-api/skill_shield.mjs for SKILL.md/CLAUDE.md/AGENTS.md/.cursorrules, mcp*.json, package.json, and secrets), and scripts/test_skillshield_action.mjs (2/2 tests PASS; clean repo self-scan verdict=SAFE across 6 files, 0 findings). Added GitHub Action usage snippet + 1ly.store links to README.md and tagged v1.0.0 / v1.",
       "next_action": "Monitor GitHub Action usage and conversions into SkillShield Pro ($14.25-$19) and GoldRush MCP; publish npm/PyPI CLI once brand tokens are provided."
+    },
+    {
+      "id": "EXP-027",
+      "name": "Worker HEAD 402 + MCP Lifecycle Fix, 1ly.store Profile & a2aregistry.org",
+      "status": "LIVE_DEPLOYED",
+      "capital_required_usd": 0,
+      "empirical_result": "Cloudflare Observability telemetry revealed external US/NL/DE clients hitting HTTP 405 on HEAD /v1/* and HTTP 404 on POST /mcp ping/resources/list. Added HEAD -> HTTP 402 (+ PAYMENT-REQUIRED header) and MCP ping/resources/list/prompts/list/notifications/* handlers in engines/x402-api/worker.mjs (12/12 unit tests PASS) and deployed live via Cloudflare MCP with keep_bindings secret preservation (deployment_id 152c28c6a1534f0d8b3b107a916c0eb4). Polished 1ly.store/goldrush bio via PATCH /api/v1/profile (HTTP 200) and registered /.well-known/agent-card.json on a2aregistry.org (HTTP 201, searchable via GET /api/agents?search=goldrush).",
+      "next_action": "Monitor inbound MCP/x402 calls, evaluate Docker MCP Registry remote-server PR (idea-s11-03) and MPP wrapper (idea-s11-01)."
     }
   ]
 }

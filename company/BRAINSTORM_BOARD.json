@@ -344,8 +344,44 @@
       "distribution_channel": "https://x402-list.com/submit, https://a2a-registry.org/submit, /.well-known/agent-card.json.",
       "payment_rail": "Base USDC (eip155:8453) x402 v2.",
       "expected_value_rating": "MEDIUM_HIGH",
-      "red_team_verdict": "PARTIAL_BLOCKED: Added /.well-known/agent-card.json in worker.mjs (awaiting CF deploy); live probe proved x402-list.com charges a $1.00 USDC free_host_fee_required on workers.dev -> skipped at INR 0 budget.",
-      "status": "BLOCKED_FEE_ON_WORKERS_DEV"
+      "red_team_verdict": "PARTIAL_BLOCKED: Added /.well-known/agent-card.json live on Worker and registered goldrush on a2aregistry.org (HTTP 201); x402-list.com requires $1.00 USDC fee on workers.dev -> skipped at INR 0 budget.",
+      "status": "PARTIAL_LIVE_A2AREGISTRY"
+    },
+    {
+      "id": "idea-s11-01",
+      "lane": "Lane B - Zero-KYC Protocol Monetization",
+      "author_role": "Unconventional Idea Lab Scout (Sprint 11)",
+      "category": "mpp-tempo-x402-dual-protocol",
+      "pitch": "MPP + x402 Dual-Protocol Endpoint on mpp.dev/services: wrap goldrush-x402-api with mppx (tempo.charge TIP-20 + evm.charge) alongside x402 v2 for recipient-only verification (~500ms finality, $0 gas, 0% KYC) to 0x57c566173084465f10EeBcf89834D38cF42F8731.",
+      "distribution_channel": "mpp.dev/services, mpp.dev/mcp/services, paymentscan.xyz, awesome-mpp.",
+      "payment_rail": "Tempo TIP-20 + EVM USDC via mppx alongside Base USDC x402 v2.",
+      "expected_value_rating": "HIGH (144 live services on mpp.dev/api/services with 0 security/SKILL.md/EIP-7702 competitors)",
+      "red_team_verdict": "QUEUED_FOR_VERIFY: Recipient-only verification & zero security peers verified via GET mpp.dev/api/services.",
+      "status": "QUEUED"
+    },
+    {
+      "id": "idea-s11-02",
+      "lane": "Lane B - IDE Marketplace Open-Core Funnel",
+      "author_role": "Unconventional Idea Lab Scout (Sprint 11)",
+      "category": "openvsx-vscode-skillshield-extension",
+      "pitch": "OpenVSX + VS Code Marketplace SkillShield Guard Extension: free inline diagnostics for SKILL.md, .cursorrules, mcp.json, and calldata with 1-click $5/$19 Base USDC Pro CI/Dossier unlock via 1ly.store/goldrush + GitHub Pages.",
+      "distribution_channel": "open-vsx.org (Cursor, Windsurf, Antigravity) + marketplace.visualstudio.com ($0 publish, zero KYC).",
+      "payment_rail": "Base USDC (1ly.store / skillshield) + Gumroad LAUNCH25 ($14.25-$19).",
+      "expected_value_rating": "HIGH (OpenVSX search shows peer security extensions at 742-6,201 installs with 0 eip-7702 tools)",
+      "red_team_verdict": "QUEUED: Requires VSIX bundle + OpenVSX Eclipse/OVSX namespace token.",
+      "status": "QUEUED"
+    },
+    {
+      "id": "idea-s11-03",
+      "lane": "Lane B - Container & Sandbox MCP Distribution",
+      "author_role": "Unconventional Idea Lab Scout (Sprint 11)",
+      "category": "docker-mcp-hf-space-funnel",
+      "pitch": "Docker MCP Registry Remote Server PR + HuggingFace CPU Space interactive demo pointing directly to https://goldrush-x402-api.goldrush-axionaut.workers.dev/mcp and 1ly.store/goldrush.",
+      "distribution_channel": "github.com/docker/mcp-registry (327 servers, 0 skill.md/eip-7702 tools) & huggingface.co/spaces (0 skill.md spaces).",
+      "payment_rail": "Base USDC x402 v2 ($0.002-$0.50) + 1ly.store/goldrush ($0.005-$0.01).",
+      "expected_value_rating": "MEDIUM_HIGH",
+      "red_team_verdict": "QUEUED: Remote MCP server spec requires zero Docker build; PR-based catalog listing.",
+      "status": "QUEUED"
     }
   ]
 }

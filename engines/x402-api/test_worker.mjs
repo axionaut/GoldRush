@@ -1727,6 +1727,35 @@ test("Skill Shield POST routes, free /v1/demo, /mcp JSON-RPC, and PayAI 403 fall
   const okProxyBody = await okProxyRes.json();
   assert.equal(okProxyBody.x402.payment_rail, "1ly-proxy");
   assert.ok(okProxyBody.assets.ETH);
+
+  // HEAD on paid routes returns 402 + PAYMENT-REQUIRED with empty body
+  const headRes = await proxyHandler(
+    makeRequest("/v1/token-safety", { method: "HEAD" }),
+    makeEnv()
+  );
+  assert.equal(headRes.status, 402);
+  assert.ok(headRes.headers.get("PAYMENT-REQUIRED"));
+  assert.equal(await headRes.text(), "");
+
+  // POST /mcp lifecycle methods (ping, resources/list, prompts/list) return 200
+  for (const [m, expectedKey] of [
+    ["ping", null],
+    ["resources/list", "resources"],
+    ["prompts/list", "prompts"],
+  ]) {
+    const mcpLifeRes = await proxyHandler(
+      makeRequest("/mcp", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ jsonrpc: "2.0", id: 9, method: m }),
+      }),
+      makeEnv()
+    );
+    assert.equal(mcpLifeRes.status, 200);
+    const mcpLifeBody = await mcpLifeRes.json();
+    assert.equal(mcpLifeBody.id, 9);
+    if (expectedKey) assert.ok(Array.isArray(mcpLifeBody.result[expectedKey]));
+  }
 });
 
 test(

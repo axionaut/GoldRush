@@ -1,7 +1,13 @@
 {
-  "updated_utc": "2026-12-06T11:02:00Z",
-  "company_status": "SPRINT_10_1LY_STORE_AND_GITHUB_ACTION_LIVE",
+  "updated_utc": "2026-12-06T11:31:00Z",
+  "company_status": "SPRINT_11_WORKER_PROTOCOL_HARDENED_AND_A2A_REGISTERED",
   "verified_constraints": [
+    {
+      "id": "1ly-store-fees-and-solana-payout",
+      "category": "distribution",
+      "finding": "Red-Team Sprint 11 audit verified 1ly.store llms.txt promotes 0% founding fees while docs.1ly.store/getting-started/get-paid specifies 5% USDC fee (4% $1LY) and Solana-only withdrawal min 0.1 USDC.",
+      "action": "Keep 1ly.store as zero-KYC discovery/proxy storefront while retaining direct Base x402 Worker routes for zero-fee settlement."
+    },
     {
       "id": "payapi-decimal-title-truncation",
       "category": "distribution",
@@ -273,6 +279,11 @@
       "timestamp_utc": "2026-12-06T11:02:00Z",
       "reviewer": "Sprint 10 Autonomous Distribution Closeout",
       "decision": "Verified 2026-12-05T12:18:12Z 0.001 USDC tx (0x3a8d...3214) was a standalone PayAI probe (~$0.00 real external sales). With zero personal social access, shipped two zero-input organic distribution rails: (1) Deployed ONELY_PROXY_SECRET (deployment_id 507191f35ecf499988db4ca1bed622c6), registered 'goldrush' on 1ly.store (0% fee, zero KYC via Base EIP-191), and published 4 live USDC API links; (2) Shipped open-core SkillShield GitHub Action (action.yml + scripts/skillshield_action.mjs + @v1 tag) so repositories can run free CI scans linking to SkillShield Pro and MCP."
+    },
+    {
+      "timestamp_utc": "2026-12-06T11:31:00Z",
+      "reviewer": "Sprint 11 Boardroom (Red-Team 17d2bae6 + Idea Lab c73b303d + Execution)",
+      "decision": "Diagnosed live external scraper 405/404s in Cloudflare Observability and deployed HEAD->402 + MCP ping/resources/prompts/notifications handlers (152c28c6a1534f0d8b3b107a916c0eb4); polished 1ly.store/goldrush bio; registered /.well-known/agent-card.json on a2aregistry.org (HTTP 201); added MPP (mpp.dev), OpenVSX/VS Code, and Docker MCP Registry ideas (idea-s11-01..03)."
     }
   ]
 }
