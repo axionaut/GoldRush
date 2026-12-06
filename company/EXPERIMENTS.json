@@ -233,6 +233,14 @@
       "capital_required_usd": 0,
       "empirical_result": "Shipped GET /v1/solana-token-safety ($0.002 Base USDC, key-free api.rugcheck.xyz + DexScreener Solana fallback), free GET /v1/badge (Shields.io v1 JSON), friendly GET /v1/demo JSON guide, extra A2A card path aliases (/.well-known/a2a/agent-card.json, /.well-known/agent-card, /agent.json), and MCP roots/list + logging/setLevel + completion/complete handlers (12/12 Worker unit tests PASS). Deployed live to Cloudflare (deployment_id a5d0699372d8423d909cee9fb20e8f2e; verified live RugCheck 200, 402 challenge, healthcheck 200, /v1/badge 200), published 5th 1ly.store link (/api/link/goldrush/solana-token-safety -> HTTP 201 create + live HTTP 402 gate), and promoted SkillShield Action + badge to top hero of README.md.",
       "next_action": "Monitor external x402 + 1ly Solana buyers, re-publish Official MCP Registry once full v4.2 tx_guard.mjs is uploaded, and execute Lane 1/2 unlock once user selects."
+    },
+    {
+      "id": "EXP-030",
+      "name": "Full Multi-Directory Refresh (x402scan, 402index, Ultravioleta DAO & Official MCP Registry v4.1.0)",
+      "status": "LIVE_DEPLOYED",
+      "capital_required_usd": 0,
+      "empirical_result": "Ran Sprint 14 machine-directory sync (.scratch/refresh_dist_s14.mjs): (1) 402index.io POST /v1/solana-token-safety HTTP 201 live (id 197521fc-19ee-4d4c-aa49-e33a31fd1979) + 6/6 clean title/description PATCHes HTTP 200; (2) Official MCP Registry v0.1 published v4.1.0 (HTTP 200 auth & publish) syncing Glama; (3) x402scan registerFromOrigin HTTP 200 (registered=20, publicCount=4, total=25, failed=0, failedDetails=[]); (4) Ultravioleta DAO POST /v1/solana-token-safety HTTP 201. Confirmed img.shields.io/endpoint renders valid 200 SVG (1,353B) and zero new <72h >=$1M zero-KYC bug bounties today.",
+      "next_action": "Evaluate adding MPP WWW-Authenticate: Payment header for mppscan.com / mpp.dev without re-introducing x402scan warnings, build $0.05 agent-endpoint-lint / upgrade-diff routes, and act on Lane 1/2 user selection."
     }
   ]
 }

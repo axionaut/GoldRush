@@ -406,6 +406,30 @@
       "expected_value_rating": "MEDIUM_HIGH",
       "red_team_verdict": "PARTIAL_LIVE_BADGE: GET /v1/badge live HTTP 200 on Cloudflare Worker + embedded at top of README.md.",
       "status": "PARTIAL_LIVE_BADGE"
+    },
+    {
+      "id": "idea-s14-01",
+      "lane": "Lane B - Zero-KYC x402 & Agent Builder Infrastructure",
+      "author_role": "Sprint 14 Red-Team & Fresh-Signal Auditor (926a2103)",
+      "category": "x402-a2a-mcp-endpoint-linter",
+      "pitch": "POST /v1/agent-endpoint-lint ($0.05 Base USDC): Automated x402/A2A/MCP readiness grader checking /.well-known/agent-card.json, POST message/send conformance, HEAD 402 headers, openapi.json x-payment-info, CF-1010 UA blocks, and bare proxy_key healthchecks.",
+      "distribution_channel": "PayAPI Market, 1ly.store, x402scan, 402index, mpp.dev (0 competing agent-lint services).",
+      "payment_rail": "Base USDC (eip155:8453) x402 v2.",
+      "expected_value_rating": "HIGH (50x unit price vs $0.001 endpoints)",
+      "red_team_verdict": "QUEUED_FOR_VERIFY: Built directly from lessons learned fixing GoldRush's own 402/A2A/1ly conformance.",
+      "status": "QUEUED"
+    },
+    {
+      "id": "idea-s14-02",
+      "lane": "Lane B - Zero-KYC On-Chain Security & Trading Guards",
+      "author_role": "Sprint 14 Red-Team & Fresh-Signal Auditor (926a2103)",
+      "category": "eip1967-proxy-upgrade-monitor",
+      "pitch": "GET /v1/upgrade-diff ($0.05 Base USDC): Zero-API-key EIP-1967 implementation/admin storage-slot + Sourcify v2 ABI delta monitor alerting trading agents before interacting with recently upgraded contracts.",
+      "distribution_channel": "PayAPI Market, 1ly.store, x402scan, mpp.dev.",
+      "payment_rail": "Base USDC (eip155:8453) x402 v2.",
+      "expected_value_rating": "HIGH",
+      "red_team_verdict": "QUEUED_FOR_VERIFY: Zero live upgrade-diff tools among 144 mpp.dev services or 1ly.store.",
+      "status": "QUEUED"
     }
   ]
 }
