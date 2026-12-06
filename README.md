@@ -1,6 +1,20 @@
 # Axionaut Digital Storefront, Free Web Tools & GoldRush x402 API
 
-Live interactive browser tools, lifetime offline kits, and permissionless HTTP 402 / MCP endpoints.
+[![SkillShield CI](https://img.shields.io/endpoint?url=https%3A%2F%2Fgoldrush-x402-api.goldrush-axionaut.workers.dev%2Fv1%2Fbadge)](https://axionaut.github.io/GoldRush/skillshield/)
+
+Live interactive browser security & financial tools, lifetime offline kits, an open-core GitHub Action, and permissionless HTTP 402 / MCP / A2A endpoints on Base USDC.
+
+## SkillShield GitHub Action (Free Open-Core CI Scanner)
+
+Scan your repository's `SKILL.md`, `CLAUDE.md`, `AGENTS.md`, `.cursorrules`, `mcp*.json`, and `package.json` manifests for prompt injection, tool poisoning, install-hook RCE, and hardcoded secrets with zero dependencies:
+
+```yaml
+- name: Run SkillShield Security Scan
+  uses: axionaut/GoldRush@v1
+  with:
+    path: "."
+    fail-on: "high"
+```
 
 ## Free Online Interactive Tools (Zero Signup)
 
@@ -29,21 +43,11 @@ Live interactive browser tools, lifetime offline kits, and permissionless HTTP 4
 - **x402 Discovery:** https://goldrush-x402-api.goldrush-axionaut.workers.dev/.well-known/x402
 - **A2A Agent Card:** https://goldrush-x402-api.goldrush-axionaut.workers.dev/.well-known/agent-card.json
 - **Streamable HTTP MCP Endpoint:** https://goldrush-x402-api.goldrush-axionaut.workers.dev/mcp
-- **1ly.store Base USDC Storefront (Human + Agent, 0% Fee):**
-  - Token Safety & Honeypot Audit (`$0.01`): https://1ly.store/api/link/goldrush/evm-token-safety
+- **1ly.store Base USDC Storefront (Humans + Agents):**
+  - Solana Token Safety & RugCheck Audit (`$0.01`): https://1ly.store/api/link/goldrush/solana-token-safety
+  - EVM Token Safety & Honeypot Audit (`$0.01`): https://1ly.store/api/link/goldrush/evm-token-safety
   - Multi-Chain DEX Screener (`$0.005`): https://1ly.store/api/link/goldrush/dex-screener
   - Web-to-Markdown + Injection Reader (`$0.01`): https://1ly.store/api/link/goldrush/web-markdown
   - Live Crypto Prices & USD/INR FX (`$0.005`): https://1ly.store/api/link/goldrush/crypto-price-fx
-- **Highlights:** 20 permissionless HTTP 402 endpoints (`$0.001`–`$0.50` USDC on Base `eip155:8453`) covering Skill Shield security scans, token safety, DEX pairs, web-to-markdown, domain intel, secret redaction, ETH/BTC price feeds, and Base wallet/tx lookup.
-
-## SkillShield GitHub Action (Free Open-Core CI Scanner)
-
-Scan your repository's `SKILL.md`, `CLAUDE.md`, `AGENTS.md`, `.cursorrules`, `mcp*.json`, and `package.json` manifests for prompt injection, tool poisoning, install-hook RCE, and hardcoded secrets with zero dependencies:
-
-```yaml
-- name: Run SkillShield Security Scan
-  uses: axionaut/GoldRush@v1
-  with:
-    path: "."
-    fail-on: "high"
-```
+- **Dynamic Shields.io Badge Endpoint:** https://goldrush-x402-api.goldrush-axionaut.workers.dev/v1/badge
+- **Highlights:** 21+ live permissionless HTTP 402 endpoints (`$0.001`–`$0.50` USDC on Base `eip155:8453`) covering Solana & EVM token safety, Skill Shield security scans, web-to-markdown, domain intel, secret redaction, ETH/BTC price feeds, and Base wallet/tx lookup.

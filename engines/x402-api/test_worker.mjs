@@ -121,6 +121,37 @@ function createMockFetch({
       return new Response("upstream error", { status: 503 });
     }
 
+    if (urlStr.includes("api.rugcheck.xyz/v1/tokens/")) {
+      return new Response(
+        JSON.stringify({
+          tokenProgram: "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          tokenType: "",
+          risks: [],
+          score: 1,
+          score_normalised: 1,
+          lpLockedPct: 98.5,
+        }),
+        { status: 200 }
+      );
+    }
+
+    if (urlStr.includes("api.dexscreener.com/token-pairs/v1/solana/")) {
+      return new Response(
+        JSON.stringify([
+          {
+            chainId: "solana",
+            dexId: "orca",
+            pairAddress: "SolanaMockPair",
+            priceUsd: "1.00",
+            liquidity: { usd: 45000000 },
+            volume: { h24: 120000000 },
+            fdv: 5000000000,
+          },
+        ]),
+        { status: 200 }
+      );
+    }
+
     if (urlStr.includes("api.bybit.com/v5/market/tickers")) {
       return new Response(
         JSON.stringify({
@@ -608,7 +639,7 @@ test("GET /health and GET / return free discovery metadata and payTo configurati
   assert.equal(openApi.servers[0].url, "https://api.goldrush.example.com");
   assert.deepEqual(openApi.paths["/health"].get.security, []);
   assert.deepEqual(openApi.paths["/v1/demo"].post.security, []);
-  assert.equal(Object.keys(PAID_ROUTES).length, 22);
+  assert.equal(Object.keys(PAID_ROUTES).length, 23);
   for (const path of Object.keys(PAID_ROUTES)) {
     assert.ok(PAID_ROUTES[path].tags.length <= 5, `${path} exceeds 5 tags`);
     const httpMethod = (PAID_ROUTES[path].method || "GET").toLowerCase();
@@ -1818,6 +1849,64 @@ test("Skill Shield POST routes, free /v1/demo, /mcp JSON-RPC, and PayAI 403 fall
     makeEnv()
   );
   assert.equal(slashMcpRes.status, 200);
+
+  // Solana RugCheck + DexScreener endpoint ($0.002 -> 402 unauth, 200 proxy/healthcheck)
+  const solMint = "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v";
+  const sol402Res = await proxyHandler(
+    makeRequest(`/v1/solana-token-safety?mint=${solMint}`),
+    makeEnv()
+  );
+  assert.equal(sol402Res.status, 402);
+  const sol402Body = await sol402Res.json();
+  assert.equal(sol402Body.accepts[0].amount, "2000");
+
+  const solHcRes = await proxyHandler(
+    makeRequest("/v1/solana-token-safety?proxy_key=test-1ly-secret"),
+    makeEnv({ ONELY_PROXY_SECRET: "test-1ly-secret" })
+  );
+  assert.equal(solHcRes.status, 200);
+  const solHcBody = await solHcRes.json();
+  assert.equal(solHcBody.healthcheck, true);
+
+  const solOkRes = await proxyHandler(
+    makeRequest(`/v1/solana-token-safety?mint=${solMint}&proxy_key=test-1ly-secret`),
+    makeEnv({ ONELY_PROXY_SECRET: "test-1ly-secret" })
+  );
+  assert.equal(solOkRes.status, 200);
+  const solOkBody = await solOkRes.json();
+  assert.equal(solOkBody.engine, "solana-token-safety");
+  assert.equal(solOkBody.chain, "solana");
+  assert.equal(solOkBody.verdict, "SAFE");
+  assert.equal(solOkBody.lp_locked_pct, 98.5);
+  assert.equal(solOkBody.market.dex, "orca");
+
+  // Badge, GET /v1/demo, A2A alias, and extra MCP lifecycle methods
+  const badgeRes = await proxyHandler(makeRequest("/v1/badge?verdict=SAFE"), makeEnv());
+  assert.equal(badgeRes.status, 200);
+  const badgeBody = await badgeRes.json();
+  assert.equal(badgeBody.schemaVersion, 1);
+  assert.equal(badgeBody.color, "brightgreen");
+
+  const getDemoRes = await proxyHandler(makeRequest("/v1/demo"), makeEnv());
+  assert.equal(getDemoRes.status, 200);
+
+  const a2aAliasRes = await proxyHandler(
+    makeRequest("/.well-known/a2a/agent-card.json"),
+    makeEnv()
+  );
+  assert.equal(a2aAliasRes.status, 200);
+
+  for (const m of ["roots/list", "logging/setLevel", "completion/complete"]) {
+    const r = await proxyHandler(
+      makeRequest("/mcp", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ jsonrpc: "2.0", id: 12, method: m }),
+      }),
+      makeEnv()
+    );
+    assert.equal(r.status, 200);
+  }
 });
 
 test(

@@ -304,6 +304,8 @@ function normalizeDomainParam(raw) {
     .replace(/\.+$/, "");
 }
 
+const SOLANA_MINT_RE = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
+
 export function createV3Routes({
   SAFETY_PRICE_USDC_UNITS,
   MICRO_PRICE_USDC_UNITS,
@@ -331,6 +333,93 @@ export function createV3Routes({
       };
     }
     return null;
+  }
+
+  function validateSolanaTokenSafetyParams(url) {
+    const mint = String(url.searchParams.get("mint") || url.searchParams.get("address") || "").trim();
+    if (!SOLANA_MINT_RE.test(mint)) {
+      return {
+        error: "invalid_solana_mint",
+        message:
+          "Query parameter 'mint' is required and must be a valid base58 Solana SPL mint address (32-44 chars).",
+        example: "?mint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      };
+    }
+    return null;
+  }
+
+  async function getSolanaTokenSafetyTelemetry(url, fetchFn) {
+    const validationError = validateSolanaTokenSafetyParams(url);
+    if (validationError) {
+      return { engine: "solana-token-safety", ok: false, source_mode: "invalid_input", ...validationError };
+    }
+    const mint = String(url.searchParams.get("mint") || url.searchParams.get("address") || "").trim();
+    const [rcRes, dsRes] = await Promise.allSettled([
+      fetchJsonWithTimeout(
+        fetchFn,
+        `https://api.rugcheck.xyz/v1/tokens/${mint}/report/summary`,
+        {},
+        5000
+      ),
+      fetchJsonWithTimeout(
+        fetchFn,
+        `https://api.dexscreener.com/token-pairs/v1/solana/${mint}`,
+        {},
+        4500
+      ),
+    ]);
+    const rc = rcRes.status === "fulfilled" && rcRes.value && typeof rcRes.value === "object" ? rcRes.value : null;
+    const dsRaw = dsRes.status === "fulfilled" ? dsRes.value : null;
+    const dsPairs = Array.isArray(dsRaw) ? dsRaw : Array.isArray(dsRaw?.pairs) ? dsRaw.pairs : [];
+    const sortedPairs = [...dsPairs].sort(
+      (a, b) => Number(b?.liquidity?.usd || 0) - Number(a?.liquidity?.usd || 0)
+    );
+    const topPair = sortedPairs[0] || null;
+    const rawRisks = Array.isArray(rc?.risks) ? rc.risks.slice(0, 10) : [];
+    const dangerCount = rawRisks.filter((r) => String(r?.level || "").toLowerCase() === "danger").length;
+    const rawScore = Number(rc?.score_normalised ?? rc?.score ?? 0);
+    const riskScore = Math.max(0, Math.min(100, Number.isFinite(rawScore) ? Math.round(rawScore) : 0));
+    let verdict = "SAFE";
+    if (!rc && !topPair) {
+      verdict = "UNKNOWN";
+    } else if (dangerCount > 0 || riskScore >= 60) {
+      verdict = "BLOCK";
+    } else if (riskScore >= 25 || rawRisks.length > 0) {
+      verdict = "WARN";
+    }
+    return {
+      engine: "solana-token-safety",
+      source_mode: rc ? "live" : topPair ? "degraded" : "upstream_unavailable",
+      sources_responding: [rc ? "rugcheck" : null, topPair ? "dexscreener" : null].filter(Boolean),
+      chain: "solana",
+      mint,
+      verdict,
+      risk_score: riskScore,
+      lp_locked_pct: Number.isFinite(Number(rc?.lpLockedPct)) ? roundTo(Number(rc.lpLockedPct), 2) : null,
+      token_program: rc?.tokenProgram || null,
+      token_type: rc?.tokenType || null,
+      risks: rawRisks.map((r) => ({
+        name: r.name || "risk",
+        level: r.level || "info",
+        score: r.score ?? null,
+        description: r.description || null,
+      })),
+      market: topPair
+        ? {
+            dex: topPair.dexId || null,
+            pair_address: topPair.pairAddress || null,
+            price_usd: topPair.priceUsd ? Number(topPair.priceUsd) : null,
+            liquidity_usd: Number.isFinite(Number(topPair?.liquidity?.usd))
+              ? roundTo(Number(topPair.liquidity.usd), 2)
+              : null,
+            volume_24h_usd: Number.isFinite(Number(topPair?.volume?.h24))
+              ? roundTo(Number(topPair.volume.h24), 2)
+              : null,
+            fdv: Number.isFinite(Number(topPair?.fdv)) ? roundTo(Number(topPair.fdv), 2) : null,
+          }
+        : null,
+      analyzed_at_utc: new Date().toISOString(),
+    };
   }
 
   async function getTokenSafetyTelemetry(url, fetchFn) {
@@ -1201,6 +1290,37 @@ export function createV3Routes({
       },
       validateParams: validateTokenSafetyParams,
       fetcher: getTokenSafetyTelemetry,
+    },
+    "/v1/solana-token-safety": {
+      path: "/v1/solana-token-safety",
+      method: "GET",
+      priceUnits: SAFETY_PRICE_USDC_UNITS,
+      category: "security",
+      title: "Solana Token RugCheck & DEX Liquidity Audit",
+      description:
+        "GoldRush Solana Token Safety Audit — live RugCheck mint/authority/LP lock score fused with DexScreener Solana liquidity ($0.002 USDC).",
+      tags: ["solana", "rugcheck", "security", "token-safety", "x402"],
+      requiredParams: ["mint"],
+      queryParamsSchema: {
+        mint: {
+          type: "string",
+          description: "Base58 Solana SPL token mint address (or alias address).",
+          examples: ["EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"],
+        },
+      },
+      exampleQueryParams: {
+        mint: "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      },
+      exampleOutput: {
+        engine: "solana-token-safety",
+        source_mode: "live",
+        chain: "solana",
+        verdict: "SAFE",
+        risk_score: 1,
+        lp_locked_pct: 0,
+      },
+      validateParams: validateSolanaTokenSafetyParams,
+      fetcher: getSolanaTokenSafetyTelemetry,
     },
     "/v1/dex-screener": {
       path: "/v1/dex-screener",

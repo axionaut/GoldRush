@@ -1,6 +1,6 @@
 {
-  "updated_utc": "2026-12-06T12:00:00Z",
-  "company_status": "SPRINT_12_A2A_CONFORMANCE_AND_1LY_HEALTHCHECK_FIXED",
+  "updated_utc": "2026-12-06T12:33:00Z",
+  "company_status": "SPRINT_13_SOLANA_SAFETY_AND_BADGE_LIVE",
   "verified_constraints": [
     {
       "id": "a2a-and-1ly-healthcheck-conformance",
@@ -295,6 +295,11 @@
       "timestamp_utc": "2026-12-06T12:00:00Z",
       "reviewer": "Sprint 12 Boardroom (Red-Team d26c9341 + Directory Auditor 60b9688c + Execution)",
       "decision": "Audited PayAPI (0), 1ly (2/4 visible due to 400 healthcheck), Official MCP Registry + Glama (1 synced), x402scan/402index (19 routes), and a2aregistry (404 conformance). Fixed bare proxy_key 1ly healthchecks (200), added A2A v0.3.0 card + POST / & /a2a message/send handler, /.well-known/x402.json, /robots.txt, /sitemap.xml, and /mcp/ trailing-slash; deployed live to Cloudflare (b4b4628e679348af8d40fdc799c158e3) and refreshed 1ly.store + a2aregistry.org."
+    },
+    {
+      "timestamp_utc": "2026-12-06T12:33:00Z",
+      "reviewer": "Sprint 13 Boardroom (MPP/MCP Scout 7a525014 + Red-Team/Bounty Triage 149c8bd6)",
+      "decision": "Verified 0 fresh (<72h, zero-KYC, >=$1M TVL) Immunefi/Cantina/Code4rena exploit targets; noted a2aregistry uptime jumped to 100.0% and web-markdown indexed on 1ly.store; shipped GET /v1/solana-token-safety ($0.002 RugCheck + DexScreener), free GET /v1/badge, GET /v1/demo guide, A2A aliases, and MCP roots/logging/completion handlers live (a5d0699372d8423d909cee9fb20e8f2e); listed solana-token-safety on 1ly.store (HTTP 201) and promoted SkillShield Action + badge to top of README.md."
     }
   ]
 }

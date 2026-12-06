@@ -382,6 +382,30 @@
       "expected_value_rating": "MEDIUM_HIGH",
       "red_team_verdict": "QUEUED: Remote MCP server spec requires zero Docker build; PR-based catalog listing.",
       "status": "QUEUED"
+    },
+    {
+      "id": "idea-s13-01",
+      "lane": "Lane B - Zero-KYC x402 + 1ly Solana Vertical Expansion",
+      "author_role": "Sprint 13 Red-Team & Idea Auditor (149c8bd6)",
+      "category": "solana-rugcheck-x402-api",
+      "pitch": "GET /v1/solana-token-safety ($0.002 Base USDC direct + $0.01 on 1ly.store): Live Solana mint/authority/LP-lock score via key-free api.rugcheck.xyz fused with DexScreener Solana liquidity.",
+      "distribution_channel": "1ly.store/api/link/goldrush/solana-token-safety, x402scan, 402index, PayAPI Market.",
+      "payment_rail": "Base USDC (eip155:8453) x402 v2 & 1ly.store proxy.",
+      "expected_value_rating": "HIGH (57 competing Solana token sellers on PayAPI vs 0 prior GoldRush Solana routes)",
+      "red_team_verdict": "PASSED & SHIPPED LIVE: Verified RugCheck HTTP 200 (zero key) + DexScreener Solana fallback, Worker deployed, and live on 1ly.store.",
+      "status": "LIVE_DEPLOYED"
+    },
+    {
+      "id": "idea-s13-02",
+      "lane": "Lane B - Open-Core Viral Badge & Agent Discovery",
+      "author_role": "Sprint 13 Red-Team & Idea Auditor (149c8bd6)",
+      "category": "dynamic-shields-badge-and-agentverse",
+      "pitch": "Dynamic Shields.io Endpoint SVG Badge (GET /v1/badge -> img.shields.io/endpoint) turning every SkillShield-scanned repo README into a viral backlink to SkillShield Pro & x402 MCP.",
+      "distribution_channel": "README.md Hero, img.shields.io/endpoint, Fetch.ai Agentverse search/listing.",
+      "payment_rail": "Funnel into Base USDC x402 + Gumroad SkillShield Pro ($14.25-$19).",
+      "expected_value_rating": "MEDIUM_HIGH",
+      "red_team_verdict": "PARTIAL_LIVE_BADGE: GET /v1/badge live HTTP 200 on Cloudflare Worker + embedded at top of README.md.",
+      "status": "PARTIAL_LIVE_BADGE"
     }
   ]
 }

@@ -225,6 +225,14 @@
       "capital_required_usd": 0,
       "empirical_result": "Sprint 12 Red-Team + Cloudflare Observability logs surfaced: (1) 1ly-HealthCheck/1.0 hitting 400 on /v1/token-safety & /v1/web-markdown bare ?proxy_key probes; (2) a2aregistry.org failing message/send with 404 (0% uptime) & missing A2A metadata; (3) bots hitting 404 on /.well-known/x402.json, /robots.txt, /sitemap.xml, and /mcp/. Shipped all 5 fixes in worker.mjs + test_worker.mjs (12/12 tests PASS) and deployed live to Cloudflare (deployment_id b4b4628e679348af8d40fdc799c158e3; verified HTTP 200 on all 9 live routes), patched 1ly.store links, and refreshed a2aregistry.org (HTTP 200, protocolVersion=0.3.0).",
       "next_action": "Verify 1ly.store/api/discover shows all 4 links and a2aregistry.org task_conformance.passed flips true on next health check; queue Official MCP Registry v0.1 refresh + Docker MCP catalog spec."
+    },
+    {
+      "id": "EXP-029",
+      "name": "Solana Token RugCheck x402 API, Dynamic Shields.io Badge & Remaining Crawler Aliases",
+      "status": "LIVE_DEPLOYED",
+      "capital_required_usd": 0,
+      "empirical_result": "Shipped GET /v1/solana-token-safety ($0.002 Base USDC, key-free api.rugcheck.xyz + DexScreener Solana fallback), free GET /v1/badge (Shields.io v1 JSON), friendly GET /v1/demo JSON guide, extra A2A card path aliases (/.well-known/a2a/agent-card.json, /.well-known/agent-card, /agent.json), and MCP roots/list + logging/setLevel + completion/complete handlers (12/12 Worker unit tests PASS). Deployed live to Cloudflare (deployment_id a5d0699372d8423d909cee9fb20e8f2e; verified live RugCheck 200, 402 challenge, healthcheck 200, /v1/badge 200), published 5th 1ly.store link (/api/link/goldrush/solana-token-safety -> HTTP 201 create + live HTTP 402 gate), and promoted SkillShield Action + badge to top hero of README.md.",
+      "next_action": "Monitor external x402 + 1ly Solana buyers, re-publish Official MCP Registry once full v4.2 tx_guard.mjs is uploaded, and execute Lane 1/2 unlock once user selects."
     }
   ]
 }

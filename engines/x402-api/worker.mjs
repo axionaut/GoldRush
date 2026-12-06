@@ -2376,7 +2376,11 @@ export function createHandler({ fetchImpl } = {}) {
     if (
       request.method === "GET" &&
       (url.pathname === "/.well-known/agent.json" ||
-        url.pathname === "/.well-known/agent-card.json")
+        url.pathname === "/.well-known/agent-card.json" ||
+        url.pathname === "/.well-known/agent-card" ||
+        url.pathname === "/agent.json" ||
+        url.pathname === "/.well-known/a2a/agent-card.json" ||
+        url.pathname === "/a2a/agent-card.json")
     ) {
       return jsonResponse({
         protocolVersion: "0.3.0",
@@ -2690,12 +2694,46 @@ export function createHandler({ fetchImpl } = {}) {
       });
     }
 
+    if (request.method === "GET" && url.pathname === "/v1/badge") {
+      const verdictRaw = String(url.searchParams.get("verdict") || "SAFE").trim().toUpperCase();
+      const verdict = ["SAFE", "WARN", "BLOCK"].includes(verdictRaw) ? verdictRaw : "SAFE";
+      const label = String(url.searchParams.get("label") || "SkillShield").trim().slice(0, 32) || "SkillShield";
+      const findingsNum = Math.max(0, Number.parseInt(url.searchParams.get("findings") || "0", 10) || 0);
+      const color = verdict === "BLOCK" ? "red" : verdict === "WARN" ? "yellow" : "brightgreen";
+      const message =
+        findingsNum > 0
+          ? `${verdict} (${findingsNum} findings)`
+          : `${verdict} | 0 risks`;
+      return jsonResponse(
+        {
+          schemaVersion: 1,
+          label,
+          message,
+          color,
+          namedLogo: "shield",
+        },
+        200,
+        { "Cache-Control": "public, max-age=300" }
+      );
+    }
+
     if (url.pathname === "/v1/demo") {
+      if (request.method === "GET") {
+        return jsonResponse({
+          ok: true,
+          endpoint: "/v1/demo",
+          method: "POST",
+          free: true,
+          usage: 'POST JSON {"text": "# SKILL.md content"} for a free prompt-injection & secret preview.',
+          paidApi: `${url.origin}/.well-known/x402`,
+          webScanner: "https://axionaut.github.io/GoldRush/skillshield/",
+        });
+      }
       if (request.method !== "POST") {
         return jsonResponse(
-          { error: "Method Not Allowed", allowed: ["POST", "OPTIONS"] },
+          { error: "Method Not Allowed", allowed: ["GET", "POST", "OPTIONS"] },
           405,
-          { Allow: "POST, OPTIONS" }
+          { Allow: "GET, POST, OPTIONS" }
         );
       }
       try {
@@ -2796,6 +2834,19 @@ export function createHandler({ fetchImpl } = {}) {
       }
       if (rpc.method === "prompts/list") {
         return jsonResponse({ jsonrpc: "2.0", id, result: { prompts: [] } });
+      }
+      if (rpc.method === "roots/list") {
+        return jsonResponse({ jsonrpc: "2.0", id, result: { roots: [] } });
+      }
+      if (rpc.method === "logging/setLevel") {
+        return jsonResponse({ jsonrpc: "2.0", id, result: {} });
+      }
+      if (rpc.method === "completion/complete") {
+        return jsonResponse({
+          jsonrpc: "2.0",
+          id,
+          result: { completion: { values: [], total: 0, hasMore: false } },
+        });
       }
       if (rpc.method === "tools/list") {
         return jsonResponse({
