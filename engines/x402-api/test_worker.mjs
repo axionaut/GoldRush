@@ -3,12 +3,19 @@ import assert from "node:assert/strict";
 import worker, {
   BASE_NETWORK_CAIP2,
   BASE_NETWORK_V1,
+  BATCH_PRICE_USDC_UNITS,
   DEFAULT_FACILITATOR_URL,
+  DEFAULT_OWNERSHIP_PROOF,
   DEFAULT_PRICE_USDC_UNITS,
+  DOSSIER_PRICE_USDC_UNITS,
   FOUR02_INDEX_VERIFY_HASH,
   FOUR02_INDEX_VERIFY_PATH,
+  MCP_REGISTRY_AUTH_LINE,
+  MCP_REGISTRY_AUTH_PATH,
   MICRO_PRICE_USDC_UNITS,
+  OPENX402_FACILITATOR_URL,
   PAID_ROUTES,
+  REPO_BUNDLE_PRICE_USDC_UNITS,
   UNCONFIGURED_PAY_TO_PLACEHOLDER,
   USDC_BASE_ADDRESS,
   createHandler,
@@ -413,6 +420,48 @@ function createMockFetch({
     if (urlStr === "https://base.org/llms.txt") {
       return new Response("ok", { status: 200 });
     }
+    if (urlStr.includes("api.github.com/repos/")) {
+      return new Response(
+        JSON.stringify({
+          default_branch: "main",
+          stargazers_count: 1500,
+          forks_count: 240,
+          open_issues_count: 12,
+          archived: false,
+          license: { spdx_id: "Apache-2.0" },
+          pushed_at: "2026-12-01T00:00:00Z",
+        }),
+        { status: 200 }
+      );
+    }
+    if (urlStr.includes("raw.githubusercontent.com/") && urlStr.endsWith("/README.md")) {
+      return new Response("# Clean Repo\nZero-dependency utilities.", { status: 200 });
+    }
+    if (urlStr.includes("raw.githubusercontent.com/") && urlStr.endsWith("/package.json")) {
+      return new Response(
+        JSON.stringify({
+          name: "clean-repo",
+          version: "1.0.0",
+          dependencies: { noble: "1.0.0" },
+        }),
+        { status: 200 }
+      );
+    }
+    if (urlStr.includes("api.osv.dev/v1/querybatch")) {
+      return new Response(JSON.stringify({ results: [{}] }), { status: 200 });
+    }
+    if (urlStr.includes("sourcify.dev/server/check-all-by-addresses")) {
+      return new Response(
+        JSON.stringify([{ address: USDC_BASE_ADDRESS, chainIds: [{ chainId: "8453", status: "perfect" }] }]),
+        { status: 200 }
+      );
+    }
+    if (urlStr.includes("api.llama.fi/protocol/")) {
+      return new Response(
+        JSON.stringify({ name: "Aave V3", tvl: [{ totalLiquidityUSD: 18500000000 }] }),
+        { status: 200 }
+      );
+    }
 
     return new Response("not found", { status: 404 });
   };
@@ -434,14 +483,28 @@ test("GET /health and GET / return free discovery metadata and payTo configurati
   const manifestRes = await worker.fetch(makeRequest("/"), makeEnv());
   assert.equal(manifestRes.status, 200);
   const manifest = await manifestRes.json();
+  assert.equal(manifest.version, "4.0.0");
   assert.equal(manifest.resources.length, Object.keys(PAID_ROUTES).length);
+  assert.equal(manifest.resourceCatalog.length, Object.keys(PAID_ROUTES).length);
+  assert.equal(manifest.ownershipProofs, undefined);
+
+  const prodProofManifest = await (
+    await worker.fetch(makeRequest("/"), makeEnv({ OWNERSHIP_PROOF: DEFAULT_OWNERSHIP_PROOF }))
+  ).json();
+  assert.equal(prodProofManifest.ownershipProofs[0], DEFAULT_OWNERSHIP_PROOF);
   assert.equal(manifest.pricing.minAmount, MICRO_PRICE_USDC_UNITS);
-  assert.equal(manifest.pricing.maxAmount, DEFAULT_PRICE_USDC_UNITS);
+  assert.equal(manifest.pricing.maxAmount, DOSSIER_PRICE_USDC_UNITS);
   assert.equal(manifest.pricing.minPriceUsd, "0.001000");
-  assert.equal(manifest.pricing.maxPriceUsd, "0.005000");
-  for (const item of manifest.resources) {
+  assert.equal(manifest.pricing.maxPriceUsd, "0.500000");
+  assert.equal(manifest.pricing.tiers.highTicket.routes.length, 3);
+  for (const urlStr of manifest.resources) {
+    assert.equal(typeof urlStr, "string");
+    assert.ok(urlStr.startsWith("https://api.goldrush.example.com/"));
+  }
+  for (const item of manifest.resourceCatalog) {
     const pathname = new URL(item.url).pathname;
     const expectedAmount = PAID_ROUTES[pathname].priceUnits;
+    assert.ok(item.tags.length <= 5, `${pathname} tags must stay <= 5`);
     assert.equal(item.x402Version, 2);
     assert.equal(item.accepts[0].network, BASE_NETWORK_CAIP2);
     assert.equal(item.accepts[0].asset, USDC_BASE_ADDRESS);
@@ -458,11 +521,14 @@ test("GET /health and GET / return free discovery metadata and payTo configurati
   assert.equal(wellKnownRes.status, 200);
   const wellKnown = await wellKnownRes.json();
   assert.equal(wellKnown.resources.length, Object.keys(PAID_ROUTES).length);
+  assert.equal(wellKnown.resourceCatalog.length, Object.keys(PAID_ROUTES).length);
   assert.equal(wellKnown.pricing.tiers.utility.amount, "1000");
   assert.equal(wellKnown.pricing.tiers.utility.priceUsd, "0.001000");
   assert.equal(wellKnown.pricing.tiers.telemetry.amount, "5000");
   assert.equal(wellKnown.pricing.tiers.telemetry.priceUsd, "0.005000");
-  for (const item of wellKnown.resources) {
+  assert.equal(wellKnown.pricing.tiers.highTicket.minAmount, BATCH_PRICE_USDC_UNITS);
+  assert.equal(wellKnown.pricing.tiers.highTicket.maxAmount, DOSSIER_PRICE_USDC_UNITS);
+  for (const item of wellKnown.resourceCatalog) {
     const pathname = new URL(item.url).pathname;
     assert.equal(item.url, item.resource);
     assert.equal(item.accepts[0].amount, PAID_ROUTES[pathname].priceUnits);
@@ -470,17 +536,23 @@ test("GET /health and GET / return free discovery metadata and payTo configurati
     assert.ok(item.metadata.category);
   }
 
-  const openApiRes = await worker.fetch(makeRequest("/openapi.json"), makeEnv());
+  const openApiRes = await worker.fetch(
+    makeRequest("/openapi.json"),
+    makeEnv({ OWNERSHIP_PROOF: DEFAULT_OWNERSHIP_PROOF })
+  );
   assert.equal(openApiRes.status, 200);
   const openApi = await openApiRes.json();
   assert.equal(openApi.openapi, "3.1.0");
+  assert.equal(openApi.info.version, "4.0.0");
   assert.equal(openApi.info.title, "GoldRush x402 Telemetry API");
   assert.ok(openApi.info["x-guidance"]);
+  assert.equal(openApi["x-discovery"].ownershipProofs[0], DEFAULT_OWNERSHIP_PROOF);
   assert.equal(openApi.servers[0].url, "https://api.goldrush.example.com");
   assert.deepEqual(openApi.paths["/health"].get.security, []);
   assert.deepEqual(openApi.paths["/v1/demo"].post.security, []);
-  assert.equal(Object.keys(PAID_ROUTES).length, 17);
+  assert.equal(Object.keys(PAID_ROUTES).length, 20);
   for (const path of Object.keys(PAID_ROUTES)) {
+    assert.ok(PAID_ROUTES[path].tags.length <= 5, `${path} exceeds 5 tags`);
     const httpMethod = (PAID_ROUTES[path].method || "GET").toLowerCase();
     const op = openApi.paths[path]?.[httpMethod];
     const expectedUsd = (Number(PAID_ROUTES[path].priceUnits) / 1e6).toFixed(6);
@@ -491,6 +563,21 @@ test("GET /health and GET / return free discovery metadata and payTo configurati
     assert.deepEqual(op["x-payment-info"].protocols, [{ x402: {} }]);
     assert.ok(op.responses["200"] && op.responses["402"]);
   }
+
+  const mcpAuthRes = await worker.fetch(makeRequest(MCP_REGISTRY_AUTH_PATH), makeEnv());
+  assert.equal(mcpAuthRes.status, 200);
+  assert.equal((await mcpAuthRes.text()).trim(), MCP_REGISTRY_AUTH_LINE);
+
+  const mcpCardRes = await worker.fetch(makeRequest("/.well-known/mcp/server-card.json"), makeEnv());
+  assert.equal(mcpCardRes.status, 200);
+  const mcpCard = await mcpCardRes.json();
+  assert.equal(mcpCard.transport.type, "streamable-http");
+  assert.equal(mcpCard.tools.length, 4);
+
+  const agentCardRes = await worker.fetch(makeRequest("/.well-known/agent.json"), makeEnv());
+  assert.equal(agentCardRes.status, 200);
+  const agentCard = await agentCardRes.json();
+  assert.equal(agentCard.skills.length, Object.keys(PAID_ROUTES).length);
 
   const llmsRes = await worker.fetch(makeRequest("/llms.txt"), makeEnv());
   assert.equal(llmsRes.status, 200);
@@ -1187,6 +1274,22 @@ test("Skill Shield POST routes, free /v1/demo, /mcp JSON-RPC, and PayAI 403 fall
   assert.equal(redactBody.contains_secrets, true);
   assert.equal(redactBody.redacted_text.includes("super_secret_token"), false);
 
+  // GET /mcp metadata & POST /mcp {} 402 probe work cleanly
+  const mcpGetRes = await handler(makeRequest("/mcp"), makeEnv());
+  assert.equal(mcpGetRes.status, 200);
+  const mcpGetBody = await mcpGetRes.json();
+  assert.equal(mcpGetBody.transport, "streamable-http");
+
+  const mcpEmpty402 = await handler(
+    makeRequest("/mcp", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: "{}",
+    }),
+    makeEnv()
+  );
+  assert.equal(mcpEmpty402.status, 402);
+
   // /mcp JSON-RPC initialize & tools/list are free; tools/call is x402-gated
   const listRes = await handler(
     makeRequest("/mcp", {
@@ -1210,10 +1313,20 @@ test("Skill Shield POST routes, free /v1/demo, /mcp JSON-RPC, and PayAI 403 fall
   );
   assert.equal(call402Res.status, 402);
 
-  const call200Res = await handler(
+  const callSkill200Res = await handler(
     makeRequest("/mcp", {
       method: "POST",
       headers: { "Content-Type": "application/json", "PAYMENT-SIGNATURE": sig2000 },
+      body: JSON.stringify({ jsonrpc: "2.0", id: 30, method: "tools/call", params: { name: "scan_skill", arguments: { text: "hello world" } } }),
+    }),
+    makeEnv()
+  );
+  assert.equal(callSkill200Res.status, 200);
+
+  const call200Res = await handler(
+    makeRequest("/mcp", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "PAYMENT-SIGNATURE": sig1000 },
       body: JSON.stringify({ jsonrpc: "2.0", id: 3, method: "tools/call", params: { name: "redact_secrets", arguments: { text: "Authorization: Bearer secret_token_abcdef1234567890" } } }),
     }),
     makeEnv()
@@ -1224,6 +1337,91 @@ test("Skill Shield POST routes, free /v1/demo, /mcp JSON-RPC, and PayAI 403 fall
   assert.equal(call200Body.result.isError, false);
   assert.equal(call200Body.result.structuredContent.contains_secrets, true);
 
+  // High-ticket v4 composite bundle routes ($0.10 / $0.25 / $0.50) + pre-verify input validation
+  const sig100k = encodeBase64Json(makeSamplePaymentPayload({ accepted: { scheme: "exact", network: BASE_NETWORK_CAIP2, amount: BATCH_PRICE_USDC_UNITS, asset: USDC_BASE_ADDRESS, payTo: TEST_PAY_TO, maxTimeoutSeconds: 300 } }));
+  const sig250k = encodeBase64Json(makeSamplePaymentPayload({ accepted: { scheme: "exact", network: BASE_NETWORK_CAIP2, amount: REPO_BUNDLE_PRICE_USDC_UNITS, asset: USDC_BASE_ADDRESS, payTo: TEST_PAY_TO, maxTimeoutSeconds: 300 } }));
+  const sig500k = encodeBase64Json(makeSamplePaymentPayload({ accepted: { scheme: "exact", network: BASE_NETWORK_CAIP2, amount: DOSSIER_PRICE_USDC_UNITS, asset: USDC_BASE_ADDRESS, payTo: TEST_PAY_TO, maxTimeoutSeconds: 300 } }));
+
+  const preVerifyFailCountBefore = calls.length;
+  const badBatchRes = await handler(
+    makeRequest("/v1/batch-token-shield", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "PAYMENT-SIGNATURE": sig100k },
+      body: JSON.stringify({ chain: "base", addresses: [] }),
+    }),
+    makeEnv()
+  );
+  assert.equal(badBatchRes.status, 400);
+  assert.equal(calls.length, preVerifyFailCountBefore, "Invalid input must fail before facilitator /verify");
+
+  const batchRes = await handler(
+    makeRequest("/v1/batch-token-shield", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "PAYMENT-SIGNATURE": sig100k },
+      body: JSON.stringify({ chain: "base", addresses: [USDC_BASE_ADDRESS] }),
+    }),
+    makeEnv()
+  );
+  assert.equal(batchRes.status, 200);
+  const batchBody = await batchRes.json();
+  assert.equal(batchBody.engine, "batch-token-shield");
+  assert.equal(batchBody.summary.total_scanned, 1);
+
+  const repoRes = await handler(
+    makeRequest("/v1/repo-security-bundle", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "PAYMENT-SIGNATURE": sig250k },
+      body: JSON.stringify({ repo: "coinbase/x402" }),
+    }),
+    makeEnv()
+  );
+  assert.equal(repoRes.status, 200);
+  const repoBody = await repoRes.json();
+  assert.equal(repoBody.engine, "repo-security-bundle");
+  assert.equal(repoBody.verdict, "SAFE");
+
+  const dossierRes = await handler(
+    makeRequest("/v1/contract-trust-dossier", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "PAYMENT-SIGNATURE": sig500k },
+      body: JSON.stringify({ address: USDC_BASE_ADDRESS, chain: "base", protocol: "aave-v3" }),
+    }),
+    makeEnv()
+  );
+  assert.equal(dossierRes.status, 200);
+  const dossierBody = await dossierRes.json();
+  assert.equal(dossierBody.engine, "contract-trust-dossier");
+
+  // Facilitator 429 rate-limit cascades PayAI -> OpenX402 -> Ultravioleta cleanly
+  const cascadeCalls = [];
+  const cascadeHandler = createHandler({
+    fetchImpl: async (url, init = {}) => {
+      const u = String(url);
+      cascadeCalls.push(u);
+      if (u.startsWith(DEFAULT_FACILITATOR_URL)) {
+        return new Response(JSON.stringify({ error: "rate_limited" }), { status: 429 });
+      }
+      if (u === `${OPENX402_FACILITATOR_URL}/verify`) {
+        return new Response(JSON.stringify({ isValid: true, payer: TEST_PAYER }), { status: 200 });
+      }
+      if (u === `${OPENX402_FACILITATOR_URL}/settle`) {
+        return new Response(JSON.stringify({ success: true, transaction: TEST_TX, network: BASE_NETWORK_CAIP2, payer: TEST_PAYER }), { status: 200 });
+      }
+      return createMockFetch()(url, init);
+    },
+  });
+  const cascadeRes = await cascadeHandler(
+    makeRequest("/v1/dex-screener?include_macro=false", {
+      headers: { "PAYMENT-SIGNATURE": sig1000 },
+    }),
+    makeEnv()
+  );
+  assert.equal(cascadeRes.status, 200);
+  assert.equal(
+    cascadeCalls.filter((u) => u.startsWith(OPENX402_FACILITATOR_URL)).length,
+    2
+  );
+
   // PayAI HTTP 403 falls back cleanly to Ultravioleta DAO without forwarding PayAI key
   const fallbackCalls = [];
   const fbHandler = createHandler({
@@ -1232,6 +1430,9 @@ test("Skill Shield POST routes, free /v1/demo, /mcp JSON-RPC, and PayAI 403 fall
       fallbackCalls.push({ u, headers: init.headers || {} });
       if (u.startsWith("https://facilitator.payai.network")) {
         return new Response(JSON.stringify({ error: "free_tier_exhausted" }), { status: 403 });
+      }
+      if (u.startsWith(OPENX402_FACILITATOR_URL)) {
+        return new Response(JSON.stringify({ error: "upstream_busy" }), { status: 503 });
       }
       if (u === "https://facilitator.ultravioletadao.xyz/verify") {
         return new Response(JSON.stringify({ isValid: true, payer: TEST_PAYER }), { status: 200 });

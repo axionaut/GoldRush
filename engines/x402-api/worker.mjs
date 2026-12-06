@@ -13,8 +13,10 @@ import {
   createV3Routes,
   parseJsonOrTextBody,
 } from "./v3_routes.mjs";
+import { createV4BundleRoutes } from "./v4_bundles.mjs";
 
 export const DEFAULT_FACILITATOR_URL = "https://facilitator.payai.network";
+export const OPENX402_FACILITATOR_URL = "https://facilitator.openx402.ai";
 export const DEFAULT_FALLBACK_FACILITATOR_URL =
   "https://facilitator.ultravioletadao.xyz";
 export const BASE_NETWORK_CAIP2 = "eip155:8453";
@@ -23,12 +25,22 @@ export const USDC_BASE_ADDRESS = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913";
 export const DEFAULT_PRICE_USDC_UNITS = "5000"; // $0.005 USDC (6 decimals)
 export const SAFETY_PRICE_USDC_UNITS = "2000"; // $0.002 USDC (6 decimals)
 export const MICRO_PRICE_USDC_UNITS = "1000"; // $0.001 USDC (6 decimals)
+export const BATCH_PRICE_USDC_UNITS = "100000"; // $0.10 USDC
+export const REPO_BUNDLE_PRICE_USDC_UNITS = "250000"; // $0.25 USDC
+export const DOSSIER_PRICE_USDC_UNITS = "500000"; // $0.50 USDC
+export const MCP_REGISTRY_AUTH_PATH = "/.well-known/mcp-registry-auth";
+export const MCP_REGISTRY_AUTH_LINE =
+  "v=MCPv1; k=ed25519; p=oqocD0zgsxap6N1YQg9Z0clkHgjbee7sP6USU7sS9Gw=";
+export const DEFAULT_OWNERSHIP_PROOF =
+  "0x69cf31a009a88aceff0140eafefe5bc1fa4a887e3956696bc292c50304e83a777ea9790c0f758ee4b7d54308069ef0588fa553f638e293a90ad2891ce3f440181c";
 export const FOUR02_INDEX_VERIFY_PATH = "/.well-known/402index-verify.txt";
 export const FOUR02_INDEX_VERIFY_HASH =
   "126bfd55c59b418d0dea4a56f616f8d5fa51f81d7890fb3348717a1f88135374";
 export const DEFAULT_MAX_TIMEOUT_SECONDS = 300;
 export const UNCONFIGURED_PAY_TO_PLACEHOLDER =
   "0x000000000000000000000000000000000000dEaD";
+
+const PRODUCTION_PAY_TO = "0x57c566173084465f10EeBcf89834D38cF42F8731";
 
 const SERVICE_NAME = "GoldRush x402 Telemetry API";
 const EVM_ADDRESS_RE = /^0x[0-9a-fA-F]{40}$/;
@@ -186,11 +198,26 @@ function getConfig(env = {}) {
   const payaiApiKey = String(env?.PAYAI_API_KEY || "").trim();
   const allowPlaceholderPayTo =
     String(env?.ALLOW_PLACEHOLDER_PAYTO || "").toLowerCase() === "true";
+  const ownershipProof = String(
+    env?.OWNERSHIP_PROOF ||
+      (payTo.address.toLowerCase() === PRODUCTION_PAY_TO.toLowerCase()
+        ? DEFAULT_OWNERSHIP_PROOF
+        : "")
+  ).trim();
+  const facilitatorCascade = [facilitatorUrl];
+  if (env?.FACILITATOR_FALLBACK_URL !== undefined) {
+    if (fallbackFacilitatorUrl && !facilitatorCascade.includes(fallbackFacilitatorUrl)) {
+      facilitatorCascade.push(fallbackFacilitatorUrl);
+    }
+  } else if (facilitatorUrl === DEFAULT_FACILITATOR_URL) {
+    facilitatorCascade.push(OPENX402_FACILITATOR_URL, DEFAULT_FALLBACK_FACILITATOR_URL);
+  }
 
   return {
     payTo,
     facilitatorUrl,
     fallbackFacilitatorUrl,
+    facilitatorCascade,
     network,
     asset,
     amount,
@@ -199,6 +226,7 @@ function getConfig(env = {}) {
       : DEFAULT_MAX_TIMEOUT_SECONDS,
     payaiApiKey,
     allowPlaceholderPayTo,
+    ownershipProof,
   };
 }
 
@@ -1238,7 +1266,7 @@ const CORE_PAID_ROUTES = {
     title: "Perp Funding Rate Arbitrage Feed",
     description:
       "Live perpetual funding rates, annualized cash-and-carry APYs, and breakeven days across Hyperliquid and Bybit Linear.",
-    tags: ["quant", "funding-arb", "perps", "defi", "x402", "base"],
+    tags: ["quant", "funding-arb", "perps", "base", "x402"],
     queryParamsSchema: {
       min_apy: {
         type: "string",
@@ -1272,7 +1300,7 @@ const CORE_PAID_ROUTES = {
     title: "Institutional USDC DeFi Yield Feed",
     description:
       "Live stablecoin and USDC DeFi yield rankings filtered by TVL threshold across Base, Ethereum, Solana, and L2s.",
-    tags: ["defi", "yield", "usdc", "stablecoin", "x402", "base"],
+    tags: ["defi", "yield", "usdc", "base", "x402"],
     queryParamsSchema: {
       chain: {
         type: "string",
@@ -1306,7 +1334,7 @@ const CORE_PAID_ROUTES = {
     title: "Live L2 Gas & Flash-Loan Cost Matrix",
     description:
       "Live RPC gas prices, flash-arbitrage execution USD costs, txs per $1, and Aave v3 / Balancer v2 / Morpho Blue flash-loan fee metadata across Base, Optimism, Arbitrum, Polygon, and Ethereum.",
-    tags: ["l2", "gas", "base", "flash-loan", "mev", "x402"],
+    tags: ["l2", "gas", "base", "flash-loan", "x402"],
     queryParamsSchema: {
       chain: {
         type: "string",
@@ -1336,7 +1364,7 @@ const CORE_PAID_ROUTES = {
     title: "Cross-Venue Spot Spread & Stablecoin Peg Monitor",
     description:
       "Live cross-venue bid/ask spreads across Coinbase, Kraken, and Hyperliquid plus stablecoin peg deviation telemetry.",
-    tags: ["spot-arb", "spreads", "stablecoin", "peg", "x402", "base"],
+    tags: ["spot-arb", "spreads", "stablecoin", "base", "x402"],
     queryParamsSchema: {
       assets: {
         type: "string",
@@ -1365,7 +1393,7 @@ const CORE_PAID_ROUTES = {
     title: "Zero-KYC Bug Bounty & Autonomous Earning Radar",
     description:
       "Curated zero-KYC, non-CAPTCHA smart contract bug bounties (Immunefi, Cantina) and zero-capital autonomous bounty paths.",
-    tags: ["security", "bounties", "zero-kyc", "immunefi", "cantina", "x402"],
+    tags: ["security", "bounties", "zero-kyc", "immunefi", "x402"],
     queryParamsSchema: {
       source: {
         type: "string",
@@ -1399,7 +1427,7 @@ const CORE_PAID_ROUTES = {
     title: "Unified GoldRush Multi-Engine Telemetry Bundle",
     description:
       "Combined snapshot across funding-arb, defi-yield, l2-gas, spot-arb, and zero-KYC bounties in a single x402 call.",
-    tags: ["bundle", "quant", "defi", "l2-gas", "bounties", "x402"],
+    tags: ["bundle", "quant", "defi", "l2-gas", "x402"],
     queryParamsSchema: {},
     exampleQueryParams: {},
     exampleOutput: {
@@ -1416,7 +1444,7 @@ const CORE_PAID_ROUTES = {
     title: "High-Frequency Spot Price & USD/INR FX Feed",
     description:
       "Sub-cent ($0.001 USDC) live multi-venue spot prices across Coinbase, Kraken, and Hyperliquid with best bid/ask spread and live USD/INR FX rate.",
-    tags: ["price", "spot", "fx", "inr", "oracle", "x402", "base"],
+    tags: ["price", "spot", "fx", "oracle", "x402"],
     queryParamsSchema: {
       assets: {
         type: "string",
@@ -1452,7 +1480,8 @@ const CORE_PAID_ROUTES = {
     title: "Multi-Chain EVM Native ETH & USDC Balance Lookup",
     description:
       "Sub-cent ($0.001 USDC) live RPC lookup for native ETH and USDC ERC-20 balanceOf across Base, Optimism, Arbitrum, and Ethereum.",
-    tags: ["wallet", "balance", "eth", "usdc", "rpc", "base", "x402"],
+    tags: ["wallet", "balance", "eth", "usdc", "x402"],
+    requiredParams: ["address"],
     queryParamsSchema: {
       address: {
         type: "string",
@@ -1510,14 +1539,25 @@ const {
   EVM_ADDRESS_RE,
 });
 
+const { V4_PAID_ROUTES } = createV4BundleRoutes({
+  fetchJsonWithTimeout,
+  roundTo,
+  EVM_ADDRESS_RE,
+  BATCH_PRICE_USDC_UNITS,
+  REPO_BUNDLE_PRICE_USDC_UNITS,
+  DOSSIER_PRICE_USDC_UNITS,
+});
+
 export const PAID_ROUTES = {
   ...CORE_PAID_ROUTES,
   ...V3_PAID_ROUTES,
+  ...V4_PAID_ROUTES,
 };
 
 export function buildBazaarExtension(routeSpec) {
   const httpMethod = (routeSpec.method || "GET").toUpperCase();
   if (httpMethod === "POST") {
+    const bodySchema = routeSpec.requestSchema || { type: "object" };
     return {
       info: {
         discoverable: true,
@@ -1542,7 +1582,7 @@ export function buildBazaarExtension(routeSpec) {
               type: { type: "string", const: "http" },
               method: { type: "string", enum: ["POST"] },
               bodyType: { type: "string", const: "json" },
-              body: { type: "object" },
+              body: bodySchema,
             },
             required: ["type", "method"],
             additionalProperties: true,
@@ -1585,7 +1625,7 @@ export function buildBazaarExtension(routeSpec) {
             queryParams: {
               type: "object",
               properties: routeSpec.queryParamsSchema,
-              required: [],
+              required: routeSpec.requiredParams || [],
             },
           },
           required: ["type", "method"],
@@ -1705,13 +1745,14 @@ export function buildOpenApiDocument(requestUrl, config) {
       .replace(/^\/(?:v1\/)?/, "")
       .replace(/[/-]/g, "_");
     const operationId = `${httpMethod}_${cleanSlug}`;
+    const requiredSet = new Set(routeSpec.requiredParams || []);
     const parameters =
       httpMethod === "get"
         ? Object.entries(routeSpec.queryParamsSchema || {}).map(
             ([name, prop]) => ({
               in: "query",
               name,
-              required: false,
+              required: requiredSet.has(name),
               description: prop.description || "",
               schema: {
                 type: prop.type || "string",
@@ -1727,7 +1768,7 @@ export function buildOpenApiDocument(requestUrl, config) {
             required: true,
             content: {
               "application/json": {
-                schema: { type: "object" },
+                schema: routeSpec.requestSchema || { type: "object" },
                 example: routeSpec.requestExample || {},
               },
             },
@@ -1774,12 +1815,15 @@ export function buildOpenApiDocument(requestUrl, config) {
     openapi: "3.1.0",
     info: {
       title: SERVICE_NAME,
-      version: "3.0.0",
+      version: "4.0.0",
       description:
-        "Machine-to-machine paid token honeypot/risk audits, DEX liquidity screener, URL-to-Markdown + injection firewall, DNS/RDAP domain intel, SKILL.md / MCP / package.json security firewall (Skill Shield MCP), and live DeFi/perp telemetry over HTTP 402 (x402 v2).",
+        "Machine-to-machine paid token/batch honeypot audits, full GitHub repo supply-chain & OSV CVE bundles, contract trust dossiers, DEX liquidity screener, URL-to-Markdown + injection firewall, DNS/RDAP domain intel, Skill Shield MCP, and live DeFi/perp telemetry over HTTP 402 (x402 v2).",
       "x-guidance":
-        "Paid /v1/* and /mcp tools/call endpoints accept x402 v2 Base USDC (eip155:8453): $0.001 USDC (/v1/price, /v1/wallet-balance, /v1/dex-screener, /v1/domain-intel, /v1/redact), $0.002 USDC (/v1/token-safety, /v1/web-markdown, /v1/scan/*, /mcp tools/call), and $0.005 USDC (/v1/funding-arb, /v1/defi-yield, /v1/l2-gas, /v1/spot-arb, /v1/bounties, /v1/snapshot). Call without payment to receive the HTTP 402 PAYMENT-REQUIRED challenge.",
+        "Paid /v1/* and /mcp tools/call endpoints accept x402 v2 Base USDC (eip155:8453): $0.001 USDC (/v1/price, /v1/wallet-balance, /v1/dex-screener, /v1/domain-intel, /v1/redact), $0.002 USDC (/v1/token-safety, /v1/web-markdown, /v1/scan/*, /mcp), $0.005 USDC (/v1/funding-arb, /v1/defi-yield, /v1/l2-gas, /v1/spot-arb, /v1/bounties, /v1/snapshot), and high-ticket composite bundles $0.10-$0.50 USDC (/v1/batch-token-shield, /v1/repo-security-bundle, /v1/contract-trust-dossier).",
     },
+    ...(config.ownershipProof
+      ? { "x-discovery": { ownershipProofs: [config.ownershipProof] } }
+      : {}),
     servers: [{ url: requestUrl.origin }],
     paths,
   };
@@ -1853,55 +1897,57 @@ async function sendFacilitatorPost(fetchFn, baseUrl, apiKey, endpoint, body) {
   return { status: res.status, ok: res.ok, data };
 }
 
-async function callFacilitator(fetchFn, config, endpoint, body) {
-  let primaryErr = null;
-  let primaryRes = null;
-  try {
-    primaryRes = await sendFacilitatorPost(
-      fetchFn,
-      config.facilitatorUrl,
-      config.payaiApiKey,
-      endpoint,
-      body
-    );
-    const shouldFallback =
-      primaryRes.status === 403 || primaryRes.status >= 500;
-    if (!shouldFallback) {
-      return { ...primaryRes, facilitatorUsed: config.facilitatorUrl };
-    }
-  } catch (err) {
-    primaryErr = err;
-  }
-
+function shouldCascadeFacilitator(res) {
+  if (!res) return true;
   if (
-    config.fallbackFacilitatorUrl &&
-    config.fallbackFacilitatorUrl !== config.facilitatorUrl
+    res.status === 401 ||
+    res.status === 403 ||
+    res.status === 408 ||
+    res.status === 429 ||
+    res.status >= 500
   ) {
+    return true;
+  }
+  if (res.status === 400) {
+    const rawMsg = JSON.stringify(res.data || "").toLowerCase();
+    if (rawMsg.includes("contract_call_failed") || rawMsg.includes("rpc")) {
+      return true;
+    }
+  }
+  return false;
+}
+
+async function callFacilitator(fetchFn, config, endpoint, body) {
+  const cascade =
+    Array.isArray(config.facilitatorCascade) && config.facilitatorCascade.length > 0
+      ? config.facilitatorCascade
+      : [config.facilitatorUrl];
+
+  let lastErr = null;
+  let lastRes = null;
+
+  for (let i = 0; i < cascade.length; i += 1) {
+    const targetUrl = cascade[i];
+    const apiKey = i === 0 ? config.payaiApiKey : "";
     try {
-      const fbRes = await sendFacilitatorPost(
-        fetchFn,
-        config.fallbackFacilitatorUrl,
-        "",
-        endpoint,
-        body
-      );
-      return {
-        ...fbRes,
-        facilitatorUsed: config.fallbackFacilitatorUrl,
-        fallbackFrom: config.facilitatorUrl,
+      const res = await sendFacilitatorPost(fetchFn, targetUrl, apiKey, endpoint, body);
+      lastRes = {
+        ...res,
+        facilitatorUsed: targetUrl,
+        ...(i > 0 ? { fallbackFrom: cascade[0] } : {}),
       };
-    } catch (fbErr) {
-      if (primaryRes) {
-        return { ...primaryRes, facilitatorUsed: config.facilitatorUrl };
+      if (!shouldCascadeFacilitator(res)) {
+        return lastRes;
       }
-      throw fbErr;
+    } catch (err) {
+      lastErr = err;
     }
   }
 
-  if (primaryRes) {
-    return { ...primaryRes, facilitatorUsed: config.facilitatorUrl };
+  if (lastRes) {
+    return lastRes;
   }
-  throw primaryErr;
+  throw lastErr;
 }
 
 function logEvent(level, event, fields = {}) {
@@ -2020,6 +2066,14 @@ async function processPaidRequest({
           payload: paymentPayload.payload,
         };
 
+  if (validateInput) {
+    const validationError = validateInput();
+    if (validationError) {
+      const status = validationError.status || 400;
+      return jsonResponse(validationError, status);
+    }
+  }
+
   const facilitatorRequest = {
     x402Version,
     paymentPayload: normalizedPayload,
@@ -2058,14 +2112,6 @@ async function processPaidRequest({
       error: verifyRes.data?.invalidReason || "Payment verification failed",
       details: verifyRes.data,
     });
-  }
-
-  if (validateInput) {
-    const validationError = validateInput();
-    if (validationError) {
-      const status = validationError.status || 400;
-      return jsonResponse(validationError, status);
-    }
   }
 
   let payloadData;
@@ -2178,15 +2224,83 @@ export function createHandler({ fetchImpl } = {}) {
       });
     }
 
+    if (request.method === "GET" && url.pathname === MCP_REGISTRY_AUTH_PATH) {
+      return new Response(`${MCP_REGISTRY_AUTH_LINE}\n`, {
+        status: 200,
+        headers: {
+          "Content-Type": "text/plain; charset=utf-8",
+          "Cache-Control": "public, max-age=300",
+          ...CORS_HEADERS,
+        },
+      });
+    }
+
+    if (
+      request.method === "GET" &&
+      (url.pathname === "/.well-known/mcp.json" ||
+        url.pathname === "/.well-known/mcp/server-card.json")
+    ) {
+      return jsonResponse({
+        name: "dev.workers.goldrush-axionaut.goldrush-x402-api/skill-shield",
+        title: `${SERVICE_NAME} + Skill Shield`,
+        version: "4.0.0",
+        description:
+          "Base USDC (x402 v2) API & MCP server for EVM token audits, Skill Shield firewall, secret redaction, and crypto telemetry.",
+        transport: {
+          type: "streamable-http",
+          url: `${url.origin}/mcp`,
+        },
+        endpoint: `${url.origin}/mcp`,
+        authentication: {
+          type: "x402",
+          protocol: "x402",
+          version: 2,
+          network: config.network,
+          asset: config.asset,
+          payTo: config.payTo.address,
+        },
+        tools: MCP_TOOLS,
+        discoveryUrl: `${url.origin}/.well-known/x402`,
+        openApiUrl: `${url.origin}/openapi.json`,
+      });
+    }
+
+    if (request.method === "GET" && url.pathname === "/.well-known/agent.json") {
+      return jsonResponse({
+        name: `${SERVICE_NAME} + Skill Shield`,
+        description:
+          "Autonomous zero-API-key EVM token safety, repo CVE/secret audit, contract trust dossier, and MCP Skill Shield agent utility paid via Base USDC x402 v2.",
+        url: url.origin,
+        version: "4.0.0",
+        capabilities: {
+          streaming: false,
+          pushNotifications: false,
+          stateTransitionHistory: false,
+        },
+        defaultInputModes: ["application/json"],
+        defaultOutputModes: ["application/json"],
+        authentication: { schemes: ["x402"] },
+        skills: Object.values(PAID_ROUTES).map((r) => ({
+          id: r.path.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, ""),
+          name: r.title,
+          description: r.description,
+          tags: r.tags,
+          inputModes: ["application/json"],
+          outputModes: ["application/json"],
+        })),
+      });
+    }
+
     if (request.method === "GET" && url.pathname === "/health") {
       return jsonResponse({
         ok: true,
         service: SERVICE_NAME,
-        version: "3.0.0",
+        version: "4.0.0",
         protocol: "x402",
         x402Version: 2,
         facilitator: config.facilitatorUrl,
         fallbackFacilitator: config.fallbackFacilitatorUrl || null,
+        facilitatorCascade: config.facilitatorCascade,
         network: config.network,
         asset: config.asset,
         priceUsd: "0.005",
@@ -2207,7 +2321,7 @@ export function createHandler({ fetchImpl } = {}) {
     }
 
     if (request.method === "GET" && (url.pathname === "/" || url.pathname === "/.well-known/x402")) {
-      const resources = Object.values(PAID_ROUTES).map((routeSpec) => {
+      const resourceCatalog = Object.values(PAID_ROUTES).map((routeSpec) => {
         const resourceUrl = `${url.origin}${routeSpec.path}`;
         const routeAmount = getRoutePriceUnits(routeSpec, config);
         const routePriceUsd = (Number(routeAmount) / 1e6).toFixed(6);
@@ -2242,10 +2356,12 @@ export function createHandler({ fetchImpl } = {}) {
         };
       });
 
+      const resources = resourceCatalog.map((item) => item.url);
+
       return jsonResponse({
         ok: true,
         service: SERVICE_NAME,
-        version: "3.0.0",
+        version: "4.0.0",
         protocol: "x402",
         x402Version: 2,
         discoveryUrl: `${url.origin}/.well-known/x402`,
@@ -2253,15 +2369,17 @@ export function createHandler({ fetchImpl } = {}) {
         openApiUrl: `${url.origin}/openapi.json`,
         demoUrl: `${url.origin}/v1/demo`,
         mcpUrl: `${url.origin}/mcp`,
+        ...(config.ownershipProof ? { ownershipProofs: [config.ownershipProof] } : {}),
         facilitator: config.facilitatorUrl,
         fallbackFacilitator: config.fallbackFacilitatorUrl || null,
+        facilitatorCascade: config.facilitatorCascade,
         pricing: {
           model: "per-route",
-          priceUsd: "0.001000-0.005000",
+          priceUsd: "0.001000-0.500000",
           minPriceUsd: "0.001000",
-          maxPriceUsd: "0.005000",
+          maxPriceUsd: "0.500000",
           minAmount: MICRO_PRICE_USDC_UNITS,
-          maxAmount: config.amount,
+          maxAmount: DOSSIER_PRICE_USDC_UNITS,
           amount: config.amount,
           tiers: {
             utility: {
@@ -2285,6 +2403,14 @@ export function createHandler({ fetchImpl } = {}) {
                 .filter((r) => getRoutePriceUnits(r, config) === config.amount)
                 .map((r) => r.path),
             },
+            highTicket: {
+              priceUsd: "0.100000-0.500000",
+              minAmount: BATCH_PRICE_USDC_UNITS,
+              maxAmount: DOSSIER_PRICE_USDC_UNITS,
+              routes: Object.values(PAID_ROUTES)
+                .filter((r) => Number(getRoutePriceUnits(r, config)) >= Number(BATCH_PRICE_USDC_UNITS))
+                .map((r) => r.path),
+            },
           },
           asset: config.asset,
           network: config.network,
@@ -2297,17 +2423,18 @@ export function createHandler({ fetchImpl } = {}) {
           ? null
           : "PAY_TO_ADDRESS secret is not configured; using burn placeholder for 402 schema preview only. Set PAY_TO_ADDRESS (Base EVM address) before accepting live settlements.",
         resources,
+        resourceCatalog,
       });
     }
 
     if (request.method === "GET" && url.pathname === "/llms.txt") {
       const lines = [
-        `# ${SERVICE_NAME} v3.0.0`,
+        `# ${SERVICE_NAME} v4.0.0`,
         "",
-        `> Paid Base USDC (x402 v2) API & MCP server for AI agents: EVM token honeypot audits, DEX liquidity/sentiment, URL-to-Markdown + prompt-injection checks, DNS/RDAP domain trust, Skill Shield firewall (SKILL.md/MCP/package.json/redaction), and live DeFi/perp telemetry.`,
+        `> Paid Base USDC (x402 v2) API & MCP server for AI agents: batch token safety audits ($0.10), GitHub repo security & CVE bundles ($0.25), contract trust dossiers ($0.50), EVM honeypot audits, DEX liquidity/sentiment, URL-to-Markdown + prompt-injection checks, DNS/RDAP domain trust, Skill Shield firewall, and live DeFi/perp telemetry.`,
         "",
         `- Protocol: x402 v2 (exact, EIP-3009 USDC on Base ${config.network})`,
-        `- Tiers: $0.001 USDC (${MICRO_PRICE_USDC_UNITS} units), $0.002 USDC (${SAFETY_PRICE_USDC_UNITS} units), $0.005 USDC (${config.amount} units) on ${config.asset}`,
+        `- Tiers: $0.001 USDC (${MICRO_PRICE_USDC_UNITS} units), $0.002 USDC (${SAFETY_PRICE_USDC_UNITS} units), $0.005 USDC (${config.amount} units), $0.10-$0.50 high-ticket composites (${BATCH_PRICE_USDC_UNITS}-${DOSSIER_PRICE_USDC_UNITS} units) on ${config.asset}`,
         `- Gasless Facilitator: ${config.facilitatorUrl} (auto-fallback: ${config.fallbackFacilitatorUrl || "none"})`,
         `- PayTo: ${config.payTo.address}`,
         `- Machine Discovery JSON: ${url.origin}/.well-known/x402`,
@@ -2361,11 +2488,38 @@ export function createHandler({ fetchImpl } = {}) {
     }
 
     if (url.pathname === "/mcp") {
+      if (request.method === "GET") {
+        return jsonResponse({
+          ok: true,
+          protocol: "mcp",
+          protocolVersion: "2025-03-26",
+          transport: "streamable-http",
+          endpoint: `${url.origin}/mcp`,
+          serverInfo: { name: `${SERVICE_NAME} + Skill Shield`, version: "4.0.0" },
+          capabilities: { tools: {} },
+          payment: {
+            protocol: "x402",
+            x402Version: 2,
+            network: config.network,
+            asset: config.asset,
+            payTo: config.payTo.address,
+            pricing: {
+              scan_skill: "$0.002",
+              scan_mcp: "$0.002",
+              scan_package: "$0.002",
+              redact_secrets: "$0.001",
+            },
+          },
+          instructions:
+            "POST JSON-RPC 2.0 to /mcp. initialize and tools/list are free; tools/call uses x402 PAYMENT-SIGNATURE header (Base USDC).",
+          tools: MCP_TOOLS,
+        });
+      }
       if (request.method !== "POST") {
         return jsonResponse(
-          { error: "Method Not Allowed", allowed: ["POST", "OPTIONS"] },
+          { error: "Method Not Allowed", allowed: ["GET", "POST", "OPTIONS"] },
           405,
-          { Allow: "POST, OPTIONS" }
+          { Allow: "GET, POST, OPTIONS" }
         );
       }
       let parsed;
@@ -2388,6 +2542,10 @@ export function createHandler({ fetchImpl } = {}) {
           400
         );
       }
+      const mcpRouteSpec = PAID_ROUTES["/mcp"];
+      if (!rpc.method) {
+        return buildChallengeResponse(mcpRouteSpec, url, config);
+      }
       const id = rpc.id ?? null;
       if (rpc.method === "initialize") {
         return jsonResponse({
@@ -2395,7 +2553,7 @@ export function createHandler({ fetchImpl } = {}) {
           id,
           result: {
             protocolVersion: "2025-03-26",
-            serverInfo: { name: `${SERVICE_NAME} + Skill Shield`, version: "3.0.0" },
+            serverInfo: { name: `${SERVICE_NAME} + Skill Shield`, version: "4.0.0" },
             capabilities: { tools: {} },
           },
         });
@@ -2411,11 +2569,14 @@ export function createHandler({ fetchImpl } = {}) {
         });
       }
       if (rpc.method === "tools/call") {
-        const mcpRouteSpec = PAID_ROUTES["/mcp"];
+        const effectiveMcpRouteSpec =
+          rpc.params?.name === "redact_secrets"
+            ? { ...mcpRouteSpec, priceUnits: MICRO_PRICE_USDC_UNITS }
+            : mcpRouteSpec;
         return processPaidRequest({
           request,
           url,
-          routeSpec: mcpRouteSpec,
+          routeSpec: effectiveMcpRouteSpec,
           config,
           fetchFn,
           validateInput: () => validateMcpCallParams(rpc.params),
@@ -2482,13 +2643,17 @@ export function createHandler({ fetchImpl } = {}) {
       fetchFn,
       validateInput: () => {
         if (expectedMethod === "POST") {
-          return validateSkillPostBody(routeSpec.path, parsedBody);
+          return routeSpec.validateBody
+            ? routeSpec.validateBody(parsedBody)
+            : validateSkillPostBody(routeSpec.path, parsedBody);
         }
         return routeSpec.validateParams ? routeSpec.validateParams(url) : null;
       },
       executeAction: () =>
         expectedMethod === "POST"
-          ? executeSkillPostAction(routeSpec.path, parsedBody)
+          ? routeSpec.executePost
+            ? routeSpec.executePost(parsedBody, fetchFn)
+            : executeSkillPostAction(routeSpec.path, parsedBody)
           : routeSpec.fetcher(url, fetchFn),
     });
   };
