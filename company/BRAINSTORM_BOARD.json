@@ -192,6 +192,26 @@
       "payment_rail": "ETH/USDC/stETH zero-KYC bounty.",
       "red_team_verdict": "DONE (0 HIGH/CRITICAL): Cyfrin Mediums already mitigated in deployed code; 2 low/info notes only (not bounty-eligible). Closed cleanly.",
       "status": "DONE_0_FINDINGS"
+    },
+    {
+      "id": "idea-s6-03",
+      "author_role": "Unconventional Ideator (15m Cycle Iter 3)",
+      "category": "tempo-mpp-and-stateful-audits",
+      "pitch": "Three zero-KYC INR 0 proposals: (1) Tempo Tx-Shield (POST /v1/tx-firewall $0.15-$0.40 via Tempo MPP), (2) ProofGate A2A Verifier ($0.25-$0.75 artifact/attestation check), and (3) Scope-Delta Stateful Invariant Hunter targeting fresh Dec 2026 zero-KYC Immunefi scopes with >$1M TVL (Twyne $50k Dec 5 $1.28M TVL, Hermetica $100k Dec 4 $3.75M TVL, GMTrade $100k Nov 27 $19.07M TVL).",
+      "distribution_channel": "Immunefi zero-KYC private disclosure + x402scan/402index (MPP deferred cleanly until real Tempo verifier exists).",
+      "payment_rail": "ETH/USDC zero-KYC Immunefi bounty + Base USDC (eip155:8453).",
+      "red_team_verdict": "SURVIVING CORE SELECTED: Launched Twyne ($50k, Dec 5) / Hermetica ($100k, Dec 4) live private audit worker; deferred Tempo MPP until real verifier exists so x402scan probes stay clean.",
+      "status": "EXECUTING_AUDIT"
+    },
+    {
+      "id": "idea-s6-04",
+      "author_role": "Red-Team Live Quality & Execution Debugger",
+      "category": "x402-and-ui-truth-fixes",
+      "pitch": "Fix all live upstream failures on goldrush-x402-api (CF Worker User-Agent headers, 5-RPC Base pool, Sourcify v2 + DeFiLlama /tvl/{slug}, OpenX402 address_not_registered cascade, DexScreener Base active-pairs fallback) + fix broken Engine 4 Polymarket 404 links (events[0].slug + /markets?_q fallback) + restructure index.html so active Phase 1 execution leads and read-only Phase 2 radars are clearly marked dormant until capital >= $25.",
+      "distribution_channel": "goldrush-x402-api.goldrush-axionaut.workers.dev + index.html + engines/pred-arb/scanner.py.",
+      "payment_rail": "Base USDC (eip155:8453).",
+      "red_team_verdict": "PASSED & SHIPPED: Eliminated silent upstream failures and 404 dashboard links; stopped presenting passive scanners as active capital trades.",
+      "status": "SHIPPED_LIVE"
     }
   ]
 }

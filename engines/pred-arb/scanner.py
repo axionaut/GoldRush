@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -57,9 +58,19 @@ def scan_polymarket(now: dt.datetime) -> tuple[list[dict], str]:
             continue
 
         sum_p = p_yes + p_no
-        slug = str(m.get("slug", ""))
-        link = f"https://polymarket.com/event/{slug}" if slug else "https://polymarket.com"
         question = str(m.get("question", "Market"))
+        events = m.get("events")
+        event_slug = (
+            str(events[0].get("slug", "")).strip()
+            if isinstance(events, list) and events and isinstance(events[0], dict)
+            else ""
+        )
+        if event_slug:
+            link = f"https://polymarket.com/event/{event_slug}"
+            url_kind = "event"
+        else:
+            link = f"https://polymarket.com/markets?_q={urllib.parse.quote(question[:60])}"
+            url_kind = "search"
 
         # 1. Dutch-book YES + NO < 1.00
         if sum_p < 0.995:
@@ -75,6 +86,7 @@ def scan_polymarket(now: dt.datetime) -> tuple[list[dict], str]:
                     "edge_pct": round(edge_pct, 3),
                     "volume": round(vol, 0),
                     "url": link,
+                    "url_kind": url_kind,
                 }
             )
             continue
@@ -103,6 +115,7 @@ def scan_polymarket(now: dt.datetime) -> tuple[list[dict], str]:
                         "edge_pct": round(raw_return * 100.0, 3),
                         "volume": round(vol, 0),
                         "url": link,
+                        "url_kind": url_kind,
                     }
                 )
     return opps, f"OK ({len(opps)} opps)"

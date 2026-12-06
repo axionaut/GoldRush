@@ -204,7 +204,12 @@ export function createV4BundleRoutes({
 
     return {
       engine: "batch-token-shield",
-      source_mode: gpRes.status === "fulfilled" || dsRes.status === "fulfilled" ? "live" : "partial_live",
+      source_mode:
+        gpRes.status === "fulfilled" && dsRes.status === "fulfilled"
+          ? "live"
+          : gpRes.status === "fulfilled" || dsRes.status === "fulfilled"
+          ? "partial_live"
+          : "upstream_unavailable",
       fetched_at: new Date().toISOString(),
       chain: chainKey,
       chain_id: chainCfg.chainId,
@@ -276,13 +281,24 @@ export function createV4BundleRoutes({
       // Fallback to provided/main ref on raw.githubusercontent.com
     }
 
-    const rawBase = `https://raw.githubusercontent.com/${repo}/${encodeURIComponent(defaultBranch)}`;
-    const [readmeTxt, skillTxt, pkgTxt, mcpTxt] = await Promise.all([
+    let rawBase = `https://raw.githubusercontent.com/${repo}/${encodeURIComponent(defaultBranch)}`;
+    let [readmeTxt, skillTxt, pkgTxt, mcpTxt] = await Promise.all([
       fetchTextSafe(fetchFn, `${rawBase}/README.md`),
       fetchTextSafe(fetchFn, `${rawBase}/SKILL.md`),
       fetchTextSafe(fetchFn, `${rawBase}/package.json`),
       fetchTextSafe(fetchFn, `${rawBase}/.well-known/mcp.json`),
     ]);
+
+    if (!parsed.body.ref && !repoMeta && !readmeTxt && !pkgTxt && defaultBranch === "main") {
+      defaultBranch = "master";
+      rawBase = `https://raw.githubusercontent.com/${repo}/master`;
+      [readmeTxt, skillTxt, pkgTxt, mcpTxt] = await Promise.all([
+        fetchTextSafe(fetchFn, `${rawBase}/README.md`),
+        fetchTextSafe(fetchFn, `${rawBase}/SKILL.md`),
+        fetchTextSafe(fetchFn, `${rawBase}/package.json`),
+        fetchTextSafe(fetchFn, `${rawBase}/.well-known/mcp.json`),
+      ]);
+    }
 
     const audits = {};
     let totalScore = 0;
@@ -479,16 +495,16 @@ export function createV4BundleRoutes({
       ),
       fetchJsonWithTimeout(
         fetchFn,
-        `https://sourcify.dev/server/check-all-by-addresses?addresses=${address}&chainIds=${chainCfg.chainId}`,
+        `https://sourcify.dev/server/v2/contract/${chainCfg.chainId}/${address}`,
         {},
         4500
       ),
       protocolSlug
         ? fetchJsonWithTimeout(
             fetchFn,
-            `https://api.llama.fi/protocol/${encodeURIComponent(protocolSlug)}`,
+            `https://api.llama.fi/tvl/${encodeURIComponent(protocolSlug)}`,
             {},
-            5000
+            4500
           )
         : Promise.resolve(null),
     ]);
@@ -507,10 +523,7 @@ export function createV4BundleRoutes({
             .sort((a, b) => Number(b?.liquidity?.usd || 0) - Number(a?.liquidity?.usd || 0))
         : [];
     const topPair = pairs[0] || null;
-    const sourcifyEntry =
-      sourcifyRes.status === "fulfilled" && Array.isArray(sourcifyRes.value)
-        ? sourcifyRes.value[0]
-        : null;
+    const sourcifyData = sourcifyRes.status === "fulfilled" ? sourcifyRes.value : null;
     const llamaData = llamaRes.status === "fulfilled" ? llamaRes.value : null;
 
     const flags = [];
@@ -532,8 +545,13 @@ export function createV4BundleRoutes({
       flags.push("UPGRADEABLE_PROXY");
       score += 10;
     }
-    const sourcifyStatus = sourcifyEntry?.chainIds?.[0]?.status || null;
-    if (gpTok?.is_open_source === "0" && sourcifyStatus !== "perfect" && sourcifyStatus !== "partial") {
+    const sourcifyStatus = sourcifyData?.match || sourcifyData?.runtimeMatch || sourcifyData?.chainIds?.[0]?.status || null;
+    const sourcifyVerified =
+      sourcifyStatus === "exact_match" ||
+      sourcifyStatus === "partial_match" ||
+      sourcifyStatus === "perfect" ||
+      sourcifyStatus === "partial";
+    if (gpTok?.is_open_source === "0" && !sourcifyVerified) {
       flags.push("UNVERIFIED_SOURCE");
       score += 20;
     }
@@ -552,7 +570,7 @@ export function createV4BundleRoutes({
 
     return {
       engine: "contract-trust-dossier",
-      source_mode: gpTok || hp || sourcifyEntry ? "live" : "partial_live",
+      source_mode: gpTok || hp || sourcifyData ? "live" : "partial_live",
       fetched_at: new Date().toISOString(),
       chain: chainKey,
       chain_id: chainCfg.chainId,
@@ -577,15 +595,25 @@ export function createV4BundleRoutes({
             pair_count: pairs.length,
           }
         : null,
-      protocol_tvl: llamaData
-        ? {
-            name: llamaData.name,
-            category: llamaData.category || null,
-            current_tvl_usd: Math.round(
-              Number(llamaData.currentChainTvls?.[chainCfg.dsId.charAt(0).toUpperCase() + chainCfg.dsId.slice(1)] ?? llamaData.tvl?.at?.(-1)?.totalLiquidityUSD ?? 0)
-            ),
-          }
-        : null,
+      protocol_tvl:
+        typeof llamaData === "number"
+          ? { slug: protocolSlug, current_tvl_usd: Math.round(llamaData) }
+          : llamaData
+          ? {
+              slug: protocolSlug,
+              name: llamaData.name || protocolSlug,
+              category: llamaData.category || null,
+              current_tvl_usd: Math.round(
+                Number(
+                  llamaData.currentChainTvls?.[
+                    chainCfg.dsId.charAt(0).toUpperCase() + chainCfg.dsId.slice(1)
+                  ] ??
+                    llamaData.tvl?.at?.(-1)?.totalLiquidityUSD ??
+                    0
+                )
+              ),
+            }
+          : null,
     };
   }
 

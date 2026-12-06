@@ -540,6 +540,86 @@
       <main class="mc-grid">
         <!-- Left: 3 Live People-Free Engines -->
         <div class="left-col">
+          <!-- Phase 1: Active ₹0 Execution (Live Today) -->
+          <div class="sub-grid">
+            <section class="panel-box">
+              <div class="section-head">
+                <h2 class="section-title">Phase 1A · GoldRush x402 Paid API &amp; MCP (Live Execution)</h2>
+                <span class="poll-meta" id="x402LiveMeta">Probing worker...</span>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Channel / Endpoint</th>
+                      <th>Action</th>
+                      <th>Unit Revenue</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="x402LiveBody">
+                    <tr><td colspan="4" style="color:var(--muted);">Checking live Base USDC Worker...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <section class="panel-box">
+              <div class="section-head">
+                <h2 class="section-title">Phase 1B · Active Zero-KYC Security Audits (PoC Execution)</h2>
+                <span class="poll-meta">Up to $100k ETH/USDC</span>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Protocol Scope</th>
+                      <th>TVL</th>
+                      <th>Max Bounty</th>
+                      <th>Audit Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Twyne</strong> <span style="color:var(--muted)">(Immunefi Dec 5)</span></td>
+                      <td>$1.28M</td>
+                      <td class="num-pos">$50,000</td>
+                      <td class="num-warn">AUDITING</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Hermetica</strong> <span style="color:var(--muted)">(Immunefi Dec 4)</span></td>
+                      <td>$3.75M</td>
+                      <td class="num-pos">$100,000</td>
+                      <td>QUEUED</td>
+                    </tr>
+                    <tr>
+                      <td><strong>GMTrade</strong> <span style="color:var(--muted)">(Immunefi Nov 27)</span></td>
+                      <td>$19.07M</td>
+                      <td class="num-pos">$100,000</td>
+                      <td>QUEUED</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Metric / Zest V2 / Lido Lend</strong></td>
+                      <td>$69.74M</td>
+                      <td>$2.6M cap</td>
+                      <td style="color:var(--muted)">DONE (0 H/C)</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+
+          <section class="panel-box" style="padding:10px 14px;border-color:rgba(245,158,11,0.35);">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:12px;">
+              <div>
+                <strong style="color:var(--amber);">PHASE 2 · READ-ONLY CAPITAL RADAR (DORMANT — NO TRADES OR BETS PLACED)</strong>
+                <span style="color:var(--muted);display:block;margin-top:2px;">Engines 1–5 &amp; 7 scan live orderbooks/yields only; automated execution requires &ge; ₹2,000 ($25 USDC) seed capital. Engine 6 lists zero-KYC audit scopes.</span>
+              </div>
+              <span class="pill" style="background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.4);color:#fcd34d;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700;">CAPITAL-GATED</span>
+            </div>
+          </section>
+
           <!-- Engine 1: Live Funding Arbitrage Telemetry -->
           <section class="panel-box">
             <div class="section-head">
@@ -762,6 +842,8 @@
           progressFill: document.getElementById("progressFill"),
           pollMeta: document.getElementById("pollMeta"),
           refreshNowBtn: document.getElementById("refreshNowBtn"),
+          x402LiveMeta: document.getElementById("x402LiveMeta"),
+          x402LiveBody: document.getElementById("x402LiveBody"),
           fundingMeta: document.getElementById("fundingMeta"),
           fundingBody: document.getElementById("fundingBody"),
           spotMeta: document.getElementById("spotMeta"),
@@ -951,7 +1033,8 @@
         }
 
         async function refreshEngines() {
-          const [fundingData, spotData, defiData, predData, triData, bugData, seedData] = await Promise.all([
+          const [x402Health, fundingData, spotData, defiData, predData, triData, bugData, seedData] = await Promise.all([
+            fetchJsonSafe("https://goldrush-x402-api.goldrush-axionaut.workers.dev/health"),
             fetchJsonSafe("engines/funding-arb/RESULTS.json"),
             fetchJsonSafe("engines/spot-arb/RESULTS.json"),
             fetchJsonSafe("engines/defi-yield/RESULTS.json"),
@@ -960,6 +1043,39 @@
             fetchJsonSafe("engines/bug-hunter/RESULTS.json"),
             fetchJsonSafe("engines/seed-hunter/RESULTS.json"),
           ]);
+
+          if (els.x402LiveBody && els.x402LiveMeta) {
+            const routeCount = Array.isArray(x402Health?.routes) ? x402Health.routes.length : 20;
+            const liveOk = Boolean(x402Health?.ok);
+            els.x402LiveMeta.textContent = liveOk
+              ? `${routeCount} paid Base USDC routes · ONLINE`
+              : "Worker health check unavailable";
+            els.x402LiveBody.innerHTML = `
+              <tr>
+                <td><a href="https://goldrush-x402-api.goldrush-axionaut.workers.dev/openapi.json" target="_blank" rel="noopener noreferrer"><strong>High-Ticket Composites (3)</strong></a></td>
+                <td>batch-token-shield / repo-bundle / trust-dossier</td>
+                <td class="num-pos">$0.10–$0.50</td>
+                <td class="num-pos">${liveOk ? "LIVE 402" : "OFFLINE"}</td>
+              </tr>
+              <tr>
+                <td><a href="https://goldrush-x402-api.goldrush-axionaut.workers.dev/mcp" target="_blank" rel="noopener noreferrer"><strong>Skill Shield MCP &amp; Scans (5)</strong></a></td>
+                <td>scan/skill, scan/mcp, scan/package, redact, /mcp</td>
+                <td class="num-pos">$0.001–$0.002</td>
+                <td class="num-pos">${liveOk ? "LIVE 402" : "OFFLINE"}</td>
+              </tr>
+              <tr>
+                <td><a href="https://goldrush-x402-api.goldrush-axionaut.workers.dev/.well-known/x402" target="_blank" rel="noopener noreferrer"><strong>Market &amp; Security Feeds (12)</strong></a></td>
+                <td>token-safety, dex-screener, web-markdown, price, wallet</td>
+                <td class="num-pos">$0.001–$0.005</td>
+                <td class="num-pos">${liveOk ? "LIVE 402" : "OFFLINE"}</td>
+              </tr>
+              <tr>
+                <td><a href="https://www.x402scan.com" target="_blank" rel="noopener noreferrer"><strong>Discovery Directories</strong></a></td>
+                <td>x402scan (19) · 402index · MCP Registry · PayAI</td>
+                <td>Base eip155:8453</td>
+                <td class="num-pos">INDEXED</td>
+              </tr>`;
+          }
 
           if (bugData && els.valEngines) {
             const z = Number(bugData.total_zero_kyc_targets ?? 0);
@@ -1033,9 +1149,13 @@
               ? pops
                   .map((p) => {
                     const q = String(p.question || "").slice(0, 42) + (String(p.question || "").length > 42 ? "…" : "");
+                    const safeUrl =
+                      String(p.venue || "").includes("Polymarket") && p.url_kind !== "event"
+                        ? `https://polymarket.com/markets?_q=${encodeURIComponent(String(p.question || "").slice(0, 60))}`
+                        : p.url;
                     return `
                       <tr>
-                        <td title="${escapeHtml(p.question)}"><a href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(q)}</a></td>
+                        <td title="${escapeHtml(p.question)}"><a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(q)}</a></td>
                         <td>${escapeHtml(p.type)}</td>
                         <td>${escapeHtml(p.days_left)}d</td>
                         <td class="num-pos">${escapeHtml(p.apy_pct)}%</td>

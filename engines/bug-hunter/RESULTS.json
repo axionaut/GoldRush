@@ -1,14 +1,14 @@
 {
   "engine": "bug-hunter",
-  "updated_utc": "2026-12-05T10:16:15Z",
-  "runtime_sec": 3.27,
+  "updated_utc": "2026-12-06T04:58:41Z",
+  "runtime_sec": 4.67,
   "scopes_scanned": 461,
   "total_zero_kyc_targets": 40,
   "sources_status": {
     "sherlock": "OK (0 running)",
     "code4rena": "OK (6 bounty repos / 20 recent)",
-    "immunefi": "OK (27 open-source zero-KYC / 218 total)",
-    "cantina": "OK (7 zero-KYC live / 223 total)"
+    "cantina": "OK (7 zero-KYC live / 223 total)",
+    "immunefi": "OK (27 open-source zero-KYC / 218 total)"
   },
   "repos_audited": [
     {
@@ -186,6 +186,20 @@
       "github_repos": []
     },
     {
+      "name": "Monad Consensus & Execution Bug Bounty",
+      "url": "https://cantina.xyz/bounties/31f19cea-dda2-4568-8f99-27dafd120c97",
+      "prize_pool": 1000000,
+      "payout": "$1,000,000 USDC",
+      "source": "Cantina",
+      "deadline": "ongoing",
+      "status": "live",
+      "kyc_required": false,
+      "github_repos": [
+        "https://github.com/category-labs/monad",
+        "https://github.com/category-labs/monad-bft"
+      ]
+    },
+    {
       "name": "PancakeSwap",
       "url": "https://immunefi.com/bug-bounty/pancakeswap/information/",
       "prize_pool": 1000000,
@@ -200,20 +214,6 @@
         "https://github.com/pancakeswap/infinity-core",
         "https://github.com/pancakeswap/infinity-periphery",
         "https://github.com/pancakeswap/pancake-swap-periphery"
-      ]
-    },
-    {
-      "name": "Monad Consensus & Execution Bug Bounty",
-      "url": "https://cantina.xyz/bounties/31f19cea-dda2-4568-8f99-27dafd120c97",
-      "prize_pool": 1000000,
-      "payout": "$1,000,000 USDC",
-      "source": "Cantina",
-      "deadline": "ongoing",
-      "status": "live",
-      "kyc_required": false,
-      "github_repos": [
-        "https://github.com/category-labs/monad",
-        "https://github.com/category-labs/monad-bft"
       ]
     },
     {
@@ -287,19 +287,6 @@
       ]
     },
     {
-      "name": "Marinade",
-      "url": "https://immunefi.com/bug-bounty/marinade/information/",
-      "prize_pool": 250000,
-      "payout": "Up to $250,000 USD",
-      "source": "Immunefi",
-      "deadline": "ongoing",
-      "status": "live",
-      "kyc_required": false,
-      "github_repos": [
-        "https://github.com/marinade-finance/liquid-staking-program"
-      ]
-    },
-    {
       "name": "Concrete",
       "url": "https://cantina.xyz/bounties/e54ee88c-df96-4f80-a6c1-0723548312ab",
       "prize_pool": 250000,
@@ -311,6 +298,19 @@
       "github_repos": [
         "https://github.com/Blueprint-Finance/concrete-earn-v2-bug-bounty",
         "https://github.com/Blueprint-Finance/concrete-asset-cx-bug-bounty"
+      ]
+    },
+    {
+      "name": "Marinade",
+      "url": "https://immunefi.com/bug-bounty/marinade/information/",
+      "prize_pool": 250000,
+      "payout": "Up to $250,000 USD",
+      "source": "Immunefi",
+      "deadline": "ongoing",
+      "status": "live",
+      "kyc_required": false,
+      "github_repos": [
+        "https://github.com/marinade-finance/liquid-staking-program"
       ]
     },
     {

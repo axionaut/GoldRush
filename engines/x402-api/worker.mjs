@@ -60,7 +60,14 @@ const CORS_HEADERS = {
 const RPC_CHAINS = {
   base: {
     chainId: 8453,
-    rpc: "https://mainnet.base.org",
+    rpc: "https://base-rpc.publicnode.com",
+    rpcs: [
+      "https://base-rpc.publicnode.com",
+      "https://gateway.tenderly.co/public/base",
+      "https://base.drpc.org",
+      "https://mainnet.base.org",
+      "https://base-pokt.nodies.app",
+    ],
     nativeToken: "ETH",
     usdcAddress: USDC_BASE_ADDRESS,
     aaveV3FlashFeeBps: 5,
@@ -70,6 +77,7 @@ const RPC_CHAINS = {
   optimism: {
     chainId: 10,
     rpc: "https://mainnet.optimism.io",
+    rpcs: ["https://mainnet.optimism.io", "https://optimism-rpc.publicnode.com"],
     nativeToken: "ETH",
     usdcAddress: "0x0b2C639c533813f4Aa9D7837CAf62653d097Ff85",
     aaveV3FlashFeeBps: 5,
@@ -79,6 +87,7 @@ const RPC_CHAINS = {
   arbitrum: {
     chainId: 42161,
     rpc: "https://arb1.arbitrum.io/rpc",
+    rpcs: ["https://arb1.arbitrum.io/rpc", "https://arbitrum-one-rpc.publicnode.com"],
     nativeToken: "ETH",
     usdcAddress: "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
     aaveV3FlashFeeBps: 5,
@@ -88,6 +97,7 @@ const RPC_CHAINS = {
   polygon: {
     chainId: 137,
     rpc: "https://polygon-bor-rpc.publicnode.com",
+    rpcs: ["https://polygon-bor-rpc.publicnode.com", "https://polygon.drpc.org"],
     nativeToken: "POL",
     aaveV3FlashFeeBps: 5,
     balancerV2FlashFeePct: 0.0,
@@ -96,6 +106,7 @@ const RPC_CHAINS = {
   ethereum: {
     chainId: 1,
     rpc: "https://ethereum-rpc.publicnode.com",
+    rpcs: ["https://ethereum-rpc.publicnode.com", "https://eth.drpc.org"],
     nativeToken: "ETH",
     usdcAddress: "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
     aaveV3FlashFeeBps: 5,
@@ -248,12 +259,54 @@ function jsonResponse(payload, status = 200, extraHeaders = {}, statusText) {
 async function fetchJsonWithTimeout(fetchFn, url, options = {}, timeoutMs = 4500) {
   const res = await fetchFn(url, {
     ...options,
+    headers: {
+      "User-Agent": "GoldRush-x402/4.0",
+      Accept: "application/json",
+      ...(options.headers || {}),
+    },
     signal: options.signal || AbortSignal.timeout(timeoutMs),
   });
   if (!res.ok) {
     throw new Error(`HTTP ${res.status} from ${url}`);
   }
   return res.json();
+}
+
+async function fetchRpcBatchWithFallback(fetchFn, cfg, calls, timeoutMs = 3500) {
+  const candidates =
+    Array.isArray(cfg?.rpcs) && cfg.rpcs.length > 0 ? cfg.rpcs : [cfg?.rpc].filter(Boolean);
+  const payload = calls.map((c, idx) => ({
+    jsonrpc: "2.0",
+    id: idx + 1,
+    method: c.method,
+    params: c.params,
+  }));
+  let lastErr = null;
+  for (const rpcUrl of candidates) {
+    try {
+      const batch = await fetchJsonWithTimeout(
+        fetchFn,
+        rpcUrl,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        },
+        timeoutMs
+      );
+      if (!Array.isArray(batch)) {
+        throw new Error("Non-array batch RPC response");
+      }
+      const ordered = calls.map((_, idx) => batch.find((item) => item?.id === idx + 1) || batch[idx]);
+      if (ordered.some((item) => !item || item.error || item.result === undefined)) {
+        throw new Error(ordered.find((item) => item?.error)?.error?.message || "Invalid RPC result");
+      }
+      return { results: ordered.map((item) => item.result), rpcUsed: rpcUrl };
+    } catch (err) {
+      lastErr = err;
+    }
+  }
+  throw lastErr || new Error("All RPC endpoints unreachable");
 }
 
 function roundTo(value, decimals = 4) {
@@ -556,41 +609,18 @@ async function getL2GasTelemetry(url, fetchFn) {
   await Promise.all(
     targetChains.map(async ([name, cfg]) => {
       try {
-        const [gasRes, blockRes] = await Promise.all([
-          fetchJsonWithTimeout(
-            fetchFn,
-            cfg.rpc,
-            {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({
-                jsonrpc: "2.0",
-                id: 1,
-                method: "eth_gasPrice",
-                params: [],
-              }),
-            },
-            3500
-          ),
-          fetchJsonWithTimeout(
-            fetchFn,
-            cfg.rpc,
-            {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({
-                jsonrpc: "2.0",
-                id: 2,
-                method: "eth_blockNumber",
-                params: [],
-              }),
-            },
-            3500
-          ),
-        ]);
+        const { results: [gasHex, blockHex], rpcUsed } = await fetchRpcBatchWithFallback(
+          fetchFn,
+          cfg,
+          [
+            { method: "eth_gasPrice", params: [] },
+            { method: "eth_blockNumber", params: [] },
+          ],
+          3500
+        );
 
-        const gasWei = parseInt(gasRes?.result || "0x0", 16);
-        const blockNumber = parseInt(blockRes?.result || "0x0", 16);
+        const gasWei = parseInt(gasHex || "0x0", 16);
+        const blockNumber = parseInt(blockHex || "0x0", 16);
         if (!Number.isFinite(gasWei) || gasWei <= 0) {
           throw new Error("Invalid gasPrice");
         }
@@ -606,7 +636,7 @@ async function getL2GasTelemetry(url, fetchFn) {
           native_token: cfg.nativeToken,
           native_price_usd: nativePrice,
           reachable: true,
-          rpc_used: cfg.rpc,
+          rpc_used: rpcUsed,
           block_number: blockNumber,
           gas_price_gwei: roundTo(gasPriceGwei, 6),
           flash_arb_gas_units: gasUnits,
@@ -1072,101 +1102,79 @@ async function getWalletBalanceTelemetry(url, fetchFn) {
   const balanceOfCalldata =
     "0x70a08231" + address.slice(2).toLowerCase().padStart(64, "0");
 
-  const ethSpotRes = await fetchCoinbaseSpot(fetchFn, "ETH-USD").catch(
-    () => null
+  const ethSpotPromise = fetchCoinbaseSpot(fetchFn, "ETH-USD").catch(() => null);
+
+  const balances = {};
+  let liveCount = 0;
+
+  const chainEntries = await Promise.all(
+    targetChainKeys.map(async (chainName) => {
+      const cfg = RPC_CHAINS[chainName];
+      try {
+        const { results: [ethHex, usdcHex], rpcUsed } = await fetchRpcBatchWithFallback(
+          fetchFn,
+          cfg,
+          [
+            { method: "eth_getBalance", params: [address, "latest"] },
+            { method: "eth_call", params: [{ to: cfg.usdcAddress, data: balanceOfCalldata }, "latest"] },
+          ],
+          3500
+        );
+        return { chainName, cfg, rpcUsed, wei: parseBigIntHex(ethHex), usdcRaw: parseBigIntHex(usdcHex) };
+      } catch (err) {
+        return { chainName, cfg, error: err?.message || "RPC unreachable" };
+      }
+    })
   );
+
+  const ethSpotRes = await ethSpotPromise;
   const ethPriceUsd =
     ethSpotRes && Number.isFinite(ethSpotRes)
       ? roundTo(ethSpotRes, 3)
       : VERIFIED_SNAPSHOT.l2Gas.spot_prices_usd.ETH;
 
-  const balances = {};
-  let liveCount = 0;
   let totalUsd = 0;
+  for (const item of chainEntries) {
+    const { chainName, cfg } = item;
+    if (item.error) {
+      balances[chainName] = {
+        chain: chainName,
+        chain_id: cfg.chainId,
+        reachable: false,
+        rpc_used: cfg.rpc,
+        native_token: cfg.nativeToken,
+        usdc_contract: cfg.usdcAddress,
+        error: item.error,
+        source_mode: "rpc_unavailable",
+      };
+      continue;
+    }
 
-  await Promise.all(
-    targetChainKeys.map(async (chainName) => {
-      const cfg = RPC_CHAINS[chainName];
-      try {
-        const [ethRes, usdcRes] = await Promise.all([
-          fetchJsonWithTimeout(
-            fetchFn,
-            cfg.rpc,
-            {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({
-                jsonrpc: "2.0",
-                id: 1,
-                method: "eth_getBalance",
-                params: [address, "latest"],
-              }),
-            },
-            3500
-          ),
-          fetchJsonWithTimeout(
-            fetchFn,
-            cfg.rpc,
-            {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({
-                jsonrpc: "2.0",
-                id: 2,
-                method: "eth_call",
-                params: [{ to: cfg.usdcAddress, data: balanceOfCalldata }, "latest"],
-              }),
-            },
-            3500
-          ),
-        ]);
+    const nativeBalanceStr = formatUnitsFromBigInt(item.wei, 18);
+    const usdcBalanceStr = formatUnitsFromBigInt(item.usdcRaw, 6);
+    const nativeUsd = roundTo(Number(nativeBalanceStr) * ethPriceUsd, 4);
+    const usdcUsd = roundTo(Number(usdcBalanceStr), 6);
+    const chainTotalUsd = roundTo(nativeUsd + usdcUsd, 4);
 
-        if (ethRes?.error || usdcRes?.error || !ethRes?.result || !usdcRes?.result) {
-          throw new Error(
-            ethRes?.error?.message || usdcRes?.error?.message || "Invalid RPC response"
-          );
-        }
+    liveCount += 1;
+    totalUsd = roundTo(totalUsd + chainTotalUsd, 4);
 
-        const wei = parseBigIntHex(ethRes.result);
-        const usdcRaw = parseBigIntHex(usdcRes.result);
-        const nativeBalanceStr = formatUnitsFromBigInt(wei, 18);
-        const usdcBalanceStr = formatUnitsFromBigInt(usdcRaw, 6);
-        const nativeUsd = roundTo(Number(nativeBalanceStr) * ethPriceUsd, 4);
-        const usdcUsd = roundTo(Number(usdcBalanceStr), 6);
-        const chainTotalUsd = roundTo(nativeUsd + usdcUsd, 4);
-
-        liveCount += 1;
-        totalUsd = roundTo(totalUsd + chainTotalUsd, 4);
-
-        balances[chainName] = {
-          chain: chainName,
-          chain_id: cfg.chainId,
-          reachable: true,
-          rpc_used: cfg.rpc,
-          native_token: cfg.nativeToken,
-          native_balance: nativeBalanceStr,
-          native_balance_wei: wei.toString(),
-          native_usd: nativeUsd,
-          usdc_contract: cfg.usdcAddress,
-          usdc_balance: usdcBalanceStr,
-          usdc_balance_units: usdcRaw.toString(),
-          total_usd: chainTotalUsd,
-          source_mode: "live",
-        };
-      } catch (err) {
-        balances[chainName] = {
-          chain: chainName,
-          chain_id: cfg.chainId,
-          reachable: false,
-          rpc_used: cfg.rpc,
-          native_token: cfg.nativeToken,
-          usdc_contract: cfg.usdcAddress,
-          error: err?.message || "RPC unreachable",
-          source_mode: "rpc_unavailable",
-        };
-      }
-    })
-  );
+    balances[chainName] = {
+      chain: chainName,
+      chain_id: cfg.chainId,
+      reachable: true,
+      rpc_used: item.rpcUsed,
+      native_token: cfg.nativeToken,
+      native_balance: nativeBalanceStr,
+      native_balance_wei: item.wei.toString(),
+      native_usd: nativeUsd,
+      usdc_contract: cfg.usdcAddress,
+      usdc_balance: usdcBalanceStr,
+      usdc_balance_units: item.usdcRaw.toString(),
+      total_usd: chainTotalUsd,
+      source_mode: "live",
+    };
+  }
 
   const sourceMode =
     liveCount === targetChainKeys.length
@@ -1913,6 +1921,10 @@ function shouldCascadeFacilitator(res) {
     if (rawMsg.includes("contract_call_failed") || rawMsg.includes("rpc")) {
       return true;
     }
+  }
+  const invalidReason = String(res.data?.invalidReason || res.data?.errorReason || "").toLowerCase();
+  if (invalidReason === "address_not_registered" || invalidReason === "merchant_not_registered") {
+    return true;
   }
   return false;
 }

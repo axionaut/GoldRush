@@ -536,8 +536,26 @@ export function createV3Routes({
       ? `https://api.dexscreener.com/latest/dex/search?q=${encodeURIComponent(q)}`
       : "https://api.dexscreener.com/token-boosts/top/v1";
 
-    const [dsRes, fngRes, chainsRes] = await Promise.allSettled([
+    const gtChainMap = {
+      ethereum: "eth",
+      base: "base",
+      solana: "solana",
+      arbitrum: "arbitrum",
+      optimism: "optimism",
+      polygon: "polygon_pos",
+      bsc: "bsc",
+      avalanche: "avax",
+    };
+    const gtUrl =
+      !address && !q
+        ? gtChainMap[chainFilter]
+          ? `https://api.geckoterminal.com/api/v2/networks/${gtChainMap[chainFilter]}/trending_pools?page=1`
+          : "https://api.geckoterminal.com/api/v2/networks/trending_pools?page=1"
+        : null;
+
+    const [dsRes, gtRes, fngRes, chainsRes] = await Promise.allSettled([
       fetchJsonWithTimeout(fetchFn, dsUrl, {}, 5000),
+      gtUrl ? fetchJsonWithTimeout(fetchFn, gtUrl, {}, 4500) : Promise.resolve(null),
       includeMacro
         ? fetchJsonWithTimeout(fetchFn, "https://api.alternative.me/fng/?limit=2", {}, 3500)
         : Promise.resolve(null),
@@ -588,12 +606,112 @@ export function createV3Routes({
           .filter((t) => chainFilter === "all" || String(t.chainId || "").toLowerCase() === chainFilter)
           .slice(0, limit)
           .map((t) => ({
+            source: "dexscreener",
             chain: t.chainId,
             token_address: t.tokenAddress,
             description: t.description || null,
             total_boost_amount: t.totalAmount ?? t.amount ?? null,
             url: t.url,
           }));
+      }
+    }
+
+    if (
+      !address &&
+      !q &&
+      trendingTokens.length < limit &&
+      gtRes.status === "fulfilled" &&
+      Array.isArray(gtRes.value?.data)
+    ) {
+      const seen = new Set(trendingTokens.map((t) => `${t.chain}:${String(t.token_address || t.pair_address || "").toLowerCase()}`));
+      for (const pool of gtRes.value.data) {
+        if (trendingTokens.length >= limit) break;
+        const attr = pool.attributes || {};
+        const rel = pool.relationships || {};
+        const net = rel.network?.data?.id || (chainFilter !== "all" ? chainFilter : "evm");
+        const pairAddr = attr.address || "";
+        const baseTokId = rel.base_token?.data?.id || "";
+        const tokenAddr = baseTokId.includes("_") ? baseTokId.split("_").slice(1).join("_") : pairAddr;
+        const dedupKey = `${net}:${tokenAddr.toLowerCase()}`;
+        if (seen.has(dedupKey)) continue;
+        seen.add(dedupKey);
+        trendingTokens.push({
+          source: "geckoterminal",
+          chain: net,
+          token_address: tokenAddr || null,
+          pair_address: pairAddr || null,
+          name: attr.name || null,
+          price_usd: attr.base_token_price_usd ? Number(attr.base_token_price_usd) : null,
+          liquidity_usd: attr.reserve_in_usd ? roundTo(Number(attr.reserve_in_usd), 2) : null,
+          fdv_usd: attr.fdv_usd ? Math.round(Number(attr.fdv_usd)) : null,
+          volume_24h_usd: attr.volume_usd?.h24 ? roundTo(Number(attr.volume_usd.h24), 2) : null,
+          price_change_24h_pct: attr.price_change_percentage?.h24 ? Number(attr.price_change_percentage.h24) : null,
+          dex: rel.dex?.data?.id || null,
+        });
+      }
+    }
+
+    if (!address && !q && trendingTokens.length < limit) {
+      const dsDexQueryMap = {
+        base: "aerodrome",
+        ethereum: "uniswap",
+        solana: "raydium",
+        arbitrum: "camelot",
+        optimism: "velodrome",
+        polygon: "quickswap",
+        bsc: "pancakeswap",
+        avalanche: "traderjoe",
+      };
+      const fallbackQ = dsDexQueryMap[chainFilter] || (chainFilter !== "all" ? chainFilter : "uniswap");
+      try {
+        const fbData = await fetchJsonWithTimeout(
+          fetchFn,
+          `https://api.dexscreener.com/latest/dex/search?q=${encodeURIComponent(fallbackQ)}`,
+          {},
+          4500
+        );
+        const fbPairs = Array.isArray(fbData?.pairs)
+          ? fbData.pairs
+              .filter((p) => chainFilter === "all" || String(p.chainId || "").toLowerCase() === chainFilter)
+              .sort(
+                (a, b) =>
+                  Number(b?.volume?.h24 || 0) - Number(a?.volume?.h24 || 0) ||
+                  Number(b?.liquidity?.usd || 0) - Number(a?.liquidity?.usd || 0)
+              )
+          : [];
+        const seen = new Set(
+          trendingTokens.map(
+            (t) => `${t.chain}:${String(t.token_address || t.pair_address || "").toLowerCase()}`
+          )
+        );
+        for (const p of fbPairs) {
+          if (trendingTokens.length >= limit) break;
+          const tokenAddr = p.baseToken?.address || null;
+          const dedupKey = `${p.chainId}:${String(tokenAddr || p.pairAddress || "").toLowerCase()}`;
+          if (seen.has(dedupKey)) continue;
+          seen.add(dedupKey);
+          trendingTokens.push({
+            source: "dexscreener_active_pairs",
+            chain: p.chainId,
+            token_address: tokenAddr,
+            pair_address: p.pairAddress || null,
+            name:
+              p.baseToken?.symbol && p.quoteToken?.symbol
+                ? `${p.baseToken.symbol}/${p.quoteToken.symbol}`
+                : p.baseToken?.symbol || null,
+            price_usd: p.priceUsd ? Number(p.priceUsd) : null,
+            liquidity_usd:
+              p.liquidity?.usd !== undefined ? roundTo(Number(p.liquidity.usd), 2) : null,
+            fdv_usd: p.fdv !== undefined ? Math.round(Number(p.fdv)) : null,
+            volume_24h_usd:
+              p.volume?.h24 !== undefined ? roundTo(Number(p.volume.h24), 2) : null,
+            price_change_24h_pct: p.priceChange?.h24 ?? null,
+            dex: p.dexId || null,
+            url: p.url || null,
+          });
+        }
+      } catch {
+        // Best-effort fallback when DexScreener boosts return 0 matches for requested chain.
       }
     }
 
@@ -619,9 +737,15 @@ export function createV3Routes({
       };
     }
 
+    const hasLiveTrending = !address && !q && (trendingTokens.length > 0 || gtRes.status === "fulfilled");
+    const marketSourceMode =
+      dsRes.status === "fulfilled" || hasLiveTrending
+        ? "live"
+        : "upstream_unavailable";
+
     return {
       engine: "dex-screener",
-      source_mode: dsRes.status === "fulfilled" ? "live" : "upstream_unavailable",
+      source_mode: marketSourceMode,
       fetched_at: new Date().toISOString(),
       mode: address ? "token_pairs" : q ? "search" : "trending_boosts",
       filters: { address: address || null, q: q || null, chain: chainFilter, limit },

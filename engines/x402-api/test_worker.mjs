@@ -228,33 +228,38 @@ function createMockFetch({
       );
     }
 
+    const mapRpcCall = (rpcCall) => {
+      if (rpcCall?.jsonrpc !== "2.0") return null;
+      if (rpcCall.method === "eth_gasPrice") {
+        return { jsonrpc: "2.0", id: rpcCall.id ?? 1, result: "0x5b8d80" };
+      }
+      if (rpcCall.method === "eth_blockNumber") {
+        return { jsonrpc: "2.0", id: rpcCall.id ?? 2, result: "0x3f40000" };
+      }
+      if (rpcCall.method === "eth_getBalance") {
+        return { jsonrpc: "2.0", id: rpcCall.id ?? 1, result: "0xde0b6b3a7640000" };
+      }
+      if (rpcCall.method === "eth_call") {
+        return {
+          jsonrpc: "2.0",
+          id: rpcCall.id ?? 2,
+          result: "0x0000000000000000000000000000000000000000000000000000000000989680",
+        };
+      }
+      return null;
+    };
+
+    if (Array.isArray(parsedBody)) {
+      const results = parsedBody.map(mapRpcCall);
+      if (results.every(Boolean)) {
+        return new Response(JSON.stringify(results), { status: 200 });
+      }
+    }
+
     if (parsedBody?.jsonrpc === "2.0") {
-      if (parsedBody.method === "eth_gasPrice") {
-        return new Response(JSON.stringify({ jsonrpc: "2.0", id: 1, result: "0x5b8d80" }), {
-          status: 200,
-        });
-      }
-      if (parsedBody.method === "eth_blockNumber") {
-        return new Response(JSON.stringify({ jsonrpc: "2.0", id: 2, result: "0x3f40000" }), {
-          status: 200,
-        });
-      }
-      if (parsedBody.method === "eth_getBalance") {
-        return new Response(
-          JSON.stringify({ jsonrpc: "2.0", id: 1, result: "0xde0b6b3a7640000" }),
-          { status: 200 }
-        );
-      }
-      if (parsedBody.method === "eth_call") {
-        return new Response(
-          JSON.stringify({
-            jsonrpc: "2.0",
-            id: 2,
-            result:
-              "0x0000000000000000000000000000000000000000000000000000000000989680",
-          }),
-          { status: 200 }
-        );
+      const single = mapRpcCall(parsedBody);
+      if (single) {
+        return new Response(JSON.stringify(single), { status: 200 });
       }
     }
 
@@ -450,15 +455,37 @@ function createMockFetch({
     if (urlStr.includes("api.osv.dev/v1/querybatch")) {
       return new Response(JSON.stringify({ results: [{}] }), { status: 200 });
     }
-    if (urlStr.includes("sourcify.dev/server/check-all-by-addresses")) {
+    if (urlStr.includes("sourcify.dev/server/v2/contract/")) {
       return new Response(
-        JSON.stringify([{ address: USDC_BASE_ADDRESS, chainIds: [{ chainId: "8453", status: "perfect" }] }]),
+        JSON.stringify({ match: "exact_match", chainId: "8453", address: USDC_BASE_ADDRESS }),
         { status: 200 }
       );
     }
-    if (urlStr.includes("api.llama.fi/protocol/")) {
+    if (urlStr.includes("api.llama.fi/tvl/")) {
+      return new Response("18500000000", { status: 200 });
+    }
+    if (urlStr.includes("api.geckoterminal.com/api/v2/networks/")) {
       return new Response(
-        JSON.stringify({ name: "Aave V3", tvl: [{ totalLiquidityUSD: 18500000000 }] }),
+        JSON.stringify({
+          data: [
+            {
+              attributes: {
+                address: "0xpoolgt",
+                name: "WETH / USDC",
+                base_token_price_usd: "1400.5",
+                reserve_in_usd: "2500000",
+                fdv_usd: "50000000",
+                volume_usd: { h24: "900000" },
+                price_change_percentage: { h24: "2.5" },
+              },
+              relationships: {
+                network: { data: { id: "base" } },
+                dex: { data: { id: "uniswap-v3-base" } },
+                base_token: { data: { id: "base_0x4200000000000000000000000000000000000006" } },
+              },
+            },
+          ],
+        }),
         { status: 200 }
       );
     }
@@ -1391,6 +1418,47 @@ test("Skill Shield POST routes, free /v1/demo, /mcp JSON-RPC, and PayAI 403 fall
   assert.equal(dossierRes.status, 200);
   const dossierBody = await dossierRes.json();
   assert.equal(dossierBody.engine, "contract-trust-dossier");
+  assert.equal(dossierBody.verification.sourcify_status, "exact_match");
+  assert.equal(dossierBody.protocol_tvl.current_tvl_usd, 18500000000);
+
+  // OpenX402 HTTP 200 address_not_registered cascades cleanly to Ultravioleta DAO
+  const addrNotRegCalls = [];
+  const addrNotRegHandler = createHandler({
+    fetchImpl: async (url, init = {}) => {
+      const u = String(url);
+      addrNotRegCalls.push(u);
+      if (u.startsWith(DEFAULT_FACILITATOR_URL)) {
+        return new Response(JSON.stringify({ error: "rate_limited" }), { status: 429 });
+      }
+      if (u.startsWith(OPENX402_FACILITATOR_URL)) {
+        return new Response(
+          JSON.stringify({ isValid: false, invalidReason: "address_not_registered" }),
+          { status: 200 }
+        );
+      }
+      if (u === "https://facilitator.ultravioletadao.xyz/verify") {
+        return new Response(JSON.stringify({ isValid: true, payer: TEST_PAYER }), { status: 200 });
+      }
+      if (u === "https://facilitator.ultravioletadao.xyz/settle") {
+        return new Response(
+          JSON.stringify({ success: true, transaction: TEST_TX, network: BASE_NETWORK_CAIP2, payer: TEST_PAYER }),
+          { status: 200 }
+        );
+      }
+      return createMockFetch()(url, init);
+    },
+  });
+  const addrNotRegRes = await addrNotRegHandler(
+    makeRequest("/v1/price?assets=ETH", {
+      headers: { "PAYMENT-SIGNATURE": sig1000 },
+    }),
+    makeEnv()
+  );
+  assert.equal(addrNotRegRes.status, 200);
+  assert.equal(
+    addrNotRegCalls.filter((u) => u.startsWith("https://facilitator.ultravioletadao.xyz")).length,
+    2
+  );
 
   // Facilitator 429 rate-limit cascades PayAI -> OpenX402 -> Ultravioleta cleanly
   const cascadeCalls = [];
