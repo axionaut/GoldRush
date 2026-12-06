@@ -1709,6 +1709,24 @@ test("Skill Shield POST routes, free /v1/demo, /mcp JSON-RPC, and PayAI 403 fall
   for (const c of uvdCalls) {
     assert.equal(c.headers.Authorization, undefined);
   }
+
+  // 1ly-proxy secret allows verified proxy calls while rejecting wrong keys with 402
+  const proxyHandler = createHandler({ fetchImpl: createMockFetch() });
+  const badProxyRes = await proxyHandler(
+    makeRequest("/v1/price?assets=ETH&proxy_key=wrong"),
+    makeEnv({ ONELY_PROXY_SECRET: "test-1ly-secret" })
+  );
+  assert.equal(badProxyRes.status, 402);
+
+  const okProxyRes = await proxyHandler(
+    makeRequest("/v1/price?assets=ETH&proxy_key=test-1ly-secret"),
+    makeEnv({ ONELY_PROXY_SECRET: "test-1ly-secret" })
+  );
+  assert.equal(okProxyRes.status, 200);
+  assert.equal(okProxyRes.headers.get("X-GoldRush-Payment-Rail"), "1ly-proxy");
+  const okProxyBody = await okProxyRes.json();
+  assert.equal(okProxyBody.x402.payment_rail, "1ly-proxy");
+  assert.ok(okProxyBody.assets.ETH);
 });
 
 test(

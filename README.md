@@ -27,5 +27,23 @@ Live interactive browser tools, lifetime offline kits, and permissionless HTTP 4
 - **Health & Route Catalog:** https://goldrush-x402-api.goldrush-axionaut.workers.dev/health
 - **OpenAPI 3.1 Spec:** https://goldrush-x402-api.goldrush-axionaut.workers.dev/openapi.json
 - **x402 Discovery:** https://goldrush-x402-api.goldrush-axionaut.workers.dev/.well-known/x402
+- **A2A Agent Card:** https://goldrush-x402-api.goldrush-axionaut.workers.dev/.well-known/agent-card.json
 - **Streamable HTTP MCP Endpoint:** https://goldrush-x402-api.goldrush-axionaut.workers.dev/mcp
+- **1ly.store Base USDC Storefront (Human + Agent, 0% Fee):**
+  - Token Safety & Honeypot Audit (`$0.01`): https://1ly.store/api/link/goldrush/evm-token-safety
+  - Multi-Chain DEX Screener (`$0.005`): https://1ly.store/api/link/goldrush/dex-screener
+  - Web-to-Markdown + Injection Reader (`$0.01`): https://1ly.store/api/link/goldrush/web-markdown
+  - Live Crypto Prices & USD/INR FX (`$0.005`): https://1ly.store/api/link/goldrush/crypto-price-fx
 - **Highlights:** 20 permissionless HTTP 402 endpoints (`$0.001`–`$0.50` USDC on Base `eip155:8453`) covering Skill Shield security scans, token safety, DEX pairs, web-to-markdown, domain intel, secret redaction, ETH/BTC price feeds, and Base wallet/tx lookup.
+
+## SkillShield GitHub Action (Free Open-Core CI Scanner)
+
+Scan your repository's `SKILL.md`, `CLAUDE.md`, `AGENTS.md`, `.cursorrules`, `mcp*.json`, and `package.json` manifests for prompt injection, tool poisoning, install-hook RCE, and hardcoded secrets with zero dependencies:
+
+```yaml
+- name: Run SkillShield Security Scan
+  uses: axionaut/GoldRush@v1
+  with:
+    path: "."
+    fail-on: "high"
+```

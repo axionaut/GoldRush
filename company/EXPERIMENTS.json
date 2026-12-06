@@ -193,6 +193,22 @@
       "capital_required_usd": 0,
       "empirical_result": "SushiSwap ($200k max, $68.5M TVL, zero-KYC) failed scope-delta gate (all 3 assets added Oct 2025, no Dec 6 contract delta). GMTrade gmx-solana ($100k max, $19.07M live Solana TVL, active Nov 21-30 post-audit commits on rent.rs/gt.rs/gt_bank.rs) passed gate and underwent full private invariant audit in .scratch/audits/EXP-024_audit_report.md: 0 High/Critical vulnerabilities found.",
       "next_action": "Archive cleanly; keep fresh_sniper.py / EXP-011 KILLED and only trigger audits on <72h unscoped >=$1M TVL deployments."
+    },
+    {
+      "id": "EXP-025",
+      "name": "1ly.store 0%-Fee Base USDC Storefront & Proxy Rail (4 Live APIs)",
+      "status": "LIVE_DEPLOYED",
+      "capital_required_usd": 0,
+      "empirical_result": "Added timing-safe ONELY_PROXY_SECRET proxy rail in engines/x402-api/worker.mjs (12/12 unit tests passing) and deployed live via Cloudflare MCP secret_text binding (deployment_id 507191f35ecf499988db4ca1bed622c6; verified unauthenticated 402 + authenticated 200 on /v1/price). Signed up store 'goldrush' on 1ly.store via Base EIP-191 signature (0% founding fee, zero KYC) and published 4 live USDC links (HTTP 201 create, HTTP 402 gated checkout verified on /api/link/goldrush/evm-token-safety): evm-token-safety ($0.01), dex-screener ($0.005), web-markdown ($0.01), crypto-price-fx ($0.005).",
+      "next_action": "Monitor 1ly.store sales + Base USDC settlements and optionally list tx-sign-guard once full 6-module wrangler deploy completes."
+    },
+    {
+      "id": "EXP-026",
+      "name": "Open-Core SkillShield GitHub Action (axionaut/GoldRush@v1)",
+      "status": "LIVE_DEPLOYED",
+      "capital_required_usd": 0,
+      "empirical_result": "Created root action.yml, scripts/skillshield_action.mjs (zero-dep Node 20 scanner wrapping engines/x402-api/skill_shield.mjs for SKILL.md/CLAUDE.md/AGENTS.md/.cursorrules, mcp*.json, package.json, and secrets), and scripts/test_skillshield_action.mjs (2/2 tests PASS; clean repo self-scan verdict=SAFE across 6 files, 0 findings). Added GitHub Action usage snippet + 1ly.store links to README.md and tagged v1.0.0 / v1.",
+      "next_action": "Monitor GitHub Action usage and conversions into SkillShield Pro ($14.25-$19) and GoldRush MCP; publish npm/PyPI CLI once brand tokens are provided."
     }
   ]
 }

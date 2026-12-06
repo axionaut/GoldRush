@@ -321,7 +321,7 @@
       "payment_rail": "Base USDC (eip155:8453) & Solana USDC (0% founding seller fee, zero KYC) -> 0x57c566173084465f10EeBcf89834D38cF42F8731.",
       "expected_value_rating": "HIGH ($100-$600/mo; 433 total products, 0 security/skill competitors)",
       "red_team_verdict": "PASSED: Live probe verified 0% founding fee, zero KYC, and 0 competing security/skill listings.",
-      "status": "QUEUED_NEXT"
+      "status": "LIVE_DEPLOYED"
     },
     {
       "id": "idea-s9-02",
@@ -333,7 +333,7 @@
       "payment_rail": "Base USDC (eip155:8453) x402 v2 + SkillShield Pro CI Pack ($14.25-$19) -> 0x57c566173084465f10EeBcf89834D38cF42F8731.",
       "expected_value_rating": "HIGH ($150-$900/mo compounding developer & agent pull with zero social media)",
       "red_team_verdict": "PASSED: Proven 729-5,180 downloads/mo among npm security MCP peers; 0 GoldRush listings on skills.sh/mcp.so.",
-      "status": "QUEUED_NEXT"
+      "status": "PARTIAL_LIVE_GH_ACTION"
     },
     {
       "id": "idea-s9-03",

@@ -215,6 +215,7 @@ function getConfig(env = {}) {
   const payaiApiKey = String(env?.PAYAI_API_KEY || "").trim();
   const allowPlaceholderPayTo =
     String(env?.ALLOW_PLACEHOLDER_PAYTO || "").toLowerCase() === "true";
+  const onelyProxySecret = String(env?.ONELY_PROXY_SECRET || "").trim();
   const ownershipProof = String(
     env?.OWNERSHIP_PROOF ||
       (payTo.address.toLowerCase() === PRODUCTION_PAY_TO.toLowerCase()
@@ -244,7 +245,19 @@ function getConfig(env = {}) {
     payaiApiKey,
     allowPlaceholderPayTo,
     ownershipProof,
+    onelyProxySecret,
   };
+}
+
+function timingSafeEqualStr(a, b) {
+  const s1 = String(a ?? "");
+  const s2 = String(b ?? "");
+  if (!s1 || s1.length !== s2.length) return false;
+  let diff = 0;
+  for (let i = 0; i < s1.length; i += 1) {
+    diff |= s1.charCodeAt(i) ^ s2.charCodeAt(i);
+  }
+  return diff === 0;
 }
 
 function jsonResponse(payload, status = 200, extraHeaders = {}, statusText) {
@@ -2005,6 +2018,46 @@ async function processPaidRequest({
   executeAction,
   formatResponse,
 }) {
+  const suppliedProxyKey = url.searchParams.get("proxy_key") || "";
+  if (
+    config.onelyProxySecret &&
+    suppliedProxyKey &&
+    timingSafeEqualStr(suppliedProxyKey, config.onelyProxySecret)
+  ) {
+    if (!config.payTo.configured && !config.allowPlaceholderPayTo) {
+      return jsonResponse(
+        {
+          error: "pay_to_not_configured",
+          message:
+            "Server PAY_TO_ADDRESS (Base USDC receive address) is not configured.",
+        },
+        503,
+        { "X-GoldRush-PayTo-Status": config.payTo.status }
+      );
+    }
+    if (typeof validateInput === "function") {
+      const validationError = validateInput();
+      if (validationError) {
+        return jsonResponse(
+          { error: "invalid_request", message: validationError },
+          400
+        );
+      }
+    }
+    const actionResult = await executeAction();
+    const receipt = {
+      settled: true,
+      payment_rail: "1ly-proxy",
+      network: config.network,
+      pay_to: config.payTo.address,
+    };
+    const body =
+      typeof formatResponse === "function"
+        ? formatResponse(actionResult, receipt)
+        : { ...actionResult, x402: receipt };
+    return jsonResponse(body, 200, { "X-GoldRush-Payment-Rail": "1ly-proxy" });
+  }
+
   const rawPaymentHeader =
     request.headers.get("PAYMENT-SIGNATURE") ||
     request.headers.get("X-PAYMENT");

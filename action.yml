@@ -1,0 +1,31 @@
+name: "SkillShield — AI Skill, MCP & Supply-Chain Security Scanner"
+description: "Zero-dependency security scanner for SKILL.md prompt-injection, MCP manifest poisoning, package.json RCE hooks, and hardcoded secrets."
+author: "Axionaut (GoldRush)"
+branding:
+  icon: "shield"
+  color: "green"
+inputs:
+  path:
+    description: "Workspace relative directory or file path to scan"
+    required: false
+    default: "."
+  fail-on:
+    description: "Minimum severity to fail workflow: critical, high, medium, low, or none"
+    required: false
+    default: "high"
+  max-files:
+    description: "Maximum matching manifest/skill files to scan"
+    required: false
+    default: "100"
+outputs:
+  verdict:
+    description: "Aggregate security verdict: SAFE, WARN, or BLOCK"
+  risk_score:
+    description: "Total accumulated risk score across scanned files"
+  finding_count:
+    description: "Total security findings detected"
+  files_scanned:
+    description: "Number of agent skill, MCP, and package files scanned"
+runs:
+  using: "node20"
+  main: "scripts/skillshield_action.mjs"
