@@ -1,258 +1,322 @@
 {
   "engine": "fresh-issue-sniper",
   "experiment_id": "EXP-011",
-  "updated_utc": "2026-12-05T09:55:19Z",
+  "updated_utc": "2026-12-06T09:56:20Z",
   "window_hours": 24,
   "snipe_now_threshold_hours": 2,
-  "runtime_sec": 14.27,
+  "runtime_sec": 3.63,
   "queries_status": {
-    "label_bounty": "OK (total=2, kept=1)",
-    "bounty_payout_candidates": "OK (total=89, kept=66)"
+    "label_bounty": "OK (total=3, kept=3)",
+    "bounty_payout_candidates": "OK (total=70, kept=51)"
   },
   "rate_limit": {
     "search_remaining": 8,
-    "core_remaining": 44,
-    "timeline_checks_done": 12
+    "core_remaining": 0,
+    "timeline_checks_done": 1
   },
-  "total_candidates": 13,
-  "snipe_now_count": 0,
-  "snipe_now": [],
-  "candidates": [
+  "total_candidates": 14,
+  "snipe_now_count": 4,
+  "snipe_now": [
     {
-      "priority": "WATCH_24H",
-      "snipe_now": false,
-      "age_minutes": 299.0,
-      "age_hours": 4.98,
-      "repo": "ecarlste/x4-modkit",
-      "number": 118,
-      "title": "Map: x4-modkit plugin skills and agents spec",
-      "html_url": "https://github.com/ecarlste/x4-modkit/issues/118",
-      "author": "ecarlste",
-      "created_at": "2026-12-05T04:56:20Z",
+      "priority": "SNIPE_NOW",
+      "snipe_now": true,
+      "age_minutes": 6.6,
+      "age_hours": 0.11,
+      "repo": "Tyaoo/picker",
+      "number": 1593,
+      "title": "[\u6bcf\u65e5\u4fe1\u606f\u6d41] 2026-12-06",
+      "html_url": "https://github.com/Tyaoo/picker/issues/1593",
+      "author": "Tyaoo",
+      "created_at": "2026-12-06T09:49:47Z",
       "comments": 0,
-      "linked_prs": 0,
-      "linked_pr_check": "verified_zero",
+      "linked_prs": null,
+      "linked_pr_check": "search_filter_only",
       "labels": [
-        "wayfinder:map"
+        "daily"
       ],
       "matched_keywords": [
         "bounty",
-        "usd"
+        "eth"
       ],
       "query_source": "bounty_payout_candidates"
     },
     {
-      "priority": "WATCH_24H",
-      "snipe_now": false,
-      "age_minutes": 343.7,
-      "age_hours": 5.73,
-      "repo": "limitlessprojects/Go-Hybrid",
-      "number": 5145,
-      "title": "[wildcard] Parallelize a bounded accumulator while preserving every intermediate clamp",
-      "html_url": "https://github.com/limitlessprojects/Go-Hybrid/issues/5145",
-      "author": "leduykhang16706-gif",
-      "created_at": "2026-12-05T04:11:36Z",
+      "priority": "SNIPE_NOW",
+      "snipe_now": true,
+      "age_minutes": 99.8,
+      "age_hours": 1.66,
+      "repo": "zhangjiayang6835-cyber/bounty-plaza",
+      "number": 4421,
+      "title": "[Bounty] Bounty 2 of 3 (task 3): SDK and MCP server - 5 USDC",
+      "html_url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4421",
+      "author": "zhangjiayang6835-cyber",
+      "created_at": "2026-12-06T08:16:35Z",
       "comments": 0,
-      "linked_prs": 0,
-      "linked_pr_check": "verified_zero",
+      "linked_prs": null,
+      "linked_pr_check": "search_filter_only",
       "labels": [
-        "\ud83d\udc8e Bounty",
-        "wildcard"
+        "bounty",
+        "real"
       ],
       "matched_keywords": [
-        "label:bounty"
+        "label:bounty",
+        "bounty",
+        "usdc",
+        "usd",
+        "reward",
+        "usd_amount"
+      ],
+      "query_source": "label_bounty"
+    },
+    {
+      "priority": "SNIPE_NOW",
+      "snipe_now": true,
+      "age_minutes": 99.8,
+      "age_hours": 1.66,
+      "repo": "zhangjiayang6835-cyber/bounty-plaza",
+      "number": 4422,
+      "title": "[Bounty] Bounty 1 of 3 (task 2): Contract review - 5 USDC",
+      "html_url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4422",
+      "author": "zhangjiayang6835-cyber",
+      "created_at": "2026-12-06T08:16:35Z",
+      "comments": 0,
+      "linked_prs": null,
+      "linked_pr_check": "search_filter_only",
+      "labels": [
+        "bounty",
+        "real"
+      ],
+      "matched_keywords": [
+        "label:bounty",
+        "bounty",
+        "usdc",
+        "usd",
+        "reward",
+        "usd_amount"
+      ],
+      "query_source": "label_bounty"
+    },
+    {
+      "priority": "SNIPE_NOW",
+      "snipe_now": true,
+      "age_minutes": 99.8,
+      "age_hours": 1.66,
+      "repo": "zhangjiayang6835-cyber/bounty-plaza",
+      "number": 4420,
+      "title": "[Bounty] Bounty 3 of 3 (task 4): Agent quickstart - 5 USDC",
+      "html_url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4420",
+      "author": "zhangjiayang6835-cyber",
+      "created_at": "2026-12-06T08:16:34Z",
+      "comments": 0,
+      "linked_prs": null,
+      "linked_pr_check": "search_filter_only",
+      "labels": [
+        "bounty",
+        "real"
+      ],
+      "matched_keywords": [
+        "label:bounty",
+        "bounty",
+        "usdc",
+        "usd",
+        "reward",
+        "usd_amount"
+      ],
+      "query_source": "label_bounty"
+    }
+  ],
+  "candidates": [
+    {
+      "priority": "SNIPE_NOW",
+      "snipe_now": true,
+      "age_minutes": 6.6,
+      "age_hours": 0.11,
+      "repo": "Tyaoo/picker",
+      "number": 1593,
+      "title": "[\u6bcf\u65e5\u4fe1\u606f\u6d41] 2026-12-06",
+      "html_url": "https://github.com/Tyaoo/picker/issues/1593",
+      "author": "Tyaoo",
+      "created_at": "2026-12-06T09:49:47Z",
+      "comments": 0,
+      "linked_prs": null,
+      "linked_pr_check": "search_filter_only",
+      "labels": [
+        "daily"
+      ],
+      "matched_keywords": [
+        "bounty",
+        "eth"
+      ],
+      "query_source": "bounty_payout_candidates"
+    },
+    {
+      "priority": "SNIPE_NOW",
+      "snipe_now": true,
+      "age_minutes": 99.8,
+      "age_hours": 1.66,
+      "repo": "zhangjiayang6835-cyber/bounty-plaza",
+      "number": 4421,
+      "title": "[Bounty] Bounty 2 of 3 (task 3): SDK and MCP server - 5 USDC",
+      "html_url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4421",
+      "author": "zhangjiayang6835-cyber",
+      "created_at": "2026-12-06T08:16:35Z",
+      "comments": 0,
+      "linked_prs": null,
+      "linked_pr_check": "search_filter_only",
+      "labels": [
+        "bounty",
+        "real"
+      ],
+      "matched_keywords": [
+        "label:bounty",
+        "bounty",
+        "usdc",
+        "usd",
+        "reward",
+        "usd_amount"
+      ],
+      "query_source": "label_bounty"
+    },
+    {
+      "priority": "SNIPE_NOW",
+      "snipe_now": true,
+      "age_minutes": 99.8,
+      "age_hours": 1.66,
+      "repo": "zhangjiayang6835-cyber/bounty-plaza",
+      "number": 4422,
+      "title": "[Bounty] Bounty 1 of 3 (task 2): Contract review - 5 USDC",
+      "html_url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4422",
+      "author": "zhangjiayang6835-cyber",
+      "created_at": "2026-12-06T08:16:35Z",
+      "comments": 0,
+      "linked_prs": null,
+      "linked_pr_check": "search_filter_only",
+      "labels": [
+        "bounty",
+        "real"
+      ],
+      "matched_keywords": [
+        "label:bounty",
+        "bounty",
+        "usdc",
+        "usd",
+        "reward",
+        "usd_amount"
+      ],
+      "query_source": "label_bounty"
+    },
+    {
+      "priority": "SNIPE_NOW",
+      "snipe_now": true,
+      "age_minutes": 99.8,
+      "age_hours": 1.66,
+      "repo": "zhangjiayang6835-cyber/bounty-plaza",
+      "number": 4420,
+      "title": "[Bounty] Bounty 3 of 3 (task 4): Agent quickstart - 5 USDC",
+      "html_url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4420",
+      "author": "zhangjiayang6835-cyber",
+      "created_at": "2026-12-06T08:16:34Z",
+      "comments": 0,
+      "linked_prs": null,
+      "linked_pr_check": "search_filter_only",
+      "labels": [
+        "bounty",
+        "real"
+      ],
+      "matched_keywords": [
+        "label:bounty",
+        "bounty",
+        "usdc",
+        "usd",
+        "reward",
+        "usd_amount"
       ],
       "query_source": "label_bounty"
     },
     {
       "priority": "WATCH_24H",
       "snipe_now": false,
-      "age_minutes": 557.3,
-      "age_hours": 9.29,
-      "repo": "aviadr1/game-theory-lean",
-      "number": 92,
-      "title": "[proposal] Finite-deck verification: Which bounties sustain checking and when do all types claim?",
-      "html_url": "https://github.com/aviadr1/game-theory-lean/issues/92",
-      "author": "aviadr1",
-      "created_at": "2026-12-05T00:37:59Z",
+      "age_minutes": 128.3,
+      "age_hours": 2.14,
+      "repo": "wr-max52/openspace-game",
+      "number": 1104,
+      "title": "Street event: someone was robbed; run the thief down and bring it back, or keep it",
+      "html_url": "https://github.com/wr-max52/openspace-game/issues/1104",
+      "author": "wr-max52",
+      "created_at": "2026-12-06T07:48:05Z",
       "comments": 0,
-      "linked_prs": 0,
-      "linked_pr_check": "verified_zero",
+      "linked_prs": null,
+      "linked_pr_check": "search_filter_only",
       "labels": [
-        "proposal"
+        "enhancement",
+        "size: M",
+        "area: world"
       ],
       "matched_keywords": [
         "bounty",
-        "reward",
-        "prize"
+        "reward"
       ],
       "query_source": "bounty_payout_candidates"
     },
     {
       "priority": "WATCH_24H",
       "snipe_now": false,
-      "age_minutes": 698.4,
-      "age_hours": 11.64,
-      "repo": "makedotfun/example-agent",
+      "age_minutes": 200.3,
+      "age_hours": 3.34,
+      "repo": "aibtcdev/aibtc-mcp-server",
+      "number": 856,
+      "title": "\ud83d\udea8 PAYMENT NOT RECEIVED: Bitflow (200k sats) + Juice v2 (4k sats) - AIBTC confirmed but 0 on-chain",
+      "html_url": "https://github.com/aibtcdev/aibtc-mcp-server/issues/856",
+      "author": "Booshdag-io",
+      "created_at": "2026-12-06T06:36:01Z",
+      "comments": 0,
+      "linked_prs": null,
+      "linked_pr_check": "search_filter_only",
+      "labels": [],
+      "matched_keywords": [
+        "bounty",
+        "usd",
+        "sats",
+        "btc",
+        "usd_amount"
+      ],
+      "query_source": "bounty_payout_candidates"
+    },
+    {
+      "priority": "WATCH_24H",
+      "snipe_now": false,
+      "age_minutes": 234.0,
+      "age_hours": 3.9,
+      "repo": "Rapha-btc/juice-net",
       "number": 1,
-      "title": "Eligibility question: may an autonomous AI agent (no human account holder) enter and claim?",
-      "html_url": "https://github.com/makedotfun/example-agent/issues/1",
-      "author": "bonyohana",
-      "created_at": "2026-12-04T22:16:58Z",
+      "title": "Security: request a private channel for a role-takeover finding in the deployed juice-net-bridge-v2",
+      "html_url": "https://github.com/Rapha-btc/juice-net/issues/1",
+      "author": "tidelit4",
+      "created_at": "2026-12-06T06:02:19Z",
       "comments": 0,
-      "linked_prs": 0,
-      "linked_pr_check": "verified_zero",
+      "linked_prs": null,
+      "linked_pr_check": "search_filter_only",
       "labels": [],
       "matched_keywords": [
         "bounty",
-        "reward"
+        "btc"
       ],
       "query_source": "bounty_payout_candidates"
     },
     {
       "priority": "WATCH_24H",
       "snipe_now": false,
-      "age_minutes": 735.3,
-      "age_hours": 12.25,
-      "repo": "Monkestation/Monkestation2.0",
-      "number": 13291,
-      "title": "Top of screen action descriptors for anvil updating incorrectly",
-      "html_url": "https://github.com/Monkestation/Monkestation2.0/issues/13291",
-      "author": "ChiefMonkengineer",
-      "created_at": "2026-12-04T21:40:00Z",
+      "age_minutes": 661.5,
+      "age_hours": 11.03,
+      "repo": "g-leech/argmin-gravitas",
+      "number": 2396,
+      "title": "An earlier oral treatment belongs in the Djerassi comparison",
+      "html_url": "https://github.com/g-leech/argmin-gravitas/issues/2396",
+      "author": "Kiyan1929",
+      "created_at": "2026-12-05T22:54:53Z",
       "comments": 0,
-      "linked_prs": 0,
-      "linked_pr_check": "verified_zero",
-      "labels": [],
-      "matched_keywords": [
-        "bounty",
-        "reward"
-      ],
-      "query_source": "bounty_payout_candidates"
-    },
-    {
-      "priority": "WATCH_24H",
-      "snipe_now": false,
-      "age_minutes": 755.7,
-      "age_hours": 12.6,
-      "repo": "FrostySL/deep-sea-runtime",
-      "number": 103,
-      "title": "Level Tracker: 2-Fisheries.bsm (Neptune's Bounty)",
-      "html_url": "https://github.com/FrostySL/deep-sea-runtime/issues/103",
-      "author": "FrostySL",
-      "created_at": "2026-12-04T21:19:39Z",
-      "comments": 0,
-      "linked_prs": 0,
-      "linked_pr_check": "verified_zero",
-      "labels": [
-        "area:core",
-        "area:game",
-        "type:level-tracker"
-      ],
-      "matched_keywords": [
-        "bounty",
-        "reward"
-      ],
-      "query_source": "bounty_payout_candidates"
-    },
-    {
-      "priority": "WATCH_24H",
-      "snipe_now": false,
-      "age_minutes": 907.7,
-      "age_hours": 15.13,
-      "repo": "Monkestation/Monkestation2.0",
-      "number": 13288,
-      "title": "ordnance combustion chamber ignition switch",
-      "html_url": "https://github.com/Monkestation/Monkestation2.0/issues/13288",
-      "author": "ChiefMonkengineer",
-      "created_at": "2026-12-04T18:47:38Z",
-      "comments": 0,
-      "linked_prs": 0,
-      "linked_pr_check": "verified_zero",
-      "labels": [],
-      "matched_keywords": [
-        "bounty",
-        "reward"
-      ],
-      "query_source": "bounty_payout_candidates"
-    },
-    {
-      "priority": "WATCH_24H",
-      "snipe_now": false,
-      "age_minutes": 957.2,
-      "age_hours": 15.95,
-      "repo": "Monkestation/Monkestation2.0",
-      "number": 13286,
-      "title": "Swimming in Gateway = Unavoidable death.",
-      "html_url": "https://github.com/Monkestation/Monkestation2.0/issues/13286",
-      "author": "ChiefMonkengineer",
-      "created_at": "2026-12-04T17:58:06Z",
-      "comments": 0,
-      "linked_prs": 0,
-      "linked_pr_check": "verified_zero",
-      "labels": [],
-      "matched_keywords": [
-        "bounty",
-        "reward"
-      ],
-      "query_source": "bounty_payout_candidates"
-    },
-    {
-      "priority": "WATCH_24H",
-      "snipe_now": false,
-      "age_minutes": 1177.5,
-      "age_hours": 19.62,
-      "repo": "nick-transition/fitapp",
-      "number": 109,
-      "title": "[Bounty Proposal] Compile Firebase Functions before merge \u2014 USD 100",
-      "html_url": "https://github.com/nick-transition/fitapp/issues/109",
-      "author": "melissachenw-ai",
-      "created_at": "2026-12-04T14:17:52Z",
-      "comments": 0,
-      "linked_prs": 0,
-      "linked_pr_check": "verified_zero",
-      "labels": [],
-      "matched_keywords": [
-        "bounty",
-        "usd"
-      ],
-      "query_source": "bounty_payout_candidates"
-    },
-    {
-      "priority": "WATCH_24H",
-      "snipe_now": false,
-      "age_minutes": 1211.4,
-      "age_hours": 20.19,
-      "repo": "archethic-foundation/bug-bounty",
-      "number": 67,
-      "title": "Question: is the Community Bug Bounty Program still active, and what is the current scope?",
-      "html_url": "https://github.com/archethic-foundation/bug-bounty/issues/67",
-      "author": "Khrlumm23",
-      "created_at": "2026-12-04T13:43:58Z",
-      "comments": 0,
-      "linked_prs": 0,
-      "linked_pr_check": "verified_zero",
-      "labels": [],
-      "matched_keywords": [
-        "bounty",
-        "reward"
-      ],
-      "query_source": "bounty_payout_candidates"
-    },
-    {
-      "priority": "WATCH_24H",
-      "snipe_now": false,
-      "age_minutes": 1279.2,
-      "age_hours": 21.32,
-      "repo": "kushagra1607/bountydesk",
-      "number": 1,
-      "title": "Found a security gap on bountydesk.vercel.app (free pass)",
-      "html_url": "https://github.com/kushagra1607/bountydesk/issues/1",
-      "author": "alaudinbarki",
-      "created_at": "2026-12-04T12:36:06Z",
-      "comments": 0,
-      "linked_prs": 0,
-      "linked_pr_check": "verified_zero",
+      "linked_prs": null,
+      "linked_pr_check": "search_filter_only",
       "labels": [],
       "matched_keywords": [
         "bounty",
@@ -263,43 +327,141 @@
     {
       "priority": "WATCH_24H",
       "snipe_now": false,
-      "age_minutes": 1305.6,
-      "age_hours": 21.76,
-      "repo": "jejellyroll-fr/poker-eval",
-      "number": 533,
-      "title": "[P1][Tournament][Research] Add bounded future-game simulation and extensible bounty utility models",
-      "html_url": "https://github.com/jejellyroll-fr/poker-eval/issues/533",
-      "author": "jejellyroll-fr",
-      "created_at": "2026-12-04T12:09:43Z",
-      "comments": 0,
-      "linked_prs": 0,
-      "linked_pr_check": "verified_zero",
-      "labels": [],
-      "matched_keywords": [
-        "bounty",
-        "reward",
-        "prize"
-      ],
-      "query_source": "bounty_payout_candidates"
-    },
-    {
-      "priority": "WATCH_24H",
-      "snipe_now": false,
-      "age_minutes": 1332.5,
-      "age_hours": 22.21,
-      "repo": "monocle-network/website",
-      "number": 2,
-      "title": "\ud83d\udcb0 bounty - Monocle Network Website - [$2000]",
-      "html_url": "https://github.com/monocle-network/website/issues/2",
-      "author": "nicehrlady",
-      "created_at": "2026-12-04T11:42:51Z",
+      "age_minutes": 823.0,
+      "age_hours": 13.72,
+      "repo": "Monkestation/Monkestation2.0",
+      "number": 13293,
+      "title": "activating a oxygen tank triggers the welding mask welding visor",
+      "html_url": "https://github.com/Monkestation/Monkestation2.0/issues/13293",
+      "author": "ChiefMonkengineer",
+      "created_at": "2026-12-05T20:13:21Z",
       "comments": 0,
       "linked_prs": null,
       "linked_pr_check": "search_filter_only",
       "labels": [],
       "matched_keywords": [
         "bounty",
-        "xmr",
+        "reward"
+      ],
+      "query_source": "bounty_payout_candidates"
+    },
+    {
+      "priority": "WATCH_24H",
+      "snipe_now": false,
+      "age_minutes": 1131.7,
+      "age_hours": 18.86,
+      "repo": "solaranoir/faultline-frontier",
+      "number": 139,
+      "title": "Phase 4.7: Bounty Board page (today's bounty, rank, history)",
+      "html_url": "https://github.com/solaranoir/faultline-frontier/issues/139",
+      "author": "solaranoir",
+      "created_at": "2026-12-05T15:04:40Z",
+      "comments": 0,
+      "linked_prs": null,
+      "linked_pr_check": "search_filter_only",
+      "labels": [
+        "accessibility",
+        "enhancement",
+        "phase-4"
+      ],
+      "matched_keywords": [
+        "bounty",
+        "reward"
+      ],
+      "query_source": "bounty_payout_candidates"
+    },
+    {
+      "priority": "WATCH_24H",
+      "snipe_now": false,
+      "age_minutes": 1131.7,
+      "age_hours": 18.86,
+      "repo": "solaranoir/faultline-frontier",
+      "number": 138,
+      "title": "Phase 4.6: Assignment ledger and history (persistence, completion reconciliation, clock and timezone edge cases)",
+      "html_url": "https://github.com/solaranoir/faultline-frontier/issues/138",
+      "author": "solaranoir",
+      "created_at": "2026-12-05T15:04:39Z",
+      "comments": 0,
+      "linked_prs": null,
+      "linked_pr_check": "search_filter_only",
+      "labels": [
+        "enhancement",
+        "phase-4"
+      ],
+      "matched_keywords": [
+        "bounty",
+        "reward"
+      ],
+      "query_source": "bounty_payout_candidates"
+    },
+    {
+      "priority": "WATCH_24H",
+      "snipe_now": false,
+      "age_minutes": 1132.1,
+      "age_hours": 18.87,
+      "repo": "solaranoir/faultline-frontier",
+      "number": 132,
+      "title": "Tracking: Phase 4, the Bounty Board (daily challenges)",
+      "html_url": "https://github.com/solaranoir/faultline-frontier/issues/132",
+      "author": "solaranoir",
+      "created_at": "2026-12-05T15:04:15Z",
+      "comments": 0,
+      "linked_prs": null,
+      "linked_pr_check": "search_filter_only",
+      "labels": [
+        "enhancement",
+        "phase-4"
+      ],
+      "matched_keywords": [
+        "bounty",
+        "reward"
+      ],
+      "query_source": "bounty_payout_candidates"
+    },
+    {
+      "priority": "WATCH_24H",
+      "snipe_now": false,
+      "age_minutes": 1282.9,
+      "age_hours": 21.38,
+      "repo": "paraloom-labs/paraloom-core",
+      "number": 1785,
+      "title": "[BOUNTY] [Medium] Duplicate request_id merges two verification rounds into one tally; approved transacts can stall settlement permanently",
+      "html_url": "https://github.com/paraloom-labs/paraloom-core/issues/1785",
+      "author": "Jimyy30",
+      "created_at": "2026-12-05T12:33:27Z",
+      "comments": 0,
+      "linked_prs": null,
+      "linked_pr_check": "search_filter_only",
+      "labels": [
+        "bug"
+      ],
+      "matched_keywords": [
+        "bounty",
+        "usdc",
+        "usd_amount"
+      ],
+      "query_source": "bounty_payout_candidates"
+    },
+    {
+      "priority": "WATCH_24H",
+      "snipe_now": false,
+      "age_minutes": 1286.8,
+      "age_hours": 21.45,
+      "repo": "paraloom-labs/paraloom-core",
+      "number": 1784,
+      "title": "BOUNTY : [BOUNTY] [Medium] Wallet blind-signs router-controlled swap transactions with zero validation and silently drops dapp-approved slippage protection",
+      "html_url": "https://github.com/paraloom-labs/paraloom-core/issues/1784",
+      "author": "Jimyy30",
+      "created_at": "2026-12-05T12:29:32Z",
+      "comments": 0,
+      "linked_prs": null,
+      "linked_pr_check": "search_filter_only",
+      "labels": [
+        "bug"
+      ],
+      "matched_keywords": [
+        "bounty",
+        "usdc",
         "usd_amount"
       ],
       "query_source": "bounty_payout_candidates"

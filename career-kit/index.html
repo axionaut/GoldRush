@@ -47,6 +47,7 @@
     .panel.win{border-color:var(--mint);box-shadow:0 0 0 1px rgba(16,185,129,.3)}
     .panel h2{margin:0 0 14px;font-size:18px;display:flex;justify-content:space-between;align-items:center}
     .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+    @media(max-width:480px){.row2{grid-template-columns:1fr}}
     label{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
     input{width:100%;padding:9px 11px;border-radius:8px;border:1px solid var(--border);background:#0b1120;color:#fff;font-size:14px;font-weight:600}
     .res-box{margin-top:14px;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px}
@@ -85,6 +86,7 @@
 
     <h1>Job Offer &amp; Total Compensation Comparator</h1>
     <p class="sub">Never compare job offers by base salary alone. Plug in bonuses, annual equity, remote commute savings, and effective tax rate to see real recurring net take-home side-by-side before you negotiate.</p>
+    <p style="margin:-14px 0 22px"><a class="btn btn-amber" style="margin-top:0;padding:8px 14px;font-size:13px" href="#kit">Skip to ATS Resume Studio &amp; Career Kit ($11.25 w/ LAUNCH25) &darr;</a></p>
 
     <div class="winner-banner">
       <div><strong id="winHeadline">Winner: Offer B</strong> &mdash; <span id="winSub" style="color:var(--muted)">Higher recurring net take-home</span></div>

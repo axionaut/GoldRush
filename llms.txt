@@ -1,70 +1,46 @@
-# GoldRush — Zero-KYC Bitcoin & Lightning Micro-Product Portfolio
+# Axionaut Tools & GoldRush x402 / MCP Platform
 
-> GoldRush is a parallel portfolio of zero-backend web tools, programmatic directories, viral internet stunts, and HTTP 402 paywall infrastructure built to earn 1.00000000 BTC (100,000,000 sats) exclusively over Zero-KYC, self-custodial Bitcoin, Lightning, and permissionless crypto rails.
+> Public interactive web utilities, security audit scanners, lifetime offline toolkits, and permissionless HTTP 402 / MCP microservices on Base Mainnet (`eip155:8453`).
 
-## Portfolio Overview
+## Live Interactive Web Tools (Free, Zero Signup)
 
-- **Target:** 1.00000000 BTC (100,000,000 sats)
-- **Payment Philosophy:** Zero-KYC, No-ID, self-custodial Bitcoin on-chain (Taproot `bc1p...`) and Bitcoin Lightning (`BOLT12` / LN invoices)
-- **Hosting Stack:** Static HTML/CSS/JS on GitHub Pages, Cloudflare Workers & KV, and GitHub Actions automation
+- **SkillShield Security Auditor:** https://axionaut.github.io/GoldRush/skillshield/ — Audit AI agent `SKILL.md` prompts, MCP manifests (`mcp.json` / `package.json`), GitHub repositories, and EVM contracts; unlocks full PDF/JSON dossiers via Base USDC or Gumroad license key.
+- **Freelance Hourly Rate & Tax Reserve Calculator:** https://axionaut.github.io/GoldRush/finance-os/ — Multi-currency client-side pricing & tax set-aside simulator.
+- **Job Offer & Total Compensation Comparator:** https://axionaut.github.io/GoldRush/career-kit/ — Compare base salary, sign-on, bonus %, equity, commute savings, and effective tax rate side-by-side.
+- **GoldRush Command Center:** https://axionaut.github.io/GoldRush/ — Live operational telemetry across all active execution & scanner tracks.
 
-## Live Applications
+## Live x402 Paid API & Streamable HTTP MCP (`eip155:8453` Base USDC)
 
-### 1. GoldRush Command Center
-- **URL:** https://axionaut.github.io/GoldRush/
-- **Category:** Portfolio Dashboard & Central Treasury Tracker
-- **Use Case:** Unified command dashboard tracking real-time progress toward 1.00000000 BTC across all active revenue tracks, reading live BTC/USD equivalent totals from `treasury/STATUS.json`.
-- **Pricing:** Free public dashboard (open portfolio tracking).
+- **Origin:** https://goldrush-x402-api.goldrush-axionaut.workers.dev
+- **Health:** https://goldrush-x402-api.goldrush-axionaut.workers.dev/health
+- **OpenAPI 3.1:** https://goldrush-x402-api.goldrush-axionaut.workers.dev/openapi.json
+- **x402 Discovery:** https://goldrush-x402-api.goldrush-axionaut.workers.dev/.well-known/x402
+- **MCP Server Card & Agent Card:** https://goldrush-x402-api.goldrush-axionaut.workers.dev/.well-known/mcp/server-card.json | https://goldrush-x402-api.goldrush-axionaut.workers.dev/.well-known/agent.json
+- **Streamable HTTP MCP Endpoint:** https://goldrush-x402-api.goldrush-axionaut.workers.dev/mcp
+- **Key Paid Routes:**
+  - Security & Firewalls: `POST /v1/scan/skill` ($0.002), `POST /v1/scan/mcp` ($0.002), `POST /v1/scan/package` ($0.002), `POST /v1/redact` ($0.001), `POST /v1/batch-token-shield` ($0.10), `POST /v1/repo-security-bundle` ($0.25), `GET /v1/contract-trust-dossier` ($0.50)
+  - Market & Intel Feeds: `GET /v1/token-safety` ($0.002), `GET /v1/dex-screener` ($0.001), `GET /v1/web-markdown` ($0.002), `GET /v1/domain-intel` ($0.001), `GET /v1/price` ($0.001), `GET /v1/wallet-balance` ($0.001)
+  - Free Testing: `POST /v1/demo`
 
-### 2. SlopIndex ("Is It AI Slop?")
-- **URL:** https://axionaut.github.io/GoldRush/tracks/02-slop-index/
-- **Category:** Viral Forensic Text Detector & De-Slop Rewriter
-- **Use Case:** Zero-login browser tool that scores any landing page copy, LinkedIn post, or live GitHub README (`owner/repo`) from 0 to 100% on LLM cliché density, em-dash spam, emoji-bullet fluff, sentence burstiness variance, and concrete fact ratio, and renders a downloadable 1200×630 "Slop Receipt" PNG card.
-- **Pricing (Zero-KYC Bitcoin / Lightning):**
-  - **Free Tier:** Unlimited local scoring, GitHub README fetch, forensic flag breakdown, and 1200×630 Slop Receipt PNG export.
-  - **Pro De-Slop + Human Badge Unlock:** **10,000 sats** (0.0001 BTC) via Zero-KYC Bitcoin on-chain or Lightning BOLT12 to unlock the De-Slop plain-English auto-rewriter and embeddable "Human-Made" SVG badge.
+## Lifetime Offline Toolkits (Gumroad — Promo Code `LAUNCH25` for 25% Off)
 
-### 3. RepoLaunchKit
-- **URL:** https://axionaut.github.io/GoldRush/tracks/03-micro-tools/repo-launch-kit/
-- **Category:** Developer Micro-Tool / Open-Source Launch Generator
-- **Use Case:** Client-side browser tool that turns any public GitHub repository URL (`owner/repo`) into a structured `README.md` with shields.io badges, a custom 1200×630 Open Graph PNG social card rendered on HTML5 Canvas, and multi-channel launch copy (X thread, Show HN pitch, Product Hunt copy, and Reddit post).
-- **Pricing (Zero-KYC Bitcoin / Lightning):**
-  - **Free Tier:** Live GitHub repo import, generated `README.md`, 1200×630 OG PNG card preview/export, and X thread opener.
-  - **Pro Launch Bundle Unlock:** **25,000 sats** (0.00025 BTC / ~$19 equivalent) via Zero-KYC Bitcoin on-chain or Lightning for full `.md` launch bundle download and complete multi-channel copy.
+- **Freelance & Solo-Business Finance OS ($19+):** https://axionaut.gumroad.com/l/freelance-finance-os/LAUNCH25
+- **Free Freelance Rate & Tax Calculator ($0+):** https://axionaut.gumroad.com/l/free-freelance-rate-calc
+- **Job Offer & Career Accelerator System ($15+):** https://axionaut.gumroad.com/l/career-accelerator-kit/LAUNCH25
+- **Complete Solo-Pro & Career Bundle ($25):** https://axionaut.gumroad.com/l/solo-pro-career-bundle/LAUNCH25
+- **SkillShield Pro CLI + CI Kit ($19):** https://axionaut.gumroad.com/l/amyws/LAUNCH25
 
-### 4. ScopeShield
-- **URL:** https://axionaut.github.io/GoldRush/tracks/03-micro-tools/scope-shield/
-- **Category:** Freelance Business Micro-Tool / SOW & Invoice Generator
-- **Use Case:** Zero-login, browser-only scope-creep protection kit for freelancers, designers, and indie studios. Generates a print-ready Statement of Work (SOW) with change-order, revision-cap, and kill-fee clauses, a matching itemized deposit invoice (supporting Bank, Bitcoin, and Lightning rails), and 3 pre-filled scope-creep pushback email templates.
-- **Pricing (Zero-KYC Bitcoin / Lightning):**
-  - **Standard Tier:** Free interactive SOW builder, print/save PDF invoice, `.md` export, and scope-creep pushback email templates.
-  - **White-Label Pro Unlock:** **20,000 sats** (0.00020 BTC / ~$15 equivalent) via Zero-KYC Bitcoin on-chain or Lightning.
+## Legacy Portfolio Micro-Tools (`/tracks/`)
 
-### 5. Bounty Radar
-- **URL:** https://axionaut.github.io/GoldRush/tracks/04-programmatic-assets/bounty-radar-site/
-- **Category:** Programmatic Developer Opportunity Directory
-- **Use Case:** Auto-refreshed (every 6 hours via GitHub Actions) directory aggregating live unassigned GitHub bounty issues, Algora & Lightning sats rewards, and $235,000+ in active developer hackathons. Includes instant search, stack/rail filters, and a public JSON feed.
-- **Pricing (Zero-KYC Bitcoin / Lightning):**
-  - **Developer Access:** Free directory, search, and JSON feed (`https://axionaut.github.io/GoldRush/tracks/04-programmatic-assets/bounty-radar-site/data/bounties.json`).
-  - **Featured Sponsor Slot:** **250,000 sats/week** (0.0025 BTC/week / ~$250 equivalent) via Zero-KYC Bitcoin on-chain or Lightning to pin a dev tool, protocol bounty, or hackathon at the top of the radar.
-
-### 6. 402Gate
-- **URL:** https://axionaut.github.io/GoldRush/tracks/05-402gate/
-- **Category:** HTTP 402 / L402 / x402 Machine-to-Machine Paywall Proxy
-- **Use Case:** Drop-in HTTP `402 Payment Required` paywall gateway and interactive protocol playground enabling APIs, web endpoints, and MCP servers to monetize per-request access for autonomous AI agents and CLI clients without accounts, API key onboarding, or KYC.
-- **Pricing (Zero-KYC Bitcoin / Lightning):**
-  - **Pay-Per-Request Rail:** Autonomous sub-cent / satoshi micro-payments per HTTP request settled via Lightning (`L402`) / `402` challenge headers with zero-KYC self-custodial routing.
-
-### 7. TelemetryAudit
-- **URL:** https://axionaut.github.io/GoldRush/tracks/06-telemetry-audit/
-- **Category:** Developer Privacy & Telemetry Scanner
-- **Use Case:** Client-side dependency and manifest scanner (`package.json`, `requirements.txt`, `pyproject.toml`, or live GitHub `owner/repo`) that detects 25+ hidden analytics, session-replay, and telemetry SDKs, outputs a 0–100% Privacy Hygiene Score, and renders a 1200×630 Privacy Receipt PNG.
-- **Pricing (Zero-KYC Bitcoin / Lightning):**
-  - **Free Tier:** Full manifest/repo scan and Privacy Receipt PNG export.
-  - **Pro Strip Script + Zero-Telemetry SVG Badge:** **15,000 sats** (0.00015 BTC) via Zero-KYC Bitcoin on-chain or Lightning BOLT12.
+- **SlopIndex:** https://axionaut.github.io/GoldRush/tracks/02-slop-index/
+- **RepoLaunchKit:** https://axionaut.github.io/GoldRush/tracks/03-micro-tools/repo-launch-kit/
+- **ScopeShield:** https://axionaut.github.io/GoldRush/tracks/03-micro-tools/scope-shield/
+- **Bounty Radar:** https://axionaut.github.io/GoldRush/tracks/04-programmatic-assets/bounty-radar-site/
+- **402Gate:** https://axionaut.github.io/GoldRush/tracks/05-402gate/
+- **TelemetryAudit:** https://axionaut.github.io/GoldRush/tracks/06-telemetry-audit/
 
 ## Machine-Readable Discovery
 
 - **Sitemap:** https://axionaut.github.io/GoldRush/sitemap.xml
 - **Robots:** https://axionaut.github.io/GoldRush/robots.txt
-- **Bounty Feed (JSON):** https://axionaut.github.io/GoldRush/tracks/04-programmatic-assets/bounty-radar-site/data/bounties.json
+- **Worker llms.txt:** https://goldrush-x402-api.goldrush-axionaut.workers.dev/llms.txt

@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-06T04:55:00Z",
+  "updated_utc": "2026-12-06T10:10:00Z",
   "operating_mode": "CONTINUOUS_WAR_ROOM_LIVE",
   "experiments": [
     {
@@ -76,7 +76,7 @@
     },
     {
       "id": "EXP-010",
-      "name": "Idea Lab Sweep — Unconventional $0-Capital Mechanisms (5 Families / 14+ Protocols Probed)",
+      "name": "Idea Lab Sweep \u2014 Unconventional $0-Capital Mechanisms (5 Families / 14+ Protocols Probed)",
       "status": "DONE",
       "capital_required_usd": 0,
       "empirical_result": "Killed 14+ non-viable paths via live probes: Nostr NIP-90 DVMs (99/100 kind-7000 error spam, 0 real bids), Hats Finance (shut down Dec 2025, 502/404), Remedy (404), Sherlock (502), Recall Network (wind-down Oct 2026), Numerai (NMR stake mandatory), CrunchDAO/DoraHacks/ETHGlobal (KYC mandatory), Allora/Pond (502/404 + staking/compliance), DePIN on local 4GB GTX 1650 (Vast >7GB, Nosana no Win/WSL2, Salad ~$0.03/d, Storj ~$0.07/mo), Gib.work (6/6 Twitter promo only), Bountycaster (502), Dework (500). Surfaced two viable $0 paths: x402 PayAI API + CodeHawks GitHub audits.",
@@ -85,10 +85,10 @@
     {
       "id": "EXP-011",
       "name": "Fresh (<2h) Zero-Competition Issue Sniper",
-      "status": "ACTIVE",
+      "status": "KILLED",
       "capital_required_usd": 0,
-      "empirical_result": "Tightened engines/bug-hunter/fresh_sniper.py to exclude bots and non-bounty crypto noise, filtering strictly for explicit bounty labels and payout signals (USDC/USD/sats/BTC/ETH/XMR/reward/prize). Latest live run exited 0 with 14 genuine candidates (incl. Go-Hybrid#5147 2.1m old, monocle-network/website#2 $2,000, fitapp#109 $100).",
-      "next_action": "Run on hourly QA-gated cycle and evaluate zero-competition Python/Node/Solidity bounty hits."
+      "empirical_result": "SNIPER_RESULTS.json (2026-12-06) confirmed 0 uncontested viable bounties: bounty-plaza mirrored siccfo/sic-escrow (already 9 competing PRs), while remaining hits were Chinese RSS spam (Tyaoo/picker#1593) and non-bounty tickets.",
+      "next_action": "Killed; stop automated hourly sniper hunting and focus on distribution + high-ticket x402."
     },
     {
       "id": "EXP-012",
@@ -111,13 +111,13 @@
       "name": "Idea Lab Sprint 4 Sweep (16 Dec 2026 Protocols & Keeper/Agent Paths)",
       "status": "DONE",
       "capital_required_usd": 0,
-      "empirical_result": "Live HTTP + Base/OP/Arb/Eth/Solana RPC probes killed 14 paths at ₹0 capital: MoltJobs (7 recent OPEN $5-$200 jobs funded=false; human claim needed to withdraw), ERC-8004 standalone (8004scan total_validations=0, no escrow), Olas Mech (15% fee + ETH gas + OLAS stake), Virtuals ACP (gas/funded wallet), Harvest Finance Base (doHardWork() reverts for unprivileged callers), Moonwell/Extra/Euler/Yearn Base cranks (0 logs/reverts), Morpho Base liquidations (4/5 captured by MEV bots + requires ETH gas), Solana Kamino/Jupiter/Drift (requires SOL gas + Drift 502), Code4rena (wound down May 2026 + $1k KYC), Polar.sh (Stripe Connect KYC), OnlyDust (HTTP 530 + KYC), AuditOne (mandatory KYC), HackenProof (EU/program KYC), CodeHawks (stale since July 2026).",
-      "next_action": "Focus ₹0 execution on x402 multi-Bazaar distribution (EXP-012) and live zero-KYC audits (EXP-015) rather than killed/gas-gated tracks."
+      "empirical_result": "Live HTTP + Base/OP/Arb/Eth/Solana RPC probes killed 14 paths at \u20b90 capital: MoltJobs (7 recent OPEN $5-$200 jobs funded=false; human claim needed to withdraw), ERC-8004 standalone (8004scan total_validations=0, no escrow), Olas Mech (15% fee + ETH gas + OLAS stake), Virtuals ACP (gas/funded wallet), Harvest Finance Base (doHardWork() reverts for unprivileged callers), Moonwell/Extra/Euler/Yearn Base cranks (0 logs/reverts), Morpho Base liquidations (4/5 captured by MEV bots + requires ETH gas), Solana Kamino/Jupiter/Drift (requires SOL gas + Drift 502), Code4rena (wound down May 2026 + $1k KYC), Polar.sh (Stripe Connect KYC), OnlyDust (HTTP 530 + KYC), AuditOne (mandatory KYC), HackenProof (EU/program KYC), CodeHawks (stale since July 2026).",
+      "next_action": "Focus \u20b90 execution on x402 multi-Bazaar distribution (EXP-012) and live zero-KYC audits (EXP-015) rather than killed/gas-gated tracks."
     },
     {
       "id": "EXP-015",
       "name": "Zero-KYC Immunefi Audits #1 Metric ($30.37M TVL) & #2 Zest Protocol V2 ($37.37M TVL)",
-      "status": "DONE",
+      "status": "DEMOTED_OPPORTUNISTIC",
       "capital_required_usd": 0,
       "empirical_result": "Audited two high-TVL zero-KYC $0-fee Immunefi targets privately in .scratch/audits/: (1) Metric ($30.37M TVL, $500k max, pool/periphery/oracle contracts live on Eth 290 pools / Base 198 / Arb 41 / BSC 1,191) -> 0 High/Critical findings; (2) Zest Protocol V2 ($37.37M Stacks TVL + $17.59M borrowed, up to $100k, 77 Clarity contracts audited) -> 0 High/Critical findings (5 Low/Info observations documented privately).",
       "next_action": "Audit next newly launched / fresh zero-KYC high-TVL target in future hourly cycles."
@@ -153,6 +153,30 @@
       "capital_required_usd": 0,
       "empirical_result": "Built engines/skillshield-api/{worker.mjs, test_worker.mjs} (4/4 tests passing), packaged tested SkillShield-Pro-v1.0.zip (7,165 bytes: zero-dep skillshield.mjs CLI, GitHub Actions skillshield-ci.yml, README, RULES.md), and published live on Gumroad at https://axionaut.gumroad.com/l/amyws ($19 Card/Apple Pay/PayPal, product_id UfxN6lOcHz3pkm0dTlLCcA==, unique license key per sale active, HTTP 200 live). Wired both Gumroad checkout + /v2/licenses/verify unlock and direct Base Mainnet USDC checkout + RPC receipt verification into skillshield/index.html (100% self-contained on GitHub Pages with robots.txt + sitemap.xml). Completed private zero-KYC audit of Twyne (Immunefi $50k, twyne-contracts-v1 commit beb4bf15 & aave-v3-aToken-wrapper vs Ethereum block 26569165): 0 High/Critical findings verified; Hermetica ($100k) queued next.",
       "next_action": "Publish npm CLI + technical launch posts to drive developer traffic into SkillShield Pro ($19 Gumroad) & x402 API, reconnect Cloudflare plugin when convenient for headless Worker deployment, and audit Hermetica ($100k)."
+    },
+    {
+      "id": "EXP-020",
+      "name": "Broad-Market Gumroad Storefront Wave (Finance OS, Rate Calc, Career Kit, Bundle)",
+      "status": "LIVE_DEPLOYED",
+      "capital_required_usd": 0,
+      "empirical_result": "Published Freelance Finance OS ($19+, 471-formula xlsx + offline invoice studio), Free Rate Calc ($0+), Career Accelerator ($15+, 117-formula xlsx + ATS studio), Complete Bundle ($25), LAUNCH25 25% discount code, studio PNG covers, upsell workflow draft, and 2 live SEO web calculators (/finance-os/, /career-kit/). Gumroad analytics shows 0 views/0 sales and discover_eligible=false.",
+      "next_action": "Pause further closed-ZIP non-dev SKU creation per Red-Team critique; focus on SEO/surface conversion fixes and open-core / zero-KYC checkout mirrors."
+    },
+    {
+      "id": "EXP-021",
+      "name": "Hermetica ($100k Zero-KYC Immunefi) Private Deep Clarity Audit",
+      "status": "DONE",
+      "capital_required_usd": 0,
+      "empirical_result": "Audited 13 Stacks mainnet-verified Clarity contracts (hermetica-contracts commit 322f6a12 against SP1S1HSFH0SQQGWKB69EYFNY0B1MHRMGXR3J1FH4D, $1.94M live hBTC TVL). Verified 0 High/Critical vulnerabilities (2 acknowledged/minor observations saved privately in .scratch/audits/).",
+      "next_action": "Demote mature/audited protocol sweeps to opportunistic (<72h unscoped >=$1M TVL only)."
+    },
+    {
+      "id": "EXP-022",
+      "name": "PayAPI Market 0%-Fee Listing & Brand Surface SEO/Conversion Fixes",
+      "status": "ACTIVE",
+      "capital_required_usd": 0,
+      "empirical_result": "Red-Team + Live Surface Engineer uncovered: (1) PayAPI Market (4,217 verified APIs, 0% fee) has 0 GoldRush listings; (2) index.html hid storefront links behind Promise.all(); (3) root README.md returned 404; (4) llms.txt lacked Sprint 6/7 tools; (5) Gumroad amyws description had broken http://SKILL.md auto-link and no bundle cross-sells.",
+      "next_action": "Submit top 5 routes to PayAPI Market MCP, ship root README.md + index/llms/skillshield/calculator SEO/mobile fixes, and upgrade all 5 Gumroad descriptions."
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-06T04:55:00Z",
+  "updated_utc": "2026-12-06T10:10:00Z",
   "target_floor_inr_per_day": 864,
   "target_floor_paisa_per_sec": 1,
   "compounding": true,
@@ -11,7 +11,7 @@
     "INR 0 upfront",
     "never touch Phoenix Vault"
   ],
-  "active_sprint": "Sprint 6 — High-Ticket x402 v4 + 5-Channel Registry & Bazaar Blitz",
+  "active_sprint": "Sprint 8 \u2014 PayAPI Market x402 Distribution + Open-Core Surface Fixes + Red-Team Prune",
   "ideas": [
     {
       "id": "idea-s5-01",
@@ -222,6 +222,94 @@
       "payment_rail": "Direct Base Mainnet USDC (eip155:8453) -> 0x57c566173084465f10EeBcf89834D38cF42F8731 (MetaMask/EIP-681 1-click + txHash unlock).",
       "red_team_verdict": "PASSED & SHIPPED LIVE: Zero backend outage risk (100% static + direct Base RPC verification), plus engines/skillshield-api/ Worker ready for headless CI once Cloudflare OAuth write token is reconnected.",
       "status": "SHIPPED_LIVE"
+    },
+    {
+      "id": "idea-s8-01",
+      "lane": "Lane A - Broad-Market Gumroad & Programmatic SEO / Affiliates",
+      "author_role": "Unconventional Idea Lab Scout",
+      "category": "seo-calculator-to-bundle",
+      "pitch": "Airbnb & VRBO STR Host Break-Even + Cleaning-Fee Calculator -> $29 STR Operations & Damage-Claim Bundle with zero-KYC Base USDC/Lightning checkout mirror + optional 40% Gumroad Affiliate.",
+      "distribution_channel": "Programmatic SEO + GitHub Pages sitemap + 40% Affiliate Partner page.",
+      "payment_rail": "Dual: Direct Base USDC / Lightning (Phoenix Vault) + Gumroad ($29).",
+      "expected_value_rating": "MEDIUM_HIGH ($150-$600/mo steady once indexed)",
+      "status": "PROPOSED_NEW"
+    },
+    {
+      "id": "idea-s8-02",
+      "lane": "Lane A - Broad-Market Gumroad & Programmatic SEO / Affiliates",
+      "author_role": "Unconventional Idea Lab Scout",
+      "category": "seo-calculator-to-bundle",
+      "pitch": "Etsy & POD Fee + Offsite-Ads Profit Simulator -> $24 Multi-Marketplace Seller Pricing, SKU Margin & Tax Pack (verified low competition on Gumroad).",
+      "distribution_channel": "Low-KD SEO ('Etsy fee calculator', KD 7-20) + 45% Affiliate program.",
+      "payment_rail": "Dual: Direct Base USDC / Lightning + Gumroad ($24).",
+      "expected_value_rating": "MEDIUM_HIGH ($120-$480/mo)",
+      "status": "PROPOSED_NEW"
+    },
+    {
+      "id": "idea-s8-03",
+      "lane": "Lane A - Broad-Market Gumroad & Programmatic SEO / Affiliates",
+      "author_role": "Unconventional Idea Lab Scout",
+      "category": "seo-calculator-to-bundle",
+      "pitch": "Debt Snowball vs Avalanche + Payoff-Date Visualizer -> $29 Debt-Free & Biweekly Paycheck Spreadsheet Bundle.",
+      "distribution_channel": "High-intent SEO ('debt snowball calculator') + 50% Gumroad Affiliate.",
+      "payment_rail": "Dual: Direct Base USDC / Lightning + Gumroad ($29).",
+      "expected_value_rating": "HIGH ($200-$800/mo once indexed)",
+      "status": "PROPOSED_NEW"
+    },
+    {
+      "id": "idea-s8-04",
+      "lane": "Lane A - Broad-Market Gumroad & Programmatic SEO / Affiliates",
+      "author_role": "Unconventional Idea Lab Scout",
+      "category": "seo-calculator-to-bundle",
+      "pitch": "Multi-Currency Wedding Budget & Per-Guest Cost Allocator -> $27 Wedding Ops Pack.",
+      "distribution_channel": "Programmatic multi-currency SEO landing pages + 40% affiliates.",
+      "payment_rail": "Dual: Direct Base USDC / Lightning + Gumroad ($27).",
+      "expected_value_rating": "MEDIUM ($100-$400/mo)",
+      "status": "PROPOSED_NEW"
+    },
+    {
+      "id": "idea-s8-05",
+      "lane": "Lane B - Zero-KYC Protocol / MCP / Marketplace Cash-Flow",
+      "author_role": "Unconventional Idea Lab Scout",
+      "category": "x402-distribution-arbitrage",
+      "pitch": "PayAPI Market (payapi.market/mcp submit_listing) 0%-Fee Submission & Real USDC Settlement Verification across 4,217 verified APIs.",
+      "distribution_channel": "https://payapi.market/mcp, https://payapi.market/agent-marketplace, https://api.circle.com/v2/x402/discovery/resources",
+      "payment_rail": "Base USDC (eip155:8453) x402 v2 -> 0x57c566173084465f10EeBcf89834D38cF42F8731 (0% PayAPI fee).",
+      "expected_value_rating": "HIGH ($50-$500+/mo incremental organic agent demand)",
+      "status": "EXECUTING"
+    },
+    {
+      "id": "idea-s8-06",
+      "lane": "Lane B - Zero-KYC Protocol / MCP / Marketplace Cash-Flow",
+      "author_role": "Unconventional Idea Lab Scout",
+      "category": "high-ticket-x402-security-sku",
+      "pitch": "x402 Pre-Sign Approval, Permit2 & EIP-7702 Calldata Guard ($0.02-$0.03 Base USDC) matching proven top PayAPI Market sellers.",
+      "distribution_channel": "PayAPI Market, x402scan, 402index, Official MCP Registry.",
+      "payment_rail": "Base USDC (eip155:8453) x402 v2.",
+      "expected_value_rating": "HIGH ($150-$1,200/mo at 5x-50x unit price)",
+      "status": "QUEUED"
+    },
+    {
+      "id": "idea-s8-07",
+      "lane": "Lane B - Zero-KYC Protocol / MCP / Marketplace Cash-Flow",
+      "author_role": "Unconventional Idea Lab Scout",
+      "category": "l402-cashu-nostr-rail",
+      "pitch": "Cashu (X-Cashu) / L402 Dual-Rail Gateway on api-402.com & Routstr sweeping to Phoenix Vault.",
+      "distribution_channel": "https://api-402.com/, https://routstr.com/",
+      "payment_rail": "Cashu ecash / Lightning L402 -> Phoenix Vault.",
+      "expected_value_rating": "LOW_MEDIUM ($15-$100/mo slow-burn)",
+      "status": "BACKLOG"
+    },
+    {
+      "id": "idea-s8-08",
+      "lane": "Lane B - Fresh Zero-KYC Security Audit Scope-Delta",
+      "author_role": "Unconventional Idea Lab Scout",
+      "category": "zero-kyc-immunefi-audit",
+      "pitch": "Fresh Zero-KYC Immunefi Scope-Delta Audit: SushiSwap ($200k max, updated Dec 6 2026) & GMTrade gmx-solana ($100k max).",
+      "distribution_channel": "Immunefi zero-KYC private disclosure.",
+      "payment_rail": "ETH / USDC zero-KYC Immunefi bounty.",
+      "expected_value_rating": "FAT_TAIL_HIGH ($10k-$200k on verified High/Critical)",
+      "status": "QUEUED_OPPORTUNISTIC"
     }
   ]
 }

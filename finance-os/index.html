@@ -48,6 +48,7 @@
     .field label strong{color:#fff}
     input[type="number"],select{width:100%;padding:10px 12px;border-radius:8px;border:1px solid var(--border);background:#09111a;color:#fff;font-size:15px;font-weight:600}
     .kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    @media(max-width:480px){.kpis{grid-template-columns:1fr}}
     .kpi{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:15px}
     .kpi small{color:var(--muted);display:block;font-size:12px}
     .kpi strong{font-size:26px;color:var(--mint);display:block;margin-top:4px}
@@ -90,6 +91,7 @@
 
     <h1>Freelance Hourly Rate, Day Rate &amp; Tax Reserve Calculator</h1>
     <p class="sub">Most freelancers forget non-billable weeks, business overhead, and self-employment tax when setting prices. Dial in your numbers below to see your break-even floor, recommended target hourly rate, day rate, and 3-tier project quotes — 100% client-side with zero signup.</p>
+    <p style="margin:-14px 0 22px"><a class="btn btn-outline" style="margin-top:0;padding:8px 14px;font-size:13px" href="#templates">Skip to Excel/Sheets Templates &amp; Offline Invoice Studio &darr;</a></p>
 
     <section id="calculator" class="grid">
       <div class="panel">

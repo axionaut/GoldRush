@@ -3,7 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>GoldRush — Autonomous Quant &amp; Yield Engine</title>
+    <title>GoldRush — Autonomous Quant, Security Tools &amp; x402 API</title>
+    <meta name="description" content="GoldRush live execution terminal, SkillShield AI &amp; smart-contract auditor, Freelance Finance OS calculator, Career Offer Comparator, and 20-route Base USDC x402 / MCP API." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="GoldRush — Autonomous Security, Finance Tools &amp; x402 API" />
+    <meta property="og:description" content="Free client-side AI/contract security auditor, freelance rate &amp; offer calculators, lifetime offline kits, and permissionless HTTP 402 / MCP microservices on Base." />
+    <meta property="og:url" content="https://axionaut.github.io/GoldRush/" />
+    <meta property="og:image" content="https://axionaut.github.io/GoldRush/assets/covers/skillshield-pro-cover.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://axionaut.github.io/GoldRush/" />
     <style>
       :root {
         --bg: #05070b;
@@ -531,7 +539,7 @@
         </div>
 
         <div class="telemetry-right">
-          <span class="badge-mode">100% People-Free · Zero Selling</span>
+          <span class="badge-mode">Autonomous Execution · Open-Core</span>
           <span class="poll-meta" id="pollMeta">Refresh in 30s</span>
           <button type="button" class="btn" id="refreshNowBtn">Refresh</button>
         </div>
@@ -558,7 +566,30 @@
                     </tr>
                   </thead>
                   <tbody id="x402LiveBody">
-                    <tr><td colspan="4" style="color:var(--muted);">Checking live Base USDC Worker...</td></tr>
+                    <tr>
+                      <td><a href="skillshield/index.html"><strong>SkillShield SaaS Storefront</strong></a></td>
+                      <td>4-mode audit + Base USDC / <a href="https://axionaut.gumroad.com/l/amyws/LAUNCH25" target="_blank" rel="noopener noreferrer">Gumroad (25% off w/ LAUNCH25)</a></td>
+                      <td class="num-pos">$5 / $19 Card + USDC</td>
+                      <td class="num-pos">LIVE</td>
+                    </tr>
+                    <tr>
+                      <td><a href="finance-os/index.html"><strong>Freelance Finance OS + Free Calc</strong></a></td>
+                      <td><a href="https://axionaut.gumroad.com/l/freelance-finance-os/LAUNCH25" target="_blank" rel="noopener noreferrer">6-Tab Excel/Sheets + Offline Invoice Studio</a> (<a href="https://axionaut.gumroad.com/l/free-freelance-rate-calc" target="_blank" rel="noopener noreferrer">$0+ Starter</a>)</td>
+                      <td class="num-pos">$0+ / $19 Card</td>
+                      <td class="num-pos">LIVE</td>
+                    </tr>
+                    <tr>
+                      <td><a href="career-kit/index.html"><strong>Career Accelerator + Offer Comparator</strong></a></td>
+                      <td><a href="https://axionaut.gumroad.com/l/career-accelerator-kit/LAUNCH25" target="_blank" rel="noopener noreferrer">ATS Resume PDF + Tracker + Playbook</a> &middot; <a href="https://axionaut.gumroad.com/l/solo-pro-career-bundle/LAUNCH25" target="_blank" rel="noopener noreferrer">Bundle ($25)</a></td>
+                      <td class="num-pos">$15 / $25 Bundle</td>
+                      <td class="num-pos">LIVE</td>
+                    </tr>
+                    <tr>
+                      <td><a href="https://goldrush-x402-api.goldrush-axionaut.workers.dev/mcp" target="_blank" rel="noopener noreferrer"><strong>x402 Paid API &amp; Streamable MCP (20)</strong></a></td>
+                      <td><a href="https://goldrush-x402-api.goldrush-axionaut.workers.dev/openapi.json" target="_blank" rel="noopener noreferrer">openapi.json</a> &middot; PayAPI Market, x402scan, MCP Registry</td>
+                      <td class="num-pos">$0.001–$0.50</td>
+                      <td class="num-pos">Checking...</td>
+                    </tr>
                   </tbody>
                 </table>
               </div>
@@ -581,22 +612,22 @@
                   </thead>
                   <tbody>
                     <tr>
-                      <td><strong>Hermetica</strong> <span style="color:var(--muted)">(Immunefi Dec 4)</span></td>
-                      <td>$3.75M</td>
-                      <td class="num-pos">$100,000</td>
-                      <td class="num-warn">NEXT</td>
+                      <td><strong>Hermetica / Twyne / Lido / Zest V2 / Metric</strong></td>
+                      <td>$72.96M</td>
+                      <td>$2.75M cap</td>
+                      <td style="color:var(--muted)">DONE (0 H/C)</td>
                     </tr>
                     <tr>
-                      <td><strong>GMTrade</strong> <span style="color:var(--muted)">(Immunefi Nov 27)</span></td>
+                      <td><strong>SushiSwap</strong> <span style="color:var(--muted)">(Immunefi Dec 6)</span></td>
+                      <td>Active</td>
+                      <td class="num-pos">$200,000</td>
+                      <td class="num-warn">OPPORTUNISTIC</td>
+                    </tr>
+                    <tr>
+                      <td><strong>GMTrade gmx-solana</strong> <span style="color:var(--muted)">(Immunefi)</span></td>
                       <td>$19.07M</td>
                       <td class="num-pos">$100,000</td>
                       <td>QUEUED</td>
-                    </tr>
-                    <tr>
-                      <td><strong>Twyne / Lido / Zest V2 / Metric</strong></td>
-                      <td>$71.02M</td>
-                      <td>$2.65M cap</td>
-                      <td style="color:var(--muted)">DONE (0 H/C)</td>
                     </tr>
                   </tbody>
                 </table>
@@ -1027,16 +1058,18 @@
         }
 
         async function refreshEngines() {
-          const [x402Health, fundingData, spotData, defiData, predData, triData, bugData, seedData] = await Promise.all([
-            fetchJsonSafe("https://goldrush-x402-api.goldrush-axionaut.workers.dev/health"),
-            fetchJsonSafe("engines/funding-arb/RESULTS.json"),
-            fetchJsonSafe("engines/spot-arb/RESULTS.json"),
-            fetchJsonSafe("engines/defi-yield/RESULTS.json"),
-            fetchJsonSafe("engines/pred-arb/RESULTS.json"),
-            fetchJsonSafe("engines/triangular-arb/RESULTS.json"),
-            fetchJsonSafe("engines/bug-hunter/RESULTS.json"),
-            fetchJsonSafe("engines/seed-hunter/RESULTS.json"),
-          ]);
+          const [x402Health, fundingData, spotData, defiData, predData, triData, bugData, seedData] = (
+            await Promise.allSettled([
+              fetchJsonSafe("https://goldrush-x402-api.goldrush-axionaut.workers.dev/health"),
+              fetchJsonSafe("engines/funding-arb/RESULTS.json"),
+              fetchJsonSafe("engines/spot-arb/RESULTS.json"),
+              fetchJsonSafe("engines/defi-yield/RESULTS.json"),
+              fetchJsonSafe("engines/pred-arb/RESULTS.json"),
+              fetchJsonSafe("engines/triangular-arb/RESULTS.json"),
+              fetchJsonSafe("engines/bug-hunter/RESULTS.json"),
+              fetchJsonSafe("engines/seed-hunter/RESULTS.json"),
+            ])
+          ).map((r) => (r.status === "fulfilled" ? r.value : null));
 
           if (els.x402LiveBody && els.x402LiveMeta) {
             const routeCount = Array.isArray(x402Health?.routes) ? x402Health.routes.length : 20;
@@ -1052,20 +1085,20 @@
                 <td class="num-pos">LIVE</td>
               </tr>
               <tr>
-                <td><a href="https://axionaut.gumroad.com/l/amyws" target="_blank" rel="noopener noreferrer"><strong>Gumroad Checkout (SkillShield Pro)</strong></a></td>
-                <td>CLI ZIP + GitHub Action + License Key</td>
-                <td class="num-pos">$19 Card / PayPal</td>
+                <td><a href="https://axionaut.gumroad.com/l/amyws/LAUNCH25" target="_blank" rel="noopener noreferrer"><strong>Gumroad Checkout (SkillShield Pro)</strong></a></td>
+                <td>CLI ZIP + GitHub Action + License Key (25% off: LAUNCH25)</td>
+                <td class="num-pos">$19 ($14.25 promo)</td>
                 <td class="num-pos">LIVE</td>
               </tr>
               <tr>
                 <td><a href="finance-os/index.html"><strong>Freelance Finance OS + Free Calc</strong></a></td>
-                <td><a href="https://axionaut.gumroad.com/l/freelance-finance-os" target="_blank" rel="noopener noreferrer">6-Tab Excel/Sheets + Offline Invoice Studio</a> (<a href="https://axionaut.gumroad.com/l/free-freelance-rate-calc" target="_blank" rel="noopener noreferrer">$0+ Starter</a>)</td>
+                <td><a href="https://axionaut.gumroad.com/l/freelance-finance-os/LAUNCH25" target="_blank" rel="noopener noreferrer">6-Tab Excel/Sheets + Offline Invoice Studio</a> (<a href="https://axionaut.gumroad.com/l/free-freelance-rate-calc" target="_blank" rel="noopener noreferrer">$0+ Starter</a>)</td>
                 <td class="num-pos">$0+ / $19 Card</td>
                 <td class="num-pos">LIVE</td>
               </tr>
               <tr>
                 <td><a href="career-kit/index.html"><strong>Career Accelerator + Offer Comparator</strong></a></td>
-                <td><a href="https://axionaut.gumroad.com/l/career-accelerator-kit" target="_blank" rel="noopener noreferrer">ATS Resume PDF + Tracker + Playbook</a> &middot; <a href="https://axionaut.gumroad.com/l/solo-pro-career-bundle" target="_blank" rel="noopener noreferrer">Bundle</a></td>
+                <td><a href="https://axionaut.gumroad.com/l/career-accelerator-kit/LAUNCH25" target="_blank" rel="noopener noreferrer">ATS Resume PDF + Tracker + Playbook</a> &middot; <a href="https://axionaut.gumroad.com/l/solo-pro-career-bundle/LAUNCH25" target="_blank" rel="noopener noreferrer">Bundle ($25)</a></td>
                 <td class="num-pos">$15 / $25 Bundle</td>
                 <td class="num-pos">LIVE</td>
               </tr>
@@ -1089,7 +1122,7 @@
               </tr>
               <tr>
                 <td><a href="https://www.x402scan.com" target="_blank" rel="noopener noreferrer"><strong>Discovery Directories</strong></a></td>
-                <td>x402scan (19) · 402index · MCP Registry · PayAI</td>
+                <td>x402scan (19) · 402index · MCP Registry · PayAI · PayAPI</td>
                 <td>Base eip155:8453</td>
                 <td class="num-pos">INDEXED</td>
               </tr>`;

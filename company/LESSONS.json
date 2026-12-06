@@ -1,6 +1,6 @@
 {
-  "updated_utc": "2026-12-06T04:55:00Z",
-  "company_status": "SPRINT_6_V4_HIGH_TICKET_AND_5_CHANNEL_LIVE",
+  "updated_utc": "2026-12-06T10:10:00Z",
+  "company_status": "SPRINT_8_PAYAPI_DISTRIBUTION_AND_SURFACE_HARDENING",
   "verified_constraints": [
     {
       "id": "no-captcha-faucets",
@@ -95,7 +95,7 @@
     {
       "id": "dead-platforms-sprint4",
       "category": "idea_lab_killed",
-      "finding": "Sprint 4 live probes killed: MoltJobs (recent OPEN $5-$200 jobs funded=false; human owner claim needed to withdraw), ERC-8004 standalone registries (8004scan total_validations=0, no escrow), Olas Mech (15% fee + ETH gas + OLAS stake), Virtuals ACP (gas required), Harvest Finance Base (doHardWork permissioned), Moonwell/Extra/Euler/Yearn Base cranks (0 logs/reverts), Morpho Base & Solana Kamino/Jupiter/Drift cranks at ₹0 (gas required + MEV-bot dominated, Drift 502), Code4rena (wound down May 2026 + $1k KYC), Polar.sh (Stripe Connect KYC), OnlyDust (HTTP 530 + KYC), AuditOne (mandatory KYC), HackenProof (EU/program KYC), CodeHawks-Contests (stale since July 2026).",
+      "finding": "Sprint 4 live probes killed: MoltJobs (recent OPEN $5-$200 jobs funded=false; human owner claim needed to withdraw), ERC-8004 standalone registries (8004scan total_validations=0, no escrow), Olas Mech (15% fee + ETH gas + OLAS stake), Virtuals ACP (gas required), Harvest Finance Base (doHardWork permissioned), Moonwell/Extra/Euler/Yearn Base cranks (0 logs/reverts), Morpho Base & Solana Kamino/Jupiter/Drift cranks at \u20b90 (gas required + MEV-bot dominated, Drift 502), Code4rena (wound down May 2026 + $1k KYC), Polar.sh (Stripe Connect KYC), OnlyDust (HTTP 530 + KYC), AuditOne (mandatory KYC), HackenProof (EU/program KYC), CodeHawks-Contests (stale since July 2026).",
       "action": "PERMANENT_SKIP_AT_ZERO_CAPITAL"
     },
     {
@@ -109,6 +109,18 @@
       "category": "active_opportunity",
       "finding": "30-day x402scan.com forensics (8,287,175 txs, $2,175,836.31 USDC, 346 featured sellers) + Base RPC EIP-3009 logs proved top zero-API-key $0.001-$0.002 Worker categories are: (1) Crypto/DEX Market Data (73 sellers, 226,254 txs / 7,542/d), (2) Web Fetch/Markdown & Injection Scan (28 sellers, 60,044 txs / 2,001/d), and (3) Token Safety/Security Audits & Domain Trust (36 sellers, 40,401 txs / 1,347/d).",
       "action": "FOCUS_X402_ON_SECURITY_DEX_MARKDOWN_DOMAIN"
+    },
+    {
+      "id": "no-personal-social-profiles",
+      "category": "guardrail",
+      "finding": "User explicitly mandated never opening, reading, or posting from personal social media profiles (Reddit, X, LinkedIn, Pinterest, Dev.to, Product Hunt, etc.).",
+      "action": "STRICTLY_BRAND_SURFACES_AND_MARKETPLACES_ONLY"
+    },
+    {
+      "id": "distribution-and-edge-truth-2026-12-06",
+      "category": "distribution_and_infra",
+      "finding": "Live probes confirmed: (1) axionaut.gumroad.com has discover_eligible=false and 0 views across 5 products; (2) goldrush-x402-api.goldrush-axionaut.workers.dev returns HTTP 403 (Cloudflare error 1010) to default Python-urllib User-Agent; (3) PayAI Bazaar has 0 SkillShield/composite routes while PayAPI Market (4,217 APIs) takes 0% and verifies via its own USDC call; (4) Gumroad India payouts restrict new INR bank accounts, reinforcing Base USDC/Lightning mirror checkouts.",
+      "action": "FIX_SURFACE_FUNNELS_AND_SUBMIT_PAYAPI_MARKET"
     }
   ],
   "department_reports": {
@@ -188,7 +200,7 @@
     },
     {
       "timestamp_utc": "2026-12-05T10:15:00Z",
-      "reviewer": "CEO / Continuous Brainstorm War Room — Sprint 5",
+      "reviewer": "CEO / Continuous Brainstorm War Room \u2014 Sprint 5",
       "decision": "Empirically killed swarmed Opire agent402-toolkit issues; reverse-engineered x402scan 30d buyer volume (8.29M txs, $2.18M USDC); built & deployed GoldRush x402 v3 + Skill Shield MCP (17 paid routes across token-safety, dex-screener, web-markdown, domain-intel, SKILL.md/MCP/package.json firewall, secret redactor, free /v1/demo, and JSON-RPC 2.0 /mcp with PayAI->Ultravioleta DAO 403 fallback, 13/13 tests passing); started continuous 15-minute brainstorming daemon."
     },
     {
@@ -199,12 +211,17 @@
     {
       "timestamp_utc": "2026-12-06T05:38:00Z",
       "reviewer": "CEO / Red-Team Truth & Execution Reset",
-      "decision": "Diagnosed 4 live x402 upstream bugs via Cloudflare Observability + local benchmarking (missing User-Agent headers, dead Sourcify v1 + 31.8MB DeFiLlama /protocol payload, throttled single Base RPC, OpenX402 address_not_registered not cascading) and shipped v4.1 fixes; fixed Engine 4 Polymarket 404 links caused by passing market.slug instead of events[0].slug; separated index.html into Phase 1 Active ₹0 Execution (x402 Storefront + Active Zero-KYC Security Audits) vs Phase 2 Capital-Gated Read-Only Radar so passive scanners are never presented as active trading; launched Twyne/Hermetica private exploit auditor."
+      "decision": "Diagnosed 4 live x402 upstream bugs via Cloudflare Observability + local benchmarking (missing User-Agent headers, dead Sourcify v1 + 31.8MB DeFiLlama /protocol payload, throttled single Base RPC, OpenX402 address_not_registered not cascading) and shipped v4.1 fixes; fixed Engine 4 Polymarket 404 links caused by passing market.slug instead of events[0].slug; separated index.html into Phase 1 Active \u20b90 Execution (x402 Storefront + Active Zero-KYC Security Audits) vs Phase 2 Capital-Gated Read-Only Radar so passive scanners are never presented as active trading; launched Twyne/Hermetica private exploit auditor."
     },
     {
       "timestamp_utc": "2026-12-06T06:04:00Z",
       "reviewer": "CEO / Digital Product & Execution Pivot",
       "decision": "Closed Twyne ($50k) private audit cleanly (0 High/Critical bugs across all core & operator contracts at block 26569165); built engines/skillshield-api/ (4/4 tests) and shipped skillshield/index.html 100% self-contained on GitHub Pages with live 4-mode browser scanning + direct Base Mainnet RPC USDC payment verification ($5/$19) so checkout and fulfillment run autonomously without Cloudflare OAuth write dependency."
+    },
+    {
+      "timestamp_utc": "2026-12-06T10:10:00Z",
+      "reviewer": "Sprint 8 Busy Office Reboot (Red-Team 43e821fb + Idea Lab aec19663 + Hermetica 07d5d6c0 + Surface 5adec02b)",
+      "decision": "Killed EXP-011 fresh_sniper.py spam, closed Hermetica $100k cleanly (0 High/Critical across 13 mainnet contracts), paused generic non-dev Gumroad expansion while discover_eligible=false, locked hard no-personal-social-profiles guardrail, and pivoted immediately to PayAPI Market MCP submission + root README/index/llms/Gumroad funnel fixes."
     }
   ]
 }
