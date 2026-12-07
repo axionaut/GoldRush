@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>TokenReceipt</title>
+    <style>
+      body { width: 300px; margin: 0; padding: 14px; background: #090d16; color: #f8fafc; font-family: Inter, system-ui, sans-serif; }
+      h1 { margin: 0 0 8px; font-size: 15px; color: #fbbf24; }
+      .card { background: #111827; border: 1px solid #24304a; border-radius: 9px; padding: 10px 12px; margin-bottom: 10px; font-size: 12.5px; }
+      .row { display: flex; justify-content: space-between; margin: 4px 0; }
+      .btn { display: block; width: 100%; text-align: center; background: #fbbf24; color: #090d16; font-weight: 800; font-size: 12.5px; padding: 9px; border-radius: 8px; text-decoration: none; border: 0; cursor: pointer; margin-top: 8px; }
+      .btn-sub { background: #1e293b; color: #f8fafc; border: 1px solid #334155; }
+    </style>
+  </head>
+  <body>
+    <h1>🧾 TokenReceipt</h1>
+    <div class="card" id="statsCard">
+      <div class="row"><span>Active Chat</span><strong id="mModel">Open an AI chat tab</strong></div>
+      <div class="row"><span>Est. Tokens</span><strong id="mTokens">0</strong></div>
+      <div class="row"><span>Est. Burn</span><strong id="mCost">$0.0000</strong></div>
+      <div class="row"><span>Context Bloat</span><strong id="mBloat">0%</strong></div>
+    </div>
+    <button type="button" class="btn" id="openReceiptBtn">Print Thermal Burn Receipt ↗</button>
+    <a class="btn btn-sub" href="https://axionaut.github.io/GoldRush/tokenreceipt/" target="_blank" rel="noopener noreferrer">Unlock Pro Context Compressor ($9)</a>
+    <script src="popup.js"></script>
+  </body>
+</html>
