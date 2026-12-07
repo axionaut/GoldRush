@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-12-06T18:12:46Z",
-  "updated_at_display": "2026-12-06 18:12 UTC",
+  "updated_at": "2026-12-07T00:31:07Z",
+  "updated_at_display": "2026-12-07 00:31 UTC",
   "source": "live_bounties.json",
   "stats": {
-    "total_active_prize_pool_usd": 235202.1,
+    "total_active_prize_pool_usd": 235270.0,
     "hackathon_pool_usd": 235000,
-    "bounty_pool_usd": 202.1,
-    "live_bounties_count": 6,
+    "bounty_pool_usd": 270.0,
+    "live_bounties_count": 4,
     "hackathons_count": 5,
     "algora_count": 2,
     "crypto_count": 1,
-    "github_count": 6
+    "github_count": 4
   },
   "hackathons": [
     {
@@ -91,6 +91,22 @@
   ],
   "bounties": [
     {
+      "id": "bounty-27f520a09956",
+      "type": "bounty",
+      "repo": "Tarsnap/spiped",
+      "title": "[bug bounty] Duplicated \"order\" in BUILDING Cygwin note",
+      "reward": "$100",
+      "reward_usd": 100.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-07",
+      "url": "https://github.com/Tarsnap/spiped/issues/474",
+      "source": "live_bounties.json"
+    },
+    {
       "id": "bounty-f847fbc61777",
       "type": "bounty",
       "repo": "Nexussyn/ai-growth-platform",
@@ -111,27 +127,6 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-b9d2ad2288c0",
-      "type": "bounty",
-      "repo": "weilixiong/TentOfTrials",
-      "title": "[$50 BOUNTY] [Python] Add cross-platform health check fallbacks",
-      "reward": "$50",
-      "reward_usd": 50.0,
-      "labels": [
-        "help wanted",
-        "good first issue",
-        "bounty",
-        "language:python"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-06",
-      "url": "https://github.com/weilixiong/TentOfTrials/issues/1",
-      "source": "live_bounties.json"
-    },
-    {
       "id": "bounty-72c326bbb60c",
       "type": "bounty",
       "repo": "xpex-systems-ai/GXEON-Wallet-Command-Center",
@@ -149,12 +144,12 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-1c3c1cb6f385",
+      "id": "bounty-f15026f0251c",
       "type": "bounty",
       "repo": "relayhop/sn-monetization-runtime",
-      "title": "[radar] SN open bounty 2026-12-05T15:29",
-      "reward": "2,100 sats",
-      "reward_usd": 2.1,
+      "title": "[radar] SN open bounty 2026-12-06T23:15",
+      "reward": "20,000 sats",
+      "reward_usd": 20.0,
       "labels": [
         "radar",
         "sn",
@@ -166,39 +161,7 @@
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-06",
-      "url": "https://github.com/relayhop/sn-monetization-runtime/issues/1455",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-b86b5703202f",
-      "type": "bounty",
-      "repo": "blake-guthrie/GLASS",
-      "title": "Bounty proposal: prefer reported pool depth when a second pair only reports turnover",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-06",
-      "url": "https://github.com/blake-guthrie/GLASS/issues/71",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-0da3c818066a",
-      "type": "bounty",
-      "repo": "corsur/swarm-tips",
-      "title": "[Bounty <= 0.75 SOL] Universal Neuralese v1 \u2014 Break-v1 Red-Team & Hard-Eval Dossier Micro-Bounties (Commit-Reveal)",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-06",
-      "url": "https://github.com/corsur/swarm-tips/issues/36",
+      "url": "https://github.com/relayhop/sn-monetization-runtime/issues/1458",
       "source": "live_bounties.json"
     }
   ]
