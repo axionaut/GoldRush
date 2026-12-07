@@ -2346,7 +2346,8 @@ export function createHandler({ fetchImpl } = {}) {
     if (
       request.method === "GET" &&
       (url.pathname === "/.well-known/mcp.json" ||
-        url.pathname === "/.well-known/mcp/server-card.json")
+        url.pathname === "/.well-known/mcp/server-card.json" ||
+        url.pathname === "/mcp/server-card")
     ) {
       return jsonResponse({
         name: "dev.workers.goldrush-axionaut.goldrush-x402-api/skill-shield",
@@ -2484,6 +2485,99 @@ export function createHandler({ fetchImpl } = {}) {
       });
     }
 
+    if (
+      request.method === "GET" &&
+      (url.pathname === "/.well-known/ard.json" ||
+        url.pathname === "/.well-known/ai-catalog.json")
+    ) {
+      return jsonResponse(
+        {
+          schema_version: "1.0",
+          name: `${SERVICE_NAME} + Skill Shield`,
+          description:
+            "Autonomous Base USDC x402 API & Streamable MCP server for AI skill/MCP/repo security audits, EVM & Solana token safety, secret redaction, and crypto telemetry.",
+          provider: {
+            name: "Axionaut / GoldRush",
+            url: "https://axionaut.github.io/GoldRush/",
+          },
+          homepage: "https://axionaut.github.io/GoldRush/",
+          endpoints: {
+            mcp: `${url.origin}/mcp`,
+            a2a: `${url.origin}/a2a`,
+            agent_card: `${url.origin}/.well-known/agent-card.json`,
+            openapi: `${url.origin}/openapi.json`,
+            x402: `${url.origin}/.well-known/x402`,
+            skill_md: `${url.origin}/skill.md`,
+            health: `${url.origin}/health`,
+          },
+          payment: {
+            protocol: "x402",
+            x402Version: 2,
+            network: config.network,
+            asset: config.asset,
+            payTo: config.payTo.address,
+          },
+          tools: MCP_TOOLS,
+          routes: Object.values(PAID_ROUTES).map((r) => ({
+            path: r.path,
+            method: r.method || "GET",
+            title: r.title,
+            description: r.description,
+            priceUsd: (Number(getRoutePriceUnits(r, config)) / 1e6).toFixed(4),
+          })),
+        },
+        200,
+        { "Cache-Control": "public, max-age=300" }
+      );
+    }
+
+    if (request.method === "GET" && url.pathname === "/skill.md") {
+      const md = [
+        `# GoldRush x402 + SkillShield MCP`,
+        ``,
+        `- **MCP Streamable HTTP:** \`${url.origin}/mcp\``,
+        `- **x402 Discovery:** \`${url.origin}/.well-known/x402\``,
+        `- **OpenAPI 3.1:** \`${url.origin}/openapi.json\``,
+        `- **A2A Agent Card:** \`${url.origin}/.well-known/agent-card.json\``,
+        `- **Payment Rail:** Base Mainnet USDC (\`${config.network}\`, payTo \`${config.payTo.address || PRODUCTION_PAY_TO}\`)`,
+        ``,
+        `## Paid Tools & Routes`,
+        ...Object.values(PAID_ROUTES).map(
+          (r) =>
+            `- \`${(r.method || "GET").toUpperCase()} ${r.path}\` (\$${(
+              Number(getRoutePriceUnits(r, config)) / 1e6
+            ).toFixed(3)} USDC): ${r.description}`
+        ),
+        ``,
+      ].join("\n");
+      return new Response(md, {
+        status: 200,
+        headers: {
+          "Content-Type": "text/markdown; charset=utf-8",
+          "Cache-Control": "public, max-age=300",
+          ...CORS_HEADERS,
+        },
+      });
+    }
+
+    if (request.method === "GET" && url.pathname === "/.well-known/security.txt") {
+      const secTxt = [
+        `Canonical: ${url.origin}/.well-known/security.txt`,
+        `Policy: https://github.com/axionaut/GoldRush`,
+        `Preferred-Languages: en`,
+        `Expires: 2027-12-31T23:59:59.000Z`,
+        ``,
+      ].join("\n");
+      return new Response(secTxt, {
+        status: 200,
+        headers: {
+          "Content-Type": "text/plain; charset=utf-8",
+          "Cache-Control": "public, max-age=86400",
+          ...CORS_HEADERS,
+        },
+      });
+    }
+
     if (request.method === "GET" && url.pathname === "/favicon.ico") {
       const svg =
         `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">` +
@@ -2522,6 +2616,10 @@ export function createHandler({ fetchImpl } = {}) {
         "/llms.txt",
         "/.well-known/x402",
         "/.well-known/agent-card.json",
+        "/.well-known/ard.json",
+        "/.well-known/ai-catalog.json",
+        "/mcp/server-card",
+        "/skill.md",
         "/mcp",
       ];
       const xml =
@@ -2805,11 +2903,20 @@ export function createHandler({ fetchImpl } = {}) {
           tools: MCP_TOOLS,
         });
       }
+      if (request.method === "HEAD") {
+        return new Response(null, {
+          status: 200,
+          headers: { ...CORS_HEADERS, Allow: "GET, POST, DELETE, HEAD, OPTIONS" },
+        });
+      }
+      if (request.method === "DELETE") {
+        return new Response(null, { status: 204, headers: CORS_HEADERS });
+      }
       if (request.method !== "POST") {
         return jsonResponse(
-          { error: "Method Not Allowed", allowed: ["GET", "POST", "OPTIONS"] },
+          { error: "Method Not Allowed", allowed: ["GET", "POST", "DELETE", "HEAD", "OPTIONS"] },
           405,
-          { Allow: "GET, POST, OPTIONS" }
+          { Allow: "GET, POST, DELETE, HEAD, OPTIONS" }
         );
       }
       let parsed;
@@ -2821,7 +2928,7 @@ export function createHandler({ fetchImpl } = {}) {
           err.statusCode || 400
         );
       }
-      const rpc = parsed.body;
+      let rpc = parsed.body;
       if (!parsed.isJson || !rpc || typeof rpc !== "object") {
         return jsonResponse(
           {
@@ -2833,55 +2940,84 @@ export function createHandler({ fetchImpl } = {}) {
         );
       }
       const mcpRouteSpec = PAID_ROUTES["/mcp"];
-      if (!rpc.method) {
-        return buildChallengeResponse(mcpRouteSpec, url, config);
-      }
-      const id = rpc.id ?? null;
-      if (rpc.method === "initialize") {
-        return jsonResponse({
-          jsonrpc: "2.0",
-          id,
-          result: {
+      const resolveFreeMcpRpc = (item) => {
+        if (!item || typeof item !== "object" || !item.method) return null;
+        const itemId = item.id ?? null;
+        const m = String(item.method);
+        if (m.startsWith("notifications/")) return { notification: true };
+        const freeResults = {
+          initialize: {
             protocolVersion: "2025-03-26",
             serverInfo: { name: `${SERVICE_NAME} + Skill Shield`, version: "4.0.0" },
             capabilities: { tools: {} },
           },
-        });
+          ping: {},
+          "resources/list": { resources: [] },
+          "resources/templates/list": { resourceTemplates: [] },
+          "prompts/list": { prompts: [] },
+          "roots/list": { roots: [] },
+          "logging/setLevel": {},
+          "completion/complete": { completion: { values: [], total: 0, hasMore: false } },
+          "tools/list": { tools: MCP_TOOLS },
+        };
+        if (Object.prototype.hasOwnProperty.call(freeResults, m)) {
+          return { jsonrpc: "2.0", id: itemId, result: freeResults[m] };
+        }
+        if (m === "tools/call") return { paid: true };
+        return {
+          jsonrpc: "2.0",
+          id: itemId,
+          error: { code: -32601, message: `Method not found: ${m}` },
+        };
+      };
+
+      if (Array.isArray(rpc)) {
+        if (rpc.length === 0) {
+          return jsonResponse(
+            { jsonrpc: "2.0", id: null, error: { code: -32600, message: "Empty JSON-RPC batch" } },
+            400
+          );
+        }
+        if (rpc.length === 1 && rpc[0]?.method === "tools/call") {
+          rpc = rpc[0];
+        } else {
+          const out = rpc
+            .map((item) => {
+              const resolved = resolveFreeMcpRpc(item);
+              if (!resolved) {
+                return {
+                  jsonrpc: "2.0",
+                  id: item?.id ?? null,
+                  error: { code: -32600, message: "Invalid Request" },
+                };
+              }
+              if (resolved.notification) return null;
+              if (resolved.paid) {
+                return {
+                  jsonrpc: "2.0",
+                  id: item?.id ?? null,
+                  error: { code: -32002, message: "Payment Required (send tools/call individually for x402)" },
+                };
+              }
+              return resolved;
+            })
+            .filter(Boolean);
+          return out.length === 0
+            ? new Response(null, { status: 204, headers: CORS_HEADERS })
+            : jsonResponse(out, 200);
+        }
       }
-      if (rpc.method && String(rpc.method).startsWith("notifications/")) {
+
+      if (!rpc.method) {
+        return buildChallengeResponse(mcpRouteSpec, url, config);
+      }
+      const id = rpc.id ?? null;
+      const freeResolution = resolveFreeMcpRpc(rpc);
+      if (freeResolution && freeResolution.notification) {
         return new Response(null, { status: 204, headers: CORS_HEADERS });
       }
-      if (rpc.method === "ping") {
-        return jsonResponse({ jsonrpc: "2.0", id, result: {} });
-      }
-      if (rpc.method === "resources/list") {
-        return jsonResponse({ jsonrpc: "2.0", id, result: { resources: [] } });
-      }
-      if (rpc.method === "resources/templates/list") {
-        return jsonResponse({ jsonrpc: "2.0", id, result: { resourceTemplates: [] } });
-      }
-      if (rpc.method === "prompts/list") {
-        return jsonResponse({ jsonrpc: "2.0", id, result: { prompts: [] } });
-      }
-      if (rpc.method === "roots/list") {
-        return jsonResponse({ jsonrpc: "2.0", id, result: { roots: [] } });
-      }
-      if (rpc.method === "logging/setLevel") {
-        return jsonResponse({ jsonrpc: "2.0", id, result: {} });
-      }
-      if (rpc.method === "completion/complete") {
-        return jsonResponse({
-          jsonrpc: "2.0",
-          id,
-          result: { completion: { values: [], total: 0, hasMore: false } },
-        });
-      }
-      if (rpc.method === "tools/list") {
-        return jsonResponse({
-          jsonrpc: "2.0",
-          id,
-          result: { tools: MCP_TOOLS },
-        });
+      if (freeResolution && !freeResolution.paid) {
+        return jsonResponse(freeResolution, 200);
       }
       if (rpc.method === "tools/call") {
         const isGuardTool = rpc.params?.name === "guard_evm_tx";
@@ -2930,7 +3066,7 @@ export function createHandler({ fetchImpl } = {}) {
           id,
           error: { code: -32601, message: `Method not found: ${rpc.method}` },
         },
-        404
+        200
       );
     }
 
@@ -2953,6 +3089,14 @@ export function createHandler({ fetchImpl } = {}) {
         status: challengeRes.status,
         headers: challengeRes.headers,
       });
+    }
+    if (
+      expectedMethod === "POST" &&
+      request.method === "GET" &&
+      !request.headers.get("PAYMENT-SIGNATURE") &&
+      !request.headers.get("X-PAYMENT")
+    ) {
+      return buildChallengeResponse(routeSpec, url, config);
     }
     if (request.method !== expectedMethod) {
       return jsonResponse(

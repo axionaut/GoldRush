@@ -1977,6 +1977,62 @@ test("Skill Shield POST routes, free /v1/demo, /mcp JSON-RPC, and PayAI 403 fall
   assert.equal(favRes.status, 200);
 });
 
+test("MCP Streamable HTTP batch/unknown-method 200, DELETE/HEAD /mcp, unpaid GET->402 on POST routes, and crawler discovery paths work cleanly", async () => {
+  const env = makeEnv();
+
+  // POST /mcp unknown method returns HTTP 200 with JSON-RPC -32601 (never HTTP 404)
+  const unknownMcpRes = await worker.fetch(
+    makeRequest("/mcp", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ jsonrpc: "2.0", id: 9, method: "unknown/probe" }),
+    }),
+    env
+  );
+  assert.equal(unknownMcpRes.status, 200);
+  const unknownMcpBody = await unknownMcpRes.json();
+  assert.equal(unknownMcpBody.error?.code, -32601);
+
+  // JSON-RPC batch array returns 200 array
+  const batchMcpRes = await worker.fetch(
+    makeRequest("/mcp", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify([{ jsonrpc: "2.0", id: 1, method: "ping" }]),
+    }),
+    env
+  );
+  assert.equal(batchMcpRes.status, 200);
+  const batchMcpBody = await batchMcpRes.json();
+  assert.equal(Array.isArray(batchMcpBody), true);
+  assert.equal(batchMcpBody.length, 1);
+
+  // DELETE /mcp -> 204, HEAD /mcp -> 200
+  const delMcpRes = await worker.fetch(makeRequest("/mcp", { method: "DELETE" }), env);
+  assert.equal(delMcpRes.status, 204);
+  const headMcpRes = await worker.fetch(makeRequest("/mcp", { method: "HEAD" }), env);
+  assert.equal(headMcpRes.status, 200);
+
+  // Unpaid GET on POST-only paid routes emits 402 PAYMENT-REQUIRED challenge
+  for (const postPath of ["/v1/scan/mcp", "/v1/redact"]) {
+    const getRes = await worker.fetch(makeRequest(postPath), env);
+    assert.equal(getRes.status, 402, `${postPath} unpaid GET should emit 402`);
+    assert.ok(getRes.headers.get("PAYMENT-REQUIRED"));
+  }
+
+  // Crawler discovery endpoints return 200
+  for (const discPath of [
+    "/mcp/server-card",
+    "/.well-known/ard.json",
+    "/.well-known/ai-catalog.json",
+    "/skill.md",
+    "/.well-known/security.txt",
+  ]) {
+    const res = await worker.fetch(makeRequest(discPath), env);
+    assert.equal(res.status, 200, `${discPath} should return 200`);
+  }
+});
+
 test(
   "Live PayAI /supported compatibility check confirms eip155:8453, base, exact, and bazaar extension",
   { skip: process.env.VERIFY_LIVE_PAYAI !== "1" },
