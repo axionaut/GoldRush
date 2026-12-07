@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "TokenReceipt — Live AI Token Cost & Burn Receipt",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Live token counter, context-bloat meter, and 1-click thermal AI Burn Receipt generator for ChatGPT, Claude, DeepSeek, and Gemini.",
   "permissions": ["storage"],
   "host_permissions": [
@@ -13,7 +13,10 @@
   "browser_specific_settings": {
     "gecko": {
       "id": "tokenreceipt@axionaut.dev",
-      "strict_min_version": "109.0"
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
     }
   },
   "action": {
