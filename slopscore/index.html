@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SlopScore 2026 Wrapped — GitHub AI Vibe-Code Roast Card &amp; README Badge</title>
+    <meta name="description" content="Paste any public GitHub repo to get your 2026 AI Slop & Vibe-Code Wrapped roast card, downloadable PNG, and live README badge. Zero login." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="SlopScore 2026 Wrapped — Roast Any GitHub Repo" />
+    <meta property="og:description" content="Instant 0-100 AI Slop & Vibe-Code score, 2026 dev archetype, downloadable 1200x630 PNG roast card, and live README badge." />
+    <meta property="og:url" content="https://axionaut.github.io/GoldRush/slopscore/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <style>
+      :root {
+        --bg: #07090f;
+        --panel: #101522;
+        --panel-2: #171f33;
+        --border: #26324d;
+        --text: #f8fafc;
+        --muted: #94a3b8;
+        --accent: #f97316;
+        --amber: #fbbf24;
+        --green: #10b981;
+        --red: #ef4444;
+        --purple: #a78bfa;
+        --blue: #38bdf8;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: radial-gradient(circle at 15% 10%, #1c1226 0%, var(--bg) 52%);
+        color: var(--text);
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      }
+      a { color: var(--amber); }
+      .wrap {
+        max-width: 1040px;
+        margin: 0 auto;
+        padding: 24px 18px 56px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+      .topbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .brand-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        padding: 5px 11px;
+        border-radius: 999px;
+        background: rgba(249, 115, 22, 0.14);
+        border: 1px solid rgba(249, 115, 22, 0.5);
+        color: #fdba74;
+      }
+      .hero {
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 0 4px;
+      }
+      .hero h1 {
+        margin: 0;
+        font-size: clamp(28px, 5vw, 48px);
+        line-height: 1.08;
+        letter-spacing: -0.03em;
+      }
+      .hero h1 span {
+        background: linear-gradient(90deg, var(--amber), var(--accent), #ec4899);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .hero p {
+        margin: 0;
+        max-width: 650px;
+        color: var(--muted);
+        font-size: 15.5px;
+        line-height: 1.5;
+      }
+      .input-box {
+        width: 100%;
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
+      }
+      .input-row {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .repo-input {
+        flex: 1 1 280px;
+        background: var(--panel-2);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 13px 15px;
+        color: var(--text);
+        font-size: 15px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        outline: none;
+      }
+      .repo-input:focus { border-color: var(--amber); }
+      .btn-primary {
+        background: linear-gradient(135deg, var(--amber), var(--accent));
+        color: #0b0d14;
+        border: 0;
+        border-radius: 10px;
+        padding: 13px 22px;
+        font-size: 14.5px;
+        font-weight: 800;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      .btn-primary:hover { filter: brightness(1.07); }
+      .btn-secondary {
+        background: var(--panel-2);
+        color: var(--text);
+        border: 1px solid var(--border);
+        border-radius: 9px;
+        padding: 9px 14px;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .btn-secondary:hover { border-color: var(--amber); }
+      .presets {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .chip {
+        background: var(--panel-2);
+        border: 1px solid var(--border);
+        color: #cbd5e1;
+        border-radius: 999px;
+        padding: 4px 11px;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .chip:hover { border-color: var(--amber); color: var(--amber); }
+      .paste-toggle {
+        font-size: 12px;
+        color: var(--blue);
+        background: none;
+        border: 0;
+        cursor: pointer;
+        padding: 0;
+        text-decoration: underline;
+        align-self: flex-start;
+      }
+      .paste-area {
+        width: 100%;
+        min-height: 110px;
+        background: var(--panel-2);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 12px;
+        color: var(--text);
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 12.5px;
+        resize: vertical;
+      }
+      .status-line {
+        font-size: 13px;
+        color: var(--amber);
+        min-height: 18px;
+      }
+      .result-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.9fr);
+        gap: 18px;
+        align-items: start;
+      }
+      .roast-card {
+        background: linear-gradient(155deg, #151c2e 0%, #0b0f1b 100%);
+        border: 2px solid var(--amber);
+        border-radius: 16px;
+        padding: 22px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        box-shadow: 0 22px 54px rgba(0, 0, 0, 0.55);
+      }
+      .card-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 14px;
+      }
+      .grade-box {
+        min-width: 82px;
+        height: 82px;
+        border-radius: 14px;
+        display: grid;
+        place-items: center;
+        font-size: 36px;
+        font-weight: 900;
+        background: rgba(16, 185, 129, 0.16);
+        border: 2px solid var(--green);
+        color: #6ee7b7;
+      }
+      .grade-warn { background: rgba(251, 191, 36, 0.14); border-color: var(--amber); color: var(--amber); }
+      .grade-bad { background: rgba(239, 68, 68, 0.16); border-color: var(--red); color: #fca5a5; }
+      .archetype {
+        font-size: 22px;
+        font-weight: 900;
+        letter-spacing: -0.02em;
+        margin: 4px 0 0;
+      }
+      .repo-sub {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 12.5px;
+        color: var(--muted);
+      }
+      .meter-track {
+        width: 100%;
+        height: 12px;
+        background: #0a0e19;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        overflow: hidden;
+      }
+      .meter-fill {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(90deg, var(--green), var(--amber), var(--red));
+        transition: width 0.45s ease;
+      }
+      .stat-row {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .stat-tile {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--border);
+        border-radius: 9px;
+        padding: 9px 10px;
+      }
+      .stat-tile .k { font-size: 10px; text-transform: uppercase; color: var(--muted); letter-spacing: 0.05em; }
+      .stat-tile .v { font-size: 16px; font-weight: 800; margin-top: 2px; font-variant-numeric: tabular-nums; }
+      .roast-list {
+        margin: 0;
+        padding-left: 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+        font-size: 13.5px;
+        line-height: 1.45;
+        color: #e2e8f0;
+      }
+      .actions-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 9px;
+      }
+      .badge-box {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .code-snippet {
+        background: #06080e;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 10px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 11.5px;
+        color: #cbd5e1;
+        word-break: break-all;
+      }
+      .upsell-card {
+        background: linear-gradient(160deg, rgba(249, 115, 22, 0.12), rgba(16, 21, 34, 0.96));
+        border: 1px solid rgba(251, 191, 36, 0.55);
+        border-radius: 14px;
+        padding: 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .upsell-card h3 { margin: 0; font-size: 17px; color: var(--amber); }
+      .upsell-list { margin: 0; padding-left: 18px; font-size: 13px; color: #dbeafe; display: flex; flex-direction: column; gap: 6px; }
+      .price-tag { font-size: 24px; font-weight: 900; color: #fff; }
+      .price-tag small { font-size: 12.5px; color: #6ee7b7; font-weight: 700; }
+      .usdc-box {
+        border-top: 1px solid var(--border);
+        padding-top: 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .hidden { display: none !important; }
+      @media (max-width: 820px) {
+        .result-grid { grid-template-columns: 1fr; }
+        .stat-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="topbar">
+        <span class="brand-pill">🔥 SlopScore 2026 Wrapped</span>
+        <div style="display:flex;gap:12px;font-size:12.5px;">
+          <a href="../skillshield/index.html">SkillShield Auditor</a>
+          <a href="../index.html">GoldRush Terminal</a>
+        </div>
+      </div>
+
+      <section class="hero">
+        <h1>How Much of Your Repo Is <span>2026 AI Slop?</span></h1>
+        <p>
+          Paste any public GitHub repo (zero login). In 3 seconds, get your <strong>0–100 SlopScore</strong>,
+          <strong>2026 Vibe-Code Archetype</strong>, downloadable <strong>1200×630 PNG Roast Card</strong>,
+          and live <strong>README Badge</strong>.
+        </p>
+      </section>
+
+      <section class="input-box">
+        <div class="input-row">
+          <input
+            type="text"
+            id="repoInput"
+            class="repo-input"
+            placeholder="owner/repo or https://github.com/owner/repo"
+            aria-label="GitHub repository"
+          />
+          <button type="button" class="btn-primary" id="roastBtn">Roast Repo 🔥</button>
+        </div>
+        <div class="presets">
+          <span>Try live:</span>
+          <button type="button" class="chip" data-repo="axionaut/GoldRush">axionaut/GoldRush</button>
+          <button type="button" class="chip" data-repo="vercel-labs/skills">vercel-labs/skills</button>
+          <button type="button" class="chip" data-repo="torvalds/linux">torvalds/linux</button>
+          <button type="button" class="chip" data-repo="facebook/react">facebook/react</button>
+        </div>
+        <button type="button" class="paste-toggle" id="togglePasteBtn">Or paste README / markdown directly (offline mode)</button>
+        <div id="pasteWrap" class="hidden" style="display:flex;flex-direction:column;gap:8px;">
+          <textarea id="pasteInput" class="paste-area" placeholder="Paste any README.md, PR description, or landing page copy..."></textarea>
+          <button type="button" class="btn-secondary" id="roastTextBtn" style="align-self:flex-start;">Roast Pasted Copy</button>
+        </div>
+        <div class="status-line" id="statusLine"></div>
+      </section>
+
+      <section id="resultSection" class="result-grid hidden">
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <article class="roast-card">
+            <div class="card-top">
+              <div>
+                <div class="repo-sub" id="resRepoName">owner/repo</div>
+                <div class="archetype" id="resArchetype">Loading...</div>
+                <div style="font-size:13px;color:var(--muted);margin-top:4px;" id="resTagline"></div>
+              </div>
+              <div class="grade-box" id="resGrade">A+</div>
+            </div>
+
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px;">
+                <span style="color:var(--muted);">SLOP SCORE (0 = Artisanal Human · 100 = Pure AI Slop)</span>
+                <strong id="resScoreNum">0 / 100</strong>
+              </div>
+              <div class="meter-track"><div class="meter-fill" id="resMeterFill"></div></div>
+            </div>
+
+            <div class="stat-row">
+              <div class="stat-tile"><div class="k">AI Clichés</div><div class="v" id="statCliches">0</div></div>
+              <div class="stat-tile"><div class="k">Emoji Bullets</div><div class="v" id="statEmojis">0</div></div>
+              <div class="stat-tile"><div class="k">Vibe Files</div><div class="v" id="statVibe">0</div></div>
+              <div class="stat-tile"><div class="k">Hygiene</div><div class="v" id="statHygiene">—</div></div>
+            </div>
+
+            <div>
+              <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.06em;color:var(--amber);font-weight:800;margin-bottom:6px;">
+                Forensic Roast Highlights
+              </div>
+              <ul class="roast-list" id="resRoastList"></ul>
+            </div>
+
+            <div class="actions-bar">
+              <button type="button" class="btn-primary" id="downloadPngBtn">Download 1200×630 PNG Card</button>
+              <button type="button" class="btn-secondary" id="copyShareBtn">Copy Share Link</button>
+              <button type="button" class="btn-secondary" id="copyBadgeBtn">Copy README Badge</button>
+            </div>
+          </article>
+
+          <div class="badge-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+              <strong style="font-size:13px;">Embed Your Live SlopScore README Badge</strong>
+              <img id="badgePreview" alt="SlopScore Badge" height="20" />
+            </div>
+            <div class="code-snippet" id="badgeMarkdown"></div>
+          </div>
+        </div>
+
+        <aside class="upsell-card">
+          <h3>Slop-Free 2026 Remediation Kit</h3>
+          <div class="price-tag">$9 <small>(or $6.75 w/ code LAUNCH25)</small></div>
+          <p style="margin:0;font-size:13px;color:var(--muted);line-height:1.45;">
+            Fix every flag in 10 minutes and keep AI slop out of your private repos forever:
+          </p>
+          <ul class="upsell-list">
+            <li><strong>Private-Repo Node CLI (<code>slopscore-cli.mjs</code>):</strong> Zero-dep offline scanner for local repos &amp; PRs.</li>
+            <li><strong>GitHub Action PR Slop Gate:</strong> Blocks PRs exceeding your max SlopScore threshold.</li>
+            <li><strong>Battle-Tested <code>.cursorrules</code> &amp; <code>CLAUDE.md</code>:</strong> Hard anti-slop guardrails for coding agents.</li>
+            <li><strong>10-Step De-Slop Playbook:</strong> Strip cliché prose, emoji fluff, and dead dependencies fast.</li>
+          </ul>
+          <a
+            id="gumroadBuyBtn"
+            href="https://axionaut.gumroad.com/l/wkkyj"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-primary"
+            style="text-align:center;text-decoration:none;"
+          >Get Remediation Kit on Gumroad ($9) ↗</a>
+
+          <div class="usdc-box">
+            <strong>Or unlock via $5 Base USDC (Zero-KYC):</strong>
+            <span>Send <code>5.00 USDC</code> on Base (<code>eip155:8453</code>) to:</span>
+            <code style="color:#fcd34d;word-break:break-all;">0x57c566173084465f10EeBcf89834D38cF42F8731</code>
+            <div style="display:flex;gap:6px;">
+              <input type="text" id="txHashInput" class="repo-input" style="padding:8px 10px;font-size:12px;" placeholder="Paste Base 0x tx hash..." />
+              <button type="button" class="btn-secondary" id="verifyUsdcBtn">Verify</button>
+            </div>
+            <div id="usdcStatus" style="color:var(--amber);"></div>
+          </div>
+        </aside>
+      </section>
+    </div>
+
+    <canvas id="shareCanvas" width="1200" height="630" class="hidden"></canvas>
+
+    <script>
+      (() => {
+        "use strict";
+
+        const AI_CLICHES = [
+          "in today's fast-paced", "in an era where", "delve into", "delve", "tapestry",
+          "unleash the power", "unlock the power", "unleash", "elevate your", "game-changer",
+          "game changer", "revolutionize", "revolutionary", "seamless", "seamlessly",
+          "cutting-edge", "supercharge", "streamline", "empower", "ever-evolving landscape",
+          "digital landscape", "foster", "underscore", "testament to", "pivotal",
+          "realm of", "harness the power", "synergy", "robust", "holistic", "beacon of",
+          "dive deep", "next-generation", "production-ready", "enterprise-grade"
+        ];
+        const EMOJI_BULLET_RE = /^\s*(?:[-*]\s*)?(?:🚀|✨|🔥|💡|⚡|🎯|🌟|✅|📌|👉|🧠|💎|🛠️|📈|🌐)/u;
+        const VIBE_FILES = [".cursorrules", "claude.md", ".windsurfrules", "copilot-instructions.md", "agents.md", "skill.md", ".clinerules"];
+        const VAULT_ADDR = "0x57c566173084465f10eebcf89834d38cf42f8731";
+        const BASE_USDC = "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913";
+
+        const els = {
+          repoInput: document.getElementById("repoInput"),
+          roastBtn: document.getElementById("roastBtn"),
+          togglePasteBtn: document.getElementById("togglePasteBtn"),
+          pasteWrap: document.getElementById("pasteWrap"),
+          pasteInput: document.getElementById("pasteInput"),
+          roastTextBtn: document.getElementById("roastTextBtn"),
+          statusLine: document.getElementById("statusLine"),
+          resultSection: document.getElementById("resultSection"),
+          resRepoName: document.getElementById("resRepoName"),
+          resArchetype: document.getElementById("resArchetype"),
+          resTagline: document.getElementById("resTagline"),
+          resGrade: document.getElementById("resGrade"),
+          resScoreNum: document.getElementById("resScoreNum"),
+          resMeterFill: document.getElementById("resMeterFill"),
+          statCliches: document.getElementById("statCliches"),
+          statEmojis: document.getElementById("statEmojis"),
+          statVibe: document.getElementById("statVibe"),
+          statHygiene: document.getElementById("statHygiene"),
+          resRoastList: document.getElementById("resRoastList"),
+          downloadPngBtn: document.getElementById("downloadPngBtn"),
+          copyShareBtn: document.getElementById("copyShareBtn"),
+          copyBadgeBtn: document.getElementById("copyBadgeBtn"),
+          badgePreview: document.getElementById("badgePreview"),
+          badgeMarkdown: document.getElementById("badgeMarkdown"),
+          shareCanvas: document.getElementById("shareCanvas"),
+          txHashInput: document.getElementById("txHashInput"),
+          verifyUsdcBtn: document.getElementById("verifyUsdcBtn"),
+          usdcStatus: document.getElementById("usdcStatus"),
+        };
+
+        let lastResult = null;
+
+        function parseRepoSlug(raw) {
+          const s = String(raw || "").trim().replace(/\/+$/, "");
+          const m = s.match(/github\.com\/([^/\s]+)\/([^/\s#?]+)/i);
+          if (m) return `${m[1]}/${m[2].replace(/\.git$/i, "")}`;
+          const m2 = s.match(/^([A-Za-z0-9_.-]+)\/([A-Za-z0-9_.-]+)$/);
+          if (m2) return `${m2[1]}/${m2[2].replace(/\.git$/i, "")}`;
+          return null;
+        }
+
+        function analyzeTextSlop(text) {
+          const lower = String(text || "").toLowerCase();
+          const words = String(text || "").trim().split(/\s+/).filter(Boolean);
+          const matchedCliches = [];
+          for (const phrase of AI_CLICHES) {
+            if (lower.includes(phrase)) matchedCliches.push(phrase);
+          }
+          const lines = String(text || "").split(/\r?\n/);
+          let emojiBullets = 0;
+          for (const line of lines) {
+            if (EMOJI_BULLET_RE.test(line)) emojiBullets += 1;
+          }
+          const emDashes = (String(text || "").match(/—|--/g) || []).length;
+          const emDashPer100 = words.length ? (emDashes / words.length) * 100 : 0;
+          return { wordCount: words.length, matchedCliches, emojiBullets, emDashes, emDashPer100 };
+        }
+
+        function computeReport({ label, readmeText, rootFiles = [], commits = [], repoMeta = null }) {
+          const textStats = analyzeTextSlop(readmeText);
+          let score = 0;
+          const roasts = [];
+
+          // 1. Cliché buzzwords
+          const clichePts = Math.min(36, textStats.matchedCliches.length * 6);
+          score += clichePts;
+          if (textStats.matchedCliches.length >= 3) {
+            roasts.push(`README buzzword bingo: hit ${textStats.matchedCliches.length} AI clichés (${textStats.matchedCliches.slice(0, 4).map(c => `"${c}"`).join(", ")}).`);
+          } else if (textStats.matchedCliches.length === 0 && textStats.wordCount > 40) {
+            roasts.push("Zero ChatGPT buzzwords detected in the README — surprisingly human.");
+          }
+
+          // 2. Emoji bullet listicles
+          const emojiPts = Math.min(22, textStats.emojiBullets * 3);
+          score += emojiPts;
+          if (textStats.emojiBullets >= 3) {
+            roasts.push(`${textStats.emojiBullets} lines open with 🚀/✨/🔥 hype emojis — classic LLM listicle fingerprint.`);
+          }
+
+          // 3. Em-dash spam
+          if (textStats.emDashes >= 3 && textStats.emDashPer100 >= 1.1) {
+            score += Math.min(14, Math.round(textStats.emDashPer100 * 4));
+            roasts.push(`Heavy em-dash cadence (${textStats.emDashes} em-dashes, ${textStats.emDashPer100.toFixed(1)}/100 words).`);
+          }
+
+          // 4. Vibe-code files & repo hygiene
+          const lowerFiles = rootFiles.map((f) => String(f.name || "").toLowerCase());
+          const foundVibe = lowerFiles.filter((f) => VIBE_FILES.includes(f));
+          if (foundVibe.length > 0) {
+            score += Math.min(18, foundVibe.length * 8);
+            roasts.push(`Agent steering files in root (${foundVibe.join(", ")}) — certified 2026 AI-assisted workflow.`);
+          }
+
+          const hasTests = lowerFiles.some((f) => /test|spec|__tests__/.test(f));
+          const hasLicense = Boolean(repoMeta?.license) || lowerFiles.some((f) => f.startsWith("license"));
+          if (rootFiles.length > 0 && !hasTests) {
+            score += 10;
+            roasts.push("No obvious test suite in root directory — shipping purely on vibes and prayers.");
+          }
+          if (repoMeta && repoMeta.size < 40 && textStats.wordCount > 500) {
+            score += 12;
+            roasts.push(`README-driven vaporware ratio: ${textStats.wordCount} README words for a ${repoMeta.size} KB repo.`);
+          }
+
+          // 5. Commit hygiene
+          let lazyCommits = 0;
+          let aiCoauthors = 0;
+          for (const c of commits) {
+            const msg = String(c?.commit?.message || "");
+            const first = msg.split("\n")[0].trim().toLowerCase();
+            if (/^(update|fix|wip|test|chore|misc|initial commit|update readme\.md)$/.test(first) || first.length < 6) {
+              lazyCommits += 1;
+            }
+            if (/co-authored-by:.*(claude|copilot|cursor|bot|ai)/i.test(msg)) aiCoauthors += 1;
+          }
+          if (aiCoauthors > 0) {
+            score += Math.min(12, aiCoauthors * 4);
+            roasts.push(`${aiCoauthors} recent commits carry AI Co-Authored-By trailers.`);
+          }
+          if (lazyCommits >= 4) {
+            score += 8;
+            roasts.push(`${lazyCommits}/${commits.length} recent commits are one-word/vague messages ("fix", "update").`);
+          }
+
+          score = Math.max(0, Math.min(100, Math.round(score)));
+          if (roasts.length === 0) {
+            roasts.push("Lean, low-fluff repository with minimal LLM prose fingerprints.");
+          }
+
+          let grade = "A+";
+          let archetype = "Artisanal Code Craftsman";
+          let tagline = "Hand-crafted commits, zero hype fluff. Probably hates em-dashes.";
+          let badgeColor = "10b981";
+          if (score >= 75) {
+            grade = "F";
+            archetype = "Maximum Vibe-Code Overlord";
+            tagline = "95% prompt, 5% prayers, 100% rocket emojis.";
+            badgeColor = "ef4444";
+          } else if (score >= 55) {
+            grade = "D";
+            archetype = "3 AM Cursor Addict";
+            tagline = "Ships faster than anyone can read the diff.";
+            badgeColor = "f97316";
+          } else if (score >= 38) {
+            grade = "C";
+            archetype = "Prompt-Engineered Shipper";
+            tagline = "Real code underneath, wrapped in ChatGPT marketing copy.";
+            badgeColor = "eab308";
+          } else if (score >= 20) {
+            grade = "B";
+            archetype = "Disciplined AI Co-Pilot";
+            tagline = "Uses AI tools without letting the README turn into LinkedIn soup.";
+            badgeColor = "38bdf8";
+          } else if (score >= 10) {
+            grade = "A";
+            archetype = "Clean-Room Builder";
+            tagline = "Crisp docs and high signal-to-slop ratio.";
+            badgeColor = "10b981";
+          }
+
+          return {
+            label,
+            score,
+            grade,
+            archetype,
+            tagline,
+            badgeColor,
+            clicheCount: textStats.matchedCliches.length,
+            emojiBullets: textStats.emojiBullets,
+            vibeCount: foundVibe.length,
+            hygiene: rootFiles.length ? (hasTests && hasLicense ? "Solid" : hasTests || hasLicense ? "Partial" : "Vibes Only") : "Text Only",
+            roasts: roasts.slice(0, 4),
+          };
+        }
+
+        function renderReport(report) {
+          lastResult = report;
+          els.resultSection.classList.remove("hidden");
+          els.resRepoName.textContent = report.label;
+          els.resArchetype.textContent = report.archetype;
+          els.resTagline.textContent = report.tagline;
+          els.resGrade.textContent = report.grade;
+          els.resGrade.className = "grade-box" + (report.score >= 55 ? " grade-bad" : report.score >= 30 ? " grade-warn" : "");
+          els.resScoreNum.textContent = `${report.score} / 100`;
+          els.resMeterFill.style.width = `${report.score}%`;
+          els.statCliches.textContent = String(report.clicheCount);
+          els.statEmojis.textContent = String(report.emojiBullets);
+          els.statVibe.textContent = String(report.vibeCount);
+          els.statHygiene.textContent = report.hygiene;
+
+          els.resRoastList.innerHTML = "";
+          for (const line of report.roasts) {
+            const li = document.createElement("li");
+            li.textContent = line;
+            els.resRoastList.appendChild(li);
+          }
+
+          const shareUrl = report.label.includes("/")
+            ? `https://axionaut.github.io/GoldRush/slopscore/?repo=${encodeURIComponent(report.label)}`
+            : `https://axionaut.github.io/GoldRush/slopscore/`;
+          const badgeMsg = encodeURIComponent(`${report.grade} (${report.score}/100)`);
+          const badgeImg = `https://img.shields.io/badge/SlopScore_2026-${badgeMsg}-${report.badgeColor}?style=flat-square`;
+          els.badgePreview.src = badgeImg;
+          els.badgeMarkdown.textContent = `[![SlopScore 2026](${badgeImg})](${shareUrl})`;
+        }
+
+        function drawPngCard(report) {
+          const canvas = els.shareCanvas;
+          const ctx = canvas.getContext("2d");
+          const W = 1200, H = 630;
+          const grad = ctx.createLinearGradient(0, 0, W, H);
+          grad.addColorStop(0, "#121829");
+          grad.addColorStop(1, "#06080f");
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, W, H);
+
+          ctx.strokeStyle = "#fbbf24";
+          ctx.lineWidth = 6;
+          ctx.strokeRect(24, 24, W - 48, H - 48);
+
+          ctx.fillStyle = "#fdba74";
+          ctx.font = "bold 22px Inter, Segoe UI, sans-serif";
+          ctx.fillText("SLOPSCORE 2026 WRAPPED", 64, 86);
+
+          ctx.fillStyle = "#94a3b8";
+          ctx.font = "600 24px Consolas, monospace";
+          ctx.fillText(report.label.slice(0, 48), 64, 134);
+
+          ctx.fillStyle = "#ffffff";
+          ctx.font = "900 50px Inter, Segoe UI, sans-serif";
+          ctx.fillText(report.archetype, 64, 206);
+
+          ctx.fillStyle = "#cbd5e1";
+          ctx.font = "400 24px Inter, Segoe UI, sans-serif";
+          ctx.fillText(report.tagline, 64, 248);
+
+          // Grade box
+          const gColor = report.score >= 55 ? "#ef4444" : report.score >= 30 ? "#fbbf24" : "#10b981";
+          ctx.fillStyle = "rgba(255,255,255,0.05)";
+          ctx.fillRect(960, 66, 176, 176);
+          ctx.strokeStyle = gColor;
+          ctx.lineWidth = 4;
+          ctx.strokeRect(960, 66, 176, 176);
+          ctx.fillStyle = gColor;
+          ctx.font = "900 84px Inter, Segoe UI, sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText(report.grade, 1048, 172);
+          ctx.fillStyle = "#f8fafc";
+          ctx.font = "700 22px Inter, Segoe UI, sans-serif";
+          ctx.fillText(`${report.score} / 100`, 1048, 222);
+          ctx.textAlign = "left";
+
+          // Roast bullets
+          ctx.fillStyle = "#fbbf24";
+          ctx.font = "800 20px Inter, Segoe UI, sans-serif";
+          ctx.fillText("FORENSIC ROAST HIGHLIGHTS", 64, 326);
+          ctx.fillStyle = "#e2e8f0";
+          ctx.font = "500 23px Inter, Segoe UI, sans-serif";
+          report.roasts.slice(0, 3).forEach((line, idx) => {
+            const trimmed = line.length > 82 ? line.slice(0, 79) + "..." : line;
+            ctx.fillText(`• ${trimmed}`, 64, 372 + idx * 46);
+          });
+
+          ctx.fillStyle = "#94a3b8";
+          ctx.font = "600 20px Consolas, monospace";
+          ctx.fillText("Roast your repo free -> axionaut.github.io/GoldRush/slopscore/", 64, 572);
+
+          const link = document.createElement("a");
+          link.download = `slopscore-2026-${report.label.replace(/[^a-z0-9]+/gi, "-")}.png`;
+          link.href = canvas.toDataURL("image/png");
+          link.click();
+        }
+
+        async function fetchGhJson(url) {
+          const res = await fetch(url, { headers: { Accept: "application/vnd.github+json" } });
+          if (!res.ok) return null;
+          return res.json();
+        }
+
+        async function runRepoRoast(rawInput) {
+          const slug = parseRepoSlug(rawInput);
+          if (!slug) {
+            els.statusLine.textContent = "Enter a valid GitHub repo like owner/repo or https://github.com/owner/repo.";
+            return;
+          }
+          els.repoInput.value = slug;
+          els.statusLine.textContent = `Scanning ${slug} via GitHub API...`;
+          try {
+            const [repoMeta, readmeMeta, rootFiles, commits] = await Promise.all([
+              fetchGhJson(`https://api.github.com/repos/${slug}`),
+              fetchGhJson(`https://api.github.com/repos/${slug}/readme`),
+              fetchGhJson(`https://api.github.com/repos/${slug}/contents`),
+              fetchGhJson(`https://api.github.com/repos/${slug}/commits?per_page=15`),
+            ]);
+            if (!repoMeta) {
+              els.statusLine.textContent = "Could not fetch repo (private, typo, or GitHub API rate limit). Try offline paste mode below.";
+              return;
+            }
+            let readmeText = repoMeta.description || "";
+            if (readmeMeta?.content) {
+              try {
+                const bin = atob(readmeMeta.content.replace(/\n/g, ""));
+                const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
+                readmeText = new TextDecoder().decode(bytes);
+              } catch {}
+            }
+            const report = computeReport({
+              label: slug,
+              readmeText,
+              rootFiles: Array.isArray(rootFiles) ? rootFiles : [],
+              commits: Array.isArray(commits) ? commits : [],
+              repoMeta,
+            });
+            renderReport(report);
+            els.statusLine.textContent = "";
+            const nextUrl = `${window.location.pathname}?repo=${encodeURIComponent(slug)}`;
+            window.history.replaceState({}, "", nextUrl);
+          } catch (err) {
+            els.statusLine.textContent = `Scan error: ${err.message}. Try offline paste mode.`;
+          }
+        }
+
+        els.roastBtn.addEventListener("click", () => runRepoRoast(els.repoInput.value));
+        els.repoInput.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") runRepoRoast(els.repoInput.value);
+        });
+        document.querySelectorAll(".chip[data-repo]").forEach((btn) => {
+          btn.addEventListener("click", () => runRepoRoast(btn.dataset.repo));
+        });
+        els.togglePasteBtn.addEventListener("click", () => {
+          els.pasteWrap.classList.toggle("hidden");
+        });
+        els.roastTextBtn.addEventListener("click", () => {
+          const txt = els.pasteInput.value.trim();
+          if (!txt) {
+            els.statusLine.textContent = "Paste some README or copy first.";
+            return;
+          }
+          renderReport(computeReport({ label: "Pasted Copy", readmeText: txt }));
+          els.statusLine.textContent = "";
+        });
+        els.downloadPngBtn.addEventListener("click", () => {
+          if (lastResult) drawPngCard(lastResult);
+        });
+        els.copyShareBtn.addEventListener("click", async () => {
+          await navigator.clipboard.writeText(window.location.href);
+          els.copyShareBtn.textContent = "Copied Link ✓";
+          setTimeout(() => (els.copyShareBtn.textContent = "Copy Share Link"), 1800);
+        });
+        els.copyBadgeBtn.addEventListener("click", async () => {
+          await navigator.clipboard.writeText(els.badgeMarkdown.textContent);
+          els.copyBadgeBtn.textContent = "Copied Badge ✓";
+          setTimeout(() => (els.copyBadgeBtn.textContent = "Copy README Badge"), 1800);
+        });
+
+        // Base USDC $5 instant tx-hash verification
+        els.verifyUsdcBtn.addEventListener("click", async () => {
+          const hash = els.txHashInput.value.trim();
+          if (!/^0x[0-9a-fA-F]{64}$/.test(hash)) {
+            els.usdcStatus.textContent = "Enter a valid 66-char Base 0x transaction hash.";
+            return;
+          }
+          els.usdcStatus.textContent = "Verifying on Base Mainnet RPC...";
+          try {
+            const rpc = await fetch("https://base-rpc.publicnode.com", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "eth_getTransactionReceipt", params: [hash] }),
+            });
+            const data = await rpc.json();
+            const logs = data?.result?.logs || [];
+            const transferTopic = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef";
+            const match = logs.find(
+              (l) =>
+                String(l.address || "").toLowerCase() === BASE_USDC &&
+                l.topics?.[0]?.toLowerCase() === transferTopic &&
+                ("0x" + String(l.topics?.[2] || "").slice(-40)).toLowerCase() === VAULT_ADDR &&
+                BigInt(l.data || "0x0") >= 5000000n
+            );
+            if (match) {
+              els.usdcStatus.style.color = "#6ee7b7";
+              els.usdcStatus.innerHTML = 'Payment verified ✓ — <a href="../tracks/02-slop-index/analyzer.js" download>Download Offline Engine</a> &amp; contact via GitHub issue with tx hash for full Pro bundle.';
+            } else {
+              els.usdcStatus.textContent = "No >= 5.00 USDC transfer to GoldRush vault found in that tx.";
+            }
+          } catch {
+            els.usdcStatus.textContent = "Base RPC unreachable right now; try again in a moment.";
+          }
+        });
+
+        const initialRepo = new URLSearchParams(window.location.search).get("repo");
+        if (initialRepo) runRepoRoast(initialRepo);
+      })();
+    </script>
+  </body>
+</html>

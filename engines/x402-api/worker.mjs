@@ -22,6 +22,7 @@ import {
 } from "./tx_guard.mjs";
 
 export const DEFAULT_FACILITATOR_URL = "https://facilitator.payai.network";
+export const CDP_FACILITATOR_URL = "https://api.cdp.coinbase.com/platform/v2/x402";
 export const OPENX402_FACILITATOR_URL = "https://facilitator.openx402.ai";
 export const DEFAULT_FALLBACK_FACILITATOR_URL =
   "https://facilitator.ultravioletadao.xyz";
@@ -214,6 +215,9 @@ function getConfig(env = {}) {
     env?.MAX_TIMEOUT_SECONDS || DEFAULT_MAX_TIMEOUT_SECONDS
   );
   const payaiApiKey = String(env?.PAYAI_API_KEY || "").trim();
+  const cdpApiKeyId = String(env?.CDP_API_KEY_ID || "").trim();
+  const cdpApiKeySecret = String(env?.CDP_API_KEY_SECRET || "").trim();
+  const cdpConfigured = Boolean(cdpApiKeyId && cdpApiKeySecret);
   const allowPlaceholderPayTo =
     String(env?.ALLOW_PLACEHOLDER_PAYTO || "").toLowerCase() === "true";
   const onelyProxySecret = String(env?.ONELY_PROXY_SECRET || "").trim();
@@ -223,20 +227,45 @@ function getConfig(env = {}) {
         ? DEFAULT_OWNERSHIP_PROOF
         : "")
   ).trim();
-  const facilitatorCascade = [facilitatorUrl];
+  const facilitatorCascade = [];
+  if (
+    cdpConfigured &&
+    (facilitatorUrl === CDP_FACILITATOR_URL ||
+      facilitatorUrl === DEFAULT_FACILITATOR_URL)
+  ) {
+    facilitatorCascade.push(CDP_FACILITATOR_URL);
+  }
+  if (!facilitatorCascade.includes(facilitatorUrl)) {
+    facilitatorCascade.push(facilitatorUrl);
+  }
   if (env?.FACILITATOR_FALLBACK_URL !== undefined) {
     if (fallbackFacilitatorUrl && !facilitatorCascade.includes(fallbackFacilitatorUrl)) {
       facilitatorCascade.push(fallbackFacilitatorUrl);
     }
-  } else if (facilitatorUrl === DEFAULT_FACILITATOR_URL) {
-    facilitatorCascade.push(OPENX402_FACILITATOR_URL, DEFAULT_FALLBACK_FACILITATOR_URL);
+  } else if (
+    facilitatorUrl === DEFAULT_FACILITATOR_URL ||
+    facilitatorUrl === CDP_FACILITATOR_URL
+  ) {
+    for (const urlItem of [
+      DEFAULT_FACILITATOR_URL,
+      OPENX402_FACILITATOR_URL,
+      DEFAULT_FALLBACK_FACILITATOR_URL,
+    ]) {
+      if (!facilitatorCascade.includes(urlItem)) {
+        facilitatorCascade.push(urlItem);
+      }
+    }
   }
+  const effectivePrimaryFacilitator = facilitatorCascade[0] || facilitatorUrl;
 
   return {
     payTo,
-    facilitatorUrl,
+    facilitatorUrl: effectivePrimaryFacilitator,
     fallbackFacilitatorUrl,
     facilitatorCascade,
+    cdpApiKeyId,
+    cdpApiKeySecret,
+    cdpConfigured,
     network,
     asset,
     amount,
@@ -1913,6 +1942,54 @@ function buildChallengeResponse(
   );
 }
 
+const PKCS8_ED25519_PREFIX = new Uint8Array([
+  0x30, 0x2e, 0x02, 0x01, 0x00, 0x30, 0x05, 0x06,
+  0x03, 0x2b, 0x65, 0x70, 0x04, 0x22, 0x04, 0x20,
+]);
+
+function encodeBase64UrlBytes(bytes) {
+  let bin = "";
+  for (let i = 0; i < bytes.length; i += 1) {
+    bin += String.fromCharCode(bytes[i]);
+  }
+  return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
+}
+
+async function buildCdpBearerJwt({ keyId, keySecretB64, method, fullUrl }) {
+  const raw = Uint8Array.from(atob(keySecretB64), (c) => c.charCodeAt(0));
+  if (raw.length !== 64 && raw.length !== 32) {
+    throw new Error(`Invalid Ed25519 CDP secret length: ${raw.length}`);
+  }
+  const pkcs8 = new Uint8Array(PKCS8_ED25519_PREFIX.length + 32);
+  pkcs8.set(PKCS8_ED25519_PREFIX, 0);
+  pkcs8.set(raw.slice(0, 32), PKCS8_ED25519_PREFIX.length);
+  const cryptoKey = await globalThis.crypto.subtle.importKey(
+    "pkcs8",
+    pkcs8,
+    { name: "Ed25519" },
+    false,
+    ["sign"]
+  );
+  const parsedUrl = new URL(fullUrl);
+  const now = Math.floor(Date.now() / 1000);
+  const nonceBytes = new Uint8Array(16);
+  globalThis.crypto.getRandomValues(nonceBytes);
+  const nonce = Array.from(nonceBytes, (b) => b.toString(16).padStart(2, "0")).join("");
+  const header = { alg: "EdDSA", typ: "JWT", kid: keyId, nonce };
+  const payload = {
+    iss: "cdp",
+    sub: keyId,
+    nbf: now,
+    exp: now + 120,
+    uris: [`${method.toUpperCase()} ${parsedUrl.host}${parsedUrl.pathname}`],
+  };
+  const signingInput = `${encodeBase64UrlBytes(textEncoder.encode(JSON.stringify(header)))}.${encodeBase64UrlBytes(textEncoder.encode(JSON.stringify(payload)))}`;
+  const sig = new Uint8Array(
+    await globalThis.crypto.subtle.sign("Ed25519", cryptoKey, textEncoder.encode(signingInput))
+  );
+  return `${signingInput}.${encodeBase64UrlBytes(sig)}`;
+}
+
 async function sendFacilitatorPost(fetchFn, baseUrl, apiKey, endpoint, body) {
   const headers = {
     "Content-Type": "application/json",
@@ -1973,8 +2050,20 @@ async function callFacilitator(fetchFn, config, endpoint, body) {
 
   for (let i = 0; i < cascade.length; i += 1) {
     const targetUrl = cascade[i];
-    const apiKey = i === 0 ? config.payaiApiKey : "";
+    let apiKey = targetUrl === DEFAULT_FACILITATOR_URL ? config.payaiApiKey : "";
     try {
+      if (
+        (targetUrl === CDP_FACILITATOR_URL || targetUrl.includes("api.cdp.coinbase.com")) &&
+        config.cdpApiKeyId &&
+        config.cdpApiKeySecret
+      ) {
+        apiKey = await buildCdpBearerJwt({
+          keyId: config.cdpApiKeyId,
+          keySecretB64: config.cdpApiKeySecret,
+          method: "POST",
+          fullUrl: `${targetUrl}${endpoint}`,
+        });
+      }
       const res = await sendFacilitatorPost(fetchFn, targetUrl, apiKey, endpoint, body);
       lastRes = {
         ...res,
