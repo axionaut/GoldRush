@@ -39,6 +39,7 @@ jobs:
             engines/pred-arb/RESULTS.json \
             engines/triangular-arb/RESULTS.json \
             treasury/STATUS.json \
+            treasury/transactions.json \
             data/activity.json; do
             if [ -f "$path" ]; then
               git add "$path"

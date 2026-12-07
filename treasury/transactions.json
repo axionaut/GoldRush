@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "network": "eip155:8453",
+  "token": "USDC",
+  "token_contract": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+  "vault_address": "0x57c566173084465f10EeBcf89834D38cF42F8731",
+  "explorer_address_url": "https://basescan.org/address/0x57c566173084465f10EeBcf89834D38cF42F8731#tokentxns",
+  "last_scanned_block": 67108190,
+  "updated_at": "2026-12-07T02:53:42Z",
+  "known_payers": {
+    "0x171d8021b98c53dcbb3c9c30cbbbeb1b01850fca": {
+      "category": "verification_probe",
+      "source_label": "PayAPI Market Verification",
+      "facilitator": "PayAI Facilitator"
+    },
+    "0x57c566173084465f10eebcf89834d38cf42f8731": {
+      "category": "self_test",
+      "source_label": "Self-Test",
+      "facilitator": "PayAI Facilitator"
+    }
+  },
+  "transactions": [
+    {
+      "tx_hash": "0xb13ebc6c4ab840802eb4d1effe17fd985600be1fa22ec66d845114d449ef1941",
+      "timestamp_utc": "2026-12-06T15:47:34Z",
+      "block_number": 66908397,
+      "amount_usdc": 0.001,
+      "route": "/v1/price",
+      "payer": "0x171d8021b98c53dcbb3c9c30cbbbeb1b01850fca",
+      "category": "verification_probe",
+      "source_label": "PayAPI Market Verification",
+      "facilitator": "PayAI Facilitator",
+      "network": "eip155:8453",
+      "explorer_url": "https://basescan.org/tx/0xb13ebc6c4ab840802eb4d1effe17fd985600be1fa22ec66d845114d449ef1941",
+      "note": "PayAPI Market live listing verification payment"
+    },
+    {
+      "tx_hash": "0x0532642daa8d24368d566374a4c42939c2b2ed0aa3cae7014545980af3ebf2dd",
+      "timestamp_utc": "2026-12-06T15:47:26Z",
+      "block_number": 66908356,
+      "amount_usdc": 0.001,
+      "route": "/v1/dex-screener",
+      "payer": "0x171d8021b98c53dcbb3c9c30cbbbeb1b01850fca",
+      "category": "verification_probe",
+      "source_label": "PayAPI Market Verification",
+      "facilitator": "PayAI Facilitator",
+      "network": "eip155:8453",
+      "explorer_url": "https://basescan.org/tx/0x0532642daa8d24368d566374a4c42939c2b2ed0aa3cae7014545980af3ebf2dd",
+      "note": "PayAPI Market live listing verification payment"
+    },
+    {
+      "tx_hash": "0xfb1081b568faff5decb310400633d398e8444ab3bc39bde7864f386248d92c0a",
+      "timestamp_utc": "2026-12-06T15:47:19Z",
+      "block_number": 66908317,
+      "amount_usdc": 0.002,
+      "route": "/v1/web-markdown",
+      "payer": "0x171d8021b98c53dcbb3c9c30cbbbeb1b01850fca",
+      "category": "verification_probe",
+      "source_label": "PayAPI Market Verification",
+      "facilitator": "PayAI Facilitator",
+      "network": "eip155:8453",
+      "explorer_url": "https://basescan.org/tx/0xfb1081b568faff5decb310400633d398e8444ab3bc39bde7864f386248d92c0a",
+      "note": "PayAPI Market live listing verification payment"
+    },
+    {
+      "tx_hash": "0xfd04fe415f0bc0206b8bc5a73f907d0faa6ed303a35d56290d0ad1f96d250f3a",
+      "timestamp_utc": "2026-12-06T15:47:11Z",
+      "block_number": 66908280,
+      "amount_usdc": 0.002,
+      "route": "/v1/token-safety",
+      "payer": "0x171d8021b98c53dcbb3c9c30cbbbeb1b01850fca",
+      "category": "verification_probe",
+      "source_label": "PayAPI Market Verification",
+      "facilitator": "PayAI Facilitator",
+      "network": "eip155:8453",
+      "explorer_url": "https://basescan.org/tx/0xfd04fe415f0bc0206b8bc5a73f907d0faa6ed303a35d56290d0ad1f96d250f3a",
+      "note": "PayAPI Market live listing verification payment"
+    },
+    {
+      "tx_hash": "0x7fe93e666705cf3ec2e6a1219471288e8ed5f3e3d84184dc49c8af092fff06e6",
+      "timestamp_utc": "2026-12-06T15:47:03Z",
+      "block_number": 66908240,
+      "amount_usdc": 0.001,
+      "route": "/v1/redact",
+      "payer": "0x171d8021b98c53dcbb3c9c30cbbbeb1b01850fca",
+      "category": "verification_probe",
+      "source_label": "PayAPI Market Verification",
+      "facilitator": "PayAI Facilitator",
+      "network": "eip155:8453",
+      "explorer_url": "https://basescan.org/tx/0x7fe93e666705cf3ec2e6a1219471288e8ed5f3e3d84184dc49c8af092fff06e6",
+      "note": "PayAPI Market live listing verification payment"
+    },
+    {
+      "tx_hash": "0x7d8411b6bb83e04ed3e30bfd5794fa26b8987a4a5c233df79374bd7f2ead20ca",
+      "timestamp_utc": "2026-12-06T15:46:47Z",
+      "block_number": 66908161,
+      "amount_usdc": 0.002,
+      "route": "/v1/scan/mcp",
+      "payer": "0x171d8021b98c53dcbb3c9c30cbbbeb1b01850fca",
+      "category": "verification_probe",
+      "source_label": "PayAPI Market Verification",
+      "facilitator": "PayAI Facilitator",
+      "network": "eip155:8453",
+      "explorer_url": "https://basescan.org/tx/0x7d8411b6bb83e04ed3e30bfd5794fa26b8987a4a5c233df79374bd7f2ead20ca",
+      "note": "PayAPI Market live listing verification payment"
+    },
+    {
+      "tx_hash": "0x4bc9040c4cdb97e3ecd2f239afce7f60b0ac9160154decae71164826332eb407",
+      "timestamp_utc": "2026-12-06T15:46:39Z",
+      "block_number": 66908118,
+      "amount_usdc": 0.002,
+      "route": "/v1/scan/skill",
+      "payer": "0x171d8021b98c53dcbb3c9c30cbbbeb1b01850fca",
+      "category": "verification_probe",
+      "source_label": "PayAPI Market Verification",
+      "facilitator": "PayAI Facilitator",
+      "network": "eip155:8453",
+      "explorer_url": "https://basescan.org/tx/0x4bc9040c4cdb97e3ecd2f239afce7f60b0ac9160154decae71164826332eb407",
+      "note": "PayAPI Market live listing verification payment"
+    },
+    {
+      "tx_hash": "0x3a8d891532cd161c70930bdcb843a5f0288b1bd3a6463fd770fadff8d6f73214",
+      "timestamp_utc": "2026-12-05T12:18:12Z",
+      "block_number": 66413585,
+      "amount_usdc": 0.001,
+      "route": "x402 API (Base USDC)",
+      "payer": "0xa1d1c0cf717402ff3651aa4873ccf96410b01978",
+      "category": "directory_probe",
+      "source_label": "External x402 Probe",
+      "facilitator": "PayAI Facilitator",
+      "network": "eip155:8453",
+      "explorer_url": "https://basescan.org/tx/0x3a8d891532cd161c70930bdcb843a5f0288b1bd3a6463fd770fadff8d6f73214",
+      "note": "First external paid x402 Base USDC settlement"
+    }
+  ]
+}

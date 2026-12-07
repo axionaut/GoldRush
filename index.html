@@ -480,12 +480,157 @@
       .status-queued { background: rgba(247, 147, 26, 0.16); color: var(--amber); }
       .status-failure { background: rgba(248, 113, 113, 0.16); color: var(--red); }
 
+      .vault-trigger {
+        background: rgba(247, 147, 26, 0.08);
+        border: 1px dashed rgba(247, 147, 26, 0.45);
+        border-radius: 6px;
+        padding: 1px 8px;
+        font-family: inherit;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        transition: background 0.15s ease, border-color 0.15s ease;
+      }
+
+      .vault-trigger::after {
+        content: "▾";
+        font-size: 10px;
+        opacity: 0.85;
+      }
+
+      .vault-trigger:hover,
+      .vault-trigger:focus-visible {
+        background: rgba(247, 147, 26, 0.18);
+        border-color: var(--amber);
+        outline: none;
+      }
+
+      .vault-modal-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(5, 7, 11, 0.82);
+        backdrop-filter: blur(4px);
+        z-index: 1000;
+        display: grid;
+        place-items: center;
+        padding: 18px;
+      }
+
+      .vault-modal-backdrop[hidden] {
+        display: none;
+      }
+
+      .vault-modal {
+        width: min(900px, 100%);
+        max-height: 88vh;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 18px 20px;
+        box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+      }
+
+      .vault-modal-head {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .vault-summary-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .vault-stat-card {
+        background: var(--panel-2);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 10px 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+      }
+
+      .vault-stat-label {
+        font-size: 10.5px;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--muted);
+      }
+
+      .vault-stat-val {
+        font-size: 17px;
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .vault-stat-val.btc { color: var(--amber); }
+      .vault-stat-val.green { color: #6ee7b7; }
+
+      .vault-stat-sub {
+        font-size: 11px;
+        color: var(--muted);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .vault-note {
+        background: rgba(56, 189, 248, 0.08);
+        border: 1px solid rgba(56, 189, 248, 0.28);
+        border-radius: 8px;
+        padding: 9px 12px;
+        font-size: 12px;
+        color: #cbd5e1;
+        line-height: 1.45;
+      }
+
+      .vault-table-scroll {
+        overflow: auto;
+        max-height: 44vh;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+      }
+
+      .tx-badge {
+        display: inline-block;
+        padding: 2px 7px;
+        border-radius: 5px;
+        font-size: 10.5px;
+        font-weight: 700;
+      }
+
+      .tx-badge-external {
+        background: rgba(16, 185, 129, 0.16);
+        color: #6ee7b7;
+      }
+
+      .tx-badge-probe {
+        background: rgba(56, 189, 248, 0.14);
+        color: #7dd3fc;
+      }
+
+      .tx-mono {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 11.5px;
+      }
+
       @media (max-width: 1120px) {
         .telemetry-strip { grid-template-columns: 1fr; }
         .telemetry-right { justify-content: flex-start; }
         .mc-grid { grid-template-columns: 1fr; }
         .stream-panel { position: static; height: 500px; }
         .sub-grid { grid-template-columns: 1fr; }
+      }
+
+      @media (max-width: 720px) {
+        .vault-summary-grid { grid-template-columns: 1fr; }
       }
     </style>
   </head>
@@ -508,7 +653,14 @@
           <div class="telemetry-metrics">
             <div class="metric-pair">
               <span class="metric-label">Vault (INR)</span>
-              <span class="metric-val btc" id="valVaultInr">₹0.00</span>
+              <button
+                type="button"
+                class="metric-val btc vault-trigger"
+                id="valVaultInr"
+                aria-haspopup="dialog"
+                aria-controls="vaultModal"
+                title="Click to inspect on-chain Vault transaction history"
+              >₹0.00</button>
             </div>
             <div class="metric-pair">
               <span class="metric-label">Live Engines</span>
@@ -838,6 +990,76 @@
       </main>
     </div>
 
+    <!-- Vault Transaction History Modal -->
+    <div class="vault-modal-backdrop" id="vaultModal" hidden role="dialog" aria-modal="true" aria-labelledby="vaultModalTitle">
+      <div class="vault-modal">
+        <div class="vault-modal-head">
+          <div>
+            <h2 id="vaultModalTitle" style="margin:0;font-size:16px;display:flex;align-items:center;gap:8px;">
+              Vault Transaction History
+              <span class="live-pill">BASE USDC</span>
+            </h2>
+            <p class="sub" id="vaultModalSubtitle" style="margin:4px 0 0;font-size:12px;color:var(--muted);">
+              On-chain audit trail for Base receive address
+            </p>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <a class="btn" id="vaultModalWalletLink" href="https://basescan.org/address/0x57c566173084465f10EeBcf89834D38cF42F8731#tokentxns" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">BaseScan ↗</a>
+            <button type="button" class="btn" id="vaultModalClose" aria-label="Close transaction history">✕ Close</button>
+          </div>
+        </div>
+
+        <div class="vault-summary-grid">
+          <div class="vault-stat-card">
+            <span class="vault-stat-label">On-Chain Vault Total</span>
+            <span class="vault-stat-val btc" id="vaultModalTotalInr">₹0.00</span>
+            <span class="vault-stat-sub" id="vaultModalTotalUsdc">0.000000 USDC</span>
+          </div>
+          <div class="vault-stat-card">
+            <span class="vault-stat-label">Organic Buyer Sales</span>
+            <span class="vault-stat-val green" id="vaultModalOrganicInr">₹0.00</span>
+            <span class="vault-stat-sub" id="vaultModalOrganicMeta">0 external buyer payments</span>
+          </div>
+          <div class="vault-stat-card">
+            <span class="vault-stat-label">Verification &amp; Directory Probes</span>
+            <span class="vault-stat-val" style="color:var(--blue);" id="vaultModalProbeInr">₹0.00</span>
+            <span class="vault-stat-sub" id="vaultModalProbeMeta">0 verification receipts</span>
+          </div>
+        </div>
+
+        <div class="vault-note" id="vaultModalNote">
+          Every cent shown in the Vault comes from verifiable Base Mainnet (eip155:8453) USDC settlements. Verification test calls from API marketplaces (e.g., PayAPI Market) are labeled separately from organic buyer purchases.
+        </div>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+          <div class="filter-pills" id="vaultModalFilters">
+            <button type="button" class="chip active" data-tx-filter="all">All Receipts</button>
+            <button type="button" class="chip" data-tx-filter="external_buyer">Organic Buyers</button>
+            <button type="button" class="chip" data-tx-filter="probes">Verification Probes</button>
+          </div>
+          <span class="poll-meta" id="vaultModalCount">0 receipts</span>
+        </div>
+
+        <div class="vault-table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Time (Local)</th>
+                <th>Classification</th>
+                <th>Endpoint / Route</th>
+                <th>Amount</th>
+                <th>Payer</th>
+                <th>Receipt</th>
+              </tr>
+            </thead>
+            <tbody id="vaultTxBody">
+              <tr><td colspan="6" style="color:var(--muted);">Loading on-chain transaction history...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
     <script>
       (() => {
         "use strict";
@@ -856,11 +1078,29 @@
         let cachedRuns = null;
         let currentUsdInr = 92.98;
         let currentVaultInr = 0;
+        let currentBaseUsdc = 0;
+        let currentBaseAddr = "0x57c566173084465f10EeBcf89834D38cF42F8731";
+        let latestStatusData = null;
+        let latestTxStore = null;
+        let activeTxFilter = "all";
         let targetInr = loadTargetInr();
 
         const els = {
           btcSpotLine: document.getElementById("btcSpotLine"),
           valVaultInr: document.getElementById("valVaultInr"),
+          vaultModal: document.getElementById("vaultModal"),
+          vaultModalClose: document.getElementById("vaultModalClose"),
+          vaultModalSubtitle: document.getElementById("vaultModalSubtitle"),
+          vaultModalWalletLink: document.getElementById("vaultModalWalletLink"),
+          vaultModalTotalInr: document.getElementById("vaultModalTotalInr"),
+          vaultModalTotalUsdc: document.getElementById("vaultModalTotalUsdc"),
+          vaultModalOrganicInr: document.getElementById("vaultModalOrganicInr"),
+          vaultModalOrganicMeta: document.getElementById("vaultModalOrganicMeta"),
+          vaultModalProbeInr: document.getElementById("vaultModalProbeInr"),
+          vaultModalProbeMeta: document.getElementById("vaultModalProbeMeta"),
+          vaultModalFilters: document.getElementById("vaultModalFilters"),
+          vaultModalCount: document.getElementById("vaultModalCount"),
+          vaultTxBody: document.getElementById("vaultTxBody"),
           valEngines: document.getElementById("valEngines"),
           targetInrInput: document.getElementById("targetInrInput"),
           valPct: document.getElementById("valPct"),
@@ -1018,13 +1258,17 @@
         }
 
         async function refreshTreasuryAndSpot() {
-          const [statusData, spotData, fxData] = await Promise.all([
+          const [statusData, txStoreData, spotData, fxData] = await Promise.all([
             fetchJsonSafe("treasury/STATUS.json"),
+            fetchJsonSafe("treasury/transactions.json"),
             fetchJsonSafe("https://api.coinbase.com/v2/prices/BTC-USD/spot"),
             fetchJsonSafe("https://api.coinbase.com/v2/exchange-rates?currency=USD"),
           ]);
+          if (statusData) latestStatusData = statusData;
+          if (txStoreData) latestTxStore = txStoreData;
 
           const baseAddr = statusData?.onchain_base_usdc?.address || DEFAULT_BASE_VAULT_ADDRESS;
+          currentBaseAddr = baseAddr;
           const liveUsdc = await fetchBaseUsdcBalance(baseAddr);
 
           const livePrice = spotData?.data?.amount ? Number(spotData.data.amount) : null;
@@ -1039,6 +1283,7 @@
           const totals = statusData?.totals || {};
           const fallbackUsdc = statusData?.onchain_base_usdc?.balance ?? totals.usdc ?? 0;
           const liveBaseUsdc = liveUsdc !== null ? liveUsdc : Number(fallbackUsdc || 0);
+          currentBaseUsdc = liveBaseUsdc;
           const btcRaw = Number(totals.btc || 0) + Number(totals.sats || 0) / 1e8;
           const usdEq = (btcRaw * btcPrice) + Number(totals.usd || 0) + liveBaseUsdc;
           const inrEq = (usdEq * usdInr) + Number(totals.inr || 0);
@@ -1046,15 +1291,132 @@
 
           if (els.valVaultInr) {
             els.valVaultInr.textContent = fmtInr(currentVaultInr, 2);
-            els.valVaultInr.title = `Base USDC: ${liveBaseUsdc.toFixed(6)} USDC @ ${baseAddr}`;
+            els.valVaultInr.title = `Base USDC: ${liveBaseUsdc.toFixed(6)} USDC @ ${baseAddr} — Click for transaction history`;
           }
           renderProgress();
+          if (els.vaultModal && !els.vaultModal.hidden) {
+            renderVaultModal();
+          }
 
           if (btcPrice > 0) {
             const src = liveInr || livePrice ? "Coinbase Live" : "Cached";
             const btcInr = btcPrice * usdInr;
             els.btcSpotLine.textContent = `BTC ${fmtInr(btcInr, 0)} · USD ${fmtInr(usdInr, 2)} (${src}) · Base Vault ${liveBaseUsdc.toFixed(4)} USDC`;
           }
+        }
+
+        function shortHex(hexStr) {
+          const s = String(hexStr || "");
+          if (s.length <= 14) return s || "—";
+          return `${s.slice(0, 6)}…${s.slice(-4)}`;
+        }
+
+        function formatTxLocalTime(isoStr) {
+          const dt = new Date(isoStr);
+          if (Number.isNaN(dt.getTime())) return isoStr || "—";
+          return dt.toLocaleString(undefined, {
+            month: "short",
+            day: "numeric",
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit",
+          });
+        }
+
+        function getAllVaultTxs() {
+          const fromStatus = Array.isArray(latestStatusData?.recent_transactions) ? latestStatusData.recent_transactions : [];
+          const fromStore = Array.isArray(latestTxStore?.transactions) ? latestTxStore.transactions : [];
+          const combined = fromStore.length >= fromStatus.length ? fromStore : fromStatus;
+          return combined.filter((tx) => String(tx?.category || "") !== "self_test");
+        }
+
+        function renderVaultModal() {
+          const txs = getAllVaultTxs();
+          let organicUsdc = 0;
+          let organicCount = 0;
+          let probeUsdc = 0;
+          let probeCount = 0;
+
+          for (const tx of txs) {
+            const amt = Number(tx?.amount_usdc || 0);
+            if (tx?.category === "external_buyer") {
+              organicUsdc += amt;
+              organicCount += 1;
+            } else {
+              probeUsdc += amt;
+              probeCount += 1;
+            }
+          }
+
+          const totalUsdc = currentBaseUsdc > 0 ? currentBaseUsdc : Number((organicUsdc + probeUsdc).toFixed(6));
+          const totalInr = currentVaultInr > 0 ? currentVaultInr : totalUsdc * currentUsdInr;
+
+          if (els.vaultModalSubtitle) {
+            els.vaultModalSubtitle.textContent = `Base Wallet ${shortHex(currentBaseAddr)} · eip155:8453 · FX ${fmtInr(currentUsdInr, 2)}/USD`;
+          }
+          if (els.vaultModalWalletLink) {
+            els.vaultModalWalletLink.href = `https://basescan.org/address/${encodeURIComponent(currentBaseAddr)}#tokentxns`;
+          }
+          if (els.vaultModalTotalInr) els.vaultModalTotalInr.textContent = fmtInr(totalInr, 2);
+          if (els.vaultModalTotalUsdc) els.vaultModalTotalUsdc.textContent = `${totalUsdc.toFixed(6)} USDC on Base`;
+          if (els.vaultModalOrganicInr) els.vaultModalOrganicInr.textContent = fmtInr(organicUsdc * currentUsdInr, 2);
+          if (els.vaultModalOrganicMeta) {
+            els.vaultModalOrganicMeta.textContent = `${organicCount} buyer receipt${organicCount === 1 ? "" : "s"} (${organicUsdc.toFixed(4)} USDC)`;
+          }
+          if (els.vaultModalProbeInr) els.vaultModalProbeInr.textContent = fmtInr(probeUsdc * currentUsdInr, 2);
+          if (els.vaultModalProbeMeta) {
+            els.vaultModalProbeMeta.textContent = `${probeCount} verification receipt${probeCount === 1 ? "" : "s"} (${probeUsdc.toFixed(4)} USDC)`;
+          }
+
+          const filtered = txs.filter((tx) => {
+            if (activeTxFilter === "all") return true;
+            if (activeTxFilter === "external_buyer") return tx?.category === "external_buyer";
+            if (activeTxFilter === "probes") return tx?.category !== "external_buyer";
+            return true;
+          });
+
+          if (els.vaultModalCount) {
+            els.vaultModalCount.textContent = `${filtered.length} receipt${filtered.length === 1 ? "" : "s"}`;
+          }
+
+          if (els.vaultTxBody) {
+            if (filtered.length === 0) {
+              els.vaultTxBody.innerHTML = `<tr><td colspan="6" style="color:var(--muted);">No receipts match this filter yet.</td></tr>`;
+              return;
+            }
+            els.vaultTxBody.innerHTML = filtered
+              .map((tx) => {
+                const amtUsdc = Number(tx?.amount_usdc || 0);
+                const amtInr = amtUsdc * currentUsdInr;
+                const isBuyer = tx?.category === "external_buyer";
+                const badgeCls = isBuyer ? "tx-badge tx-badge-external" : "tx-badge tx-badge-probe";
+                const label = tx?.source_label || (isBuyer ? "External x402 Buyer" : "Verification Probe");
+                const txHash = String(tx?.tx_hash || "");
+                const explorer = tx?.explorer_url || (txHash ? `https://basescan.org/tx/${txHash}` : "");
+                const routeStr = tx?.route || "Base USDC";
+                return `
+                  <tr>
+                    <td title="${escapeHtml(tx?.timestamp_utc || "")}">${escapeHtml(formatTxLocalTime(tx?.timestamp_utc || ""))}</td>
+                    <td><span class="${badgeCls}">${escapeHtml(label)}</span></td>
+                    <td class="tx-mono">${escapeHtml(routeStr)}</td>
+                    <td class="num-pos">+$${amtUsdc.toFixed(4)} <span style="color:var(--muted);font-weight:500;">(≈ ${escapeHtml(fmtInr(amtInr, 2))})</span></td>
+                    <td class="tx-mono" title="${escapeHtml(tx?.payer || "")}">${escapeHtml(shortHex(tx?.payer || ""))}</td>
+                    <td>${explorer ? `<a href="${escapeHtml(explorer)}" target="_blank" rel="noopener noreferrer">Tx ↗</a>` : "—"}</td>
+                  </tr>`;
+              })
+              .join("");
+          }
+        }
+
+        function openVaultModal() {
+          if (!els.vaultModal) return;
+          els.vaultModal.hidden = false;
+          renderVaultModal();
+        }
+
+        function closeVaultModal() {
+          if (!els.vaultModal) return;
+          els.vaultModal.hidden = true;
         }
 
         async function refreshEngines() {
@@ -1466,6 +1828,34 @@
             }
           });
         }
+
+        if (els.valVaultInr) {
+          els.valVaultInr.addEventListener("click", openVaultModal);
+        }
+        if (els.vaultModalClose) {
+          els.vaultModalClose.addEventListener("click", closeVaultModal);
+        }
+        if (els.vaultModal) {
+          els.vaultModal.addEventListener("click", (evt) => {
+            if (evt.target === els.vaultModal) closeVaultModal();
+          });
+        }
+        if (els.vaultModalFilters) {
+          els.vaultModalFilters.addEventListener("click", (evt) => {
+            const btn = evt.target.closest(".chip");
+            if (!btn) return;
+            activeTxFilter = btn.dataset.txFilter || "all";
+            els.vaultModalFilters.querySelectorAll(".chip").forEach((c) => {
+              c.classList.toggle("active", c === btn);
+            });
+            renderVaultModal();
+          });
+        }
+        document.addEventListener("keydown", (evt) => {
+          if (evt.key === "Escape" && els.vaultModal && !els.vaultModal.hidden) {
+            closeVaultModal();
+          }
+        });
 
         els.refreshNowBtn.addEventListener("click", refreshAll);
 

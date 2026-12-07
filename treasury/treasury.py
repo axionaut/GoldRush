@@ -21,11 +21,14 @@ VAULT_CONFIG_PATH = TREASURY_DIR / "vault.config.json"
 LEDGER_PATH = TREASURY_DIR / "ledger.json"
 STATUS_PATH = TREASURY_DIR / "STATUS.json"
 HANDOVER_PATH = TREASURY_DIR / "HANDOVER.md"
+TRANSACTIONS_PATH = TREASURY_DIR / "transactions.json"
 
 COINBASE_SPOT_URL = "https://api.coinbase.com/v2/prices/BTC-USD/spot"
 COINBASE_FX_URL = "https://api.coinbase.com/v2/exchange-rates?currency=USD"
 BASE_RPC_URL = "https://mainnet.base.org"
+BASE_RPC_URLS = ("https://base-rpc.publicnode.com", "https://mainnet.base.org")
 BASE_USDC_CONTRACT = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+ERC20_TRANSFER_TOPIC = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef"
 FALLBACK_BTC_USD = 100000.0
 FALLBACK_USD_INR = 84.0
 HTTP_TIMEOUT_SECONDS = 8
@@ -146,6 +149,45 @@ def fetch_usd_inr_rate() -> tuple[float, str]:
     return FALLBACK_USD_INR, "fallback"
 
 
+def _base_rpc_call(method: str, params: list[Any]) -> Any | None:
+    """Execute a JSON-RPC call against public Base endpoints with fallback."""
+    body = json.dumps(
+        {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "method": method,
+            "params": params,
+        }
+    ).encode("utf-8")
+    for rpc_url in BASE_RPC_URLS:
+        req = urllib.request.Request(
+            rpc_url,
+            data=body,
+            headers={
+                "Content-Type": "application/json",
+                "Accept": "application/json",
+                "User-Agent": "GoldRush-Treasury/1.0",
+            },
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=HTTP_TIMEOUT_SECONDS) as resp:
+                payload = json.loads(resp.read().decode("utf-8"))
+                if isinstance(payload, dict) and not payload.get("error") and "result" in payload:
+                    return payload.get("result")
+        except (
+            urllib.error.URLError,
+            urllib.error.HTTPError,
+            TimeoutError,
+            OSError,
+            KeyError,
+            ValueError,
+            TypeError,
+        ):
+            continue
+    return None
+
+
 def fetch_base_usdc_balance(address: str) -> tuple[float, str]:
     """Fetch live Base ERC-20 USDC balance for the configured receive address."""
     addr = str(address or "").strip()
@@ -153,42 +195,149 @@ def fetch_base_usdc_balance(address: str) -> tuple[float, str]:
         return 0.0, "unconfigured"
 
     calldata = "0x70a08231" + addr[2:].lower().rjust(64, "0")
-    body = json.dumps(
-        {
-            "jsonrpc": "2.0",
-            "id": 1,
-            "method": "eth_call",
-            "params": [{"to": BASE_USDC_CONTRACT, "data": calldata}, "latest"],
-        }
-    ).encode("utf-8")
-    req = urllib.request.Request(
-        BASE_RPC_URL,
-        data=body,
-        headers={
-            "Content-Type": "application/json",
-            "Accept": "application/json",
-            "User-Agent": "GoldRush-Treasury/1.0",
-        },
-        method="POST",
-    )
-    try:
-        with urllib.request.urlopen(req, timeout=HTTP_TIMEOUT_SECONDS) as resp:
-            payload = json.loads(resp.read().decode("utf-8"))
-            raw_hex = str(payload.get("result") or "")
-            if raw_hex.startswith("0x"):
-                raw_units = int(raw_hex, 16)
-                return round(raw_units / 1_000_000.0, 6), "base_rpc"
-    except (
-        urllib.error.URLError,
-        urllib.error.HTTPError,
-        TimeoutError,
-        OSError,
-        KeyError,
-        ValueError,
-        TypeError,
-    ):
-        pass
+    raw_hex = str(_base_rpc_call("eth_call", [{"to": BASE_USDC_CONTRACT, "data": calldata}, "latest"]) or "")
+    if raw_hex.startswith("0x"):
+        try:
+            raw_units = int(raw_hex, 16)
+            return round(raw_units / 1_000_000.0, 6), "base_rpc"
+        except ValueError:
+            pass
     return 0.0, "unavailable"
+
+
+def sync_base_usdc_transactions(usdc_address: str) -> dict[str, Any]:
+    """Incrementally scan Base USDC Transfer events into treasury/transactions.json."""
+    addr = str(usdc_address or "").strip()
+    store = load_json(
+        TRANSACTIONS_PATH,
+        default={
+            "schema_version": 1,
+            "network": "eip155:8453",
+            "token": "USDC",
+            "token_contract": BASE_USDC_CONTRACT,
+            "vault_address": addr,
+            "explorer_address_url": f"https://basescan.org/address/{addr}#tokentxns" if addr else "",
+            "last_scanned_block": 0,
+            "updated_at": utc_now_iso(),
+            "known_payers": {},
+            "transactions": [],
+        },
+    )
+    if not re.fullmatch(r"0x[a-fA-F0-9]{40}", addr):
+        return store
+
+    txs: list[dict[str, Any]] = list(store.get("transactions") or [])
+    seen_hashes = {str(item.get("tx_hash") or "").lower() for item in txs if item.get("tx_hash")}
+    known_payers = {str(k).lower(): v for k, v in (store.get("known_payers") or {}).items()}
+
+    head_hex = _base_rpc_call("eth_blockNumber", [])
+    if not isinstance(head_hex, str) or not head_hex.startswith("0x"):
+        return store
+    try:
+        head_block = int(head_hex, 16)
+    except ValueError:
+        return store
+
+    last_scanned = int(store.get("last_scanned_block") or 0)
+    if last_scanned <= 0:
+        last_scanned = max((int(item.get("block_number") or 0) for item in txs), default=max(0, head_block - 9_000))
+
+    if head_block <= last_scanned:
+        return store
+
+    padded_to = "0x" + addr[2:].lower().rjust(64, "0")
+    vault_lower = addr.lower()
+    chunk_size = 9_000
+    max_chunks = 40
+    block_ts_cache: dict[int, str] = {}
+    scanned_to = last_scanned
+    new_count = 0
+    cursor = last_scanned + 1
+
+    for _ in range(max_chunks):
+        if cursor > head_block:
+            break
+        chunk_end = min(head_block, cursor + chunk_size - 1)
+        logs = _base_rpc_call(
+            "eth_getLogs",
+            [
+                {
+                    "address": BASE_USDC_CONTRACT,
+                    "fromBlock": hex(cursor),
+                    "toBlock": hex(chunk_end),
+                    "topics": [ERC20_TRANSFER_TOPIC, None, padded_to],
+                }
+            ],
+        )
+        if not isinstance(logs, list):
+            break
+
+        for log in logs:
+            tx_hash = str(log.get("transactionHash") or "").lower()
+            if not tx_hash or tx_hash in seen_hashes:
+                continue
+            topics = log.get("topics") or []
+            if len(topics) < 3:
+                continue
+            from_addr = "0x" + str(topics[1])[-40:].lower()
+            if from_addr == vault_lower:
+                continue
+            try:
+                raw_val = int(str(log.get("data") or "0x0"), 16)
+                blk_num = int(str(log.get("blockNumber") or "0x0"), 16)
+            except ValueError:
+                continue
+            amount_usdc = round(raw_val / 1_000_000.0, 6)
+            if amount_usdc <= 0:
+                continue
+
+            ts_iso = block_ts_cache.get(blk_num)
+            if not ts_iso:
+                blk = _base_rpc_call("eth_getBlockByNumber", [hex(blk_num), False])
+                if isinstance(blk, dict) and blk.get("timestamp"):
+                    ts_sec = int(str(blk["timestamp"]), 16)
+                    ts_iso = dt.datetime.fromtimestamp(ts_sec, tz=dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+                else:
+                    ts_iso = utc_now_iso()
+                block_ts_cache[blk_num] = ts_iso
+
+            payer_meta = known_payers.get(from_addr) or {}
+            category = str(payer_meta.get("category") or "external_buyer")
+            source_label = str(payer_meta.get("source_label") or "External x402 Buyer")
+            facilitator = str(payer_meta.get("facilitator") or "Base USDC Transfer")
+
+            txs.append(
+                {
+                    "tx_hash": tx_hash,
+                    "timestamp_utc": ts_iso,
+                    "block_number": blk_num,
+                    "amount_usdc": amount_usdc,
+                    "route": "Base USDC x402",
+                    "payer": from_addr,
+                    "category": category,
+                    "source_label": source_label,
+                    "facilitator": facilitator,
+                    "network": "eip155:8453",
+                    "explorer_url": f"https://basescan.org/tx/{tx_hash}",
+                    "note": "Detected automatically via Base RPC USDC Transfer log",
+                }
+            )
+            seen_hashes.add(tx_hash)
+            new_count += 1
+
+        scanned_to = chunk_end
+        cursor = chunk_end + 1
+
+    if scanned_to > last_scanned or new_count > 0:
+        txs.sort(key=lambda x: (str(x.get("timestamp_utc") or ""), int(x.get("block_number") or 0)), reverse=True)
+        store["vault_address"] = addr
+        store["explorer_address_url"] = f"https://basescan.org/address/{addr}#tokentxns"
+        store["last_scanned_block"] = scanned_to
+        store["updated_at"] = utc_now_iso()
+        store["transactions"] = txs
+        save_json(TRANSACTIONS_PATH, store)
+
+    return store
 
 
 def entry_to_btc(amount: float, currency: str, btc_price: float, usd_inr: float = FALLBACK_USD_INR) -> float:
@@ -282,6 +431,7 @@ def compute_metrics(
     usdc_address: str = "",
     onchain_usdc: float = 0.0,
     usdc_source: str = "unconfigured",
+    tx_store: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Compute unified balances across BTC, SATS, USD, INR, and USDC."""
     entries: list[dict[str, Any]] = ledger.get("entries", [])
@@ -334,6 +484,40 @@ def compute_metrics(
         rail_bucket = by_rail.setdefault(rail, _empty_bucket())
         _add_to_bucket(rail_bucket, amt, cur, btc_price, usd_inr)
 
+    raw_txs: list[dict[str, Any]] = list((tx_store or {}).get("transactions") or [])
+    public_txs = [tx for tx in raw_txs if str(tx.get("category") or "") != "self_test"]
+    probe_usdc = round(
+        sum(
+            float(tx.get("amount_usdc") or 0.0)
+            for tx in public_txs
+            if str(tx.get("category") or "") in ("verification_probe", "directory_probe")
+        ),
+        6,
+    )
+    external_sales_usdc = round(
+        sum(
+            float(tx.get("amount_usdc") or 0.0)
+            for tx in public_txs
+            if str(tx.get("category") or "") == "external_buyer"
+        ),
+        6,
+    )
+    total_recorded_usdc = round(probe_usdc + external_sales_usdc, 6)
+    probe_count = sum(
+        1 for tx in public_txs if str(tx.get("category") or "") in ("verification_probe", "directory_probe")
+    )
+    external_count = sum(1 for tx in public_txs if str(tx.get("category") or "") == "external_buyer")
+    revenue_breakdown = {
+        "total_recorded_usdc": total_recorded_usdc,
+        "verification_probes_usdc": probe_usdc,
+        "external_sales_usdc": external_sales_usdc,
+        "unattributed_usdc": round(max(0.0, float(onchain_usdc) - total_recorded_usdc), 6),
+        "tx_count": len(public_txs),
+        "verification_probe_count": probe_count,
+        "external_sale_count": external_count,
+    }
+    explorer_addr_url = f"https://basescan.org/address/{usdc_address}#tokentxns" if usdc_address else ""
+
     return {
         "generated_at": utc_now_iso(),
         "ledger_updated_at": ledger.get("updated_at", ""),
@@ -358,11 +542,14 @@ def compute_metrics(
             "address": usdc_address,
             "balance": round(onchain_usdc, 6),
             "source": usdc_source,
+            "explorer_url": explorer_addr_url,
+            "revenue_breakdown": revenue_breakdown,
         },
         "entry_count": len(entries),
         "by_track": by_track,
         "by_rail": by_rail,
         "recent_entries": list(reversed(entries[-10:])),
+        "recent_transactions": public_txs[:50],
     }
 
 
@@ -609,8 +796,17 @@ def cmd_status(_args: argparse.Namespace) -> int:
     btc_price, price_source = fetch_btc_price()
     usd_inr, fx_source = fetch_usd_inr_rate()
     onchain_usdc, usdc_source = fetch_base_usdc_balance(usdc_address)
+    tx_store = sync_base_usdc_transactions(usdc_address)
     metrics = compute_metrics(
-        ledger, btc_price, price_source, usd_inr, fx_source, usdc_address, onchain_usdc, usdc_source
+        ledger,
+        btc_price,
+        price_source,
+        usd_inr,
+        fx_source,
+        usdc_address,
+        onchain_usdc,
+        usdc_source,
+        tx_store=tx_store,
     )
     write_status_file(metrics)
     print_status(metrics)
@@ -625,8 +821,17 @@ def cmd_handover(_args: argparse.Namespace) -> int:
     btc_price, price_source = fetch_btc_price()
     usd_inr, fx_source = fetch_usd_inr_rate()
     onchain_usdc, usdc_source = fetch_base_usdc_balance(usdc_address)
+    tx_store = sync_base_usdc_transactions(usdc_address)
     metrics = compute_metrics(
-        ledger, btc_price, price_source, usd_inr, fx_source, usdc_address, onchain_usdc, usdc_source
+        ledger,
+        btc_price,
+        price_source,
+        usd_inr,
+        fx_source,
+        usdc_address,
+        onchain_usdc,
+        usdc_source,
+        tx_store=tx_store,
     )
     write_status_file(metrics)
     write_handover_file(ledger, metrics, vault)

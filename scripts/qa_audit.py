@@ -89,6 +89,7 @@ def check_json_files(engines: list[str]) -> list[str]:
     errors: list[str] = []
     json_targets = [
         ROOT_DIR / "treasury" / "STATUS.json",
+        ROOT_DIR / "treasury" / "transactions.json",
         ROOT_DIR / "treasury" / "ledger.json",
         ROOT_DIR / "data" / "activity.json",
         ROOT_DIR / "company" / "LESSONS.json",
