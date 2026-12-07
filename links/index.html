@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Axionaut Lab — Free AI &amp; Dev Micro-Tools</title>
+    <meta name="description" content="Free zero-login AI & developer tools: TokenReceipt AI Burn Receipt, SlopScore 2026 GitHub Roast, SkillShield MCP Security Leaderboard, and Pro Kits." />
+    <style>
+      :root {
+        --bg: #070a12;
+        --card: #111726;
+        --card-hover: #182136;
+        --border: #24314d;
+        --text: #f8fafc;
+        --muted: #94a3b8;
+        --amber: #fbbf24;
+        --orange: #f97316;
+        --green: #10b981;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: radial-gradient(circle at top center, #1b1730 0%, var(--bg) 55%);
+        color: var(--text);
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+        display: flex;
+        justify-content: center;
+        padding: 28px 16px 48px;
+      }
+      .bio-wrap {
+        width: 100%;
+        max-width: 460px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .profile {
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 6px;
+      }
+      .avatar {
+        width: 72px;
+        height: 72px;
+        border-radius: 20px;
+        background: linear-gradient(135deg, var(--amber), var(--orange));
+        color: #090c14;
+        font-size: 32px;
+        font-weight: 900;
+        display: grid;
+        place-items: center;
+        box-shadow: 0 12px 30px rgba(249, 115, 22, 0.35);
+      }
+      .profile h1 { margin: 0; font-size: 21px; letter-spacing: -0.02em; }
+      .profile p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.4; }
+      .sec-label {
+        font-size: 11px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--amber);
+        margin: 6px 0 -4px 4px;
+      }
+      .link-card {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 14px 16px;
+        text-decoration: none;
+        color: var(--text);
+        transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+      }
+      .link-card:hover {
+        transform: translateY(-2px);
+        background: var(--card-hover);
+        border-color: var(--amber);
+      }
+      .link-card.featured {
+        border-color: rgba(251, 191, 36, 0.65);
+        background: linear-gradient(135deg, rgba(249, 115, 22, 0.14), var(--card));
+      }
+      .lc-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+      .lc-ico { font-size: 24px; flex-shrink: 0; }
+      .lc-title { font-size: 14.5px; font-weight: 800; line-height: 1.25; }
+      .lc-sub { font-size: 12px; color: var(--muted); margin-top: 2px; line-height: 1.3; }
+      .lc-pill {
+        flex-shrink: 0;
+        font-size: 11px;
+        font-weight: 800;
+        padding: 4px 8px;
+        border-radius: 999px;
+        background: rgba(16, 185, 129, 0.15);
+        color: #6ee7b7;
+      }
+      .lc-pill.paid {
+        background: rgba(251, 191, 36, 0.16);
+        color: var(--amber);
+      }
+      .footer {
+        text-align: center;
+        font-size: 11.5px;
+        color: var(--muted);
+        margin-top: 8px;
+      }
+      .footer a { color: var(--muted); }
+    </style>
+  </head>
+  <body>
+    <main class="bio-wrap">
+      <header class="profile">
+        <div class="avatar">⚡</div>
+        <h1>Axionaut Lab</h1>
+        <p>Zero-login AI &amp; developer micro-tools.<br />Try free below — 25% off Pro kits w/ code <strong>LAUNCH25</strong>.</p>
+      </header>
+
+      <div class="sec-label">Free Interactive Tools (Zero Login)</div>
+
+      <a class="link-card featured" href="../tokenreceipt/index.html">
+        <div class="lc-left">
+          <span class="lc-ico">🧾</span>
+          <div>
+            <div class="lc-title">TokenReceipt — Print Your AI Burn Receipt</div>
+            <div class="lc-sub">Calculate Claude/ChatGPT context bloat &amp; print a thermal receipt PNG</div>
+          </div>
+        </div>
+        <span class="lc-pill">FREE</span>
+      </a>
+
+      <a class="link-card featured" href="../slopscore/index.html">
+        <div class="lc-left">
+          <span class="lc-ico">🔥</span>
+          <div>
+            <div class="lc-title">SlopScore 2026 Wrapped — Roast Any GitHub Repo</div>
+            <div class="lc-sub">Instant 0–100 AI Slop grade, PNG roast card &amp; live README badge</div>
+          </div>
+        </div>
+        <span class="lc-pill">FREE</span>
+      </a>
+
+      <a class="link-card" href="../skillshield/leaderboard.html">
+        <div class="lc-left">
+          <span class="lc-ico">🛡️</span>
+          <div>
+            <div class="lc-title">AI Agent &amp; MCP Security Leaderboard (Dec 2026)</div>
+            <div class="lc-sub">39 top repos audited — 59% flagged. Check grades &amp; scan yours free</div>
+          </div>
+        </div>
+        <span class="lc-pill">FREE</span>
+      </a>
+
+      <a class="link-card" href="../finance-os/index.html">
+        <div class="lc-left">
+          <span class="lc-ico">💸</span>
+          <div>
+            <div class="lc-title">Freelance Rate &amp; Tax Reserve Calculator</div>
+            <div class="lc-sub">Instant hourly rate, tax reserve &amp; offline invoice studio</div>
+          </div>
+        </div>
+        <span class="lc-pill">FREE</span>
+      </a>
+
+      <div class="sec-label">Pro Kits (25% Off w/ Code LAUNCH25)</div>
+
+      <a class="link-card" href="https://axionaut.gumroad.com/l/tkuukr/LAUNCH25" target="_blank" rel="noopener noreferrer">
+        <div class="lc-left">
+          <span class="lc-ico">⚡</span>
+          <div>
+            <div class="lc-title">TokenReceipt Pro + Chrome/Firefox Extension</div>
+            <div class="lc-sub">70% Context Compressor prompts + Client AI Billing CSV</div>
+          </div>
+        </div>
+        <span class="lc-pill paid">$6.75</span>
+      </a>
+
+      <a class="link-card" href="https://axionaut.gumroad.com/l/wkkyj/LAUNCH25" target="_blank" rel="noopener noreferrer">
+        <div class="lc-left">
+          <span class="lc-ico">🧹</span>
+          <div>
+            <div class="lc-title">SlopScore 2026 Repo Remediation Kit</div>
+            <div class="lc-sub">Offline private-repo CLI + PR Slop Gate + .cursorrules</div>
+          </div>
+        </div>
+        <span class="lc-pill paid">$6.75</span>
+      </a>
+
+      <a class="link-card" href="https://axionaut.gumroad.com/l/amyws/LAUNCH25" target="_blank" rel="noopener noreferrer">
+        <div class="lc-left">
+          <span class="lc-ico">🔒</span>
+          <div>
+            <div class="lc-title">SkillShield Pro — AI &amp; MCP Security CLI + CI Kit</div>
+            <div class="lc-sub">Full offline scanner + GitHub Action + policy templates</div>
+          </div>
+        </div>
+        <span class="lc-pill paid">$14.25</span>
+      </a>
+
+      <div class="footer">
+        Built by <a href="../index.html">Axionaut / GoldRush</a> · <a href="https://github.com/axionaut/GoldRush" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </main>
+  </body>
+</html>
