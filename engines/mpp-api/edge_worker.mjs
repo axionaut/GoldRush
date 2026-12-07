@@ -36,7 +36,267 @@ const ROUTES = {
     amountRaw: "20000",
     description: "ERC-20 token approval & allowance risk scanner for any EVM wallet address",
   },
+  "POST /v1/safe-extract": {
+    priceUsd: "0.005",
+    amountRaw: "5000",
+    description: "SSRF-safe web page to clean Markdown extractor with prompt-injection & exfiltration scanning",
+  },
+  "GET /v1/token-risk": {
+    priceUsd: "0.01",
+    amountRaw: "10000",
+    description: "Deterministic EVM token honeypot, tax, mintability, proxy, and owner-risk security audit via GoPlus",
+  },
 };
+
+const SUPPORTED_TOKEN_RISK_CHAINS = new Set([1, 8453, 42161, 137, 56, 10]);
+
+export function validateSafePublicUrl(rawUrl) {
+  if (typeof rawUrl !== "string" || !rawUrl.trim()) {
+    return { ok: false, error: "Missing required string field: url" };
+  }
+  let parsed;
+  try {
+    parsed = new URL(rawUrl.trim());
+  } catch {
+    return { ok: false, error: "Invalid URL format" };
+  }
+  if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
+    return { ok: false, error: `Blocked non-HTTP(S) scheme: ${parsed.protocol}` };
+  }
+
+  let host = parsed.hostname.toLowerCase().replace(/\.+$/, "");
+  if (host.startsWith("[") && host.endsWith("]")) {
+    host = host.slice(1, -1);
+  }
+  if (!host) {
+    return { ok: false, error: "Blocked empty hostname" };
+  }
+
+  // Block localhost & local domains
+  if (
+    host === "localhost" ||
+    host.endsWith(".localhost") ||
+    host.endsWith(".local") ||
+    host.endsWith(".internal")
+  ) {
+    return { ok: false, error: `SSRF blocked local hostname: ${host}` };
+  }
+
+  // Block IPv6 loopback, unspecified, link-local, unique-local, and IPv4-mapped private addresses
+  if (
+    host === "::1" ||
+    host === "::" ||
+    host === "0:0:0:0:0:0:0:1" ||
+    host === "0:0:0:0:0:0:0:0" ||
+    host.startsWith("fe80:") ||
+    host.startsWith("fc") && host.includes(":") ||
+    host.startsWith("fd") && host.includes(":") ||
+    host.startsWith("::ffff:")
+  ) {
+    return { ok: false, error: `SSRF blocked IPv6 address: ${host}` };
+  }
+
+  // Block raw integer/hex IP encodings (e.g., 2130706433 or 0x7f000001)
+  if (/^(?:0x[0-9a-f]+|\d+)$/i.test(host)) {
+    return { ok: false, error: `SSRF blocked numeric IP host: ${host}` };
+  }
+
+  // Block IPv4 loopback, private, link-local, CGNAT, and 0.0.0.0/8
+  const ipv4Match = host.match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/);
+  if (ipv4Match) {
+    const a = Number(ipv4Match[1]);
+    const b = Number(ipv4Match[2]);
+    const c = Number(ipv4Match[3]);
+    const d = Number(ipv4Match[4]);
+    if (a > 255 || b > 255 || c > 255 || d > 255) {
+      return { ok: false, error: `Invalid IPv4 address: ${host}` };
+    }
+    if (
+      a === 0 ||
+      a === 10 ||
+      a === 127 ||
+      (a === 169 && b === 254) ||
+      (a === 192 && b === 168) ||
+      (a === 172 && b >= 16 && b <= 31) ||
+      (a === 100 && b >= 64 && b <= 127)
+    ) {
+      return { ok: false, error: `SSRF blocked private/reserved IPv4 address: ${host}` };
+    }
+  }
+
+  return { ok: true, url: parsed.toString() };
+}
+
+function decodeHtmlEntities(str) {
+  return String(str ?? "")
+    .replace(/&nbsp;/gi, " ")
+    .replace(/&amp;/gi, "&")
+    .replace(/&lt;/gi, "<")
+    .replace(/&gt;/gi, ">")
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;|&apos;/gi, "'")
+    .replace(/&#x([0-9a-f]+);/gi, (_, hex) => {
+      const cp = parseInt(hex, 16);
+      return Number.isFinite(cp) && cp > 0 && cp <= 0x10ffff ? String.fromCodePoint(cp) : "";
+    })
+    .replace(/&#(\d+);/g, (_, dec) => {
+      const cp = parseInt(dec, 10);
+      return Number.isFinite(cp) && cp > 0 && cp <= 0x10ffff ? String.fromCodePoint(cp) : "";
+    });
+}
+
+function stripInvisibleUnicode(str) {
+  return String(str ?? "")
+    .replace(/[\u200B-\u200F\u202A-\u202E\u2060-\u206F\uFEFF]/g, "")
+    .replace(/[\u{E0000}-\u{E007F}]/gu, "");
+}
+
+function htmlToCleanMarkdown(rawHtml, maxChars) {
+  const bounded = String(rawHtml ?? "").slice(0, 512000);
+  const titleMatch = bounded.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i);
+  const title = stripInvisibleUnicode(decodeHtmlEntities(titleMatch ? titleMatch[1] : ""))
+    .replace(/\s+/g, " ")
+    .trim();
+
+  let body = bounded;
+  const bodyMatch = bounded.match(/<body\b[^>]*>([\s\S]*?)<\/body>/i);
+  if (bodyMatch) body = bodyMatch[1];
+
+  // Strip scripts, styles, noscript, comments, and hidden display:none / visibility:hidden snippets
+  body = body
+    .replace(/<!--[\s\S]*?-->/g, " ")
+    .replace(/<(script|style|noscript|svg|template)\b[^>]*>[\s\S]*?<\/\1>/gi, " ")
+    .replace(
+      /<([a-z0-9]+)\b[^>]*style\s*=\s*["'][^"']*(?:display\s*:\s*none|visibility\s*:\s*hidden)[^"']*["'][^>]*>[\s\S]*?<\/\1>/gi,
+      " "
+    )
+    .replace(/<([a-z0-9]+)\b[^>]*\bhidden(?:\s*=\s*(?:["'][^"']*["']|[^\s>]+))?[^>]*>[\s\S]*?<\/\1>/gi, " ");
+
+  // Convert basic HTML structure to Markdown-friendly text
+  body = body
+    .replace(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi, "\n\n# $1\n\n")
+    .replace(/<h2\b[^>]*>([\s\S]*?)<\/h2>/gi, "\n\n## $1\n\n")
+    .replace(/<h3\b[^>]*>([\s\S]*?)<\/h3>/gi, "\n\n### $1\n\n")
+    .replace(/<h[4-6]\b[^>]*>([\s\S]*?)<\/h[4-6]>/gi, "\n\n#### $1\n\n")
+    .replace(/<li\b[^>]*>/gi, "\n- ")
+    .replace(/<br\s*\/?>/gi, "\n")
+    .replace(/<\/(p|div|section|article|main|header|footer|tr|blockquote|pre|ul|ol)>/gi, "\n\n")
+    .replace(/<[^>]+>/g, " ");
+
+  body = stripInvisibleUnicode(decodeHtmlEntities(body))
+    .replace(/\r\n?/g, "\n")
+    .replace(/[ \t]+\n/g, "\n")
+    .replace(/\n[ \t]+/g, "\n")
+    .replace(/[ \t]{2,}/g, " ")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+
+  const markdown = body.length > maxChars ? body.slice(0, maxChars) : body;
+  return { title, markdown };
+}
+
+function normalizeGoPlusTokenRisk(chainId, address, info) {
+  const is_honeypot = info.is_honeypot === "1";
+  const buy_tax = Number.isFinite(parseFloat(info.buy_tax)) ? parseFloat(info.buy_tax) : 0;
+  const sell_tax = Number.isFinite(parseFloat(info.sell_tax)) ? parseFloat(info.sell_tax) : 0;
+  const is_mintable = info.is_mintable === "1";
+  const is_proxy = info.is_proxy === "1";
+  const is_open_source = info.is_open_source === "1";
+  const owner_change_balance = info.owner_change_balance === "1";
+
+  const red_flags = [];
+  let score = 0;
+
+  if (is_honeypot) {
+    score += 100;
+    red_flags.push("HONEYPOT_DETECTED: Token is flagged as a honeypot");
+  }
+  if (owner_change_balance) {
+    score += 45;
+    red_flags.push("OWNER_CHANGE_BALANCE: Owner can arbitrarily modify holder balances");
+  }
+  if (info.selfdestruct === "1") {
+    score += 45;
+    red_flags.push("SELFDESTRUCT: Contract can self-destruct");
+  }
+  if (info.cannot_sell_all === "1") {
+    score += 40;
+    red_flags.push("CANNOT_SELL_ALL: Holders cannot sell their full token balance");
+  }
+  if (info.can_take_back_ownership === "1") {
+    score += 35;
+    red_flags.push("RECLAIMABLE_OWNERSHIP: Owner can reclaim renounced ownership");
+  }
+  if (info.hidden_owner === "1") {
+    score += 30;
+    red_flags.push("HIDDEN_OWNER: Contract has a hidden owner");
+  }
+  if (!is_open_source) {
+    score += 30;
+    red_flags.push("UNVERIFIED_SOURCE: Contract source code is not open-source");
+  }
+  if (sell_tax >= 0.5) {
+    score += 60;
+    red_flags.push(`EXTREME_SELL_TAX: Sell tax is ${(sell_tax * 100).toFixed(1)}%`);
+  } else if (sell_tax >= 0.1) {
+    score += 30;
+    red_flags.push(`HIGH_SELL_TAX: Sell tax is ${(sell_tax * 100).toFixed(1)}%`);
+  } else if (sell_tax > 0.05) {
+    score += 15;
+    red_flags.push(`ELEVATED_SELL_TAX: Sell tax is ${(sell_tax * 100).toFixed(1)}%`);
+  }
+  if (buy_tax >= 0.5) {
+    score += 50;
+    red_flags.push(`EXTREME_BUY_TAX: Buy tax is ${(buy_tax * 100).toFixed(1)}%`);
+  } else if (buy_tax >= 0.1) {
+    score += 25;
+    red_flags.push(`HIGH_BUY_TAX: Buy tax is ${(buy_tax * 100).toFixed(1)}%`);
+  } else if (buy_tax > 0.05) {
+    score += 10;
+    red_flags.push(`ELEVATED_BUY_TAX: Buy tax is ${(buy_tax * 100).toFixed(1)}%`);
+  }
+  if (is_mintable) {
+    score += 15;
+    red_flags.push("MINTABLE: Token supply can be minted by a privileged role");
+  }
+  if (is_proxy) {
+    score += 10;
+    red_flags.push("UPGRADEABLE_PROXY: Token contract uses an upgradeable proxy");
+  }
+  if (info.transfer_pausable === "1") {
+    score += 15;
+    red_flags.push("TRANSFER_PAUSABLE: Token transfers can be paused");
+  }
+  if (info.is_blacklisted === "1") {
+    score += 15;
+    red_flags.push("BLACKLIST_FUNCTION: Contract can blacklist holder addresses");
+  }
+
+  const risk_score = Math.min(100, score);
+  let verdict = "PASS";
+  if (is_honeypot || owner_change_balance || risk_score >= 60) {
+    verdict = "BLOCK";
+  } else if (risk_score >= 20 || red_flags.length > 0) {
+    verdict = "WARN";
+  }
+
+  return {
+    chain_id: chainId,
+    address,
+    token_name: String(info.token_name || ""),
+    token_symbol: String(info.token_symbol || ""),
+    is_honeypot,
+    buy_tax,
+    sell_tax,
+    is_mintable,
+    is_proxy,
+    is_open_source,
+    owner_change_balance,
+    verdict,
+    risk_score,
+    red_flags,
+  };
+}
 
 const CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*",
@@ -237,9 +497,9 @@ function buildOpenApi(origin, currency) {
     openapi: "3.1.0",
     info: {
       title: "SkillShield MPP Security API",
-      version: "1.0.0",
+      version: "1.1.0",
       description:
-        "Deterministic AI Agent & MCP static security firewall (SKILL.md / .mcp.json), pre-sign EVM transaction drainer guard, and ERC-20 wallet approval scanner billed per request over Machine Payments Protocol (MPP) on Tempo mainnet.",
+        "Deterministic AI Agent & MCP static security firewall (SKILL.md / .mcp.json), pre-sign EVM transaction drainer guard, ERC-20 wallet approval scanner, SSRF-safe web-to-Markdown prompt-injection extractor, and EVM token honeypot/risk auditor billed per request over Machine Payments Protocol (MPP) on Tempo mainnet.",
       contact: {
         name: "Axionaut Lab",
         url: "https://axionaut.github.io/GoldRush/skillshield/",
@@ -361,6 +621,98 @@ function buildOpenApi(origin, currency) {
           },
         },
       },
+      "/v1/safe-extract": {
+        post: {
+          operationId: "safeExtractWebMarkdown",
+          summary: "SSRF-safe web page to clean Markdown extractor with prompt-injection & exfiltration scan",
+          "x-payment-info": mppProto("0.005"),
+          requestBody: {
+            required: true,
+            content: {
+              "application/json": {
+                schema: {
+                  type: "object",
+                  required: ["url"],
+                  properties: {
+                    url: { type: "string", format: "uri", description: "Public http(s) URL to fetch and sanitize" },
+                    max_chars: { type: "integer", default: 12000, minimum: 200, maximum: 50000, description: "Maximum extracted Markdown character length" },
+                  },
+                },
+              },
+            },
+          },
+          responses: {
+            "200": {
+              description: "Sanitized page Markdown and prompt-injection security scan result",
+              content: {
+                "application/json": {
+                  schema: {
+                    type: "object",
+                    properties: {
+                      url: { type: "string" },
+                      status: { type: "integer" },
+                      title: { type: "string" },
+                      markdown: { type: "string" },
+                      char_count: { type: "integer" },
+                      threats_detected: { type: "integer" },
+                      verdict: { type: "string" },
+                      risk_score: { type: "number" },
+                      findings: { type: "array", items: { type: "object" } },
+                    },
+                  },
+                },
+              },
+            },
+            "402": { description: "Payment Required (MPP Tempo challenge in WWW-Authenticate header)" },
+          },
+        },
+      },
+      "/v1/token-risk": {
+        get: {
+          operationId: "auditTokenRisk",
+          summary: "Deterministic EVM token honeypot, buy/sell tax, mintability, proxy, and owner-risk audit via GoPlus",
+          "x-payment-info": mppProto("0.01"),
+          parameters: [
+            { name: "address", in: "query", required: true, schema: { type: "string" }, description: "ERC-20 token contract address (0x...)" },
+            {
+              name: "chain_id",
+              in: "query",
+              required: false,
+              schema: { type: "integer", default: 8453, enum: [1, 8453, 42161, 137, 56, 10] },
+              description: "EVM chain ID (1=Ethereum, 8453=Base, 42161=Arbitrum, 137=Polygon, 56=BSC, 10=Optimism)",
+            },
+          ],
+          responses: {
+            "200": {
+              description: "Normalized deterministic EVM token security audit",
+              content: {
+                "application/json": {
+                  schema: {
+                    type: "object",
+                    properties: {
+                      chain_id: { type: "integer" },
+                      address: { type: "string" },
+                      token_name: { type: "string" },
+                      token_symbol: { type: "string" },
+                      is_honeypot: { type: "boolean" },
+                      buy_tax: { type: "number" },
+                      sell_tax: { type: "number" },
+                      is_mintable: { type: "boolean" },
+                      is_proxy: { type: "boolean" },
+                      is_open_source: { type: "boolean" },
+                      owner_change_balance: { type: "boolean" },
+                      verdict: { type: "string", enum: ["PASS", "WARN", "BLOCK"] },
+                      risk_score: { type: "number" },
+                      red_flags: { type: "array", items: { type: "string" } },
+                    },
+                  },
+                },
+              },
+            },
+            "402": { description: "Payment Required (MPP Tempo challenge in WWW-Authenticate header)" },
+          },
+        },
+      },
     },
   };
 }
@@ -435,7 +787,9 @@ export default {
           `## Paid Endpoints\n` +
           `- POST ${origin}/v1/scan-skill ($0.02) — Static firewall for SKILL.md & .mcp.json\n` +
           `- POST ${origin}/v1/tx-sign-guard ($0.03) — Pre-sign EVM transaction & drainer firewall\n` +
-          `- GET ${origin}/v1/wallet-approvals?address=0x... ($0.02) — ERC-20 wallet approval scanner\n`
+          `- GET ${origin}/v1/wallet-approvals?address=0x... ($0.02) — ERC-20 wallet approval scanner\n` +
+          `- POST ${origin}/v1/safe-extract ($0.005) — SSRF-safe web-to-Markdown extractor + prompt-injection scan\n` +
+          `- GET ${origin}/v1/token-risk?address=0x...&chain_id=8453 ($0.01) — EVM token honeypot, tax & owner-risk audit\n`
       );
     }
 
@@ -484,8 +838,118 @@ export default {
       if (!body.content || typeof body.content !== "string") {
         return jsonResp({ error: "Missing required string field: content" }, 400, receiptHeaders);
       }
-      const result = scanSkillMarkdown(body.content, body.filename || "SKILL.md");
+      const result = await scanSkillMarkdown(body.content, { sourceName: body.filename || "SKILL.md" });
       return jsonResp(result, 200, receiptHeaders);
+    }
+
+    if (routeKey === "POST /v1/safe-extract") {
+      let body = {};
+      try {
+        body = await request.json();
+      } catch {
+        return jsonResp({ error: "Invalid JSON body" }, 400, receiptHeaders);
+      }
+
+      const urlCheck = validateSafePublicUrl(body.url);
+      if (!urlCheck.ok) {
+        return jsonResp({ error: urlCheck.error }, 400, receiptHeaders);
+      }
+
+      const rawMax = Number(body.max_chars ?? 12000);
+      const maxChars = Number.isFinite(rawMax) ? Math.min(50000, Math.max(200, Math.floor(rawMax))) : 12000;
+
+      let upstream;
+      try {
+        upstream = await fetch(urlCheck.url, {
+          method: "GET",
+          redirect: "follow",
+          signal: AbortSignal.timeout(8000),
+          headers: {
+            "User-Agent": "SkillShield-SafeExtract/1.0",
+            Accept: "text/html, text/plain, text/markdown, application/xhtml+xml;q=0.9, */*;q=0.1",
+          },
+        });
+      } catch (err) {
+        return jsonResp({ error: `Upstream fetch failed: ${err?.message || String(err)}` }, 502, receiptHeaders);
+      }
+
+      if (upstream.url) {
+        const finalCheck = validateSafePublicUrl(upstream.url);
+        if (!finalCheck.ok) {
+          return jsonResp({ error: `Redirect blocked: ${finalCheck.error}` }, 400, receiptHeaders);
+        }
+      }
+
+      const rawText = await upstream.text();
+      const { title, markdown } = htmlToCleanMarkdown(rawText, maxChars);
+      const scan = await scanSkillMarkdown(markdown, { sourceName: upstream.url || urlCheck.url });
+      const findings = Array.isArray(scan?.findings) ? scan.findings : [];
+
+      return jsonResp(
+        {
+          url: upstream.url || urlCheck.url,
+          status: upstream.status,
+          title,
+          markdown,
+          char_count: markdown.length,
+          threats_detected: findings.length,
+          verdict: scan?.verdict || "SAFE",
+          risk_score: scan?.risk_score ?? 0,
+          findings,
+        },
+        200,
+        receiptHeaders
+      );
+    }
+
+    if (routeKey === "GET /v1/token-risk") {
+      const rawAddr = (url.searchParams.get("address") || "").trim();
+      if (!/^0x[a-fA-F0-9]{40}$/.test(rawAddr)) {
+        return jsonResp({ error: "Missing or invalid required query param: address (expected 0x + 40 hex chars)" }, 400, receiptHeaders);
+      }
+      const chainId = Number(url.searchParams.get("chain_id") || "8453");
+      if (!Number.isInteger(chainId) || !SUPPORTED_TOKEN_RISK_CHAINS.has(chainId)) {
+        return jsonResp(
+          { error: "Unsupported chain_id. Supported chains: 1, 8453, 42161, 137, 56, 10" },
+          400,
+          receiptHeaders
+        );
+      }
+
+      const addrLower = rawAddr.toLowerCase();
+      const goplusUrl = `https://api.gopluslabs.io/api/v1/token_security/${chainId}?contract_addresses=${addrLower}`;
+      let gpRes;
+      try {
+        gpRes = await fetch(goplusUrl, {
+          method: "GET",
+          signal: AbortSignal.timeout(8000),
+          headers: { Accept: "application/json", "User-Agent": "SkillShield-TokenRisk/1.0" },
+        });
+      } catch (err) {
+        return jsonResp({ error: `GoPlus API fetch failed: ${err?.message || String(err)}` }, 502, receiptHeaders);
+      }
+
+      if (!gpRes.ok) {
+        return jsonResp({ error: `GoPlus API returned HTTP ${gpRes.status}` }, 502, receiptHeaders);
+      }
+
+      let gpData;
+      try {
+        gpData = await gpRes.json();
+      } catch {
+        return jsonResp({ error: "Invalid JSON from GoPlus API" }, 502, receiptHeaders);
+      }
+
+      const info = gpData?.result?.[addrLower];
+      if (!info || typeof info !== "object") {
+        return jsonResp(
+          { error: "Token not found in GoPlus Security registry for this chain", chain_id: chainId, address: addrLower },
+          404,
+          receiptHeaders
+        );
+      }
+
+      return jsonResp(normalizeGoPlusTokenRisk(chainId, addrLower, info), 200, receiptHeaders);
     }
 
     const txRoutes = createTxGuardRoutes();
