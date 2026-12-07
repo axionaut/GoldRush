@@ -1,6 +1,14 @@
 {
-  "updated_at": "2026-12-07T03:06:00Z",
+  "updated_at": "2026-12-07T03:45:00Z",
   "entries": [
+    {
+      "id": "evt-sprint17-txguard",
+      "timestamp": "2026-12-07T03:45:00Z",
+      "category": "x402",
+      "title": "Sprint 17: EVM TX Sign Guard & Wallet Approvals Live (24 Routes)",
+      "detail": "Deployed tx_guard.mjs ($0.03 /v1/tx-sign-guard, $0.02 /v1/wallet-approvals, guard_evm_tx MCP tool) to Cloudflare Worker and indexed across x402scan (23 registered), 402index, Ultravioleta DAO, Official MCP Registry v4.2.0, and 1ly.store.",
+      "link": "https://goldrush-x402-api.goldrush-axionaut.workers.dev/health"
+    },
     {
       "id": "evt-sprint16-mcp",
       "timestamp": "2026-12-07T03:06:00Z",

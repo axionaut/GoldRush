@@ -1,6 +1,6 @@
 {
-  "updated_utc": "2026-12-07T03:06:00Z",
-  "company_status": "SPRINT_16_CRAWLER_ZERO_404_405_HARDENED",
+  "updated_utc": "2026-12-07T03:45:00Z",
+  "company_status": "SPRINT_17_TX_GUARD_LIVE_24_ROUTES_5_DIRECTORIES",
   "verified_constraints": [
     {
       "id": "mcp-streamable-http-200-and-crawler-discovery",
@@ -327,6 +327,11 @@
       "timestamp_utc": "2026-12-07T03:06:00Z",
       "reviewer": "Sprint 16 Boardroom Autonomous Cycle",
       "decision": "Fixed every live Cloudflare Observability 404/405 crawler failure: changed POST /mcp unknown-method HTTP status 404->200 (-32601), added DELETE/HEAD/JSON-RPC batch handling on /mcp, made unpaid GET on POST-only paid routes emit 402 PAYMENT-REQUIRED instead of 405, and added /mcp/server-card, /.well-known/ard.json, /.well-known/ai-catalog.json, /skill.md, and /.well-known/security.txt (13/13 tests pass; live Cloudflare Worker deployed preserving ONELY_PROXY_SECRET)."
+    },
+    {
+      "timestamp_utc": "2026-12-07T03:45:00Z",
+      "reviewer": "Sprint 17 Boardroom Autonomous Cycle",
+      "decision": "Confirmed 0 live 404/405 errors post-Sprint 16 deploy in Cloudflare Observability. Deployed tx_guard.mjs live to Cloudflare Worker goldrush-x402-api (SHA-256 1b32830d..., preserving ONELY_PROXY_SECRET + all 6 plain_text bindings), expanding live Worker from 22 -> 24 paid routes ($0.03 POST /v1/tx-sign-guard, $0.02 GET /v1/wallet-approvals) and 4 -> 5 MCP tools (guard_evm_tx). Registered across all 5 zero-KYC channels: x402scan (200: 23 registered/28 total, 0 failed), 402index (201+201), Ultravioleta DAO (201+200), Official MCP Registry v4.2.0 (200), and 1ly.store/goldrush (wallet-approvals live)."
     }
   ]
 }
