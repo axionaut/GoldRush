@@ -32,9 +32,10 @@
       }
       a { color: var(--amber); }
       .wrap {
-        max-width: 1120px;
-        margin: 0 auto;
-        padding: 22px 18px 56px;
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        padding: 22px clamp(18px, 3vw, 48px) 56px;
         display: flex;
         flex-direction: column;
         gap: 18px;

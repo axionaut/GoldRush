@@ -68,7 +68,7 @@
       }
       a { color: var(--blue); text-decoration: none; }
       a:hover { text-decoration: underline; }
-      .wrap { max-width: 1120px; margin: 0 auto; padding: 24px 18px 60px; }
+      .wrap { width: 100%; max-width: none; margin: 0; padding: 24px clamp(18px, 3vw, 48px) 60px; }
       .topbar {
         display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
         padding-bottom: 18px; border-bottom: 1px solid var(--border);
