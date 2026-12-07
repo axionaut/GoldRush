@@ -1,0 +1,2061 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Corporate BS Translator — Instant Brutal English for Job Posts, LinkedIn &amp; Boss Emails</title>
+    <meta
+      name="description"
+      content="Paste any LinkedIn bio, job posting, or passive-aggressive boss email to get an instant 0–100 Corporate BS Score, line-by-line brutal English translation, and a 1080x1920 Instagram Story Roast Card PNG."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Corporate BS Translator — What They Wrote vs. What They Actually Mean" />
+    <meta
+      property="og:description"
+      content="Zero-login corporate jargon detector with 55+ brutal translation rules, 0–100 BS Score, funny archetype, and 1-click 1080x1920 IG Story Roast Card PNG."
+    />
+    <meta property="og:url" content="https://axionaut.github.io/GoldRush/bsmeter/" />
+    <meta name="theme-color" content="#07090f" />
+    <style>
+      :root {
+        --bg: #07090f;
+        --panel: #101421;
+        --panel-2: #161c2e;
+        --panel-3: #1c243b;
+        --border: #242e48;
+        --text: #f8fafc;
+        --muted: #94a3b8;
+        --yellow: #facc15;
+        --amber: #fbbf24;
+        --orange: #f97316;
+        --red: #ff3358;
+        --red-soft: rgba(255, 51, 88, 0.16);
+        --yellow-soft: rgba(250, 204, 21, 0.15);
+        --green: #10b981;
+        --sky: #38bdf8;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        overflow-x: hidden;
+      }
+
+      body {
+        min-height: 100vh;
+        background:
+          radial-gradient(circle at 10% 0%, rgba(250, 204, 21, 0.14) 0%, transparent 40%),
+          radial-gradient(circle at 90% 6%, rgba(255, 51, 88, 0.15) 0%, transparent 42%),
+          var(--bg);
+        color: var(--text);
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: var(--amber);
+      }
+
+      .wrap {
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        padding: 18px clamp(16px, 3vw, 48px) 56px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      /* Topbar */
+      .topbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .brand-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 14px;
+        border-radius: 999px;
+        font-size: 11.5px;
+        font-weight: 800;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+        background: var(--yellow-soft);
+        border: 1px solid rgba(250, 204, 21, 0.48);
+        color: var(--yellow);
+      }
+
+      .top-links {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        font-size: 13px;
+        flex-wrap: wrap;
+      }
+
+      .top-links a {
+        color: var(--muted);
+        text-decoration: none;
+        font-weight: 600;
+        transition: color 0.15s ease;
+      }
+
+      .top-links a:hover {
+        color: var(--yellow);
+      }
+
+      /* Hero */
+      .hero {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .hero h1 {
+        margin: 0;
+        font-size: clamp(28px, 3.8vw, 46px);
+        font-weight: 900;
+        letter-spacing: -0.03em;
+        line-height: 1.08;
+      }
+
+      .hero h1 span {
+        background: linear-gradient(90deg, var(--yellow), var(--orange), var(--red));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .hero p {
+        margin: 0;
+        font-size: clamp(14px, 1.35vw, 17px);
+        color: var(--muted);
+        max-width: 78ch;
+        line-height: 1.5;
+      }
+
+      /* Main 2-column Full-Width Workspace */
+      .workspace {
+        display: grid;
+        grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+        gap: 20px;
+        align-items: stretch;
+      }
+
+      .panel {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+      }
+
+      .panel-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .panel-title {
+        font-size: 12px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--amber);
+      }
+
+      .meta-count {
+        font-size: 12px;
+        color: var(--muted);
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* Presets */
+      .presets {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .preset-btn {
+        appearance: none;
+        border: 1px solid var(--border);
+        background: var(--panel-2);
+        color: var(--text);
+        border-radius: 11px;
+        padding: 10px 10px;
+        font-size: 12.5px;
+        font-weight: 700;
+        cursor: pointer;
+        text-align: left;
+        line-height: 1.25;
+        transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+        display: flex;
+        align-items: center;
+        gap: 7px;
+      }
+
+      .preset-btn:hover {
+        transform: translateY(-1px);
+        border-color: var(--yellow);
+        background: var(--panel-3);
+      }
+
+      .preset-btn.active {
+        border-color: var(--yellow);
+        background: linear-gradient(135deg, rgba(250, 204, 21, 0.16), rgba(255, 51, 88, 0.1));
+        color: #fef08a;
+      }
+
+      /* Textarea */
+      .input-box {
+        width: 100%;
+        min-height: 185px;
+        resize: vertical;
+        border-radius: 14px;
+        border: 1px solid var(--border);
+        background: #0a0d16;
+        color: var(--text);
+        font-family: inherit;
+        font-size: 15px;
+        line-height: 1.55;
+        padding: 14px 16px;
+        outline: none;
+        transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      }
+
+      .input-box:focus {
+        border-color: var(--yellow);
+        box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.16);
+      }
+
+      .input-actions {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .btn-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        appearance: none;
+        border: 1px solid var(--border);
+        background: var(--panel-2);
+        color: var(--text);
+        border-radius: 11px;
+        padding: 10px 16px;
+        font-size: 13.5px;
+        font-weight: 800;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+      }
+
+      .btn:hover {
+        transform: translateY(-1px);
+        border-color: var(--amber);
+      }
+
+      .btn-primary {
+        border: none;
+        background: linear-gradient(135deg, var(--yellow), var(--orange));
+        color: #090b12;
+        box-shadow: 0 10px 26px rgba(249, 115, 22, 0.28);
+      }
+
+      .btn-primary:hover {
+        box-shadow: 0 12px 30px rgba(249, 115, 22, 0.42);
+      }
+
+      .btn-danger {
+        border: none;
+        background: linear-gradient(135deg, var(--red), #e11d48);
+        color: #fff;
+        box-shadow: 0 10px 26px rgba(255, 51, 88, 0.3);
+      }
+
+      .btn-danger:hover {
+        box-shadow: 0 12px 30px rgba(255, 51, 88, 0.48);
+      }
+
+      .btn-ghost {
+        background: transparent;
+        color: var(--muted);
+      }
+
+      .btn-ghost:hover {
+        color: var(--text);
+      }
+
+      /* X-Ray Highlighted Text */
+      .xray-box {
+        background: #0a0d16;
+        border: 1px dashed #2a3654;
+        border-radius: 13px;
+        padding: 13px 15px;
+        font-size: 13.5px;
+        line-height: 1.7;
+        color: #cbd5e1;
+        max-height: 165px;
+        overflow-y: auto;
+      }
+
+      .xray-label {
+        font-size: 11px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--muted);
+        margin-bottom: 6px;
+      }
+
+      mark.bs-hit {
+        background: rgba(255, 51, 88, 0.24);
+        color: #ffe4e6;
+        border-bottom: 2px solid var(--red);
+        border-radius: 4px;
+        padding: 1px 4px;
+        font-weight: 700;
+        cursor: help;
+      }
+
+      /* Scoreboard Panel */
+      .score-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        flex-wrap: wrap;
+        background: linear-gradient(135deg, rgba(255, 51, 88, 0.1), rgba(250, 204, 21, 0.06));
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 18px 20px;
+      }
+
+      .score-num-wrap {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+      }
+
+      .score-num {
+        font-size: clamp(54px, 6vw, 76px);
+        font-weight: 950;
+        line-height: 0.95;
+        letter-spacing: -0.04em;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .score-denom {
+        font-size: 20px;
+        font-weight: 800;
+        color: var(--muted);
+      }
+
+      .grade-block {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        text-align: right;
+        gap: 6px;
+      }
+
+      .grade-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 14px;
+        border-radius: 999px;
+        font-size: 15px;
+        font-weight: 900;
+        letter-spacing: 0.03em;
+        border: 1px solid currentColor;
+      }
+
+      .archetype-title {
+        font-size: clamp(18px, 2vw, 24px);
+        font-weight: 900;
+        letter-spacing: -0.02em;
+        color: var(--text);
+      }
+
+      .meter-track {
+        width: 100%;
+        height: 14px;
+        border-radius: 999px;
+        background: #0a0d16;
+        border: 1px solid var(--border);
+        overflow: hidden;
+        position: relative;
+      }
+
+      .meter-fill {
+        height: 100%;
+        width: 0%;
+        border-radius: 999px;
+        background: linear-gradient(90deg, var(--green), var(--yellow), var(--orange), var(--red));
+        transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .verdict-box {
+        background: var(--panel-2);
+        border-left: 4px solid var(--red);
+        border-radius: 10px;
+        padding: 12px 14px;
+        font-size: 14.5px;
+        font-weight: 600;
+        line-height: 1.45;
+        color: #f1f5f9;
+      }
+
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .stat-card {
+        background: var(--panel-2);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .stat-label {
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--muted);
+      }
+
+      .stat-val {
+        font-size: 20px;
+        font-weight: 900;
+        font-variant-numeric: tabular-nums;
+        color: var(--text);
+      }
+
+      .share-bar {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-top: auto;
+      }
+
+      .share-bar .btn {
+        justify-content: center;
+        padding: 13px 16px;
+        font-size: 14px;
+      }
+
+      /* Line-by-Line Translation Cards */
+      .cards-section {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .section-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .section-head h2 {
+        margin: 0;
+        font-size: clamp(19px, 2vw, 24px);
+        font-weight: 900;
+        letter-spacing: -0.02em;
+      }
+
+      .pill-count {
+        font-size: 12.5px;
+        font-weight: 800;
+        padding: 5px 12px;
+        border-radius: 999px;
+        background: var(--red-soft);
+        color: #fda4af;
+        border: 1px solid rgba(255, 51, 88, 0.38);
+      }
+
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+        gap: 14px;
+      }
+
+      .trans-card {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 15px;
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        transition: transform 0.14s ease, border-color 0.15s ease;
+      }
+
+      .trans-card:hover {
+        transform: translateY(-2px);
+        border-color: rgba(250, 204, 21, 0.55);
+      }
+
+      .tc-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .sev-tag {
+        font-size: 10.5px;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        padding: 3px 9px;
+        border-radius: 999px;
+      }
+
+      .sev-critical {
+        background: rgba(255, 51, 88, 0.2);
+        color: #ff6b86;
+        border: 1px solid rgba(255, 51, 88, 0.45);
+      }
+
+      .sev-red {
+        background: rgba(249, 115, 22, 0.2);
+        color: #fdba74;
+        border: 1px solid rgba(249, 115, 22, 0.45);
+      }
+
+      .sev-cringe {
+        background: rgba(250, 204, 21, 0.18);
+        color: #fde047;
+        border: 1px solid rgba(250, 204, 21, 0.45);
+      }
+
+      .sev-passive {
+        background: rgba(168, 85, 247, 0.2);
+        color: #d8b4fe;
+        border: 1px solid rgba(168, 85, 247, 0.45);
+      }
+
+      .pts-tag {
+        font-size: 11.5px;
+        font-weight: 800;
+        color: var(--muted);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .tc-pair {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .tc-wrote {
+        background: #0a0d16;
+        border: 1px solid #1e263b;
+        border-radius: 10px;
+        padding: 10px 12px;
+      }
+
+      .tc-mean {
+        background: linear-gradient(135deg, rgba(250, 204, 21, 0.1), rgba(255, 51, 88, 0.08));
+        border: 1px solid rgba(250, 204, 21, 0.32);
+        border-radius: 10px;
+        padding: 11px 12px;
+      }
+
+      .tc-sublabel {
+        font-size: 10px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--muted);
+        margin-bottom: 4px;
+      }
+
+      .tc-wrote-text {
+        font-size: 14px;
+        font-weight: 700;
+        color: #e2e8f0;
+      }
+
+      .tc-mean-text {
+        font-size: 14.5px;
+        font-weight: 800;
+        color: #fef08a;
+        line-height: 1.4;
+      }
+
+      .clean-card {
+        grid-column: 1 / -1;
+        background: rgba(16, 185, 129, 0.1);
+        border: 1px solid rgba(16, 185, 129, 0.45);
+        border-radius: 16px;
+        padding: 24px;
+        text-align: center;
+        color: #a7f3d0;
+        font-size: 16px;
+        font-weight: 700;
+      }
+
+      /* Monetization Bridge */
+      .bridge {
+        background: linear-gradient(135deg, #13192b 0%, #1a1426 100%);
+        border: 1px solid rgba(251, 191, 36, 0.45);
+        border-radius: 18px;
+        padding: 22px 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .bridge-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .bridge-head h3 {
+        margin: 0;
+        font-size: clamp(17px, 1.8vw, 22px);
+        font-weight: 900;
+        color: var(--text);
+      }
+
+      .bridge-tag {
+        font-size: 11.5px;
+        font-weight: 800;
+        padding: 5px 11px;
+        border-radius: 999px;
+        background: rgba(250, 204, 21, 0.16);
+        color: var(--yellow);
+        border: 1px solid rgba(250, 204, 21, 0.4);
+      }
+
+      .bridge-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .offer-card {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 14px;
+        background: rgba(9, 12, 20, 0.72);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 16px 18px;
+        text-decoration: none;
+        color: var(--text);
+        transition: transform 0.14s ease, border-color 0.15s ease;
+      }
+
+      .offer-card:hover {
+        transform: translateY(-2px);
+        border-color: var(--yellow);
+      }
+
+      .offer-title {
+        font-size: 15.5px;
+        font-weight: 800;
+        margin-bottom: 4px;
+      }
+
+      .offer-sub {
+        font-size: 13px;
+        color: var(--muted);
+        line-height: 1.4;
+      }
+
+      .offer-cta {
+        flex-shrink: 0;
+        padding: 8px 13px;
+        border-radius: 10px;
+        background: linear-gradient(135deg, var(--yellow), var(--orange));
+        color: #090b12;
+        font-size: 12.5px;
+        font-weight: 900;
+        white-space: nowrap;
+      }
+
+      .sister-links {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        padding-top: 4px;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      .sister-links a {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        background: var(--panel-2);
+        border: 1px solid var(--border);
+        color: var(--text);
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 12.5px;
+      }
+
+      .sister-links a:hover {
+        border-color: var(--yellow);
+        color: var(--yellow);
+      }
+
+      /* Footer */
+      .footer {
+        text-align: center;
+        font-size: 12.5px;
+        color: var(--muted);
+        padding-top: 6px;
+      }
+
+      .footer a {
+        color: var(--muted);
+      }
+
+      /* Toast */
+      .toast {
+        position: fixed;
+        bottom: 22px;
+        right: 22px;
+        background: #111827;
+        color: #fef08a;
+        border: 1px solid var(--yellow);
+        border-radius: 12px;
+        padding: 12px 16px;
+        font-size: 13.5px;
+        font-weight: 800;
+        box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+        opacity: 0;
+        transform: translateY(10px);
+        pointer-events: none;
+        transition: opacity 0.2s ease, transform 0.2s ease;
+        z-index: 999;
+      }
+
+      .toast.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      @media (max-width: 1020px) {
+        .workspace {
+          grid-template-columns: 1fr;
+        }
+        .presets {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .bridge-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .share-bar {
+          grid-template-columns: 1fr;
+        }
+        .stats-grid {
+          grid-template-columns: 1fr;
+        }
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .score-top {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+        .grade-block {
+          align-items: flex-start;
+          text-align: left;
+        }
+        .offer-card {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <nav class="topbar">
+        <div class="brand-pill">🚨 Corporate BS Translator · 100% Client-Side</div>
+        <div class="top-links">
+          <a href="../lifereceipt/">⏳ LifeReceipt</a>
+          <a href="../doomscroll/">📱 Doomscroll Bill</a>
+          <a href="../links/">⚡ All Free Tools</a>
+        </div>
+      </nav>
+
+      <header class="hero">
+        <h1>Corporate <span>BS Translator</span></h1>
+        <p>
+          Paste any LinkedIn bio, job post, or passive-aggressive boss email — get an instant
+          <strong>0–100 Corporate BS Score</strong>, line-by-line brutal English translation, and a
+          <strong>1080×1920 IG Story Roast Card</strong>. Zero login. 58 buzzword rules.
+        </p>
+      </header>
+
+      <section class="workspace">
+        <!-- Left Panel: Input & Presets -->
+        <div class="panel">
+          <div class="panel-head">
+            <span class="panel-title">1. Tap a Preset or Paste Corporate Text</span>
+            <span class="meta-count" id="wordMeta">0 words · 0 chars</span>
+          </div>
+
+          <div class="presets" id="presetBar">
+            <button type="button" class="preset-btn active" data-preset="job">🚩 Toxic Job Post</button>
+            <button type="button" class="preset-btn" data-preset="linkedin">🤡 Cringe LinkedIn Bio</button>
+            <button type="button" class="preset-btn" data-preset="email">📧 Boss Email</button>
+            <button type="button" class="preset-btn" data-preset="startup">🚀 Founder Pitch</button>
+          </div>
+
+          <textarea
+            id="bsInput"
+            class="input-box"
+            placeholder="Paste any job description, LinkedIn bio, Slack message, or 'quick sync' email..."
+            aria-label="Corporate text to translate"
+          ></textarea>
+
+          <div class="input-actions">
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" id="translateBtn">⚡ Translate BS</button>
+              <button type="button" class="btn btn-ghost" id="clearBtn">✕ Clear</button>
+            </div>
+            <span class="meta-count">Live detection · Nothing leaves your browser</span>
+          </div>
+
+          <div>
+            <div class="xray-label">BS X-Ray (Hover highlighted phrases)</div>
+            <div class="xray-box" id="xrayOutput"></div>
+          </div>
+        </div>
+
+        <!-- Right Panel: Scoreboard & Share -->
+        <div class="panel">
+          <div class="panel-head">
+            <span class="panel-title">2. Instant Corporate BS Audit</span>
+            <span class="meta-count" id="categoryTag">Dominant Vibe: —</span>
+          </div>
+
+          <div class="score-top">
+            <div class="score-num-wrap">
+              <div class="score-num" id="scoreNum">0</div>
+              <div class="score-denom">/100</div>
+            </div>
+            <div class="grade-block">
+              <div class="grade-badge" id="gradeBadge">A+ · Actual Human</div>
+              <div class="archetype-title" id="archetypeTitle">Actual Human Being</div>
+            </div>
+          </div>
+
+          <div class="meter-track" aria-label="Corporate BS Score Meter">
+            <div class="meter-fill" id="meterFill"></div>
+          </div>
+
+          <div class="verdict-box" id="verdictBox">
+            Paste any corporate text to expose what they actually mean.
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <span class="stat-label">BS Phrases Caught</span>
+              <span class="stat-val" id="statCaught">0</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">BS Density</span>
+              <span class="stat-val" id="statDensity">0%</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Est. Unpaid Hrs/Wk</span>
+              <span class="stat-val" id="statUnpaid">0 hrs</span>
+            </div>
+          </div>
+
+          <div class="share-bar">
+            <button type="button" class="btn btn-danger" id="downloadPngBtn">
+              📸 Download 1080×1920 IG Story PNG
+            </button>
+            <button type="button" class="btn btn-primary" id="copyShareBtn">
+              📋 Copy WhatsApp / X Roast
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Line-by-Line Translation Cards -->
+      <section class="cards-section">
+        <div class="section-head">
+          <h2>🔍 Line-by-Line Brutal Translation</h2>
+          <span class="pill-count" id="cardsCount">0 phrases decoded</span>
+        </div>
+        <div class="cards-grid" id="cardsGrid"></div>
+      </section>
+
+      <!-- Monetization Bridge -->
+      <section class="bridge">
+        <div class="bridge-head">
+          <h3>Actually job hunting? Skip the BS and negotiate a real raise:</h3>
+          <span class="bridge-tag">25% OFF w/ Code LAUNCH25</span>
+        </div>
+
+        <div class="bridge-grid">
+          <a
+            class="offer-card"
+            href="https://axionaut.gumroad.com/l/career-accelerator-kit/LAUNCH25"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <div>
+              <div class="offer-title">💼 Job Offer &amp; Career Accelerator System</div>
+              <div class="offer-sub">
+                Salary negotiation scripts, red-flag interview questions, ATS resume templates &amp; offer comparison calculator.
+              </div>
+            </div>
+            <span class="offer-cta">Get 25% Off →</span>
+          </a>
+
+          <a
+            class="offer-card"
+            href="https://axionaut.gumroad.com/l/freelance-finance-os/LAUNCH25"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <div>
+              <div class="offer-title">💸 Freelance Finance OS</div>
+              <div class="offer-sub">
+                Done with toxic bosses? Calculate your real freelance rate, tax reserve, runway &amp; client invoices offline.
+              </div>
+            </div>
+            <span class="offer-cta">Escape 9-to-5 →</span>
+          </a>
+        </div>
+
+        <div class="sister-links">
+          <span>More viral reality-check tools:</span>
+          <a href="../lifereceipt/">⏳ LifeReceipt — True Hourly Wage Audit</a>
+          <a href="../doomscroll/">📱 Doomscroll Bill — Years Lost to Your Phone</a>
+          <a href="../links/">⚡ All Free Axionaut Tools</a>
+        </div>
+      </section>
+
+      <footer class="footer">
+        Built by <a href="../index.html">Axionaut / GoldRush</a> · Zero tracking, 100% browser-side ·
+        <a href="https://axionaut.github.io/GoldRush/bsmeter/">axionaut.github.io/GoldRush/bsmeter</a>
+      </footer>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+      (function () {
+        "use strict";
+
+        // 58 deterministic corporate-buzzword-to-brutal-truth rules
+        const BS_RULES = [
+          {
+            id: "fast-paced",
+            pattern: /\bfast[- ]paced(?: environment)?\b/gi,
+            translation: "Everything is on fire and we have zero documentation.",
+            weight: 14,
+            category: "Toxic Job",
+            severity: "CRITICAL BS",
+          },
+          {
+            id: "like-a-family",
+            pattern: /\b(?:we(?:'re| are) )?like a family\b|\bfamily[- ]like(?: culture| environment)?\b|\bwe(?:'re| are) a family\b/gi,
+            translation: "Expect unpaid overtime, guilt trips, and zero personal boundaries.",
+            weight: 16,
+            category: "Toxic Job",
+            severity: "CRITICAL BS",
+          },
+          {
+            id: "competitive-salary",
+            pattern: /\bcompetitive (?:salary|compensation|pay|package|remuneration)\b/gi,
+            translation: "Lower than you think, and we won't tell you until interview round 5.",
+            weight: 14,
+            category: "Toxic Job",
+            severity: "RED FLAG",
+          },
+          {
+            id: "self-starter",
+            pattern: /\b(?:passionate )?self[- ]starter\b/gi,
+            translation: "Zero onboarding, zero training — figure it out yourself at 11 PM.",
+            weight: 13,
+            category: "Toxic Job",
+            severity: "RED FLAG",
+          },
+          {
+            id: "many-hats",
+            pattern: /\bwear(?:ing)? (?:many|multiple) hats\b/gi,
+            translation: "3 full-time jobs crammed into 1 underpaid paycheck.",
+            weight: 15,
+            category: "Toxic Job",
+            severity: "CRITICAL BS",
+          },
+          {
+            id: "rockstar-ninja",
+            pattern: /\b(?:rock[- ]?star|ninja|guru|wizard|unicorn)\b/gi,
+            translation: "Burnout speedrun candidate who accepts cold pizza instead of equity.",
+            weight: 14,
+            category: "Toxic Job",
+            severity: "CRINGE",
+          },
+          {
+            id: "circle-back",
+            pattern: /\b(?:let'?s )?circle back\b/gi,
+            translation: "I am actively praying you forget this ever happened.",
+            weight: 11,
+            category: "Passive-Aggressive",
+            severity: "PASSIVE-AGGRESSIVE",
+          },
+          {
+            id: "per-my-last-email",
+            pattern: /\b(?:as )?per my last email\b|\bas previously mentioned\b/gi,
+            translation: "Learn to read, Brenda. I already answered this twice.",
+            weight: 15,
+            category: "Passive-Aggressive",
+            severity: "PASSIVE-AGGRESSIVE",
+          },
+          {
+            id: "hope-finds-you-well",
+            pattern: /\bhope this (?:email |message )?finds you well\b/gi,
+            translation: "I do not care how you are. Do this task immediately.",
+            weight: 10,
+            category: "Passive-Aggressive",
+            severity: "PASSIVE-AGGRESSIVE",
+          },
+          {
+            id: "gentle-reminder",
+            pattern: /\b(?:just (?:checking|following|circling) (?:in|up)|(?:gentle|friendly) reminder)\b/gi,
+            translation: "Why isn't this done yet? You are testing my patience.",
+            weight: 11,
+            category: "Passive-Aggressive",
+            severity: "PASSIVE-AGGRESSIVE",
+          },
+          {
+            id: "quick-sync",
+            pattern: /\b(?:hop|jump) on a quick (?:call|sync|chat)\b|\bquick (?:sync|chat|huddle)\b/gi,
+            translation: "A 45-minute meeting that could have been a 1-sentence Slack.",
+            weight: 12,
+            category: "Passive-Aggressive",
+            severity: "PASSIVE-AGGRESSIVE",
+          },
+          {
+            id: "take-offline",
+            pattern: /\b(?:let'?s )?take (?:this|it) offline\b/gi,
+            translation: "Stop embarrassing me in front of the VP right now.",
+            weight: 13,
+            category: "Passive-Aggressive",
+            severity: "PASSIVE-AGGRESSIVE",
+          },
+          {
+            id: "bandwidth",
+            pattern: /\b(?:limited |no |low )?bandwidth\b/gi,
+            translation: "I am already drowning and will not touch your request.",
+            weight: 10,
+            category: "Passive-Aggressive",
+            severity: "PASSIVE-AGGRESSIVE",
+          },
+          {
+            id: "move-the-needle",
+            pattern: /\bmove(?:s|d|ing)? the needle\b/gi,
+            translation: "Do something flashy enough that my boss notices me.",
+            weight: 11,
+            category: "Startup Hype",
+            severity: "CRINGE",
+          },
+          {
+            id: "low-hanging-fruit",
+            pattern: /\blow[- ]hanging fruit\b/gi,
+            translation: "The only easy task left so we can look busy before Friday.",
+            weight: 10,
+            category: "Passive-Aggressive",
+            severity: "CRINGE",
+          },
+          {
+            id: "synergy",
+            pattern: /\bsynerg(?:y|ies|ize|izing|istic)\b/gi,
+            translation: "Two teams about to get merged so we can lay off half of them.",
+            weight: 14,
+            category: "Startup Hype",
+            severity: "CRITICAL BS",
+          },
+          {
+            id: "leverage",
+            pattern: /\bleverag(?:e|ed|es|ing)\b/gi,
+            translation: "Literally just means 'use', but priced like a McKinsey deck.",
+            weight: 9,
+            category: "LinkedIn Cringe",
+            severity: "CRINGE",
+          },
+          {
+            id: "disrupt",
+            pattern: /\bdisrupt(?:s|ed|ing|ive|or|ion)?\b/gi,
+            translation: "We put a normal business on an app and burn VC cash.",
+            weight: 13,
+            category: "Startup Hype",
+            severity: "CRINGE",
+          },
+          {
+            id: "thought-leader",
+            pattern: /\bthought leader(?:ship)?\b/gi,
+            translation: "Posts 14-line ChatGPT broetry on LinkedIn every Tuesday morning.",
+            weight: 15,
+            category: "LinkedIn Cringe",
+            severity: "CRITICAL BS",
+          },
+          {
+            id: "humbled-honored",
+            pattern: /\b(?:humbled and honored|thrilled to announce|excited to share|beyond grateful)\b/gi,
+            translation: "Please clap for my shameless humblebrag.",
+            weight: 14,
+            category: "LinkedIn Cringe",
+            severity: "CRINGE",
+          },
+          {
+            id: "work-hard-play-hard",
+            pattern: /\bwork hard,? play hard\b/gi,
+            translation: "60-hour weeks and one lukewarm ping-pong table nobody uses.",
+            weight: 15,
+            category: "Toxic Job",
+            severity: "CRITICAL BS",
+          },
+          {
+            id: "unlimited-pto",
+            pattern: /\bunlimited (?:pto|vacation|time off)\b/gi,
+            translation: "We don't pay out unused days when you quit, and taking 8 days feels illegal.",
+            weight: 16,
+            category: "Toxic Job",
+            severity: "CRITICAL BS",
+          },
+          {
+            id: "hit-ground-running",
+            pattern: /\bhit the ground running\b/gi,
+            translation: "The last person rage-quit on Friday and left zero handover notes.",
+            weight: 14,
+            category: "Toxic Job",
+            severity: "RED FLAG",
+          },
+          {
+            id: "above-and-beyond",
+            pattern: /\bgo(?:ing)? above and beyond\b|\bgive 110%\b/gi,
+            translation: "Unpaid weekend labor is quietly mandatory here.",
+            weight: 14,
+            category: "Toxic Job",
+            severity: "RED FLAG",
+          },
+          {
+            id: "flexible-hours",
+            pattern: /\bflexible (?:hours|schedule)\b/gi,
+            translation: "Flexible for us: answer Slack at 9:45 PM on a Sunday.",
+            weight: 13,
+            category: "Toxic Job",
+            severity: "RED FLAG",
+          },
+          {
+            id: "flat-hierarchy",
+            pattern: /\bflat (?:hierarchy|organization|structure)\b/gi,
+            translation: "Zero promotion path, and the founder micromanages every pixel.",
+            weight: 13,
+            category: "Toxic Job",
+            severity: "RED FLAG",
+          },
+          {
+            id: "culture-fit",
+            pattern: /\bculture fit\b/gi,
+            translation: "We only hire people who laugh at the CEO's terrible jokes.",
+            weight: 12,
+            category: "Toxic Job",
+            severity: "RED FLAG",
+          },
+          {
+            id: "restructuring",
+            pattern: /\b(?:restructuring|right[- ]sizing|streamlining|strategic realignment)\b/gi,
+            translation: "Mass layoffs are scheduled for Thursday morning at 9 AM.",
+            weight: 16,
+            category: "Startup Hype",
+            severity: "CRITICAL BS",
+          },
+          {
+            id: "touch-base",
+            pattern: /\btouch(?:ing)? base\b|\bloop(?:ing)? in\b/gi,
+            translation: "Interrupting your focus to add 4 more people to this mess.",
+            weight: 9,
+            category: "Passive-Aggressive",
+            severity: "PASSIVE-AGGRESSIVE",
+          },
+          {
+            id: "boil-the-ocean",
+            pattern: /\bboil the ocean\b/gi,
+            translation: "Please don't make me actually solve the root problem.",
+            weight: 10,
+            category: "Startup Hype",
+            severity: "CRINGE",
+          },
+          {
+            id: "outside-the-box",
+            pattern: /\bthink(?:ing)? outside the box\b/gi,
+            translation: "We have zero budget, so invent a miracle by Tuesday.",
+            weight: 11,
+            category: "Startup Hype",
+            severity: "CRINGE",
+          },
+          {
+            id: "paradigm-shift",
+            pattern: /\b(?:paradigm shift|game[- ]changer|revolutionary)\b/gi,
+            translation: "A minor UI tweak with a shiny buzzword slapped on the landing page.",
+            weight: 13,
+            category: "Startup Hype",
+            severity: "CRINGE",
+          },
+          {
+            id: "ai-powered",
+            pattern: /\bai[- ](?:powered|first|native|driven)\b/gi,
+            translation: "A thin wrapper around an API prompt we hacked together yesterday.",
+            weight: 13,
+            category: "Startup Hype",
+            severity: "CRINGE",
+          },
+          {
+            id: "10x",
+            pattern: /\b10x(?:er)?\b/gi,
+            translation: "One sleep-deprived engineer holding up a crumbling codebase.",
+            weight: 12,
+            category: "Toxic Job",
+            severity: "RED FLAG",
+          },
+          {
+            id: "actionable-insights",
+            pattern: /\b(?:actionable insights|deep dive|unpack this)\b/gi,
+            translation: "Staring at a spreadsheet until it confirms what the VP already decided.",
+            weight: 11,
+            category: "LinkedIn Cringe",
+            severity: "CRINGE",
+          },
+          {
+            id: "high-visibility",
+            pattern: /\b(?:high )?visibility\b/gi,
+            translation: "If this breaks, the entire C-suite will know it was your fault.",
+            weight: 12,
+            category: "Passive-Aggressive",
+            severity: "RED FLAG",
+          },
+          {
+            id: "please-advise",
+            pattern: /\bplease advise\b/gi,
+            translation: "This is officially your mess now. Fix it before I escalate.",
+            weight: 13,
+            category: "Passive-Aggressive",
+            severity: "PASSIVE-AGGRESSIVE",
+          },
+          {
+            id: "going-forward",
+            pattern: /\b(?:going|moving) forward\b/gi,
+            translation: "Never make that mistake again or you're on a PIP.",
+            weight: 13,
+            category: "Passive-Aggressive",
+            severity: "PASSIVE-AGGRESSIVE",
+          },
+          {
+            id: "get-aligned",
+            pattern: /\b(?:get aligned|not aligned|misaligned|alignment)\b/gi,
+            translation: "You disagreed with me, so we're having meetings until you cave.",
+            weight: 11,
+            category: "Passive-Aggressive",
+            severity: "PASSIVE-AGGRESSIVE",
+          },
+          {
+            id: "put-a-pin",
+            pattern: /\bput a pin in (?:it|that|this)\b|\bpark (?:it|that|this)\b/gi,
+            translation: "That idea is dead and buried forever.",
+            weight: 11,
+            category: "Passive-Aggressive",
+            severity: "PASSIVE-AGGRESSIVE",
+          },
+          {
+            id: "stretch-assignment",
+            pattern: /\b(?:stretch assignment|growth opportunity)\b/gi,
+            translation: "Double the workload, fancier title, exact same paycheck.",
+            weight: 14,
+            category: "Toxic Job",
+            severity: "RED FLAG",
+          },
+          {
+            id: "scrappy",
+            pattern: /\b(?:scrappy|bootstrapped mentality)\b/gi,
+            translation: "We refuse to pay for basic software tools or decent chairs.",
+            weight: 12,
+            category: "Startup Hype",
+            severity: "RED FLAG",
+          },
+          {
+            id: "mission-driven",
+            pattern: /\b(?:mission[- ]driven|change the world|making an impact)\b/gi,
+            translation: "We pay 25% below market and expect you to feel honored.",
+            weight: 13,
+            category: "Startup Hype",
+            severity: "RED FLAG",
+          },
+          {
+            id: "serial-entrepreneur",
+            pattern: /\b(?:serial entrepreneur|visionary founder|building in public)\b/gi,
+            translation: "Unemployed with a Substack and 3 abandoned Notion templates.",
+            weight: 15,
+            category: "LinkedIn Cringe",
+            severity: "CRITICAL BS",
+          },
+          {
+            id: "coffee-chat",
+            pattern: /\b(?:coffee chat|pick your brain)\b/gi,
+            translation: "Free consulting disguised as a 30-minute calendar invite.",
+            weight: 12,
+            category: "LinkedIn Cringe",
+            severity: "CRINGE",
+          },
+          {
+            id: "new-chapter",
+            pattern: /\b(?:new chapter|next adventure|open to work)\b/gi,
+            translation: "Just survived a layoff and pretending I'm thrilled about it.",
+            weight: 10,
+            category: "LinkedIn Cringe",
+            severity: "CRINGE",
+          },
+          {
+            id: "best-in-class",
+            pattern: /\b(?:best[- ]in[- ]class|world[- ]class|cutting[- ]edge)\b/gi,
+            translation: "Barely functioning legacy code held together with duct tape.",
+            weight: 12,
+            category: "Startup Hype",
+            severity: "CRINGE",
+          },
+          {
+            id: "core-competency",
+            pattern: /\b(?:core competenc(?:y|ies)|value[- ]add|value proposition)\b/gi,
+            translation: "Buzzword filler because I didn't prepare for this meeting.",
+            weight: 10,
+            category: "LinkedIn Cringe",
+            severity: "CRINGE",
+          },
+          {
+            id: "deliverables-asap",
+            pattern: /\b(?:deliverables|eod|end[- ]of[- ]day|asap)\b/gi,
+            translation: "Cancel your dinner plans — I forgot to ask for this last week.",
+            weight: 11,
+            category: "Passive-Aggressive",
+            severity: "PASSIVE-AGGRESSIVE",
+          },
+          {
+            id: "team-player",
+            pattern: /\bteam player\b/gi,
+            translation: "Silently absorbs everyone else's dropped balls without complaining.",
+            weight: 11,
+            category: "Toxic Job",
+            severity: "RED FLAG",
+          },
+          {
+            id: "detail-oriented",
+            pattern: /\bdetail[- ]oriented\b/gi,
+            translation: "We fired QA, so if there is a typo it's 100% on you.",
+            weight: 11,
+            category: "Toxic Job",
+            severity: "RED FLAG",
+          },
+          {
+            id: "hyper-growth",
+            pattern: /\b(?:hyper[- ]growth|rocket ?ship|blitzscaling)\b/gi,
+            translation: "Hired 80 people in 4 months and have 5 months of runway left.",
+            weight: 15,
+            category: "Startup Hype",
+            severity: "CRITICAL BS",
+          },
+          {
+            id: "thanks-in-advance",
+            pattern: /\bthanks in advance\b/gi,
+            translation: "I am not asking. I am assigning this to you right now.",
+            weight: 12,
+            category: "Passive-Aggressive",
+            severity: "PASSIVE-AGGRESSIVE",
+          },
+          {
+            id: "no-worries-if-not",
+            pattern: /\b(?:no worries if not|totally up to you)\b/gi,
+            translation: "It is 100% not up to you and I will remember if you say no.",
+            weight: 13,
+            category: "Passive-Aggressive",
+            severity: "PASSIVE-AGGRESSIVE",
+          },
+          {
+            id: "double-click",
+            pattern: /\bdouble[- ]click(?:ing)?(?: on)?\b/gi,
+            translation: "Zoom in on one slide so I sound smart in front of leadership.",
+            weight: 12,
+            category: "Passive-Aggressive",
+            severity: "CRINGE",
+          },
+          {
+            id: "stakeholders",
+            pattern: /\bstakeholders?\b/gi,
+            translation: "People who do zero work on the project but veto it at the finish line.",
+            weight: 11,
+            category: "Passive-Aggressive",
+            severity: "RED FLAG",
+          },
+          {
+            id: "north-star",
+            pattern: /\bnorth star\b/gi,
+            translation: "A vague metric we will quietly change next quarter when we miss it.",
+            weight: 11,
+            category: "Startup Hype",
+            severity: "CRINGE",
+          },
+          {
+            id: "empower",
+            pattern: /\bempower(?:s|ed|ing)?\b/gi,
+            translation: "Delegating my least favorite task to you with a smile.",
+            weight: 10,
+            category: "LinkedIn Cringe",
+            severity: "CRINGE",
+          },
+        ];
+
+        const PRESETS = {
+          job:
+            "We are a fast-paced environment looking for a passionate self-starter and 10x rockstar to join our rocket ship! Here we're like a family and we work hard, play hard. You'll wear many hats, hit the ground running, and go above and beyond with a competitive salary, flexible hours, and unlimited PTO. Must be a detail-oriented team player and strong culture fit in our flat hierarchy.",
+          linkedin:
+            "Humbled and honored to share that I am a serial entrepreneur, visionary founder, and AI-powered thought leader helping Fortune 500s leverage synergy to disrupt the status quo. Passionate about paradigm shifts, actionable insights, and moving the needle with world-class value-add. DM me for a coffee chat if you want to pick my brain or build a mission-driven north star!",
+          email:
+            "Hi team, hope this email finds you well. Per my last email, we need to get aligned on the deliverables ASAP so leadership has high visibility. Just checking in — let's hop on a quick sync to double-click on the low-hanging fruit and take this offline before stakeholders panic. Going forward, please advise if you have limited bandwidth. No worries if not, thanks in advance!",
+          startup:
+            "Our AI-first platform is a revolutionary game-changer in hyper-growth mode. We are a scrappy, mission-driven team disrupting a $400B market with best-in-class synergy and a true paradigm shift. Let's not boil the ocean — we're focusing on our core competency, empowering stakeholders, and thinking outside the box. Let's circle back after we put a pin in our strategic realignment!",
+        };
+
+        // DOM references
+        const bsInput = document.getElementById("bsInput");
+        const wordMeta = document.getElementById("wordMeta");
+        const presetBar = document.getElementById("presetBar");
+        const translateBtn = document.getElementById("translateBtn");
+        const clearBtn = document.getElementById("clearBtn");
+        const xrayOutput = document.getElementById("xrayOutput");
+        const categoryTag = document.getElementById("categoryTag");
+        const scoreNum = document.getElementById("scoreNum");
+        const gradeBadge = document.getElementById("gradeBadge");
+        const archetypeTitle = document.getElementById("archetypeTitle");
+        const meterFill = document.getElementById("meterFill");
+        const verdictBox = document.getElementById("verdictBox");
+        const statCaught = document.getElementById("statCaught");
+        const statDensity = document.getElementById("statDensity");
+        const statUnpaid = document.getElementById("statUnpaid");
+        const downloadPngBtn = document.getElementById("downloadPngBtn");
+        const copyShareBtn = document.getElementById("copyShareBtn");
+        const cardsCount = document.getElementById("cardsCount");
+        const cardsGrid = document.getElementById("cardsGrid");
+        const toastEl = document.getElementById("toast");
+
+        let lastAudit = null;
+        let toastTimer = null;
+
+        function showToast(msg) {
+          toastEl.textContent = msg;
+          toastEl.classList.add("show");
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600);
+        }
+
+        function escapeHtml(str) {
+          return str
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#39;");
+        }
+
+        function analyzeText(text) {
+          const trimmed = text.trim();
+          const words = trimmed ? trimmed.split(/\s+/).filter(Boolean).length : 0;
+          const chars = text.length;
+
+          const allSpans = [];
+          const uniqueMap = new Map();
+          const catCounts = {
+            "Toxic Job": 0,
+            "Passive-Aggressive": 0,
+            "LinkedIn Cringe": 0,
+            "Startup Hype": 0,
+          };
+
+          for (const rule of BS_RULES) {
+            rule.pattern.lastIndex = 0;
+            let match;
+            while ((match = rule.pattern.exec(text)) !== null) {
+              const start = match.index;
+              const end = start + match[0].length;
+              allSpans.push({
+                start,
+                end,
+                matched: match[0],
+                rule,
+              });
+              if (!uniqueMap.has(rule.id)) {
+                uniqueMap.set(rule.id, {
+                  rule,
+                  matched: match[0],
+                  count: 1,
+                });
+                catCounts[rule.category] = (catCounts[rule.category] || 0) + 1;
+              } else {
+                uniqueMap.get(rule.id).count += 1;
+              }
+            }
+          }
+
+          // Deduplicate overlapping spans (keep longer/earlier match)
+          allSpans.sort((a, b) => a.start - b.start || b.end - a.end);
+          const cleanSpans = [];
+          let lastEnd = -1;
+          for (const sp of allSpans) {
+            if (sp.start >= lastEnd) {
+              cleanSpans.push(sp);
+              lastEnd = sp.end;
+            }
+          }
+
+          const matches = Array.from(uniqueMap.values()).sort(
+            (a, b) => b.rule.weight - a.rule.weight || b.count - a.count
+          );
+
+          // Score calculation (0 - 100)
+          const rawWeight = matches.reduce((sum, m) => sum + m.rule.weight + (m.count - 1) * 3, 0);
+          const densityPct = words > 0 ? Math.min(100, Math.round((cleanSpans.length / words) * 1000) / 10) : 0;
+          const densityBonus = words >= 10 ? Math.min(14, Math.round(densityPct * 0.7)) : 0;
+          const score = trimmed ? Math.min(100, Math.round(rawWeight * 0.78 + densityBonus)) : 0;
+
+          // Dominant category
+          let dominantCat = "Clean English";
+          let topCatCount = 0;
+          for (const [cat, cnt] of Object.entries(catCounts)) {
+            if (cnt > topCatCount) {
+              topCatCount = cnt;
+              dominantCat = cat;
+            }
+          }
+
+          // Grade, Color, Archetype, Verdict
+          let grade = "A+";
+          let gradeLabel = "Actual Human";
+          let archetype = "Actual Human Being";
+          let color = "#10b981";
+          let verdict =
+            "Shockingly normal English. Either a real human wrote this, or you haven't pasted your boss's email yet.";
+
+          if (score >= 80) {
+            grade = "F";
+            gradeLabel = "Certified LinkedIn Lunatic";
+            color = "#ff3358";
+            if (dominantCat === "Toxic Job") {
+              archetype = "Unpaid Overtime Recruiter";
+              verdict =
+                "RUN. This job post has more red flags than a Soviet parade. Expect 3 roles, 1 paycheck, and Sunday Slack pings.";
+            } else if (dominantCat === "Passive-Aggressive") {
+              archetype = "Passive-Aggressive Email Assassin";
+              verdict =
+                "Maximum corporate hostility hidden behind polite punctuation. Start screenshotting every thread for HR.";
+            } else if (dominantCat === "Startup Hype") {
+              archetype = "VC Buzzword Alchemist";
+              verdict =
+                "Zero product, 100% slide deck. This pitch burns $200K/month in runway just to say 'AI-powered synergy'.";
+            } else {
+              archetype = "Synergy Goblin";
+              verdict =
+                "Certified LinkedIn Lunatic. Whoever wrote this definitely sets their alarm for 4:30 AM to post about cold plunges.";
+            }
+          } else if (score >= 60) {
+            grade = "D";
+            gradeLabel = "HR Red-Flag Magnet";
+            color = "#f97316";
+            archetype =
+              dominantCat === "Passive-Aggressive"
+                ? "Reply-All Menace"
+                : dominantCat === "Toxic Job"
+                  ? "Unpaid Overtime Recruiter"
+                  : "Synergy Goblin";
+            verdict =
+              "Heavy corporate radiation detected. Read the fine print twice and get every promise in writing.";
+          } else if (score >= 35) {
+            grade = "C-";
+            gradeLabel = "Middle Management Material";
+            color = "#fbbf24";
+            archetype = "Reply-All Menace";
+            verdict =
+              "Noticeable office-speak contamination. Probably written during a 45-minute meeting that could have been an email.";
+          } else if (score >= 15) {
+            grade = "B";
+            gradeLabel = "Mild Office Jargon";
+            color = "#38bdf8";
+            archetype = "Quiet Quitter in Training";
+            verdict =
+              "Light corporate seasoning. Annoying, sure, but you won't need to update your resume before lunch.";
+          }
+
+          const unpaidHours = score === 0 ? 0 : Math.min(28, Math.round((score / 100) * 22 + matches.length * 0.4));
+
+          return {
+            text,
+            words,
+            chars,
+            score,
+            grade,
+            gradeLabel,
+            archetype,
+            color,
+            verdict,
+            dominantCat,
+            matches,
+            cleanSpans,
+            densityPct,
+            unpaidHours,
+          };
+        }
+
+        function severityClass(sev) {
+          if (sev === "CRITICAL BS") return "sev-critical";
+          if (sev === "RED FLAG") return "sev-red";
+          if (sev === "PASSIVE-AGGRESSIVE") return "sev-passive";
+          return "sev-cringe";
+        }
+
+        function severityEmoji(sev) {
+          if (sev === "CRITICAL BS") return "🔥";
+          if (sev === "RED FLAG") return "🚩";
+          if (sev === "PASSIVE-AGGRESSIVE") return "🔪";
+          return "🤡";
+        }
+
+        function renderXray(text, spans) {
+          if (!text.trim()) {
+            xrayOutput.innerHTML = '<span style="color:#64748b;">Highlighted buzzwords will appear here...</span>';
+            return;
+          }
+          if (spans.length === 0) {
+            xrayOutput.innerHTML = escapeHtml(text);
+            return;
+          }
+          let html = "";
+          let cursor = 0;
+          for (const sp of spans) {
+            if (sp.start > cursor) {
+              html += escapeHtml(text.slice(cursor, sp.start));
+            }
+            const tip = escapeHtml(sp.rule.translation);
+            html += `<mark class="bs-hit" title="${tip}">${escapeHtml(sp.matched)}</mark>`;
+            cursor = sp.end;
+          }
+          if (cursor < text.length) {
+            html += escapeHtml(text.slice(cursor));
+          }
+          xrayOutput.innerHTML = html;
+        }
+
+        function renderAudit(audit) {
+          lastAudit = audit;
+
+          wordMeta.textContent = `${audit.words} words · ${audit.chars} chars`;
+          categoryTag.textContent = `Dominant Vibe: ${audit.dominantCat}`;
+
+          scoreNum.textContent = String(audit.score);
+          scoreNum.style.color = audit.color;
+
+          gradeBadge.textContent = `${audit.grade} · ${audit.gradeLabel}`;
+          gradeBadge.style.color = audit.color;
+          gradeBadge.style.background = `${audit.color}1f`;
+
+          archetypeTitle.textContent = audit.archetype;
+          meterFill.style.width = `${audit.score}%`;
+
+          verdictBox.textContent = audit.verdict;
+          verdictBox.style.borderLeftColor = audit.color;
+
+          statCaught.textContent = String(audit.matches.length);
+          statDensity.textContent = `${audit.densityPct}%`;
+          statUnpaid.textContent = audit.unpaidHours > 0 ? `+${audit.unpaidHours} hrs` : "0 hrs";
+
+          renderXray(audit.text, audit.cleanSpans);
+
+          cardsCount.textContent = `${audit.matches.length} ${audit.matches.length === 1 ? "phrase" : "phrases"} decoded`;
+
+          if (audit.matches.length === 0) {
+            cardsGrid.innerHTML = `
+              <div class="clean-card">
+                ✅ Zero corporate BS detected. Either an actual human wrote this, or you haven't pasted your boss's email yet.
+              </div>
+            `;
+            return;
+          }
+
+          cardsGrid.innerHTML = audit.matches
+            .map((m) => {
+              const sevCls = severityClass(m.rule.severity);
+              const ico = severityEmoji(m.rule.severity);
+              const countBadge = m.count > 1 ? ` ×${m.count}` : "";
+              return `
+                <article class="trans-card">
+                  <div class="tc-top">
+                    <span class="sev-tag ${sevCls}">${ico} ${escapeHtml(m.rule.severity)}</span>
+                    <span class="pts-tag">+${m.rule.weight} BS pts${countBadge}</span>
+                  </div>
+                  <div class="tc-pair">
+                    <div class="tc-wrote">
+                      <div class="tc-sublabel">What They Wrote</div>
+                      <div class="tc-wrote-text">"${escapeHtml(m.matched)}"</div>
+                    </div>
+                    <div class="tc-mean">
+                      <div class="tc-sublabel">What They Actually Mean</div>
+                      <div class="tc-mean-text">${escapeHtml(m.rule.translation)}</div>
+                    </div>
+                  </div>
+                </article>
+              `;
+            })
+            .join("");
+        }
+
+        function runTranslate() {
+          const audit = analyzeText(bsInput.value);
+          renderAudit(audit);
+        }
+
+        // Preset buttons
+        presetBar.addEventListener("click", (e) => {
+          const btn = e.target.closest(".preset-btn");
+          if (!btn) return;
+          const key = btn.getAttribute("data-preset");
+          if (!PRESETS[key]) return;
+          presetBar.querySelectorAll(".preset-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          bsInput.value = PRESETS[key];
+          runTranslate();
+        });
+
+        bsInput.addEventListener("input", () => {
+          presetBar.querySelectorAll(".preset-btn").forEach((b) => b.classList.remove("active"));
+          runTranslate();
+        });
+
+        translateBtn.addEventListener("click", () => {
+          runTranslate();
+          showToast("⚡ Corporate BS decoded!");
+        });
+
+        clearBtn.addEventListener("click", () => {
+          bsInput.value = "";
+          presetBar.querySelectorAll(".preset-btn").forEach((b) => b.classList.remove("active"));
+          runTranslate();
+          bsInput.focus();
+        });
+
+        // Copy WhatsApp / X Roast Text
+        copyShareBtn.addEventListener("click", async () => {
+          if (!lastAudit) return;
+          const top3 = lastAudit.matches
+            .slice(0, 3)
+            .map((m) => `• "${m.matched}" → ${m.rule.translation}`)
+            .join("\n");
+
+          const shareText = [
+            `🚨 CORPORATE BS AUDIT: ${lastAudit.score}/100 (Grade ${lastAudit.grade})`,
+            `Archetype: ${lastAudit.archetype}`,
+            top3 ? `\nTop Translations:\n${top3}` : "\nShockingly clean — zero corporate BS detected.",
+            `\nRoast your boss's email or job post: https://axionaut.github.io/GoldRush/bsmeter/`,
+          ].join("\n");
+
+          try {
+            await navigator.clipboard.writeText(shareText);
+            showToast("📋 Roast text copied! Paste into WhatsApp, Slack, or X.");
+          } catch (_) {
+            const ta = document.createElement("textarea");
+            ta.value = shareText;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+            showToast("📋 Roast text copied!");
+          }
+        });
+
+        // Canvas text wrapping helper
+        function wrapLines(ctx, text, maxWidth, maxLines) {
+          const words = text.split(/\s+/);
+          const lines = [];
+          let current = "";
+          for (const w of words) {
+            const test = current ? `${current} ${w}` : w;
+            if (ctx.measureText(test).width <= maxWidth) {
+              current = test;
+            } else {
+              if (current) lines.push(current);
+              current = w;
+              if (maxLines && lines.length >= maxLines) break;
+            }
+          }
+          if (current && (!maxLines || lines.length < maxLines)) {
+            lines.push(current);
+          }
+          if (maxLines && lines.length === maxLines) {
+            let last = lines[maxLines - 1];
+            while (ctx.measureText(last + "…").width > maxWidth && last.length > 4) {
+              last = last.slice(0, -1);
+            }
+            if (words.join(" ").length > lines.join(" ").length) {
+              lines[maxLines - 1] = last.trim() + "…";
+            }
+          }
+          return lines;
+        }
+
+        function roundRect(ctx, x, y, w, h, r) {
+          ctx.beginPath();
+          ctx.moveTo(x + r, y);
+          ctx.lineTo(x + w - r, y);
+          ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+          ctx.lineTo(x + w, y + h - r);
+          ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+          ctx.lineTo(x + r, y + h);
+          ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+          ctx.lineTo(x, y + r);
+          ctx.quadraticCurveTo(x, y, x + r, y);
+          ctx.closePath();
+        }
+
+        // 1080x1920 IG Story Roast Card PNG Generator
+        downloadPngBtn.addEventListener("click", () => {
+          if (!lastAudit) return;
+          const W = 1080;
+          const H = 1920;
+          const canvas = document.createElement("canvas");
+          canvas.width = W;
+          canvas.height = H;
+          const ctx = canvas.getContext("2d");
+
+          // Background gradient
+          const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+          bgGrad.addColorStop(0, "#090c14");
+          bgGrad.addColorStop(0.5, "#111526");
+          bgGrad.addColorStop(1, "#07090f");
+          ctx.fillStyle = bgGrad;
+          ctx.fillRect(0, 0, W, H);
+
+          // Accent glow top-right
+          const glow = ctx.createRadialGradient(W * 0.85, 180, 20, W * 0.85, 180, 520);
+          glow.addColorStop(0, "rgba(255, 51, 88, 0.28)");
+          glow.addColorStop(1, "rgba(255, 51, 88, 0)");
+          ctx.fillStyle = glow;
+          ctx.fillRect(0, 0, W, H);
+
+          // Top hazard pill
+          roundRect(ctx, 72, 82, 470, 58, 29);
+          ctx.fillStyle = "rgba(250, 204, 21, 0.16)";
+          ctx.fill();
+          ctx.strokeStyle = "rgba(250, 204, 21, 0.55)";
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          ctx.fillStyle = "#facc15";
+          ctx.font = "800 24px Inter, system-ui, sans-serif";
+          ctx.fillText("🚨 CORPORATE BS TRANSLATOR", 104, 120);
+
+          // Score Card Box
+          roundRect(ctx, 72, 178, W - 144, 390, 32);
+          ctx.fillStyle = "#101421";
+          ctx.fill();
+          ctx.strokeStyle = "#242e48";
+          ctx.lineWidth = 3;
+          ctx.stroke();
+
+          // Giant Score
+          ctx.fillStyle = lastAudit.color;
+          ctx.font = "900 180px Inter, system-ui, sans-serif";
+          ctx.fillText(String(lastAudit.score), 116, 365);
+
+          const scoreWidth = ctx.measureText(String(lastAudit.score)).width;
+          ctx.fillStyle = "#94a3b8";
+          ctx.font = "800 46px Inter, system-ui, sans-serif";
+          ctx.fillText("/100", 128 + scoreWidth, 365);
+
+          // Grade Pill on right
+          const gradeText = `GRADE ${lastAudit.grade}`;
+          ctx.font = "900 34px Inter, system-ui, sans-serif";
+          const gW = ctx.measureText(gradeText).width + 54;
+          roundRect(ctx, W - 116 - gW, 224, gW, 64, 32);
+          ctx.fillStyle = `${lastAudit.color}26`;
+          ctx.fill();
+          ctx.strokeStyle = lastAudit.color;
+          ctx.lineWidth = 3;
+          ctx.stroke();
+          ctx.fillStyle = lastAudit.color;
+          ctx.fillText(gradeText, W - 116 - gW + 27, 267);
+
+          // Archetype
+          ctx.fillStyle = "#f8fafc";
+          ctx.font = "900 44px Inter, system-ui, sans-serif";
+          ctx.fillText(lastAudit.archetype, 116, 448);
+
+          // Subtitle
+          ctx.fillStyle = "#94a3b8";
+          ctx.font = "700 28px Inter, system-ui, sans-serif";
+          ctx.fillText(
+            `${lastAudit.matches.length} BS phrases caught · +${lastAudit.unpaidHours} est. unpaid hrs/wk`,
+            116,
+            504
+          );
+
+          // Progress bar inside score box
+          roundRect(ctx, 116, 526, W - 232, 18, 9);
+          ctx.fillStyle = "#07090f";
+          ctx.fill();
+          const fillW = Math.max(24, ((W - 232) * lastAudit.score) / 100);
+          roundRect(ctx, 116, 526, fillW, 18, 9);
+          const barGrad = ctx.createLinearGradient(116, 0, W - 116, 0);
+          barGrad.addColorStop(0, "#10b981");
+          barGrad.addColorStop(0.5, "#facc15");
+          barGrad.addColorStop(1, "#ff3358");
+          ctx.fillStyle = barGrad;
+          ctx.fill();
+
+          // Section title
+          ctx.fillStyle = "#facc15";
+          ctx.font = "800 28px Inter, system-ui, sans-serif";
+          ctx.fillText("WHAT THEY WROTE  →  WHAT THEY ACTUALLY MEAN", 72, 636);
+
+          // Top 4 translation cards
+          const topMatches = lastAudit.matches.slice(0, 4);
+          let y = 668;
+          if (topMatches.length === 0) {
+            roundRect(ctx, 72, y, W - 144, 220, 26);
+            ctx.fillStyle = "rgba(16, 185, 129, 0.14)";
+            ctx.fill();
+            ctx.strokeStyle = "#10b981";
+            ctx.lineWidth = 3;
+            ctx.stroke();
+            ctx.fillStyle = "#a7f3d0";
+            ctx.font = "800 38px Inter, system-ui, sans-serif";
+            ctx.fillText("✅ Zero Corporate BS Detected!", 116, y + 95);
+            ctx.font = "600 28px Inter, system-ui, sans-serif";
+            ctx.fillText("An actual human being wrote this text.", 116, y + 150);
+          } else {
+            for (const m of topMatches) {
+              const cardH = 250;
+              roundRect(ctx, 72, y, W - 144, cardH, 24);
+              ctx.fillStyle = "#101421";
+              ctx.fill();
+              ctx.strokeStyle = "#242e48";
+              ctx.lineWidth = 2.5;
+              ctx.stroke();
+
+              // Wrote
+              ctx.fillStyle = "#94a3b8";
+              ctx.font = "800 21px Inter, system-ui, sans-serif";
+              ctx.fillText("THEY WROTE:", 108, y + 48);
+
+              ctx.fillStyle = "#f8fafc";
+              ctx.font = "800 32px Inter, system-ui, sans-serif";
+              ctx.fillText(`"${m.matched}"`, 108, y + 92);
+
+              // Divider
+              ctx.strokeStyle = "#242e48";
+              ctx.lineWidth = 2;
+              ctx.beginPath();
+              ctx.moveTo(108, y + 114);
+              ctx.lineTo(W - 108, y + 114);
+              ctx.stroke();
+
+              // Mean
+              ctx.fillStyle = "#ff6b86";
+              ctx.font = "800 21px Inter, system-ui, sans-serif";
+              ctx.fillText("ACTUAL ENGLISH:", 108, y + 150);
+
+              ctx.fillStyle = "#fef08a";
+              ctx.font = "800 31px Inter, system-ui, sans-serif";
+              const lines = wrapLines(ctx, m.rule.translation, W - 216, 2);
+              lines.forEach((ln, idx) => {
+                ctx.fillText(ln, 108, y + 194 + idx * 38);
+              });
+
+              y += cardH + 24;
+            }
+          }
+
+          // Footer Watermark
+          roundRect(ctx, 72, H - 154, W - 144, 88, 22);
+          ctx.fillStyle = "#161c2e";
+          ctx.fill();
+          ctx.strokeStyle = "rgba(250, 204, 21, 0.45)";
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          ctx.fillStyle = "#facc15";
+          ctx.font = "900 30px Inter, system-ui, sans-serif";
+          ctx.fillText("axionaut.github.io/GoldRush/bsmeter", 114, H - 100);
+
+          ctx.fillStyle = "#94a3b8";
+          ctx.font = "700 24px Inter, system-ui, sans-serif";
+          ctx.fillText("FREE · ZERO LOGIN", W - 332, H - 101);
+
+          const link = document.createElement("a");
+          link.download = `corporate-bs-roast-${lastAudit.score}.png`;
+          link.href = canvas.toDataURL("image/png");
+          link.click();
+          showToast("📸 1080×1920 IG Story Roast Card downloaded!");
+        });
+
+        // Boot with Preset 1 ("Toxic Job Post") so visitors laugh in 2 seconds
+        bsInput.value = PRESETS.job;
+        runTranslate();
+      })();
+    </script>
+  </body>
+</html>
