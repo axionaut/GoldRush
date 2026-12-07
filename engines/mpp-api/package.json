@@ -1,0 +1,19 @@
+{
+  "name": "skillshield-mpp-api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "SkillShield MPP (Machine Payments Protocol / Tempo) paid security firewall API for AI agents",
+  "scripts": {
+    "test": "node test_mpp.mjs",
+    "build": "esbuild worker.mjs --bundle --minify --format=esm --platform=neutral --conditions=workerd,worker,browser --external:node:* --external:cloudflare:* --external:@modelcontextprotocol/sdk/types.js --outfile=dist/worker.mjs",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {
+    "mppx": "^0.22.7",
+    "viem": "^2.57.19"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

@@ -1,0 +1,36 @@
+name = "skillshield-mpp-api"
+main = "worker.mjs"
+compatibility_date = "2026-12-07"
+compatibility_flags = ["nodejs_compat"]
+
+[observability]
+enabled = true
+
+[observability.logs]
+enabled = true
+head_sampling_rate = 1
+
+[observability.traces]
+enabled = true
+head_sampling_rate = 1
+
+# Atomic replay-protection store for MPP Tempo charges (SQLite-backed Durable Object).
+# Required by mppx on Cloudflare Workers — standard KV does not provide atomic compare-and-swap.
+[[durable_objects.bindings]]
+name = "MPPX_STORE"
+class_name = "MppxStore"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["MppxStore"]
+
+[vars]
+PAY_TO_ADDRESS = "0x57c566173084465f10EeBcf89834D38cF42F8731"
+MPP_REALM = "skillshield-mpp-api.goldrush-axionaut.workers.dev"
+# Optional: override Tempo currency (defaults to Tempo mainnet USDC.e + OUSD; pathUSD is 0x20c0000000000000000000000000000000000000)
+# TEMPO_CURRENCY = "0x20C000000000000000000000b9537d11c60E8b50"
+# Optional: contact email for OpenAPI info.contact.email (used by mppscan/Poncho merchant verification)
+# CONTACT_EMAIL = "security@example.com"
+
+# REQUIRED SECRET BEFORE PRODUCTION DEPLOYMENT (>= 32 bytes random hex/base64):
+#   npx wrangler secret put MPP_SECRET_KEY
