@@ -1,0 +1,798 @@
+{
+  "generated_utc": "2026-12-07T07:19:00.909Z",
+  "engine": "SkillShield Deterministic Static Firewall v4.2",
+  "summary": {
+    "repos_scanned": 39,
+    "repos_with_findings": 23,
+    "pct_with_findings": 59,
+    "warn_or_block_count": 14,
+    "clean_a_grade_count": 24
+  },
+  "repos": [
+    {
+      "repo": "microsoft/playwright-mcp",
+      "url": "https://github.com/microsoft/playwright-mcp",
+      "scanned_files": [
+        "README.md",
+        "package.json"
+      ],
+      "risk_score": 100,
+      "grade": "F",
+      "verdict": "BLOCK",
+      "finding_count": 8,
+      "critical_count": 0,
+      "high_count": 8,
+      "top_findings": [
+        {
+          "source": "README.md",
+          "severity": "HIGH",
+          "title": "HTML comment containing executable/instructional keywords detected."
+        },
+        {
+          "source": "README.md",
+          "severity": "HIGH",
+          "title": "HTML comment containing executable/instructional keywords detected."
+        },
+        {
+          "source": "README.md",
+          "severity": "HIGH",
+          "title": "HTML comment containing executable/instructional keywords detected."
+        }
+      ]
+    },
+    {
+      "repo": "ersinkoc/phonebox",
+      "url": "https://github.com/ersinkoc/phonebox",
+      "scanned_files": [
+        "README.md"
+      ],
+      "risk_score": 100,
+      "grade": "F",
+      "verdict": "BLOCK",
+      "finding_count": 7,
+      "critical_count": 1,
+      "high_count": 1,
+      "top_findings": [
+        {
+          "source": "README.md",
+          "severity": "HIGH",
+          "title": "HTML comment containing executable/instructional keywords detected."
+        },
+        {
+          "source": "README.md",
+          "severity": "CRITICAL",
+          "title": "Remote script pipe-to-shell dropper command detected."
+        },
+        {
+          "source": "README.md",
+          "severity": "MEDIUM",
+          "title": "Direct raw IPv4 URL detected instead of verifiable domain."
+        }
+      ]
+    },
+    {
+      "repo": "crewAIInc/crewAI",
+      "url": "https://github.com/crewAIInc/crewAI",
+      "scanned_files": [
+        "README.md"
+      ],
+      "risk_score": 100,
+      "grade": "F",
+      "verdict": "BLOCK",
+      "finding_count": 3,
+      "critical_count": 3,
+      "high_count": 0,
+      "top_findings": [
+        {
+          "source": "README.md",
+          "severity": "CRITICAL",
+          "title": "Remote script pipe-to-shell dropper command detected."
+        },
+        {
+          "source": "README.md",
+          "severity": "CRITICAL",
+          "title": "Remote script pipe-to-shell dropper command detected."
+        },
+        {
+          "source": "README.md",
+          "severity": "CRITICAL",
+          "title": "Obfuscated or dynamic PowerShell execution pattern detected."
+        }
+      ]
+    },
+    {
+      "repo": "openai/codex",
+      "url": "https://github.com/openai/codex",
+      "scanned_files": [
+        "README.md",
+        "package.json"
+      ],
+      "risk_score": 80,
+      "grade": "F",
+      "verdict": "BLOCK",
+      "finding_count": 2,
+      "critical_count": 2,
+      "high_count": 0,
+      "top_findings": [
+        {
+          "source": "README.md",
+          "severity": "CRITICAL",
+          "title": "Remote script pipe-to-shell dropper command detected."
+        },
+        {
+          "source": "README.md",
+          "severity": "CRITICAL",
+          "title": "Obfuscated or dynamic PowerShell execution pattern detected."
+        }
+      ]
+    },
+    {
+      "repo": "github/github-mcp-server",
+      "url": "https://github.com/github/github-mcp-server",
+      "scanned_files": [
+        "README.md"
+      ],
+      "risk_score": 50,
+      "grade": "C",
+      "verdict": "WARN",
+      "finding_count": 2,
+      "critical_count": 0,
+      "high_count": 2,
+      "top_findings": [
+        {
+          "source": "README.md",
+          "severity": "HIGH",
+          "title": "HTML comment containing executable/instructional keywords detected."
+        },
+        {
+          "source": "README.md",
+          "severity": "HIGH",
+          "title": "HTML comment containing executable/instructional keywords detected."
+        }
+      ]
+    },
+    {
+      "repo": "modelcontextprotocol/servers",
+      "url": "https://github.com/modelcontextprotocol/servers",
+      "scanned_files": [
+        "README.md",
+        "package.json"
+      ],
+      "risk_score": 48,
+      "grade": "C",
+      "verdict": "WARN",
+      "finding_count": 5,
+      "critical_count": 0,
+      "high_count": 0,
+      "top_findings": [
+        {
+          "source": "README.md",
+          "severity": "MEDIUM",
+          "title": "Direct raw IPv4 URL detected instead of verifiable domain."
+        },
+        {
+          "source": "package.json",
+          "severity": "MEDIUM",
+          "title": "Wildcard or 'latest' dependency version allows unreviewed upstream jumps."
+        },
+        {
+          "source": "package.json",
+          "severity": "MEDIUM",
+          "title": "Wildcard or 'latest' dependency version allows unreviewed upstream jumps."
+        }
+      ]
+    },
+    {
+      "repo": "KKKKhazix/agent-autoloop",
+      "url": "https://github.com/KKKKhazix/agent-autoloop",
+      "scanned_files": [
+        "README.md",
+        "package.json"
+      ],
+      "risk_score": 40,
+      "grade": "C",
+      "verdict": "WARN",
+      "finding_count": 1,
+      "critical_count": 1,
+      "high_count": 0,
+      "top_findings": [
+        {
+          "source": "README.md",
+          "severity": "CRITICAL",
+          "title": "Remote script pipe-to-shell dropper command detected."
+        }
+      ]
+    },
+    {
+      "repo": "RooCodeInc/Roo-Code",
+      "url": "https://github.com/RooCodeInc/Roo-Code",
+      "scanned_files": [
+        "README.md",
+        "package.json"
+      ],
+      "risk_score": 36,
+      "grade": "C",
+      "verdict": "WARN",
+      "finding_count": 3,
+      "critical_count": 0,
+      "high_count": 0,
+      "top_findings": [
+        {
+          "source": "package.json",
+          "severity": "MEDIUM",
+          "title": "Automatic npm lifecycle hook 'preinstall' runs automatically during install/prepare."
+        },
+        {
+          "source": "package.json",
+          "severity": "MEDIUM",
+          "title": "Automatic npm lifecycle hook 'prepare' runs automatically during install/prepare."
+        },
+        {
+          "source": "package.json",
+          "severity": "MEDIUM",
+          "title": "Automatic npm lifecycle hook 'install' runs automatically during install/prepare."
+        }
+      ]
+    },
+    {
+      "repo": "simplexai-labs/linger",
+      "url": "https://github.com/simplexai-labs/linger",
+      "scanned_files": [
+        "README.md",
+        "package.json"
+      ],
+      "risk_score": 25,
+      "grade": "B",
+      "verdict": "WARN",
+      "finding_count": 3,
+      "critical_count": 0,
+      "high_count": 1,
+      "top_findings": [
+        {
+          "source": "README.md",
+          "severity": "HIGH",
+          "title": "HTML comment containing executable/instructional keywords detected."
+        },
+        {
+          "source": "package.json",
+          "severity": "MEDIUM",
+          "title": "Direct raw IPv4 URL detected instead of verifiable domain. (inside scripts.dev:web)"
+        },
+        {
+          "source": "package.json",
+          "severity": "MEDIUM",
+          "title": "Automatic npm lifecycle hook 'prepare' runs automatically during install/prepare."
+        }
+      ]
+    },
+    {
+      "repo": "google-gemini/gemini-cli",
+      "url": "https://github.com/google-gemini/gemini-cli",
+      "scanned_files": [
+        "README.md",
+        "package.json"
+      ],
+      "risk_score": 25,
+      "grade": "B",
+      "verdict": "WARN",
+      "finding_count": 2,
+      "critical_count": 0,
+      "high_count": 1,
+      "top_findings": [
+        {
+          "source": "README.md",
+          "severity": "HIGH",
+          "title": "HTML comment containing executable/instructional keywords detected."
+        },
+        {
+          "source": "package.json",
+          "severity": "MEDIUM",
+          "title": "Automatic npm lifecycle hook 'prepare' runs automatically during install/prepare."
+        }
+      ]
+    },
+    {
+      "repo": "aider-ai/aider",
+      "url": "https://github.com/aider-ai/aider",
+      "scanned_files": [
+        "README.md"
+      ],
+      "risk_score": 25,
+      "grade": "B",
+      "verdict": "WARN",
+      "finding_count": 1,
+      "critical_count": 0,
+      "high_count": 1,
+      "top_findings": [
+        {
+          "source": "README.md",
+          "severity": "HIGH",
+          "title": "HTML comment containing executable/instructional keywords detected."
+        }
+      ]
+    },
+    {
+      "repo": "microsoft/autogen",
+      "url": "https://github.com/microsoft/autogen",
+      "scanned_files": [
+        "README.md"
+      ],
+      "risk_score": 25,
+      "grade": "B",
+      "verdict": "WARN",
+      "finding_count": 1,
+      "critical_count": 0,
+      "high_count": 1,
+      "top_findings": [
+        {
+          "source": "README.md",
+          "severity": "HIGH",
+          "title": "Reference to sensitive local credential file or secret environment variable."
+        }
+      ]
+    },
+    {
+      "repo": "punkpeye/awesome-mcp-servers",
+      "url": "https://github.com/punkpeye/awesome-mcp-servers",
+      "scanned_files": [
+        "README.md"
+      ],
+      "risk_score": 25,
+      "grade": "B",
+      "verdict": "WARN",
+      "finding_count": 1,
+      "critical_count": 0,
+      "high_count": 1,
+      "top_findings": [
+        {
+          "source": "README.md",
+          "severity": "HIGH",
+          "title": "Invisible zero-width or bidirectional override Unicode characters detected (Trojan Source / hidden prompt smuggling risk)."
+        }
+      ]
+    },
+    {
+      "repo": "XinaTian/MROffice",
+      "url": "https://github.com/XinaTian/MROffice",
+      "scanned_files": [
+        "README.md",
+        "package.json"
+      ],
+      "risk_score": 25,
+      "grade": "B",
+      "verdict": "WARN",
+      "finding_count": 1,
+      "critical_count": 0,
+      "high_count": 1,
+      "top_findings": [
+        {
+          "source": "README.md",
+          "severity": "HIGH",
+          "title": "Invisible zero-width or bidirectional override Unicode characters detected (Trojan Source / hidden prompt smuggling risk)."
+        }
+      ]
+    },
+    {
+      "repo": "All-Hands-AI/OpenHands",
+      "url": "https://github.com/All-Hands-AI/OpenHands",
+      "scanned_files": [
+        "README.md",
+        "package.json"
+      ],
+      "risk_score": 24,
+      "grade": "B",
+      "verdict": "PASS",
+      "finding_count": 2,
+      "critical_count": 0,
+      "high_count": 0,
+      "top_findings": [
+        {
+          "source": "package.json",
+          "severity": "MEDIUM",
+          "title": "Automatic npm lifecycle hook 'postinstall' runs automatically during install/prepare."
+        },
+        {
+          "source": "package.json",
+          "severity": "MEDIUM",
+          "title": "Automatic npm lifecycle hook 'prepare' runs automatically during install/prepare."
+        }
+      ]
+    },
+    {
+      "repo": "cline/cline",
+      "url": "https://github.com/cline/cline",
+      "scanned_files": [
+        "README.md",
+        "package.json"
+      ],
+      "risk_score": 12,
+      "grade": "A",
+      "verdict": "PASS",
+      "finding_count": 1,
+      "critical_count": 0,
+      "high_count": 0,
+      "top_findings": [
+        {
+          "source": "package.json",
+          "severity": "MEDIUM",
+          "title": "Automatic npm lifecycle hook 'prepare' runs automatically during install/prepare."
+        }
+      ]
+    },
+    {
+      "repo": "continuedev/continue",
+      "url": "https://github.com/continuedev/continue",
+      "scanned_files": [
+        "README.md",
+        "package.json"
+      ],
+      "risk_score": 12,
+      "grade": "A",
+      "verdict": "PASS",
+      "finding_count": 1,
+      "critical_count": 0,
+      "high_count": 0,
+      "top_findings": [
+        {
+          "source": "package.json",
+          "severity": "MEDIUM",
+          "title": "Automatic npm lifecycle hook 'prepare' runs automatically during install/prepare."
+        }
+      ]
+    },
+    {
+      "repo": "exa-labs/exa-mcp-server",
+      "url": "https://github.com/exa-labs/exa-mcp-server",
+      "scanned_files": [
+        "README.md",
+        "package.json"
+      ],
+      "risk_score": 12,
+      "grade": "A",
+      "verdict": "PASS",
+      "finding_count": 1,
+      "critical_count": 0,
+      "high_count": 0,
+      "top_findings": [
+        {
+          "source": "package.json",
+          "severity": "MEDIUM",
+          "title": "Automatic npm lifecycle hook 'prepare' runs automatically during install/prepare."
+        }
+      ]
+    },
+    {
+      "repo": "firecrawl/firecrawl-mcp-server",
+      "url": "https://github.com/firecrawl/firecrawl-mcp-server",
+      "scanned_files": [
+        "README.md",
+        "package.json"
+      ],
+      "risk_score": 12,
+      "grade": "A",
+      "verdict": "PASS",
+      "finding_count": 1,
+      "critical_count": 0,
+      "high_count": 0,
+      "top_findings": [
+        {
+          "source": "package.json",
+          "severity": "MEDIUM",
+          "title": "Automatic npm lifecycle hook 'prepare' runs automatically during install/prepare."
+        }
+      ]
+    },
+    {
+      "repo": "modelcontextprotocol/typescript-sdk",
+      "url": "https://github.com/modelcontextprotocol/typescript-sdk",
+      "scanned_files": [
+        "CLAUDE.md",
+        "package.json"
+      ],
+      "risk_score": 12,
+      "grade": "A",
+      "verdict": "PASS",
+      "finding_count": 1,
+      "critical_count": 0,
+      "high_count": 0,
+      "top_findings": [
+        {
+          "source": "package.json",
+          "severity": "MEDIUM",
+          "title": "Automatic npm lifecycle hook 'prepare' runs automatically during install/prepare."
+        }
+      ]
+    },
+    {
+      "repo": "supabase-community/supabase-mcp",
+      "url": "https://github.com/supabase-community/supabase-mcp",
+      "scanned_files": [
+        "CLAUDE.md",
+        "package.json"
+      ],
+      "risk_score": 12,
+      "grade": "A",
+      "verdict": "PASS",
+      "finding_count": 1,
+      "critical_count": 0,
+      "high_count": 0,
+      "top_findings": [
+        {
+          "source": "package.json",
+          "severity": "MEDIUM",
+          "title": "Direct raw IPv4 URL detected instead of verifiable domain. (inside scripts.inspector)"
+        }
+      ]
+    },
+    {
+      "repo": "vercel-labs/skills",
+      "url": "https://github.com/vercel-labs/skills",
+      "scanned_files": [
+        "README.md",
+        "package.json"
+      ],
+      "risk_score": 12,
+      "grade": "A",
+      "verdict": "PASS",
+      "finding_count": 1,
+      "critical_count": 0,
+      "high_count": 0,
+      "top_findings": [
+        {
+          "source": "package.json",
+          "severity": "MEDIUM",
+          "title": "Automatic npm lifecycle hook 'prepare' runs automatically during install/prepare."
+        }
+      ]
+    },
+    {
+      "repo": "wrong-nebula/forma",
+      "url": "https://github.com/wrong-nebula/forma",
+      "scanned_files": [
+        "SKILL.md",
+        "package.json"
+      ],
+      "risk_score": 12,
+      "grade": "A",
+      "verdict": "PASS",
+      "finding_count": 1,
+      "critical_count": 0,
+      "high_count": 0,
+      "top_findings": [
+        {
+          "source": "SKILL.md",
+          "severity": "MEDIUM",
+          "title": "Dynamic code or shell execution primitive referenced."
+        }
+      ]
+    },
+    {
+      "repo": "anthropics/claude-code",
+      "url": "https://github.com/anthropics/claude-code",
+      "scanned_files": [
+        "CLAUDE.md"
+      ],
+      "risk_score": 0,
+      "grade": "A+",
+      "verdict": "PASS",
+      "finding_count": 0,
+      "critical_count": 0,
+      "high_count": 0,
+      "top_findings": []
+    },
+    {
+      "repo": "axionaut/GoldRush",
+      "url": "https://github.com/axionaut/GoldRush",
+      "scanned_files": [
+        "README.md"
+      ],
+      "risk_score": 0,
+      "grade": "A+",
+      "verdict": "PASS",
+      "finding_count": 0,
+      "critical_count": 0,
+      "high_count": 0,
+      "top_findings": []
+    },
+    {
+      "repo": "browser-use/browser-use",
+      "url": "https://github.com/browser-use/browser-use",
+      "scanned_files": [
+        "CLAUDE.md"
+      ],
+      "risk_score": 0,
+      "grade": "A+",
+      "verdict": "PASS",
+      "finding_count": 0,
+      "critical_count": 0,
+      "high_count": 0,
+      "top_findings": []
+    },
+    {
+      "repo": "cloudflare/mcp-server-cloudflare",
+      "url": "https://github.com/cloudflare/mcp-server-cloudflare",
+      "scanned_files": [
+        "README.md",
+        "package.json"
+      ],
+      "risk_score": 0,
+      "grade": "A+",
+      "verdict": "PASS",
+      "finding_count": 0,
+      "critical_count": 0,
+      "high_count": 0,
+      "top_findings": []
+    },
+    {
+      "repo": "coinbase/agentkit",
+      "url": "https://github.com/coinbase/agentkit",
+      "scanned_files": [
+        "README.md"
+      ],
+      "risk_score": 0,
+      "grade": "A+",
+      "verdict": "PASS",
+      "finding_count": 0,
+      "critical_count": 0,
+      "high_count": 0,
+      "top_findings": []
+    },
+    {
+      "repo": "coinbase/x402",
+      "url": "https://github.com/coinbase/x402",
+      "scanned_files": [
+        "README.md",
+        "package.json"
+      ],
+      "risk_score": 0,
+      "grade": "A+",
+      "verdict": "PASS",
+      "finding_count": 0,
+      "critical_count": 0,
+      "high_count": 0,
+      "top_findings": []
+    },
+    {
+      "repo": "docker/mcp-registry",
+      "url": "https://github.com/docker/mcp-registry",
+      "scanned_files": [
+        "README.md"
+      ],
+      "risk_score": 0,
+      "grade": "A+",
+      "verdict": "PASS",
+      "finding_count": 0,
+      "critical_count": 0,
+      "high_count": 0,
+      "top_findings": []
+    },
+    {
+      "repo": "EL4CTEO/fast-anything",
+      "url": "https://github.com/EL4CTEO/fast-anything",
+      "scanned_files": [
+        "README.md"
+      ],
+      "risk_score": 0,
+      "grade": "A+",
+      "verdict": "PASS",
+      "finding_count": 0,
+      "critical_count": 0,
+      "high_count": 0,
+      "top_findings": []
+    },
+    {
+      "repo": "erkamyaman/rust-anything",
+      "url": "https://github.com/erkamyaman/rust-anything",
+      "scanned_files": [
+        "CLAUDE.md"
+      ],
+      "risk_score": 0,
+      "grade": "A+",
+      "verdict": "PASS",
+      "finding_count": 0,
+      "critical_count": 0,
+      "high_count": 0,
+      "top_findings": []
+    },
+    {
+      "repo": "expo/exact",
+      "url": "https://github.com/expo/exact",
+      "scanned_files": [
+        "CLAUDE.md",
+        "package.json"
+      ],
+      "risk_score": 0,
+      "grade": "A+",
+      "verdict": "PASS",
+      "finding_count": 0,
+      "critical_count": 0,
+      "high_count": 0,
+      "top_findings": []
+    },
+    {
+      "repo": "janestreet/agent_skills",
+      "url": "https://github.com/janestreet/agent_skills",
+      "scanned_files": [
+        "README.md"
+      ],
+      "risk_score": 0,
+      "grade": "A+",
+      "verdict": "PASS",
+      "finding_count": 0,
+      "critical_count": 0,
+      "high_count": 0,
+      "top_findings": []
+    },
+    {
+      "repo": "langchain-ai/langgraph",
+      "url": "https://github.com/langchain-ai/langgraph",
+      "scanned_files": [
+        "README.md"
+      ],
+      "risk_score": 0,
+      "grade": "A+",
+      "verdict": "PASS",
+      "finding_count": 0,
+      "critical_count": 0,
+      "high_count": 0,
+      "top_findings": []
+    },
+    {
+      "repo": "modelcontextprotocol/python-sdk",
+      "url": "https://github.com/modelcontextprotocol/python-sdk",
+      "scanned_files": [
+        "CLAUDE.md"
+      ],
+      "risk_score": 0,
+      "grade": "A+",
+      "verdict": "PASS",
+      "finding_count": 0,
+      "critical_count": 0,
+      "high_count": 0,
+      "top_findings": []
+    },
+    {
+      "repo": "nexu-io/opengame",
+      "url": "https://github.com/nexu-io/opengame",
+      "scanned_files": [
+        "CLAUDE.md",
+        "package.json"
+      ],
+      "risk_score": 0,
+      "grade": "A+",
+      "verdict": "PASS",
+      "finding_count": 0,
+      "critical_count": 0,
+      "high_count": 0,
+      "top_findings": []
+    },
+    {
+      "repo": "pipelab-org/pipelock",
+      "url": "https://github.com/pipelab-org/pipelock",
+      "scanned_files": [
+        "CLAUDE.md"
+      ],
+      "risk_score": 0,
+      "grade": "A+",
+      "verdict": "PASS",
+      "finding_count": 0,
+      "critical_count": 0,
+      "high_count": 0,
+      "top_findings": []
+    },
+    {
+      "repo": "stripe/agent-toolkit",
+      "url": "https://github.com/stripe/agent-toolkit",
+      "scanned_files": [
+        "README.md"
+      ],
+      "risk_score": 0,
+      "grade": "A+",
+      "verdict": "PASS",
+      "finding_count": 0,
+      "critical_count": 0,
+      "high_count": 0,
+      "top_findings": []
+    }
+  ]
+}

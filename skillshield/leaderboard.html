@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>State of AI Agent &amp; MCP Security Leaderboard (Dec 2026) — SkillShield</title>
+    <meta name="description" content="Live deterministic static security audit of top GitHub AI Agent, SKILL.md, and MCP repositories. Check grades, findings, and embed your SkillShield README badge." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="State of AI Agent & MCP Security Leaderboard (Dec 2026)" />
+    <meta property="og:description" content="59% of 39 top AI Agent & MCP repos triggered static security findings. Inspect grades and claim your live README badge." />
+    <meta property="og:url" content="https://axionaut.github.io/GoldRush/skillshield/leaderboard.html" />
+    <style>
+      :root {
+        --bg: #05080f;
+        --panel: #0d1320;
+        --panel-2: #141c2f;
+        --border: #23304a;
+        --text: #f8fafc;
+        --muted: #94a3b8;
+        --green: #10b981;
+        --amber: #fbbf24;
+        --red: #f87171;
+        --blue: #38bdf8;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: radial-gradient(circle at top right, #102033 0%, var(--bg) 52%);
+        color: var(--text);
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      }
+      a { color: var(--amber); }
+      .wrap {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 22px 18px 56px;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+      .topbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        font-size: 11.5px;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        background: rgba(16, 185, 129, 0.14);
+        border: 1px solid rgba(16, 185, 129, 0.45);
+        color: #6ee7b7;
+      }
+      .hero h1 {
+        margin: 6px 0 8px;
+        font-size: clamp(24px, 4vw, 40px);
+        letter-spacing: -0.025em;
+      }
+      .hero p {
+        margin: 0;
+        color: var(--muted);
+        max-width: 760px;
+        line-height: 1.5;
+      }
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .stat-card {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 14px 16px;
+      }
+      .stat-card .k { font-size: 11px; text-transform: uppercase; color: var(--muted); letter-spacing: 0.06em; }
+      .stat-card .v { font-size: 28px; font-weight: 900; margin-top: 4px; font-variant-numeric: tabular-nums; }
+      .controls {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .search-input {
+        flex: 1 1 240px;
+        max-width: 380px;
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 9px;
+        padding: 10px 13px;
+        color: var(--text);
+        font-size: 14px;
+        outline: none;
+      }
+      .search-input:focus { border-color: var(--amber); }
+      .chips { display: flex; gap: 7px; flex-wrap: wrap; }
+      .chip {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        color: var(--muted);
+        border-radius: 999px;
+        padding: 6px 12px;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .chip.active { background: rgba(251, 191, 36, 0.14); border-color: var(--amber); color: var(--amber); }
+      .panel {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      .table-wrap { overflow-x: auto; }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+      }
+      th, td {
+        padding: 11px 12px;
+        border-bottom: 1px solid var(--border);
+        text-align: left;
+      }
+      th {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--muted);
+        background: var(--panel-2);
+      }
+      tr:hover td { background: rgba(255, 255, 255, 0.02); }
+      .grade {
+        display: inline-block;
+        min-width: 34px;
+        text-align: center;
+        padding: 3px 8px;
+        border-radius: 6px;
+        font-weight: 900;
+        font-size: 12px;
+      }
+      .g-pass { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; }
+      .g-warn { background: rgba(251, 191, 36, 0.16); color: var(--amber); }
+      .g-block { background: rgba(248, 113, 113, 0.16); color: var(--red); }
+      .btn-sm {
+        background: var(--panel-2);
+        border: 1px solid var(--border);
+        color: var(--text);
+        border-radius: 6px;
+        padding: 5px 9px;
+        font-size: 11.5px;
+        font-weight: 700;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      .btn-sm:hover { border-color: var(--amber); color: var(--amber); }
+      .cta-banner {
+        background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(13, 19, 32, 0.95));
+        border: 1px solid rgba(16, 185, 129, 0.45);
+        border-radius: 12px;
+        padding: 16px 18px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+      .btn-cta {
+        background: var(--green);
+        color: #05110d;
+        font-weight: 800;
+        font-size: 13.5px;
+        padding: 10px 16px;
+        border-radius: 8px;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .note {
+        font-size: 12px;
+        color: var(--muted);
+        line-height: 1.5;
+      }
+      @media (max-width: 760px) {
+        .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="topbar">
+        <span class="pill">🛡️ SkillShield Static Firewall · Dec 2026 Audit</span>
+        <div style="display:flex;gap:14px;font-size:12.5px;">
+          <a href="index.html">Scan Your Repo Free</a>
+          <a href="../slopscore/index.html">SlopScore 2026 Wrapped</a>
+          <a href="../index.html">GoldRush Terminal</a>
+        </div>
+      </div>
+
+      <section class="hero">
+        <h1>State of AI Agent &amp; MCP Security Leaderboard</h1>
+        <p>
+          Deterministic static scan of major public GitHub AI Agent, <code>SKILL.md</code>, <code>CLAUDE.md</code>, and MCP repositories
+          for unpinned runners (<code>npx</code>/<code>uvx</code>), shell execution patterns, lifecycle hooks, and prompt-injection signatures.
+        </p>
+      </section>
+
+      <section class="stats-grid">
+        <div class="stat-card"><div class="k">Repos Audited</div><div class="v" id="stTotal">—</div></div>
+        <div class="stat-card"><div class="k">With Static Findings</div><div class="v" style="color:var(--amber);" id="stFlagged">—</div></div>
+        <div class="stat-card"><div class="k">WARN / BLOCK Verdict</div><div class="v" style="color:var(--red);" id="stWarn">—</div></div>
+        <div class="stat-card"><div class="k">Clean A+ / A Grade</div><div class="v" style="color:#6ee7b7;" id="stClean">—</div></div>
+      </section>
+
+      <section class="cta-banner">
+        <div>
+          <strong style="font-size:15px;">Protect your own repos &amp; CI pipelines automatically</strong>
+          <div style="font-size:13px;color:var(--muted);margin-top:3px;">
+            Run our free browser scanner, drop in the GitHub Action (<code>axionaut/GoldRush@v1</code>), or get the offline Pro CLI + CI Kit (25% off w/ <code>LAUNCH25</code>).
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a class="btn-cta" href="https://axionaut.gumroad.com/l/amyws/LAUNCH25" target="_blank" rel="noopener noreferrer">Get SkillShield Pro ($14.25) ↗</a>
+          <a class="btn-sm" style="padding:10px 14px;text-decoration:none;" href="index.html">Free Live Scanner</a>
+        </div>
+      </section>
+
+      <div class="controls">
+        <input type="text" id="searchInput" class="search-input" placeholder="Filter repo (e.g. openai, mcp, skills)..." aria-label="Filter repositories" />
+        <div class="chips" id="filterChips">
+          <button type="button" class="chip active" data-filter="all">All Repos</button>
+          <button type="button" class="chip" data-filter="flagged">WARN / BLOCK</button>
+          <button type="button" class="chip" data-filter="clean">Clean (A+ / A)</button>
+        </div>
+      </div>
+
+      <section class="panel">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Repository</th>
+                <th>Scanned</th>
+                <th>Grade</th>
+                <th>Risk</th>
+                <th>Findings</th>
+                <th>Top Static Signals</th>
+                <th>README Badge</th>
+              </tr>
+            </thead>
+            <tbody id="boardBody">
+              <tr><td colspan="7" style="color:var(--muted);">Loading live audit dataset...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <p class="note" id="metaNote">
+        Methodology: Static pattern heuristics inspect public documentation (<code>SKILL.md</code> / <code>CLAUDE.md</code> / <code>README.md</code>) and <code>package.json</code> manifests for high-risk shell, network-piping, unpinned package runner, and prompt-injection patterns. Static flags are advisory security signals, not claims of exploitable vulnerabilities. API access: <code>POST https://goldrush-x402-api.goldrush-axionaut.workers.dev/v1/scan/skill</code> ($0.002 Base USDC via Coinbase CDP x402).
+      </p>
+    </div>
+
+    <script>
+      (() => {
+        "use strict";
+        let allRepos = [];
+        let activeFilter = "all";
+        const els = {
+          stTotal: document.getElementById("stTotal"),
+          stFlagged: document.getElementById("stFlagged"),
+          stWarn: document.getElementById("stWarn"),
+          stClean: document.getElementById("stClean"),
+          searchInput: document.getElementById("searchInput"),
+          filterChips: document.getElementById("filterChips"),
+          boardBody: document.getElementById("boardBody"),
+        };
+
+        function esc(s) {
+          return String(s ?? "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;");
+        }
+
+        function badgeMarkdown(r) {
+          const color = r.verdict === "PASS" ? "10b981" : r.verdict === "WARN" ? "f59e0b" : "ef4444";
+          const label = encodeURIComponent(`${r.grade} (${r.risk_score}/100)`);
+          const img = `https://img.shields.io/badge/SkillShield-${label}-${color}?style=flat-square`;
+          const link = `https://axionaut.github.io/GoldRush/skillshield/leaderboard.html?q=${encodeURIComponent(r.repo)}`;
+          return `[![SkillShield](${img})](${link})`;
+        }
+
+        function render() {
+          const q = els.searchInput.value.trim().toLowerCase();
+          const rows = allRepos.filter((r) => {
+            if (q && !r.repo.toLowerCase().includes(q)) return false;
+            if (activeFilter === "flagged") return r.verdict !== "PASS";
+            if (activeFilter === "clean") return r.grade === "A+" || r.grade === "A";
+            return true;
+          });
+          if (!rows.length) {
+            els.boardBody.innerHTML = `<tr><td colspan="7" style="color:var(--muted);">No matching repositories.</td></tr>`;
+            return;
+          }
+          els.boardBody.innerHTML = rows
+            .map((r) => {
+              const gCls = r.verdict === "PASS" ? "g-pass" : r.verdict === "WARN" ? "g-warn" : "g-block";
+              const topSig = (r.top_findings || [])
+                .map((f) => `${f.severity}: ${f.rule || f.title}`)
+                .slice(0, 2)
+                .join(" · ") || "No static flags";
+              return `
+                <tr>
+                  <td><a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer"><strong>${esc(r.repo)}</strong></a></td>
+                  <td style="color:var(--muted);">${esc((r.scanned_files || []).join(", "))}</td>
+                  <td><span class="grade ${gCls}">${esc(r.grade)}</span></td>
+                  <td><strong>${esc(r.risk_score)}</strong>/100</td>
+                  <td>${esc(r.finding_count)}</td>
+                  <td style="color:var(--muted);max-width:300px;white-space:normal;">${esc(topSig)}</td>
+                  <td><button type="button" class="btn-sm" data-copy-repo="${esc(r.repo)}">Copy Badge</button></td>
+                </tr>`;
+            })
+            .join("");
+        }
+
+        els.boardBody.addEventListener("click", async (e) => {
+          const btn = e.target.closest("button[data-copy-repo]");
+          if (!btn) return;
+          const repo = btn.dataset.copyRepo;
+          const item = allRepos.find((r) => r.repo === repo);
+          if (!item) return;
+          await navigator.clipboard.writeText(badgeMarkdown(item));
+          btn.textContent = "Copied ✓";
+          setTimeout(() => (btn.textContent = "Copy Badge"), 1600);
+        });
+
+        els.searchInput.addEventListener("input", render);
+        els.filterChips.addEventListener("click", (e) => {
+          const chip = e.target.closest(".chip");
+          if (!chip) return;
+          activeFilter = chip.dataset.filter || "all";
+          els.filterChips.querySelectorAll(".chip").forEach((c) => c.classList.toggle("active", c === chip));
+          render();
+        });
+
+        fetch("leaderboard.json", { cache: "no-store" })
+          .then((r) => r.json())
+          .then((data) => {
+            const s = data.summary || {};
+            els.stTotal.textContent = String(s.repos_scanned ?? 0);
+            els.stFlagged.textContent = `${s.pct_with_findings ?? 0}% (${s.repos_with_findings ?? 0})`;
+            els.stWarn.textContent = String(s.warn_or_block_count ?? 0);
+            els.stClean.textContent = String(s.clean_a_grade_count ?? 0);
+            allRepos = Array.isArray(data.repos) ? data.repos : [];
+            const initQ = new URLSearchParams(window.location.search).get("q");
+            if (initQ) els.searchInput.value = initQ;
+            render();
+          })
+          .catch(() => {
+            els.boardBody.innerHTML = `<tr><td colspan="7" style="color:var(--red);">Failed to load leaderboard.json.</td></tr>`;
+          });
+      })();
+    </script>
+  </body>
+</html>
