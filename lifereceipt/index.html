@@ -1,0 +1,1730 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LifeReceipt — What Does Your Life Actually Cost Per Hour?</title>
+    <meta
+      name="description"
+      content="Calculate your true hourly wage after commute and unpaid hours, convert any purchase into hours of your life, and download a 1080x1920 Instagram Story receipt."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="LifeReceipt — What Does Your Life Actually Cost Per Hour?" />
+    <meta
+      property="og:description"
+      content="Your salary lies. See your true hourly rate after commute & unpaid hours, convert any purchase into hours of your life, and print your thermal LifeReceipt."
+    />
+    <meta property="og:url" content="https://axionaut.github.io/GoldRush/lifereceipt/" />
+    <meta name="theme-color" content="#090c14" />
+    <style>
+      :root {
+        --bg: #070a12;
+        --panel: #101624;
+        --panel-2: #172034;
+        --border: #24314c;
+        --text: #f8fafc;
+        --muted: #94a3b8;
+        --amber: #fbbf24;
+        --orange: #f97316;
+        --green: #10b981;
+        --red: #ef4444;
+        --paper: #fbfaf5;
+        --ink: #111827;
+        --ink-muted: #4b5563;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        overflow-x: hidden;
+      }
+
+      body {
+        min-height: 100vh;
+        background:
+          radial-gradient(circle at 15% 0%, rgba(249, 115, 22, 0.16) 0%, transparent 45%),
+          radial-gradient(circle at 90% 10%, rgba(251, 191, 36, 0.11) 0%, transparent 40%),
+          var(--bg);
+        color: var(--text);
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: var(--amber);
+      }
+
+      .wrap {
+        max-width: 1040px;
+        margin: 0 auto;
+        padding: 18px 16px 56px;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      .topbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .brand-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 12px;
+        border-radius: 999px;
+        font-size: 11.5px;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        background: rgba(251, 191, 36, 0.13);
+        border: 1px solid rgba(251, 191, 36, 0.42);
+        color: var(--amber);
+      }
+
+      .top-links {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font-size: 12.5px;
+      }
+
+      .top-links a {
+        color: var(--muted);
+        text-decoration: none;
+        font-weight: 600;
+      }
+
+      .top-links a:hover {
+        color: var(--amber);
+      }
+
+      .hero {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .hero h1 {
+        margin: 0;
+        font-size: clamp(26px, 6vw, 44px);
+        line-height: 1.08;
+        letter-spacing: -0.03em;
+      }
+
+      .hero h1 span {
+        background: linear-gradient(135deg, var(--amber), var(--orange));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .hero p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 14.5px;
+        line-height: 1.5;
+        max-width: 640px;
+      }
+
+      .presets-bar {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+      }
+
+      .mini-label {
+        font-size: 11px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--muted);
+      }
+
+      .chips {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .chip {
+        appearance: none;
+        background: var(--panel);
+        border: 1px solid var(--border);
+        color: #dbe4f0;
+        border-radius: 999px;
+        padding: 8px 13px;
+        font-size: 12.5px;
+        font-weight: 700;
+        font-family: inherit;
+        cursor: pointer;
+        transition: border-color 0.14s ease, background 0.14s ease, transform 0.12s ease, color 0.14s ease;
+      }
+
+      .chip:hover {
+        border-color: var(--amber);
+        color: var(--amber);
+      }
+
+      .chip.active {
+        background: rgba(251, 191, 36, 0.16);
+        border-color: var(--amber);
+        color: var(--amber);
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.95fr);
+        gap: 22px;
+        align-items: start;
+      }
+
+      .panel {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .step-block {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .step-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .step-title {
+        font-size: 13px;
+        font-weight: 800;
+        color: var(--text);
+        display: flex;
+        align-items: center;
+        gap: 7px;
+      }
+
+      .step-num {
+        display: inline-grid;
+        place-items: center;
+        width: 20px;
+        height: 20px;
+        border-radius: 6px;
+        background: rgba(251, 191, 36, 0.16);
+        color: var(--amber);
+        font-size: 11px;
+        font-weight: 900;
+      }
+
+      .step-badge {
+        font-size: 11.5px;
+        font-weight: 800;
+        color: var(--amber);
+        background: rgba(251, 191, 36, 0.11);
+        border: 1px solid rgba(251, 191, 36, 0.25);
+        padding: 2px 8px;
+        border-radius: 999px;
+      }
+
+      .curr-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+      }
+
+      .curr-btn {
+        appearance: none;
+        background: var(--panel-2);
+        border: 1px solid var(--border);
+        color: #cbd5e1;
+        border-radius: 10px;
+        padding: 10px 6px;
+        font-size: 13px;
+        font-weight: 800;
+        font-family: inherit;
+        cursor: pointer;
+        transition: all 0.14s ease;
+      }
+
+      .curr-btn:hover {
+        border-color: var(--amber);
+        color: var(--text);
+      }
+
+      .curr-btn.active {
+        background: linear-gradient(135deg, rgba(251, 191, 36, 0.22), rgba(249, 115, 22, 0.18));
+        border-color: var(--amber);
+        color: var(--amber);
+      }
+
+      .input-wrap {
+        position: relative;
+        display: flex;
+        align-items: center;
+      }
+
+      .input-prefix {
+        position: absolute;
+        left: 13px;
+        font-size: 15px;
+        font-weight: 800;
+        color: var(--amber);
+        pointer-events: none;
+      }
+
+      input[type="number"],
+      input[type="text"] {
+        width: 100%;
+        background: var(--panel-2);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 11px 12px;
+        color: var(--text);
+        font-size: 15px;
+        font-weight: 700;
+        font-family: inherit;
+        outline: none;
+        transition: border-color 0.14s ease;
+      }
+
+      input.has-prefix {
+        padding-left: 34px;
+      }
+
+      input:focus {
+        border-color: var(--amber);
+      }
+
+      .field-label {
+        font-size: 11.5px;
+        font-weight: 700;
+        color: var(--muted);
+        margin-bottom: 5px;
+        display: block;
+      }
+
+      .hours-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 9px;
+      }
+
+      .item-grid {
+        display: grid;
+        grid-template-columns: 1.25fr 0.75fr;
+        gap: 9px;
+      }
+
+      .purchase-pills {
+        display: flex;
+        gap: 7px;
+        flex-wrap: wrap;
+      }
+
+      .p-pill {
+        appearance: none;
+        background: var(--panel-2);
+        border: 1px solid var(--border);
+        color: #cbd5e1;
+        border-radius: 999px;
+        padding: 7px 11px;
+        font-size: 12px;
+        font-weight: 700;
+        font-family: inherit;
+        cursor: pointer;
+        transition: all 0.14s ease;
+      }
+
+      .p-pill:hover {
+        border-color: var(--amber);
+        color: var(--amber);
+      }
+
+      .p-pill.active {
+        background: rgba(251, 191, 36, 0.18);
+        border-color: var(--amber);
+        color: var(--amber);
+      }
+
+      .hint {
+        font-size: 11.5px;
+        color: var(--muted);
+        line-height: 1.4;
+      }
+
+      /* Thermal Receipt Column */
+      .receipt-col {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .receipt-shell {
+        position: relative;
+        filter: drop-shadow(0 22px 44px rgba(0, 0, 0, 0.6));
+      }
+
+      .receipt-edge-top,
+      .receipt-edge-bottom {
+        height: 10px;
+        width: 100%;
+        background-size: 16px 10px;
+        background-repeat: repeat-x;
+      }
+
+      .receipt-edge-top {
+        background-image: linear-gradient(135deg, transparent 50%, var(--paper) 50%),
+          linear-gradient(225deg, transparent 50%, var(--paper) 50%);
+        background-position: 0 0, 8px 0;
+      }
+
+      .receipt-edge-bottom {
+        background-image: linear-gradient(315deg, transparent 50%, var(--paper) 50%),
+          linear-gradient(45deg, transparent 50%, var(--paper) 50%);
+        background-position: 0 0, 8px 0;
+      }
+
+      .receipt-paper {
+        background: var(--paper);
+        color: var(--ink);
+        font-family: "Courier New", Courier, ui-monospace, SFMono-Regular, Menlo, monospace;
+        padding: 18px 18px 16px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .r-center {
+        text-align: center;
+      }
+
+      .r-title {
+        font-size: 21px;
+        font-weight: 900;
+        letter-spacing: 0.14em;
+        margin: 0;
+      }
+
+      .r-sub {
+        font-size: 11px;
+        color: var(--ink-muted);
+        margin-top: 3px;
+        letter-spacing: 0.04em;
+      }
+
+      .r-divider {
+        border: 0;
+        border-top: 1.5px dashed #6b7280;
+        margin: 12px 0;
+      }
+
+      .r-divider-solid {
+        border: 0;
+        border-top: 2px solid #111827;
+        margin: 12px 0;
+      }
+
+      .r-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 10px;
+        font-size: 12.5px;
+        margin: 6px 0;
+      }
+
+      .r-row .lbl {
+        color: var(--ink-muted);
+      }
+
+      .r-row .val {
+        font-weight: 800;
+        text-align: right;
+      }
+
+      .r-row.strike .val {
+        text-decoration: line-through;
+        color: #6b7280;
+        font-weight: 700;
+      }
+
+      .r-row.highlight {
+        font-size: 15px;
+        margin: 8px 0;
+      }
+
+      .r-row.highlight .lbl {
+        color: var(--ink);
+        font-weight: 900;
+      }
+
+      .r-row.highlight .val {
+        font-size: 19px;
+        font-weight: 900;
+        color: #b91c1c;
+      }
+
+      .r-burn-box {
+        background: #111827;
+        color: #fbfaf5;
+        padding: 13px 12px;
+        border-radius: 4px;
+        text-align: center;
+        margin: 10px 0;
+      }
+
+      .r-burn-kicker {
+        font-size: 10.5px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: #fbbf24;
+        font-weight: 800;
+      }
+
+      .r-burn-main {
+        font-size: 23px;
+        font-weight: 900;
+        margin: 5px 0 4px;
+        line-height: 1.15;
+        letter-spacing: -0.01em;
+      }
+
+      .r-burn-sub {
+        font-size: 11.5px;
+        color: #d1d5db;
+        font-weight: 700;
+      }
+
+      .r-commute-box {
+        border: 1.5px dashed #111827;
+        background: #f3f1e7;
+        padding: 10px 11px;
+        margin: 10px 0;
+      }
+
+      .r-commute-title {
+        font-size: 10.5px;
+        font-weight: 900;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #374151;
+      }
+
+      .r-commute-val {
+        font-size: 16px;
+        font-weight: 900;
+        margin-top: 3px;
+        color: #111827;
+      }
+
+      .r-commute-sub {
+        font-size: 11px;
+        color: #4b5563;
+        margin-top: 2px;
+      }
+
+      .stamp-wrap {
+        display: flex;
+        justify-content: center;
+        margin: 14px 0 8px;
+      }
+
+      .verdict-stamp {
+        display: inline-block;
+        padding: 7px 14px;
+        border: 3px double #b91c1c;
+        color: #b91c1c;
+        font-size: 15px;
+        font-weight: 900;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        transform: rotate(-3.5deg);
+        border-radius: 4px;
+        background: rgba(185, 28, 28, 0.05);
+        text-align: center;
+      }
+
+      .verdict-stamp.rich {
+        border-color: #047857;
+        color: #047857;
+        background: rgba(4, 120, 87, 0.06);
+      }
+
+      .verdict-stamp.hostage {
+        border-color: #c2410c;
+        color: #c2410c;
+        background: rgba(194, 65, 12, 0.06);
+      }
+
+      .verdict-stamp.overworked {
+        border-color: #b45309;
+        color: #b45309;
+        background: rgba(180, 83, 9, 0.06);
+      }
+
+      .verdict-stamp.balanced {
+        border-color: #1d4ed8;
+        color: #1d4ed8;
+        background: rgba(29, 78, 216, 0.06);
+      }
+
+      .r-verdict-line {
+        text-align: center;
+        font-size: 11px;
+        color: var(--ink-muted);
+        margin-top: 6px;
+      }
+
+      .barcode {
+        margin: 12px auto 6px;
+        height: 30px;
+        width: 84%;
+        background: repeating-linear-gradient(
+          90deg,
+          #111827 0 2px,
+          transparent 2px 4px,
+          #111827 4px 7px,
+          transparent 7px 9px,
+          #111827 9px 10px,
+          transparent 10px 13px,
+          #111827 13px 16px,
+          transparent 16px 18px
+        );
+      }
+
+      .r-foot {
+        text-align: center;
+        font-size: 10px;
+        color: #6b7280;
+        letter-spacing: 0.05em;
+      }
+
+      .cta-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      .btn-primary {
+        appearance: none;
+        background: linear-gradient(135deg, var(--amber), var(--orange));
+        color: #090c14;
+        border: 0;
+        border-radius: 12px;
+        padding: 13px 14px;
+        font-size: 13.5px;
+        font-weight: 900;
+        font-family: inherit;
+        cursor: pointer;
+        text-align: center;
+        transition: transform 0.12s ease, filter 0.14s ease;
+      }
+
+      .btn-primary:hover {
+        filter: brightness(1.06);
+        transform: translateY(-1px);
+      }
+
+      .btn-secondary {
+        appearance: none;
+        background: var(--panel);
+        color: var(--text);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 13px 14px;
+        font-size: 13.5px;
+        font-weight: 800;
+        font-family: inherit;
+        cursor: pointer;
+        text-align: center;
+        transition: border-color 0.14s ease, background 0.14s ease;
+      }
+
+      .btn-secondary:hover {
+        border-color: var(--amber);
+        background: var(--panel-2);
+      }
+
+      .bridge-card {
+        background: linear-gradient(155deg, rgba(16, 185, 129, 0.12), rgba(16, 22, 36, 0.96));
+        border: 1px solid rgba(16, 185, 129, 0.4);
+        border-radius: 16px;
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .bridge-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .bridge-head h2 {
+        margin: 0;
+        font-size: 15.5px;
+        letter-spacing: -0.01em;
+      }
+
+      .promo-tag {
+        font-size: 10.5px;
+        font-weight: 900;
+        letter-spacing: 0.06em;
+        padding: 3px 8px;
+        border-radius: 999px;
+        background: rgba(251, 191, 36, 0.18);
+        color: var(--amber);
+        border: 1px solid rgba(251, 191, 36, 0.35);
+      }
+
+      .bridge-sub {
+        margin: 0;
+        font-size: 12.5px;
+        color: var(--muted);
+        line-height: 1.45;
+      }
+
+      .bridge-links {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .b-link {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        padding: 11px 13px;
+        border-radius: 11px;
+        background: rgba(11, 16, 28, 0.85);
+        border: 1px solid var(--border);
+        text-decoration: none;
+        color: var(--text);
+        transition: border-color 0.14s ease, transform 0.12s ease;
+      }
+
+      .b-link:hover {
+        border-color: var(--amber);
+        transform: translateY(-1px);
+      }
+
+      .b-link-title {
+        font-size: 13.5px;
+        font-weight: 800;
+      }
+
+      .b-link-desc {
+        font-size: 11.5px;
+        color: var(--muted);
+        margin-top: 2px;
+      }
+
+      .b-pill {
+        flex-shrink: 0;
+        font-size: 11px;
+        font-weight: 900;
+        padding: 4px 8px;
+        border-radius: 999px;
+        background: rgba(251, 191, 36, 0.16);
+        color: var(--amber);
+      }
+
+      .b-pill.free {
+        background: rgba(16, 185, 129, 0.18);
+        color: #6ee7b7;
+      }
+
+      .footer {
+        text-align: center;
+        font-size: 12px;
+        color: var(--muted);
+        margin-top: 8px;
+      }
+
+      .footer a {
+        color: var(--muted);
+      }
+
+      @media (max-width: 840px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .wrap {
+          padding: 14px 12px 44px;
+        }
+        .hours-grid {
+          grid-template-columns: 1fr;
+        }
+        .item-grid {
+          grid-template-columns: 1fr;
+        }
+        .cta-row {
+          grid-template-columns: 1fr;
+        }
+        .r-burn-main {
+          font-size: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <div class="topbar">
+        <span class="brand-pill">🧾 LifeReceipt · True Wage Audit</span>
+        <div class="top-links">
+          <a href="../links/index.html">All Free Tools</a>
+          <a href="../index.html">GoldRush</a>
+        </div>
+      </div>
+
+      <header class="hero">
+        <h1>What Does Your Life <span>Actually Cost</span> Per Hour?</h1>
+        <p>
+          Your salary ignores commuting, unpaid overtime, and Sunday prep. Plug in 4 quick numbers to print your
+          <strong>True Hourly Wage</strong> and see how many hours of your life your next purchase really costs.
+        </p>
+      </header>
+
+      <section class="presets-bar" aria-label="Instant presets">
+        <div class="mini-label">Try an instant preset</div>
+        <div class="chips" id="presetChips">
+          <button type="button" class="chip active" data-preset="india">🇮🇳 Tech Employee (India ₹)</button>
+          <button type="button" class="chip" data-preset="us">🇺🇸 Corporate 9-to-5 (US $)</button>
+          <button type="button" class="chip" data-preset="uk">🇬🇧 UK Grad (£)</button>
+          <button type="button" class="chip" data-preset="freelancer">💻 Freelancer ($)</button>
+        </div>
+      </section>
+
+      <section class="grid">
+        <!-- LEFT: 4 SIMPLE INPUTS -->
+        <div class="panel">
+          <!-- Input 1: Currency -->
+          <div class="step-block">
+            <div class="step-head">
+              <div class="step-title"><span class="step-num">1</span> Currency</div>
+            </div>
+            <div class="curr-grid" id="currencyBtns">
+              <button type="button" class="curr-btn active" data-curr="INR">₹ INR</button>
+              <button type="button" class="curr-btn" data-curr="USD">$ USD</button>
+              <button type="button" class="curr-btn" data-curr="EUR">€ EUR</button>
+              <button type="button" class="curr-btn" data-curr="GBP">£ GBP</button>
+            </div>
+          </div>
+
+          <!-- Input 2: Monthly Take-Home Pay -->
+          <div class="step-block">
+            <div class="step-head">
+              <label class="step-title" for="monthlyPay"><span class="step-num">2</span> Monthly take-home pay</label>
+              <span class="step-badge" id="annualPayBadge">₹11.4L / yr</span>
+            </div>
+            <div class="input-wrap">
+              <span class="input-prefix" id="payPrefix">₹</span>
+              <input
+                type="number"
+                id="monthlyPay"
+                class="has-prefix"
+                min="1"
+                step="any"
+                value="95000"
+                inputmode="decimal"
+              />
+            </div>
+            <div class="hint">After-tax cash that actually hits your bank account each month.</div>
+          </div>
+
+          <!-- Input 3: Real Weekly Hours -->
+          <div class="step-block">
+            <div class="step-head">
+              <div class="step-title"><span class="step-num">3</span> Real weekly hours</div>
+              <span class="step-badge" id="totalHoursBadge">59.3 hrs/wk</span>
+            </div>
+            <div class="hours-grid">
+              <div>
+                <label class="field-label" for="workHours">Paid work (hrs/wk)</label>
+                <input type="number" id="workHours" min="1" max="120" step="0.5" value="45" inputmode="decimal" />
+              </div>
+              <div>
+                <label class="field-label" for="commuteMins">Commute (mins/day)</label>
+                <input type="number" id="commuteMins" min="0" max="360" step="5" value="100" inputmode="numeric" />
+              </div>
+              <div>
+                <label class="field-label" for="unpaidHours">Overtime / prep (hrs/wk)</label>
+                <input type="number" id="unpaidHours" min="0" max="80" step="0.5" value="6" inputmode="decimal" />
+              </div>
+            </div>
+            <div class="hint">Round-trip daily commute (5 days/wk) + unpaid late nights, Slack checks &amp; Sunday prep.</div>
+          </div>
+
+          <!-- Input 4: Purchase to convert -->
+          <div class="step-block">
+            <div class="step-head">
+              <div class="step-title"><span class="step-num">4</span> Convert a purchase into life-hours</div>
+            </div>
+            <div class="purchase-pills" id="purchasePills">
+              <button type="button" class="p-pill" data-item="coffee">☕ Coffee</button>
+              <button type="button" class="p-pill" data-item="dinner">🍽️ Dinner Out</button>
+              <button type="button" class="p-pill active" data-item="phone">📱 New Phone</button>
+              <button type="button" class="p-pill" data-item="sneakers">👟 Sneakers</button>
+              <button type="button" class="p-pill" data-item="trip">✈️ Weekend Trip</button>
+              <button type="button" class="p-pill" data-item="custom">✏️ Custom</button>
+            </div>
+            <div class="item-grid">
+              <div>
+                <label class="field-label" for="itemName">Item name</label>
+                <input type="text" id="itemName" value="iPhone 16 Pro" maxlength="32" />
+              </div>
+              <div>
+                <label class="field-label" for="itemPrice">Price</label>
+                <div class="input-wrap">
+                  <span class="input-prefix" id="itemPrefix">₹</span>
+                  <input
+                    type="number"
+                    id="itemPrice"
+                    class="has-prefix"
+                    min="0"
+                    step="any"
+                    value="119900"
+                    inputmode="decimal"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: THERMAL RECEIPT + SHARE + MONETIZATION BRIDGE -->
+        <div class="receipt-col">
+          <div class="receipt-shell" aria-live="polite">
+            <div class="receipt-edge-top"></div>
+            <div class="receipt-paper">
+              <div class="r-center">
+                <p class="r-title">LIFERECEIPT</p>
+                <div class="r-sub">OFFICIAL TIME &amp; WAGE AUDIT · 100% PRIVATE</div>
+                <div class="r-sub" id="rMeta">NO. 8492 · DEC 2026</div>
+              </div>
+
+              <hr class="r-divider" />
+
+              <div class="r-row">
+                <span class="lbl">MONTHLY TAKE-HOME</span>
+                <span class="val" id="rMonthlyPay">₹95,000</span>
+              </div>
+              <div class="r-row">
+                <span class="lbl">REAL WEEKLY HOURS</span>
+                <span class="val" id="rRealHours">59.3 hrs/wk</span>
+              </div>
+              <div class="r-row strike">
+                <span class="lbl">HEADLINE HOURLY PAY</span>
+                <span class="val" id="rHeadlineWage">₹487 / hr</span>
+              </div>
+              <div class="r-row highlight">
+                <span class="lbl">TRUE HOURLY WAGE</span>
+                <span class="val" id="rTrueWage">₹370 / hr</span>
+              </div>
+              <div class="r-row">
+                <span class="lbl">HIDDEN TIME TAX</span>
+                <span class="val" id="rTimeTax">-24.1% LOST</span>
+              </div>
+
+              <hr class="r-divider-solid" />
+
+              <div class="r-burn-box">
+                <div class="r-burn-kicker">PURCHASE COST IN LIFE-HOURS</div>
+                <div class="r-burn-main" id="rBurnMain">iPhone 16 Pro = 324 HRS</div>
+                <div class="r-burn-sub" id="rBurnSub">40.5 WORKDAYS · 1.3 MONTHS OF YOUR LIFE</div>
+              </div>
+
+              <div class="r-commute-box">
+                <div class="r-commute-title">ANNUAL COMMUTE TAX (48 WORK WKS/YR)</div>
+                <div class="r-commute-val" id="rCommuteDays">16.7 FULL 24-HR DAYS / YR</div>
+                <div class="r-commute-sub" id="rCommuteSub">400 hrs/yr stuck in transit · 0% paid</div>
+              </div>
+
+              <div class="stamp-wrap">
+                <div class="verdict-stamp" id="rVerdictStamp">CORPORATE BATTERY</div>
+              </div>
+              <div class="r-verdict-line" id="rVerdictNote">
+                Nearly 60 hrs/wk owned by your job. Your time is severely underpriced.
+              </div>
+
+              <div class="barcode" aria-hidden="true"></div>
+              <div class="r-foot">AXIONAUT.GITHUB.IO/GOLDRUSH/LIFERECEIPT</div>
+            </div>
+            <div class="receipt-edge-bottom"></div>
+          </div>
+
+          <div class="cta-row">
+            <button type="button" class="btn-primary" id="btnDownloadStory">
+              📲 Download IG Story PNG
+            </button>
+            <button type="button" class="btn-secondary" id="btnCopyShare">
+              📋 Copy WhatsApp / X Text
+            </button>
+          </div>
+
+          <!-- Clean Monetization Bridge -->
+          <div class="bridge-card">
+            <div class="bridge-head">
+              <h2>Want to raise your true hourly rate?</h2>
+              <span class="promo-tag">25% OFF · LAUNCH25</span>
+            </div>
+            <p class="bridge-sub">
+              Stop trading unpaid hours for flat pay. Grab our ready-to-use negotiation &amp; freelance pricing systems:
+            </p>
+            <div class="bridge-links">
+              <a
+                class="b-link"
+                href="https://axionaut.gumroad.com/l/career-accelerator-kit/LAUNCH25"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <div>
+                  <div class="b-link-title">🚀 Job Offer &amp; Career Accelerator System</div>
+                  <div class="b-link-desc">Salary negotiation scripts, comp calculators &amp; high-leverage templates</div>
+                </div>
+                <span class="b-pill">25% OFF</span>
+              </a>
+
+              <a
+                class="b-link"
+                href="https://axionaut.gumroad.com/l/freelance-finance-os/LAUNCH25"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <div>
+                  <div class="b-link-title">💼 Freelance &amp; Solo-Business Finance OS</div>
+                  <div class="b-link-desc">Project pricing, tax reserves, invoice studio &amp; profit tracker</div>
+                </div>
+                <span class="b-pill">25% OFF</span>
+              </a>
+
+              <a
+                class="b-link"
+                href="https://axionaut.gumroad.com/l/free-freelance-rate-calc"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <div>
+                  <div class="b-link-title">🧮 Free Hourly Rate &amp; Tax Calculator</div>
+                  <div class="b-link-desc">Calculate your minimum viable freelance rate in 60 seconds</div>
+                </div>
+                <span class="b-pill free">FREE</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        100% client-side — your salary never leaves your phone. Built by
+        <a href="../links/index.html">@axionaut.lab</a> ·
+        <a href="../index.html">GoldRush</a>
+      </footer>
+    </main>
+
+    <canvas id="storyCanvas" width="1080" height="1920" style="display: none"></canvas>
+
+    <script>
+      (function () {
+        const CURRENCIES = {
+          INR: {
+            symbol: "₹",
+            locale: "en-IN",
+            decimals: 0,
+            items: {
+              coffee: { name: "Iced Latte", price: 350 },
+              dinner: { name: "Dinner Out", price: 2500 },
+              phone: { name: "iPhone 16 Pro", price: 119900 },
+              sneakers: { name: "New Sneakers", price: 8500 },
+              trip: { name: "Weekend Trip", price: 18000 }
+            }
+          },
+          USD: {
+            symbol: "$",
+            locale: "en-US",
+            decimals: 2,
+            items: {
+              coffee: { name: "Iced Latte", price: 6.5 },
+              dinner: { name: "Dinner Out", price: 75 },
+              phone: { name: "iPhone 16 Pro", price: 1099 },
+              sneakers: { name: "New Sneakers", price: 180 },
+              trip: { name: "Weekend Trip", price: 650 }
+            }
+          },
+          EUR: {
+            symbol: "€",
+            locale: "de-DE",
+            decimals: 2,
+            items: {
+              coffee: { name: "Specialty Coffee", price: 5 },
+              dinner: { name: "Dinner Out", price: 65 },
+              phone: { name: "iPhone 16 Pro", price: 1099 },
+              sneakers: { name: "New Sneakers", price: 160 },
+              trip: { name: "Weekend Trip", price: 550 }
+            }
+          },
+          GBP: {
+            symbol: "£",
+            locale: "en-GB",
+            decimals: 2,
+            items: {
+              coffee: { name: "Flat White", price: 4.5 },
+              dinner: { name: "Dinner Out", price: 55 },
+              phone: { name: "iPhone 16 Pro", price: 999 },
+              sneakers: { name: "New Sneakers", price: 140 },
+              trip: { name: "Weekend Trip", price: 350 }
+            }
+          }
+        };
+
+        const PRESETS = {
+          india: {
+            curr: "INR",
+            monthlyPay: 95000,
+            workHours: 45,
+            commuteMins: 100,
+            unpaidHours: 6,
+            itemKey: "phone"
+          },
+          us: {
+            curr: "USD",
+            monthlyPay: 4800,
+            workHours: 40,
+            commuteMins: 90,
+            unpaidHours: 5,
+            itemKey: "phone"
+          },
+          uk: {
+            curr: "GBP",
+            monthlyPay: 2250,
+            workHours: 37.5,
+            commuteMins: 110,
+            unpaidHours: 3,
+            itemKey: "trip"
+          },
+          freelancer: {
+            curr: "USD",
+            monthlyPay: 5600,
+            workHours: 32,
+            commuteMins: 0,
+            unpaidHours: 4,
+            itemKey: "sneakers"
+          }
+        };
+
+        let state = {
+          curr: "INR",
+          itemKey: "phone",
+          receiptNo: Math.floor(1000 + Math.random() * 9000)
+        };
+
+        const elMonthlyPay = document.getElementById("monthlyPay");
+        const elWorkHours = document.getElementById("workHours");
+        const elCommuteMins = document.getElementById("commuteMins");
+        const elUnpaidHours = document.getElementById("unpaidHours");
+        const elItemName = document.getElementById("itemName");
+        const elItemPrice = document.getElementById("itemPrice");
+        const elPayPrefix = document.getElementById("payPrefix");
+        const elItemPrefix = document.getElementById("itemPrefix");
+        const elAnnualPayBadge = document.getElementById("annualPayBadge");
+        const elTotalHoursBadge = document.getElementById("totalHoursBadge");
+
+        const elRMeta = document.getElementById("rMeta");
+        const elRMonthlyPay = document.getElementById("rMonthlyPay");
+        const elRRealHours = document.getElementById("rRealHours");
+        const elRHeadlineWage = document.getElementById("rHeadlineWage");
+        const elRTrueWage = document.getElementById("rTrueWage");
+        const elRTimeTax = document.getElementById("rTimeTax");
+        const elRBurnMain = document.getElementById("rBurnMain");
+        const elRBurnSub = document.getElementById("rBurnSub");
+        const elRCommuteDays = document.getElementById("rCommuteDays");
+        const elRCommuteSub = document.getElementById("rCommuteSub");
+        const elRVerdictStamp = document.getElementById("rVerdictStamp");
+        const elRVerdictNote = document.getElementById("rVerdictNote");
+
+        const btnDownloadStory = document.getElementById("btnDownloadStory");
+        const btnCopyShare = document.getElementById("btnCopyShare");
+
+        function formatMoney(amount, currCode, forceDecimals) {
+          const cfg = CURRENCIES[currCode] || CURRENCIES.USD;
+          const safe = Number.isFinite(amount) ? Math.max(0, amount) : 0;
+          const useDec = typeof forceDecimals === "boolean" ? forceDecimals : safe < 100 && cfg.decimals > 0;
+          const formatted = safe.toLocaleString(cfg.locale, {
+            minimumFractionDigits: useDec ? 2 : 0,
+            maximumFractionDigits: useDec ? 2 : 0
+          });
+          return cfg.symbol + formatted;
+        }
+
+        function formatCompactAnnual(monthly, currCode) {
+          const annual = monthly * 12;
+          const cfg = CURRENCIES[currCode] || CURRENCIES.USD;
+          if (currCode === "INR" && annual >= 100000) {
+            return cfg.symbol + (annual / 100000).toFixed(1) + "L / yr";
+          }
+          if (annual >= 1000) {
+            return cfg.symbol + (annual / 1000).toFixed(1) + "k / yr";
+          }
+          return formatMoney(annual, currCode, false) + " / yr";
+        }
+
+        function computeMetrics() {
+          const monthlyPay = Math.max(1, parseFloat(elMonthlyPay.value) || 0);
+          const workHours = Math.max(1, parseFloat(elWorkHours.value) || 40);
+          const commuteMins = Math.max(0, parseFloat(elCommuteMins.value) || 0);
+          const unpaidHours = Math.max(0, parseFloat(elUnpaidHours.value) || 0);
+          const itemPrice = Math.max(0, parseFloat(elItemPrice.value) || 0);
+          const itemName = (elItemName.value || "Purchase").trim() || "Purchase";
+
+          const weeksPerMonth = 52 / 12;
+          const commuteHrsWk = (commuteMins * 5) / 60;
+          const realWeeklyHrs = workHours + commuteHrsWk + unpaidHours;
+
+          const headlineHourly = monthlyPay / (workHours * weeksPerMonth);
+          const trueHourly = monthlyPay / (realWeeklyHrs * weeksPerMonth);
+          const hiddenTimeTaxPct = realWeeklyHrs > 0 ? ((realWeeklyHrs - workHours) / realWeeklyHrs) * 100 : 0;
+
+          const purchaseHours = trueHourly > 0 ? itemPrice / trueHourly : 0;
+          const purchaseWorkdays = purchaseHours / 8;
+          const purchaseMonths = monthlyPay > 0 ? itemPrice / monthlyPay : 0;
+
+          const annualCommuteHrs = commuteHrsWk * 48;
+          const annualCommuteDays = annualCommuteHrs / 24;
+
+          // Verdict Stamp logic
+          let stamp = "BALANCED GRIND";
+          let stampClass = "balanced";
+          let stampColor = "#1d4ed8";
+          let verdictNote = "Solid baseline. Cut small time leaks to push your true wage higher.";
+
+          if (realWeeklyHrs >= 56 || hiddenTimeTaxPct >= 28) {
+            stamp = "CORPORATE BATTERY";
+            stampClass = "battery";
+            stampColor = "#b91c1c";
+            verdictNote = "Your job owns nearly 60 hrs/wk. Your life-hours are heavily discounted.";
+          } else if (commuteHrsWk >= 8.5 || (commuteHrsWk >= 6 && commuteHrsWk >= unpaidHours * 1.5)) {
+            stamp = "COMMUTE HOSTAGE";
+            stampClass = "hostage";
+            stampColor = "#c2410c";
+            verdictNote = "You lose " + annualCommuteDays.toFixed(1) + " full 24-hour days a year just getting to work.";
+          } else if (realWeeklyHrs >= 48 || hiddenTimeTaxPct >= 18) {
+            stamp = "QUIETLY OVERWORKED";
+            stampClass = "overworked";
+            stampColor = "#b45309";
+            verdictNote = "Unpaid prep and transit quietly shave " + hiddenTimeTaxPct.toFixed(0) + "% off your real wage.";
+          } else if (realWeeklyHrs <= 41 && hiddenTimeTaxPct <= 14) {
+            stamp = "TIME RICH";
+            stampClass = "rich";
+            stampColor = "#047857";
+            verdictNote = "Low commute, strong boundaries. You actually own your calendar.";
+          }
+
+          // Human-friendly purchase life-hours string
+          let hoursLabel;
+          if (purchaseHours < 1) {
+            hoursLabel = Math.max(1, Math.round(purchaseHours * 60)) + " MINS";
+          } else if (purchaseHours < 10) {
+            hoursLabel = purchaseHours.toFixed(1) + " HRS";
+          } else {
+            hoursLabel = Math.round(purchaseHours).toLocaleString("en-US") + " HRS";
+          }
+
+          let subParts = [];
+          if (purchaseWorkdays >= 1) {
+            subParts.push(purchaseWorkdays.toFixed(1) + " WORKDAYS");
+          } else {
+            const pctDay = Math.min(100, Math.round((purchaseHours / 8) * 100));
+            subParts.push(pctDay + "% OF A WORKDAY");
+          }
+          if (purchaseMonths >= 0.25) {
+            subParts.push(purchaseMonths.toFixed(1) + " MONTHS OF YOUR LIFE");
+          } else {
+            subParts.push(formatMoney(itemPrice, state.curr) + " PRICE TAG");
+          }
+
+          return {
+            curr: state.curr,
+            monthlyPay,
+            workHours,
+            commuteMins,
+            commuteHrsWk,
+            unpaidHours,
+            realWeeklyHrs,
+            headlineHourly,
+            trueHourly,
+            hiddenTimeTaxPct,
+            itemName,
+            itemPrice,
+            purchaseHours,
+            hoursLabel,
+            burnSub: subParts.join(" · "),
+            annualCommuteHrs,
+            annualCommuteDays,
+            stamp,
+            stampClass,
+            stampColor,
+            verdictNote
+          };
+        }
+
+        function render() {
+          const m = computeMetrics();
+          const cfg = CURRENCIES[m.curr];
+          elPayPrefix.textContent = cfg.symbol;
+          elItemPrefix.textContent = cfg.symbol;
+          elAnnualPayBadge.textContent = formatCompactAnnual(m.monthlyPay, m.curr);
+          elTotalHoursBadge.textContent = m.realWeeklyHrs.toFixed(1) + " hrs/wk";
+
+          const now = new Date();
+          const dateStr = now
+            .toLocaleDateString("en-US", { month: "short", day: "2-digit", year: "numeric" })
+            .toUpperCase();
+          elRMeta.textContent = "NO. " + state.receiptNo + " · " + dateStr;
+
+          elRMonthlyPay.textContent = formatMoney(m.monthlyPay, m.curr, false);
+          elRRealHours.textContent = m.realWeeklyHrs.toFixed(1) + " hrs/wk";
+          elRHeadlineWage.textContent = formatMoney(m.headlineHourly, m.curr, m.curr !== "INR") + " / hr";
+          elRTrueWage.textContent = formatMoney(m.trueHourly, m.curr, m.curr !== "INR") + " / hr";
+          elRTimeTax.textContent = "-" + m.hiddenTimeTaxPct.toFixed(1) + "% LOST";
+
+          elRBurnMain.textContent = m.itemName + " = " + m.hoursLabel;
+          elRBurnSub.textContent = m.burnSub;
+
+          elRCommuteDays.textContent = m.annualCommuteDays.toFixed(1) + " FULL 24-HR DAYS / YR";
+          elRCommuteSub.textContent =
+            m.annualCommuteHrs > 0
+              ? Math.round(m.annualCommuteHrs) + " hrs/yr stuck in transit · 0% paid"
+              : "0 hrs/yr commuting · Remote freedom unlocked";
+
+          elRVerdictStamp.textContent = m.stamp;
+          elRVerdictStamp.className = "verdict-stamp " + m.stampClass;
+          elRVerdictNote.textContent = m.verdictNote;
+        }
+
+        function setCurrency(currCode, updateItemPrice) {
+          state.curr = currCode;
+          document.querySelectorAll("#currencyBtns .curr-btn").forEach((btn) => {
+            btn.classList.toggle("active", btn.dataset.curr === currCode);
+          });
+          if (updateItemPrice && state.itemKey !== "custom") {
+            const itemObj = CURRENCIES[currCode].items[state.itemKey];
+            if (itemObj) {
+              elItemName.value = itemObj.name;
+              elItemPrice.value = itemObj.price;
+            }
+          }
+          render();
+        }
+
+        function setPurchaseItem(itemKey) {
+          state.itemKey = itemKey;
+          document.querySelectorAll("#purchasePills .p-pill").forEach((btn) => {
+            btn.classList.toggle("active", btn.dataset.item === itemKey);
+          });
+          if (itemKey === "custom") {
+            elItemName.focus();
+            elItemName.select();
+          } else {
+            const itemObj = CURRENCIES[state.curr].items[itemKey];
+            if (itemObj) {
+              elItemName.value = itemObj.name;
+              elItemPrice.value = itemObj.price;
+            }
+          }
+          render();
+        }
+
+        function applyPreset(presetKey) {
+          const p = PRESETS[presetKey];
+          if (!p) return;
+          document.querySelectorAll("#presetChips .chip").forEach((btn) => {
+            btn.classList.toggle("active", btn.dataset.preset === presetKey);
+          });
+          elMonthlyPay.value = p.monthlyPay;
+          elWorkHours.value = p.workHours;
+          elCommuteMins.value = p.commuteMins;
+          elUnpaidHours.value = p.unpaidHours;
+          state.itemKey = p.itemKey;
+          document.querySelectorAll("#purchasePills .p-pill").forEach((btn) => {
+            btn.classList.toggle("active", btn.dataset.item === p.itemKey);
+          });
+          setCurrency(p.curr, true);
+        }
+
+        // Event wiring
+        document.querySelectorAll("#presetChips .chip").forEach((btn) => {
+          btn.addEventListener("click", () => applyPreset(btn.dataset.preset));
+        });
+
+        document.querySelectorAll("#currencyBtns .curr-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            document.querySelectorAll("#presetChips .chip").forEach((c) => c.classList.remove("active"));
+            setCurrency(btn.dataset.curr, true);
+          });
+        });
+
+        document.querySelectorAll("#purchasePills .p-pill").forEach((btn) => {
+          btn.addEventListener("click", () => setPurchaseItem(btn.dataset.item));
+        });
+
+        [elMonthlyPay, elWorkHours, elCommuteMins, elUnpaidHours, elItemName, elItemPrice].forEach((input) => {
+          input.addEventListener("input", () => {
+            if (input === elItemName || input === elItemPrice) {
+              state.itemKey = "custom";
+              document.querySelectorAll("#purchasePills .p-pill").forEach((btn) => {
+                btn.classList.toggle("active", btn.dataset.item === "custom");
+              });
+            }
+            render();
+          });
+        });
+
+        // 1-Click 1080x1920 Instagram Story PNG generator
+        function drawZigzag(ctx, x, y, width, toothW, toothH, pointingUp) {
+          ctx.beginPath();
+          if (pointingUp) {
+            ctx.moveTo(x, y + toothH);
+            for (let px = x; px < x + width; px += toothW) {
+              ctx.lineTo(px + toothW / 2, y);
+              ctx.lineTo(Math.min(px + toothW, x + width), y + toothH);
+            }
+            ctx.lineTo(x + width, y + toothH + 2);
+            ctx.lineTo(x, y + toothH + 2);
+          } else {
+            ctx.moveTo(x, y);
+            for (let px = x; px < x + width; px += toothW) {
+              ctx.lineTo(px + toothW / 2, y + toothH);
+              ctx.lineTo(Math.min(px + toothW, x + width), y);
+            }
+            ctx.lineTo(x + width, y - 2);
+            ctx.lineTo(x, y - 2);
+          }
+          ctx.closePath();
+          ctx.fill();
+        }
+
+        function downloadStoryPng() {
+          const m = computeMetrics();
+          const canvas = document.getElementById("storyCanvas");
+          const ctx = canvas.getContext("2d");
+          const W = 1080;
+          const H = 1920;
+
+          // Rich dark gradient background
+          const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+          bgGrad.addColorStop(0, "#141024");
+          bgGrad.addColorStop(0.5, "#090c14");
+          bgGrad.addColorStop(1, "#120c18");
+          ctx.fillStyle = bgGrad;
+          ctx.fillRect(0, 0, W, H);
+
+          // Subtle ambient glow
+          const glow = ctx.createRadialGradient(540, 260, 40, 540, 260, 560);
+          glow.addColorStop(0, "rgba(249, 115, 22, 0.25)");
+          glow.addColorStop(1, "rgba(249, 115, 22, 0)");
+          ctx.fillStyle = glow;
+          ctx.fillRect(0, 0, W, 900);
+
+          // Top Story Headline
+          ctx.textAlign = "center";
+          ctx.fillStyle = "#fbbf24";
+          ctx.font = "900 32px Inter, system-ui, sans-serif";
+          ctx.fillText("WHAT DOES YOUR LIFE ACTUALLY COST?", W / 2, 138);
+
+          ctx.fillStyle = "#94a3b8";
+          ctx.font = "600 26px Inter, system-ui, sans-serif";
+          ctx.fillText("My True Hourly Wage Receipt", W / 2, 186);
+
+          // Thermal Receipt Paper
+          const rx = 100;
+          const rw = 880;
+          const ry = 250;
+          const rh = 1390;
+
+          ctx.save();
+          ctx.shadowColor = "rgba(0, 0, 0, 0.65)";
+          ctx.shadowBlur = 60;
+          ctx.shadowOffsetY = 24;
+          ctx.fillStyle = "#fbfaf5";
+          ctx.fillRect(rx, ry, rw, rh);
+          ctx.restore();
+
+          ctx.fillStyle = "#fbfaf5";
+          drawZigzag(ctx, rx, ry - 20, rw, 32, 20, true);
+          drawZigzag(ctx, rx, ry + rh, rw, 32, 20, false);
+
+          const padX = rx + 58;
+          const rightX = rx + rw - 58;
+          const mono = '"Courier New", Courier, monospace';
+
+          // Receipt Header
+          ctx.fillStyle = "#111827";
+          ctx.textAlign = "center";
+          ctx.font = "900 58px " + mono;
+          ctx.fillText("LIFERECEIPT", W / 2, ry + 92);
+
+          ctx.fillStyle = "#4b5563";
+          ctx.font = "700 24px " + mono;
+          ctx.fillText("OFFICIAL TIME & WAGE AUDIT", W / 2, ry + 132);
+          ctx.fillText(elRMeta.textContent, W / 2, ry + 166);
+
+          // Dashed divider helper
+          function dashedLine(yPos, thick) {
+            ctx.save();
+            ctx.strokeStyle = thick ? "#111827" : "#6b7280";
+            ctx.lineWidth = thick ? 4 : 3;
+            ctx.setLineDash(thick ? [] : [12, 10]);
+            ctx.beginPath();
+            ctx.moveTo(padX, yPos);
+            ctx.lineTo(rightX, yPos);
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          dashedLine(ry + 206, false);
+
+          function row(yPos, label, value, color, size, strike) {
+            ctx.font = "700 " + (size || 28) + "px " + mono;
+            ctx.fillStyle = color === "#b91c1c" ? "#111827" : "#4b5563";
+            ctx.textAlign = "left";
+            ctx.fillText(label, padX, yPos);
+
+            ctx.font = "900 " + (size || 28) + "px " + mono;
+            ctx.fillStyle = color || "#111827";
+            ctx.textAlign = "right";
+            ctx.fillText(value, rightX, yPos);
+
+            if (strike) {
+              const tw = ctx.measureText(value).width;
+              ctx.strokeStyle = "#6b7280";
+              ctx.lineWidth = 3;
+              ctx.beginPath();
+              ctx.moveTo(rightX - tw - 4, yPos - 9);
+              ctx.lineTo(rightX + 4, yPos - 9);
+              ctx.stroke();
+            }
+          }
+
+          row(ry + 266, "MONTHLY TAKE-HOME", formatMoney(m.monthlyPay, m.curr, false), "#111827", 29, false);
+          row(ry + 324, "REAL WEEKLY HOURS", m.realWeeklyHrs.toFixed(1) + " hrs/wk", "#111827", 29, false);
+          row(
+            ry + 382,
+            "HEADLINE HOURLY PAY",
+            formatMoney(m.headlineHourly, m.curr, m.curr !== "INR") + " / hr",
+            "#6b7280",
+            28,
+            true
+          );
+
+          row(
+            ry + 456,
+            "TRUE HOURLY WAGE",
+            formatMoney(m.trueHourly, m.curr, m.curr !== "INR") + " / hr",
+            "#b91c1c",
+            38,
+            false
+          );
+          row(ry + 514, "HIDDEN TIME TAX", "-" + m.hiddenTimeTaxPct.toFixed(1) + "% LOST", "#b91c1c", 28, false);
+
+          dashedLine(ry + 558, true);
+
+          // Dark Purchase Burn Box
+          const bx = padX;
+          const by = ry + 592;
+          const bw = rightX - padX;
+          const bh = 236;
+          ctx.fillStyle = "#111827";
+          ctx.fillRect(bx, by, bw, bh);
+
+          ctx.textAlign = "center";
+          ctx.fillStyle = "#fbbf24";
+          ctx.font = "900 24px " + mono;
+          ctx.fillText("PURCHASE COST IN LIFE-HOURS", W / 2, by + 54);
+
+          const burnHeadline = m.itemName + " = " + m.hoursLabel;
+          let burnFontSize = 48;
+          ctx.font = "900 " + burnFontSize + "px " + mono;
+          while (ctx.measureText(burnHeadline).width > bw - 48 && burnFontSize > 28) {
+            burnFontSize -= 2;
+            ctx.font = "900 " + burnFontSize + "px " + mono;
+          }
+          ctx.fillStyle = "#fbfaf5";
+          ctx.fillText(burnHeadline, W / 2, by + 132);
+
+          ctx.fillStyle = "#d1d5db";
+          ctx.font = "700 24px " + mono;
+          ctx.fillText(m.burnSub, W / 2, by + 188);
+
+          // Commute Tax Box
+          const cy = by + bh + 34;
+          const ch = 172;
+          ctx.fillStyle = "#f3f1e7";
+          ctx.fillRect(bx, cy, bw, ch);
+          ctx.save();
+          ctx.strokeStyle = "#111827";
+          ctx.lineWidth = 3;
+          ctx.setLineDash([10, 8]);
+          ctx.strokeRect(bx, cy, bw, ch);
+          ctx.restore();
+
+          ctx.textAlign = "left";
+          ctx.fillStyle = "#374151";
+          ctx.font = "900 22px " + mono;
+          ctx.fillText("ANNUAL COMMUTE TAX (48 WORK WKS/YR)", bx + 28, cy + 48);
+
+          ctx.fillStyle = "#111827";
+          ctx.font = "900 38px " + mono;
+          ctx.fillText(m.annualCommuteDays.toFixed(1) + " FULL 24-HR DAYS / YR", bx + 28, cy + 104);
+
+          ctx.fillStyle = "#4b5563";
+          ctx.font = "700 23px " + mono;
+          ctx.fillText(
+            m.annualCommuteHrs > 0
+              ? Math.round(m.annualCommuteHrs) + " hrs/yr stuck in transit · 0% paid"
+              : "0 hrs/yr commuting · Remote freedom unlocked",
+            bx + 28,
+            cy + 144
+          );
+
+          // Rotated Verdict Stamp
+          ctx.save();
+          ctx.translate(W / 2, cy + ch + 134);
+          ctx.rotate((-3.5 * Math.PI) / 180);
+          ctx.font = "900 44px " + mono;
+          const stampW = Math.max(460, ctx.measureText(m.stamp).width + 76);
+          const stampH = 92;
+          ctx.fillStyle = "rgba(255,255,255,0.6)";
+          ctx.fillRect(-stampW / 2, -stampH / 2, stampW, stampH);
+          ctx.strokeStyle = m.stampColor;
+          ctx.lineWidth = 7;
+          ctx.strokeRect(-stampW / 2, -stampH / 2, stampW, stampH);
+          ctx.lineWidth = 2.5;
+          ctx.strokeRect(-stampW / 2 + 9, -stampH / 2 + 9, stampW - 18, stampH - 18);
+          ctx.fillStyle = m.stampColor;
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(m.stamp, 0, 2);
+          ctx.restore();
+
+          // Barcode at bottom of receipt
+          const barY = ry + rh - 122;
+          const barW = 640;
+          const barStart = (W - barW) / 2;
+          ctx.fillStyle = "#111827";
+          const pattern = [4, 4, 8, 4, 3, 6, 9, 4, 4, 6, 3, 5, 7, 4, 5, 4];
+          let curX = barStart;
+          let idx = 0;
+          while (curX < barStart + barW) {
+            const w = pattern[idx % pattern.length];
+            if (idx % 2 === 0) {
+              ctx.fillRect(curX, barY, Math.min(w, barStart + barW - curX), 52);
+            }
+            curX += w;
+            idx++;
+          }
+
+          ctx.textAlign = "center";
+          ctx.fillStyle = "#4b5563";
+          ctx.font = "700 22px " + mono;
+          ctx.fillText("axionaut.github.io/GoldRush/lifereceipt", W / 2, ry + rh - 34);
+
+          // Bottom Story Watermark CTA
+          ctx.fillStyle = "#f8fafc";
+          ctx.font = "800 30px Inter, system-ui, sans-serif";
+          ctx.fillText("Check yours free -> axionaut.github.io/GoldRush/lifereceipt", W / 2, 1776);
+
+          ctx.fillStyle = "#94a3b8";
+          ctx.font = "600 24px Inter, system-ui, sans-serif";
+          ctx.fillText("Zero login · 100% private · #LifeReceipt", W / 2, 1824);
+
+          const link = document.createElement("a");
+          link.download = "lifereceipt-story.png";
+          link.href = canvas.toDataURL("image/png");
+          link.click();
+
+          const orig = btnDownloadStory.textContent;
+          btnDownloadStory.textContent = "✅ Story PNG Saved!";
+          setTimeout(() => {
+            btnDownloadStory.textContent = orig;
+          }, 2200);
+        }
+
+        async function copyShareText() {
+          const m = computeMetrics();
+          const headlineStr = formatMoney(m.headlineHourly, m.curr, m.curr !== "INR");
+          const trueStr = formatMoney(m.trueHourly, m.curr, m.curr !== "INR");
+          const text =
+            "🧾 My LifeReceipt Verdict: " +
+            m.stamp +
+            "\n" +
+            "• Headline pay: " +
+            headlineStr +
+            "/hr → TRUE hourly wage: " +
+            trueStr +
+            "/hr (-" +
+            m.hiddenTimeTaxPct.toFixed(0) +
+            "% time tax)\n" +
+            "• " +
+            m.itemName +
+            " costs me " +
+            m.hoursLabel +
+            " (" +
+            m.burnSub +
+            ")\n" +
+            "• Commute tax: " +
+            m.annualCommuteDays.toFixed(1) +
+            " full 24-hr days/year\n\n" +
+            "Check what your life actually costs per hour (free, zero login):\n" +
+            "https://axionaut.github.io/GoldRush/lifereceipt/";
+
+          try {
+            await navigator.clipboard.writeText(text);
+          } catch (_) {
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+          }
+
+          const orig = btnCopyShare.textContent;
+          btnCopyShare.textContent = "✅ Copied for WhatsApp / X!";
+          setTimeout(() => {
+            btnCopyShare.textContent = orig;
+          }, 2200);
+        }
+
+        btnDownloadStory.addEventListener("click", downloadStoryPng);
+        btnCopyShare.addEventListener("click", copyShareText);
+
+        // Initialize with India Tech Employee preset
+        applyPreset("india");
+      })();
+    </script>
+  </body>
+</html>
