@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-12-07T12:16:31Z",
-  "updated_at_display": "2026-12-07 12:16 UTC",
+  "updated_at": "2026-12-07T18:14:36Z",
+  "updated_at_display": "2026-12-07 18:14 UTC",
   "source": "live_bounties.json",
   "stats": {
-    "total_active_prize_pool_usd": 235300.0,
+    "total_active_prize_pool_usd": 245160.0,
     "hackathon_pool_usd": 235000,
-    "bounty_pool_usd": 300.0,
-    "live_bounties_count": 4,
+    "bounty_pool_usd": 10160.0,
+    "live_bounties_count": 5,
     "hackathons_count": 5,
-    "algora_count": 2,
+    "algora_count": 3,
     "crypto_count": 0,
-    "github_count": 4
+    "github_count": 5
   },
   "hackathons": [
     {
@@ -91,23 +91,23 @@
   ],
   "bounties": [
     {
-      "id": "bounty-ed829f7bd755",
+      "id": "bounty-4bbf78dd553f",
       "type": "bounty",
-      "repo": "claude-builders-bounty/claude-builders-bounty",
-      "title": "[BOUNTY $100] HOOK: Pre-tool-use hook that blocks destructive bash commands",
-      "reward": "$100",
-      "reward_usd": 100.0,
+      "repo": "commaai/opendbc",
+      "title": "[$10k bounty] Ford F-150 2026 (TRON) support",
+      "reward": "$10,000",
+      "reward_usd": 10000.0,
       "labels": [
-        "bounty",
-        "hook",
-        "security"
+        "ford",
+        "car port",
+        "bounty"
       ],
       "categories": [
         "github"
       ],
-      "platform": "Opire",
+      "platform": "GitHub Bounty",
       "updated": "2026-12-07",
-      "url": "https://github.com/claude-builders-bounty/claude-builders-bounty/issues/3",
+      "url": "https://github.com/commaai/opendbc/issues/3426",
       "source": "live_bounties.json"
     },
     {
@@ -131,26 +131,6 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-9b60e213f2c2",
-      "type": "bounty",
-      "repo": "claude-builders-bounty/claude-builders-bounty",
-      "title": "[BOUNTY $50] SKILL: Generate a structured CHANGELOG from git history",
-      "reward": "$50",
-      "reward_usd": 50.0,
-      "labels": [
-        "bounty",
-        "skill",
-        "good first issue"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "Opire",
-      "updated": "2026-12-07",
-      "url": "https://github.com/claude-builders-bounty/claude-builders-bounty/issues/1",
-      "source": "live_bounties.json"
-    },
-    {
       "id": "bounty-72c326bbb60c",
       "type": "bounty",
       "repo": "xpex-systems-ai/GXEON-Wallet-Command-Center",
@@ -165,6 +145,41 @@
       "platform": "Algora",
       "updated": "2026-11-04",
       "url": "https://github.com/xpex-systems-ai/GXEON-Wallet-Command-Center/issues/57",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-b8e18b08044d",
+      "type": "bounty",
+      "repo": "speakers-in-tech/conference-data",
+      "title": "Add QCon to the conference data tracker",
+      "reward": "$10",
+      "reward_usd": 10.0,
+      "labels": [
+        "\ud83d\udc8e Bounty"
+      ],
+      "categories": [
+        "github",
+        "algora"
+      ],
+      "platform": "Algora",
+      "updated": "2026-12-07",
+      "url": "https://github.com/speakers-in-tech/conference-data/issues/11",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-ae9f99d50ad2",
+      "type": "bounty",
+      "repo": "paraloom-labs/paraloom-core",
+      "title": "[BOUNTY] Low: PeerRegistry grows without bound via unauthenticated peer-identity churn",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-07",
+      "url": "https://github.com/paraloom-labs/paraloom-core/issues/1795",
       "source": "live_bounties.json"
     }
   ]
