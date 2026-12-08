@@ -2434,6 +2434,17 @@ export function createHandler({ fetchImpl } = {}) {
 
     if (
       request.method === "GET" &&
+      (url.pathname === "/mcp/.well-known/glama.json" ||
+        url.pathname === "/.well-known/glama.json")
+    ) {
+      return jsonResponse({
+        $schema: "https://glama.ai/mcp/schemas/connector.json",
+        claim: "glama_claim_9xPrtCLmZ1DiVpS-4r4TDFGfQNHKLe6D",
+      });
+    }
+
+    if (
+      request.method === "GET" &&
       (url.pathname === "/.well-known/mcp.json" ||
         url.pathname === "/.well-known/mcp/server-card.json" ||
         url.pathname === "/mcp/server-card")
