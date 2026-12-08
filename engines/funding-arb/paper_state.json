@@ -1,9 +1,9 @@
 {
   "started_at": "2026-12-05T06:05:02Z",
-  "last_updated": "2026-12-08T14:13:25Z",
+  "last_updated": "2026-12-08T16:14:30Z",
   "initial_capital_usd": 10000.0,
-  "equity_usd": 10052.0722,
-  "realized_funding_usd": 52.0722,
+  "equity_usd": 10052.3258,
+  "realized_funding_usd": 52.3258,
   "positions": [
     {
       "symbol": "MEGA-PERP",
@@ -11,7 +11,7 @@
       "venue": "Hyperliquid (Zero-KYC DEX)",
       "notional_usd": 3350.58,
       "apy_pct": 10.95,
-      "accrued_usd": 0.4159,
+      "accrued_usd": 0.5004,
       "opened_at": "2026-12-08T12:18:22Z"
     },
     {
@@ -20,7 +20,7 @@
       "venue": "Hyperliquid (Zero-KYC DEX)",
       "notional_usd": 3350.58,
       "apy_pct": 10.95,
-      "accrued_usd": 0.3896,
+      "accrued_usd": 0.4741,
       "opened_at": "2026-12-08T12:18:22Z"
     },
     {
@@ -28,8 +28,8 @@
       "asset": "kLUNC",
       "venue": "Hyperliquid (Zero-KYC DEX)",
       "notional_usd": 3350.58,
-      "apy_pct": 22.58,
-      "accrued_usd": 0.1656,
+      "apy_pct": 10.95,
+      "accrued_usd": 0.2501,
       "opened_at": "2026-12-08T12:18:22Z"
     }
   ],
@@ -253,6 +253,11 @@
       "timestamp": "2026-12-08T14:13:25Z",
       "equity_usd": 10052.0722,
       "accrued_tick_usd": 0.3262
+    },
+    {
+      "timestamp": "2026-12-08T16:14:30Z",
+      "equity_usd": 10052.3258,
+      "accrued_tick_usd": 0.2536
     }
   ]
 }
