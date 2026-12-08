@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-12-08T06:19:49Z",
-  "updated_at_display": "2026-12-08 06:19 UTC",
+  "updated_at": "2026-12-08T12:16:40Z",
+  "updated_at_display": "2026-12-08 12:16 UTC",
   "source": "live_bounties.json",
   "stats": {
     "total_active_prize_pool_usd": 235150.0,
     "hackathon_pool_usd": 235000,
     "bounty_pool_usd": 150.0,
-    "live_bounties_count": 2,
+    "live_bounties_count": 10,
     "hackathons_count": 5,
-    "algora_count": 2,
-    "crypto_count": 0,
-    "github_count": 2
+    "algora_count": 1,
+    "crypto_count": 1,
+    "github_count": 10
   },
   "hackathons": [
     {
@@ -91,23 +91,25 @@
   ],
   "bounties": [
     {
-      "id": "bounty-f847fbc61777",
+      "id": "bounty-6ddaef291001",
       "type": "bounty",
-      "repo": "Nexussyn/ai-growth-platform",
-      "title": "\ud83d\udd0d [Agent Task] Add Algora bounty discovery to runtime-opportunity-scout",
+      "repo": "iii123iii/Crystal-PDF",
+      "title": "Bug bounty 100 usd to whoever makes my landing page responsive for mobile",
       "reward": "$100",
       "reward_usd": 100.0,
       "labels": [
+        "bug",
         "bounty",
-        "agent-task"
+        "opire",
+        "100$",
+        "money"
       ],
       "categories": [
-        "github",
-        "algora"
+        "github"
       ],
-      "platform": "Algora",
-      "updated": "2026-11-11",
-      "url": "https://github.com/Nexussyn/ai-growth-platform/issues/4",
+      "platform": "Opire",
+      "updated": "2026-12-08",
+      "url": "https://github.com/iii123iii/Crystal-PDF/issues/3",
       "source": "live_bounties.json"
     },
     {
@@ -125,6 +127,164 @@
       "platform": "Algora",
       "updated": "2026-11-04",
       "url": "https://github.com/xpex-systems-ai/GXEON-Wallet-Command-Center/issues/57",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-14b1bb4644ce",
+      "type": "bounty",
+      "repo": "paraspell/xcm-tools",
+      "title": "[Bug bounty] SDK (Dedot, PAPI): getFromRpc returns raw number/undefined on Dedot (diverging Snowbridge generateMessageId & rejecting 32-byte hex senders) and throws TypeError on unset storage in PAPI",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [],
+      "categories": [
+        "github",
+        "crypto"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-08",
+      "url": "https://github.com/paraspell/xcm-tools/issues/2781",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-60f98acd0287",
+      "type": "bounty",
+      "repo": "janzeerOrg/janzeer-docs",
+      "title": "[50 JNZ] Translate the user guide into your language",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "documentation",
+        "help wanted",
+        "bounty"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-08",
+      "url": "https://github.com/janzeerOrg/janzeer-docs/issues/1",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-52ebd18443dc",
+      "type": "bounty",
+      "repo": "janzeerOrg/janzeer-sdk-ts",
+      "title": "[100 JNZ] Discord bot example",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "enhancement",
+        "help wanted",
+        "bounty"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-08",
+      "url": "https://github.com/janzeerOrg/janzeer-sdk-ts/issues/12",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-093e7aa9f4b9",
+      "type": "bounty",
+      "repo": "janzeerOrg/janzeer-sdk-python",
+      "title": "[100 JNZ] \"Latest block\" ticker for a Raspberry Pi with a small display",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "enhancement",
+        "help wanted",
+        "bounty"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-08",
+      "url": "https://github.com/janzeerOrg/janzeer-sdk-python/issues/13",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-215c7ee28173",
+      "type": "bounty",
+      "repo": "janzeerOrg/janzeer-node",
+      "title": "[50 JNZ] Grafana dashboard for a validator",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "enhancement",
+        "help wanted",
+        "bounty"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-08",
+      "url": "https://github.com/janzeerOrg/janzeer-node/issues/4",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-027b5541dfa8",
+      "type": "bounty",
+      "repo": "janzeerOrg/janzeer-node",
+      "title": "[50 JNZ] Home Assistant sensors for a node",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "enhancement",
+        "help wanted",
+        "bounty"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-08",
+      "url": "https://github.com/janzeerOrg/janzeer-node/issues/5",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-6605849a247b",
+      "type": "bounty",
+      "repo": "Scottcjn/rustchain-bounties",
+      "title": "[BOUNTY: 5 RTC] Write a Comparison Article \u2014 RustChain vs Other Chains",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "bounty",
+        "propagation",
+        "community",
+        "distribution"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-08",
+      "url": "https://github.com/Scottcjn/rustchain-bounties/issues/727",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-2116856fc787",
+      "type": "bounty",
+      "repo": "Scottcjn/rustchain-bounties",
+      "title": "[EASY BOUNTY: 1 RTC] Set Up Your BoTTube Profile",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "bounty",
+        "easy",
+        "bottube"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-08",
+      "url": "https://github.com/Scottcjn/rustchain-bounties/issues/1104",
       "source": "live_bounties.json"
     }
   ]
