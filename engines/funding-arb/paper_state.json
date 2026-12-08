@@ -1,27 +1,36 @@
 {
   "started_at": "2026-12-05T06:05:02Z",
-  "last_updated": "2026-12-08T10:12:48Z",
+  "last_updated": "2026-12-08T12:18:22Z",
   "initial_capital_usd": 10000.0,
-  "equity_usd": 10051.1011,
-  "realized_funding_usd": 51.1011,
+  "equity_usd": 10051.746,
+  "realized_funding_usd": 51.746,
   "positions": [
-    {
-      "symbol": "RUNE-PERP",
-      "asset": "RUNE",
-      "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 5025.55,
-      "apy_pct": 520.06,
-      "accrued_usd": 0.0,
-      "opened_at": "2026-12-08T10:12:48Z"
-    },
     {
       "symbol": "MEGA-PERP",
       "asset": "MEGA",
       "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 5025.55,
-      "apy_pct": 59.63,
+      "notional_usd": 3350.58,
+      "apy_pct": 27.95,
+      "accrued_usd": 0.3356,
+      "opened_at": "2026-12-08T12:18:22Z"
+    },
+    {
+      "symbol": "RUNE-PERP",
+      "asset": "RUNE",
+      "venue": "Hyperliquid (Zero-KYC DEX)",
+      "notional_usd": 3350.58,
+      "apy_pct": 25.76,
+      "accrued_usd": 0.3093,
+      "opened_at": "2026-12-08T12:18:22Z"
+    },
+    {
+      "symbol": "kLUNC-PERP",
+      "asset": "kLUNC",
+      "venue": "Hyperliquid (Zero-KYC DEX)",
+      "notional_usd": 3350.58,
+      "apy_pct": 22.58,
       "accrued_usd": 0.0,
-      "opened_at": "2026-12-08T10:12:48Z"
+      "opened_at": "2026-12-08T12:18:22Z"
     }
   ],
   "history": [
@@ -234,6 +243,11 @@
       "timestamp": "2026-12-08T10:12:48Z",
       "equity_usd": 10051.1011,
       "accrued_tick_usd": 0.2439
+    },
+    {
+      "timestamp": "2026-12-08T12:18:22Z",
+      "equity_usd": 10051.746,
+      "accrued_tick_usd": 0.6449
     }
   ]
 }
