@@ -22,28 +22,28 @@ const ERC20_TRANSFER_TOPIC =
 
 const ROUTES = {
   "POST /v1/scan-skill": {
-    priceUsd: "0.02",
-    amountRaw: "20000",
+    priceUsd: "0.003",
+    amountRaw: "3000",
     description: "Deterministic static security firewall for SKILL.md, .mcp.json, and agent manifests",
   },
   "POST /v1/tx-sign-guard": {
-    priceUsd: "0.03",
-    amountRaw: "30000",
+    priceUsd: "0.005",
+    amountRaw: "5000",
     description: "Pre-sign EVM transaction & drainer firewall (unlimited approve, setApprovalForAll, Permit2)",
   },
   "GET /v1/wallet-approvals": {
-    priceUsd: "0.02",
-    amountRaw: "20000",
+    priceUsd: "0.004",
+    amountRaw: "4000",
     description: "ERC-20 token approval & allowance risk scanner for any EVM wallet address",
   },
   "POST /v1/safe-extract": {
-    priceUsd: "0.005",
-    amountRaw: "5000",
+    priceUsd: "0.002",
+    amountRaw: "2000",
     description: "SSRF-safe web page to clean Markdown extractor with prompt-injection & exfiltration scanning",
   },
   "GET /v1/token-risk": {
-    priceUsd: "0.01",
-    amountRaw: "10000",
+    priceUsd: "0.003",
+    amountRaw: "3000",
     description: "Deterministic EVM token honeypot, tax, mintability, proxy, and owner-risk security audit via GoPlus",
   },
 };
@@ -513,7 +513,7 @@ function buildOpenApi(origin, currency) {
         post: {
           operationId: "scanSkillSecurity",
           summary: "Static security firewall for AI Agent skills (SKILL.md) and MCP configs (.mcp.json)",
-          "x-payment-info": mppProto("0.02"),
+          "x-payment-info": mppProto("0.003"),
           requestBody: {
             required: true,
             content: {
@@ -553,7 +553,7 @@ function buildOpenApi(origin, currency) {
         post: {
           operationId: "guardEvmTransaction",
           summary: "Pre-sign EVM transaction & drainer firewall (unlimited approve, setApprovalForAll, Permit2)",
-          "x-payment-info": mppProto("0.03"),
+          "x-payment-info": mppProto("0.005"),
           requestBody: {
             required: true,
             content: {
@@ -596,7 +596,7 @@ function buildOpenApi(origin, currency) {
         get: {
           operationId: "checkWalletApprovals",
           summary: "Scan ERC-20 token approvals and unlimited allowance risks for an EVM wallet address",
-          "x-payment-info": mppProto("0.02"),
+          "x-payment-info": mppProto("0.004"),
           parameters: [
             { name: "address", in: "query", required: true, schema: { type: "string" }, description: "EVM wallet address (0x...)" },
             { name: "chain_id", in: "query", required: false, schema: { type: "integer", default: 8453 }, description: "EVM chain ID" },
@@ -625,7 +625,7 @@ function buildOpenApi(origin, currency) {
         post: {
           operationId: "safeExtractWebMarkdown",
           summary: "SSRF-safe web page to clean Markdown extractor with prompt-injection & exfiltration scan",
-          "x-payment-info": mppProto("0.005"),
+          "x-payment-info": mppProto("0.002"),
           requestBody: {
             required: true,
             content: {
@@ -671,7 +671,7 @@ function buildOpenApi(origin, currency) {
         get: {
           operationId: "auditTokenRisk",
           summary: "Deterministic EVM token honeypot, buy/sell tax, mintability, proxy, and owner-risk audit via GoPlus",
-          "x-payment-info": mppProto("0.01"),
+          "x-payment-info": mppProto("0.003"),
           parameters: [
             { name: "address", in: "query", required: true, schema: { type: "string" }, description: "ERC-20 token contract address (0x...)" },
             {
@@ -785,11 +785,11 @@ export default {
           `Pay-per-call AI Agent & Web3 security firewall billed via Machine Payments Protocol (MPP) on Tempo mainnet (chainId 4217, USDC.e / OUSD).\n\n` +
           `## Discovery\n- OpenAPI 3.1: ${origin}/openapi.json\n- Health: ${origin}/health\n\n` +
           `## Paid Endpoints\n` +
-          `- POST ${origin}/v1/scan-skill ($0.02) — Static firewall for SKILL.md & .mcp.json\n` +
-          `- POST ${origin}/v1/tx-sign-guard ($0.03) — Pre-sign EVM transaction & drainer firewall\n` +
-          `- GET ${origin}/v1/wallet-approvals?address=0x... ($0.02) — ERC-20 wallet approval scanner\n` +
-          `- POST ${origin}/v1/safe-extract ($0.005) — SSRF-safe web-to-Markdown extractor + prompt-injection scan\n` +
-          `- GET ${origin}/v1/token-risk?address=0x...&chain_id=8453 ($0.01) — EVM token honeypot, tax & owner-risk audit\n`
+          `- POST ${origin}/v1/scan-skill ($0.003) — Static firewall for SKILL.md & .mcp.json\n` +
+          `- POST ${origin}/v1/tx-sign-guard ($0.005) — Pre-sign EVM transaction & drainer firewall\n` +
+          `- GET ${origin}/v1/wallet-approvals?address=0x... ($0.004) — ERC-20 wallet approval scanner\n` +
+          `- POST ${origin}/v1/safe-extract ($0.002) — SSRF-safe web-to-Markdown extractor + prompt-injection scan\n` +
+          `- GET ${origin}/v1/token-risk?address=0x...&chain_id=8453 ($0.003) — EVM token honeypot, tax & owner-risk audit\n`
       );
     }
 
