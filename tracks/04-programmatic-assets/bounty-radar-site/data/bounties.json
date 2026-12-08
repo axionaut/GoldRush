@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-12-08T00:28:30Z",
-  "updated_at_display": "2026-12-08 00:28 UTC",
+  "updated_at": "2026-12-08T06:19:49Z",
+  "updated_at_display": "2026-12-08 06:19 UTC",
   "source": "live_bounties.json",
   "stats": {
-    "total_active_prize_pool_usd": 235200.0,
+    "total_active_prize_pool_usd": 235150.0,
     "hackathon_pool_usd": 235000,
-    "bounty_pool_usd": 200.0,
-    "live_bounties_count": 5,
+    "bounty_pool_usd": 150.0,
+    "live_bounties_count": 2,
     "hackathons_count": 5,
     "algora_count": 2,
     "crypto_count": 0,
-    "github_count": 5
+    "github_count": 2
   },
   "hackathons": [
     {
@@ -111,24 +111,6 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-a464dab5e247",
-      "type": "bounty",
-      "repo": "sybil-solutions/local-ai-registry",
-      "title": "Bounty scope request: revalidate the legacy RTX 5080 Qwen3.5-9B 256K recipe",
-      "reward": "$50",
-      "reward_usd": 50.0,
-      "labels": [
-        "recipe"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-07",
-      "url": "https://github.com/sybil-solutions/local-ai-registry/issues/683",
-      "source": "live_bounties.json"
-    },
-    {
       "id": "bounty-72c326bbb60c",
       "type": "bounty",
       "repo": "xpex-systems-ai/GXEON-Wallet-Command-Center",
@@ -143,44 +125,6 @@
       "platform": "Algora",
       "updated": "2026-11-04",
       "url": "https://github.com/xpex-systems-ai/GXEON-Wallet-Command-Center/issues/57",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-6cdf9015dd68",
-      "type": "bounty",
-      "repo": "relayhop/sn-monetization-runtime",
-      "title": "[radar] SN open bounty 2026-12-07T21:44",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [
-        "radar",
-        "sn",
-        "bounty"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-08",
-      "url": "https://github.com/relayhop/sn-monetization-runtime/issues/1461",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-6fec0a45053f",
-      "type": "bounty",
-      "repo": "freedom-winds/BountyScout",
-      "title": "\ud83c\udfaf Bounty Alert: 25 New Opportunityies found",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [
-        "bounty-alert"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-07",
-      "url": "https://github.com/freedom-winds/BountyScout/issues/1484",
       "source": "live_bounties.json"
     }
   ]
