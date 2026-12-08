@@ -46,9 +46,80 @@ const ROUTES = {
     amountRaw: "3000",
     description: "Deterministic EVM token honeypot, tax, mintability, proxy, and owner-risk security audit via GoPlus",
   },
+  "GET /v1/gas-oracle": {
+    priceUsd: "0.001",
+    amountRaw: "1000",
+    description: "Live EVM EIP-1559 gas oracle (Ethereum, Base, Arbitrum, Optimism, Polygon) with gwei & USD estimates",
+  },
+  "GET /v1/token-price": {
+    priceUsd: "0.001",
+    amountRaw: "1000",
+    description: "Live multi-chain token/DEX spot price, 24h change, liquidity, volume, and top pair address via DexScreener",
+  },
+  "POST /v1/page-meta": {
+    priceUsd: "0.001",
+    amountRaw: "1000",
+    description: "SSRF-safe URL metadata, OpenGraph, JSON-LD, canonical URL, word count, and outbound links extractor",
+  },
 };
 
 const SUPPORTED_TOKEN_RISK_CHAINS = new Set([1, 8453, 42161, 137, 56, 10]);
+
+const GAS_ORACLE_CHAINS = {
+  ethereum: {
+    chain: "ethereum",
+    chain_id: 1,
+    native_symbol: "ETH",
+    rpcs: ["https://ethereum-rpc.publicnode.com", "https://eth.llamarpc.com"],
+    fallback_usd: 3000,
+  },
+  base: {
+    chain: "base",
+    chain_id: 8453,
+    native_symbol: "ETH",
+    rpcs: ["https://base-rpc.publicnode.com", "https://mainnet.base.org"],
+    fallback_usd: 3000,
+  },
+  arbitrum: {
+    chain: "arbitrum",
+    chain_id: 42161,
+    native_symbol: "ETH",
+    rpcs: ["https://arbitrum-one-rpc.publicnode.com", "https://arb1.arbitrum.io/rpc"],
+    fallback_usd: 3000,
+  },
+  optimism: {
+    chain: "optimism",
+    chain_id: 10,
+    native_symbol: "ETH",
+    rpcs: ["https://optimism-rpc.publicnode.com", "https://mainnet.optimism.io"],
+    fallback_usd: 3000,
+  },
+  polygon: {
+    chain: "polygon",
+    chain_id: 137,
+    native_symbol: "POL",
+    rpcs: ["https://polygon-bor-rpc.publicnode.com", "https://polygon-rpc.com"],
+    fallback_usd: 0.4,
+  },
+};
+
+const GAS_CHAIN_ALIASES = {
+  ethereum: "ethereum",
+  eth: "ethereum",
+  "1": "ethereum",
+  base: "base",
+  "8453": "base",
+  arbitrum: "arbitrum",
+  arb: "arbitrum",
+  "42161": "arbitrum",
+  optimism: "optimism",
+  op: "optimism",
+  "10": "optimism",
+  polygon: "polygon",
+  matic: "polygon",
+  pol: "polygon",
+  "137": "polygon",
+};
 
 export function validateSafePublicUrl(rawUrl) {
   if (typeof rawUrl !== "string" || !rawUrl.trim()) {
@@ -193,6 +264,208 @@ function htmlToCleanMarkdown(rawHtml, maxChars) {
 
   const markdown = body.length > maxChars ? body.slice(0, maxChars) : body;
   return { title, markdown };
+}
+
+function parseHtmlAttributes(tagStr) {
+  const attrs = {};
+  const re = /([a-zA-Z_:][-a-zA-Z0-9_:.]*)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+))/g;
+  let m;
+  while ((m = re.exec(tagStr)) !== null) {
+    const key = m[1].toLowerCase();
+    const val = m[2] ?? m[3] ?? m[4] ?? "";
+    attrs[key] = stripInvisibleUnicode(decodeHtmlEntities(val)).trim();
+  }
+  return attrs;
+}
+
+function resolveOptionalUrl(rawHref, baseUrl) {
+  if (!rawHref) return "";
+  try {
+    return new URL(rawHref, baseUrl).toString();
+  } catch {
+    return "";
+  }
+}
+
+function extractPageMetadata(rawHtml, finalUrl, maxLinks) {
+  const bounded = String(rawHtml ?? "").slice(0, 512000);
+  const titleMatch = bounded.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i);
+  const title = stripInvisibleUnicode(decodeHtmlEntities(titleMatch ? titleMatch[1] : ""))
+    .replace(/\s+/g, " ")
+    .trim();
+
+  const htmlTagMatch = bounded.match(/<html\b([^>]*)>/i);
+  const htmlAttrs = htmlTagMatch ? parseHtmlAttributes(htmlTagMatch[1]) : {};
+  const language = htmlAttrs.lang || "";
+
+  let description = "";
+  const open_graph = {};
+  const twitter_card = {};
+
+  const metaRe = /<meta\b([^>]*)\/?>/gi;
+  let metaMatch;
+  while ((metaMatch = metaRe.exec(bounded)) !== null) {
+    const attrs = parseHtmlAttributes(metaMatch[1]);
+    const key = (attrs.property || attrs.name || "").toLowerCase();
+    const content = attrs.content || "";
+    if (!key || !content) continue;
+    if (key === "description" && !description) {
+      description = content;
+    } else if (key.startsWith("og:")) {
+      open_graph[key] = content;
+    } else if (key.startsWith("twitter:")) {
+      twitter_card[key] = content;
+    }
+  }
+  if (!description && open_graph["og:description"]) {
+    description = open_graph["og:description"];
+  }
+
+  let canonical_url = "";
+  let favicon = "";
+  const linkRe = /<link\b([^>]*)\/?>/gi;
+  let linkMatch;
+  while ((linkMatch = linkRe.exec(bounded)) !== null) {
+    const attrs = parseHtmlAttributes(linkMatch[1]);
+    const rel = (attrs.rel || "").toLowerCase();
+    const href = attrs.href || "";
+    if (!rel || !href) continue;
+    const relTokens = rel.split(/\s+/);
+    if (!canonical_url && relTokens.includes("canonical")) {
+      canonical_url = resolveOptionalUrl(href, finalUrl);
+    } else if (!favicon && (relTokens.includes("icon") || rel === "shortcut icon" || rel === "apple-touch-icon")) {
+      favicon = resolveOptionalUrl(href, finalUrl);
+    }
+  }
+
+  const json_ld = [];
+  const ldRe = /<script\b[^>]*type\s*=\s*["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi;
+  let ldMatch;
+  while ((ldMatch = ldRe.exec(bounded)) !== null && json_ld.length < 10) {
+    const rawJson = ldMatch[1].trim();
+    if (!rawJson) continue;
+    try {
+      json_ld.push(JSON.parse(rawJson));
+    } catch {
+      // Ignore malformed JSON-LD blocks
+    }
+  }
+
+  const { markdown } = htmlToCleanMarkdown(bounded, 200000);
+  const words = markdown.trim() ? markdown.trim().split(/\s+/).filter(Boolean) : [];
+  const word_count = words.length;
+
+  let pageHost = "";
+  try {
+    pageHost = new URL(finalUrl).hostname.toLowerCase();
+  } catch {
+    pageHost = "";
+  }
+
+  const seenHrefs = new Set();
+  const outbound_links = [];
+  let outbound_link_count = 0;
+  const anchorRe = /<a\b([^>]*)>([\s\S]*?)<\/a>/gi;
+  let anchorMatch;
+  while ((anchorMatch = anchorRe.exec(bounded)) !== null) {
+    const attrs = parseHtmlAttributes(anchorMatch[1]);
+    const resolved = resolveOptionalUrl(attrs.href || "", finalUrl);
+    if (!resolved) continue;
+    let parsedLink;
+    try {
+      parsedLink = new URL(resolved);
+    } catch {
+      continue;
+    }
+    if (parsedLink.protocol !== "http:" && parsedLink.protocol !== "https:") continue;
+    if (pageHost && parsedLink.hostname.toLowerCase() === pageHost) continue;
+    if (seenHrefs.has(resolved)) continue;
+    seenHrefs.add(resolved);
+    outbound_link_count += 1;
+    if (outbound_links.length < maxLinks) {
+      const anchorText = stripInvisibleUnicode(decodeHtmlEntities(anchorMatch[2].replace(/<[^>]+>/g, " ")))
+        .replace(/\s+/g, " ")
+        .trim()
+        .slice(0, 160);
+      outbound_links.push({ href: resolved, text: anchorText });
+    }
+  }
+
+  return {
+    title,
+    description,
+    canonical_url,
+    language,
+    favicon,
+    open_graph,
+    twitter_card,
+    json_ld,
+    word_count,
+    outbound_link_count,
+    outbound_links,
+  };
+}
+
+async function evmJsonRpc(rpcUrl, method, params = []) {
+  const res = await fetch(rpcUrl, {
+    method: "POST",
+    signal: AbortSignal.timeout(5000),
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }),
+  });
+  if (!res.ok) throw new Error(`RPC HTTP ${res.status}`);
+  const data = await res.json();
+  if (data.error) throw new Error(data.error.message || JSON.stringify(data.error));
+  return data.result;
+}
+
+async function fetchNativeUsdPrice(symbol, fallbackUsd) {
+  const symbolsToTry = symbol === "POL" ? ["POL", "MATIC"] : [symbol];
+  for (const sym of symbolsToTry) {
+    try {
+      const res = await fetch(`https://api.coinbase.com/v2/prices/${sym}-USD/spot`, {
+        method: "GET",
+        signal: AbortSignal.timeout(2500),
+        headers: { Accept: "application/json", "User-Agent": "SkillShield-GasOracle/1.0" },
+      });
+      if (!res.ok) continue;
+      const data = await res.json();
+      const parsed = Number(data?.data?.amount);
+      if (Number.isFinite(parsed) && parsed > 0) return parsed;
+    } catch {
+      // Try next symbol or fallback
+    }
+  }
+  return fallbackUsd;
+}
+
+function normalizeDexPair(p) {
+  const priceUsd = p?.priceUsd !== undefined && p?.priceUsd !== null ? Number(p.priceUsd) : null;
+  const priceNative = p?.priceNative !== undefined && p?.priceNative !== null ? Number(p.priceNative) : null;
+  return {
+    chain_id: String(p?.chainId || ""),
+    dex_id: String(p?.dexId || ""),
+    pair_address: String(p?.pairAddress || ""),
+    pair_url: String(p?.url || ""),
+    base_token: {
+      address: String(p?.baseToken?.address || ""),
+      name: String(p?.baseToken?.name || ""),
+      symbol: String(p?.baseToken?.symbol || ""),
+    },
+    quote_token: {
+      address: String(p?.quoteToken?.address || ""),
+      name: String(p?.quoteToken?.name || ""),
+      symbol: String(p?.quoteToken?.symbol || ""),
+    },
+    price_usd: Number.isFinite(priceUsd) ? priceUsd : null,
+    price_native: Number.isFinite(priceNative) ? priceNative : null,
+    price_change_24h_pct: p?.priceChange?.h24 ?? null,
+    volume_24h_usd: p?.volume?.h24 ?? null,
+    liquidity_usd: p?.liquidity?.usd ?? null,
+    fdv_usd: p?.fdv ?? null,
+    market_cap_usd: p?.marketCap ?? null,
+    txns_24h: p?.txns?.h24 ?? null,
+  };
 }
 
 function normalizeGoPlusTokenRisk(chainId, address, info) {
@@ -497,9 +770,9 @@ function buildOpenApi(origin, currency) {
     openapi: "3.1.0",
     info: {
       title: "SkillShield MPP Security API",
-      version: "1.1.0",
+      version: "1.2.0",
       description:
-        "Deterministic AI Agent & MCP static security firewall (SKILL.md / .mcp.json), pre-sign EVM transaction drainer guard, ERC-20 wallet approval scanner, SSRF-safe web-to-Markdown prompt-injection extractor, and EVM token honeypot/risk auditor billed per request over Machine Payments Protocol (MPP) on Tempo mainnet.",
+        "Deterministic AI Agent & MCP static security firewall (SKILL.md / .mcp.json), pre-sign EVM transaction drainer guard, ERC-20 wallet approval scanner, SSRF-safe web-to-Markdown prompt-injection extractor, EVM token honeypot/risk auditor, plus $0.001 impulse-priced EVM gas oracle, multi-chain DEX token price feed, and SSRF-safe URL metadata extractor billed per request over Machine Payments Protocol (MPP) on Tempo mainnet.",
       contact: {
         name: "Axionaut Lab",
         url: "https://axionaut.github.io/GoldRush/skillshield/",
@@ -713,6 +986,160 @@ function buildOpenApi(origin, currency) {
           },
         },
       },
+      "/v1/gas-oracle": {
+        get: {
+          operationId: "getEvmGasOracle",
+          summary: "Live EVM EIP-1559 gas oracle (Ethereum, Base, Arbitrum, Optimism, Polygon) with gwei & USD estimates",
+          "x-payment-info": mppProto("0.001"),
+          parameters: [
+            {
+              name: "chain",
+              in: "query",
+              required: false,
+              schema: {
+                type: "string",
+                default: "base",
+                enum: ["ethereum", "base", "arbitrum", "optimism", "polygon"],
+              },
+              description: "Target EVM chain name (ethereum, base, arbitrum, optimism, polygon)",
+            },
+          ],
+          responses: {
+            "200": {
+              description: "Live EIP-1559 gas fees in gwei and USD estimates for 21k transfer and 150k swap",
+              content: {
+                "application/json": {
+                  schema: {
+                    type: "object",
+                    properties: {
+                      chain: { type: "string" },
+                      chain_id: { type: "integer" },
+                      native_symbol: { type: "string" },
+                      native_usd_price: { type: "number" },
+                      block_number: { type: "integer" },
+                      gas_price_wei: { type: "string" },
+                      gas_price_gwei: { type: "number" },
+                      max_priority_fee_gwei: { type: "number" },
+                      estimated_base_fee_gwei: { type: "number" },
+                      estimates_usd: {
+                        type: "object",
+                        properties: {
+                          transfer_21k: { type: "number" },
+                          swap_150k: { type: "number" },
+                        },
+                      },
+                      timestamp: { type: "string", format: "date-time" },
+                    },
+                  },
+                },
+              },
+            },
+            "402": { description: "Payment Required (MPP Tempo challenge in WWW-Authenticate header)" },
+          },
+        },
+      },
+      "/v1/token-price": {
+        get: {
+          operationId: "getTokenSpotPrice",
+          summary: "Live multi-chain token/DEX spot price, 24h change, liquidity, volume, and pair address via DexScreener",
+          "x-payment-info": mppProto("0.001"),
+          parameters: [
+            {
+              name: "query",
+              in: "query",
+              required: true,
+              schema: { type: "string" },
+              description: "Token symbol, name, or 0x contract address (e.g. ETH, USDC, 0x...)",
+            },
+            {
+              name: "chain",
+              in: "query",
+              required: false,
+              schema: { type: "string" },
+              description: "Optional DexScreener chain filter (e.g. base, ethereum, solana, arbitrum, polygon)",
+            },
+          ],
+          responses: {
+            "200": {
+              description: "Top liquid DEX pair spot price, 24h change, liquidity, volume, and matching pairs",
+              content: {
+                "application/json": {
+                  schema: {
+                    type: "object",
+                    properties: {
+                      query: { type: "string" },
+                      chain_filter: { type: ["string", "null"] },
+                      pairs_matched: { type: "integer" },
+                      top_pair: { type: "object" },
+                      top_pairs: { type: "array", items: { type: "object" } },
+                      timestamp: { type: "string", format: "date-time" },
+                    },
+                  },
+                },
+              },
+            },
+            "402": { description: "Payment Required (MPP Tempo challenge in WWW-Authenticate header)" },
+          },
+        },
+      },
+      "/v1/page-meta": {
+        post: {
+          operationId: "extractPageMetadata",
+          summary: "SSRF-safe URL metadata, OpenGraph, JSON-LD, canonical URL, word count, and outbound links extractor",
+          "x-payment-info": mppProto("0.001"),
+          requestBody: {
+            required: true,
+            content: {
+              "application/json": {
+                schema: {
+                  type: "object",
+                  required: ["url"],
+                  properties: {
+                    url: { type: "string", format: "uri", description: "Public http(s) URL to inspect" },
+                    max_links: {
+                      type: "integer",
+                      default: 50,
+                      minimum: 1,
+                      maximum: 200,
+                      description: "Maximum unique outbound links to return",
+                    },
+                  },
+                },
+              },
+            },
+          },
+          responses: {
+            "200": {
+              description: "Structured page metadata, OpenGraph, Twitter Card, JSON-LD, word count, and outbound links",
+              content: {
+                "application/json": {
+                  schema: {
+                    type: "object",
+                    properties: {
+                      url: { type: "string" },
+                      status: { type: "integer" },
+                      content_type: { type: "string" },
+                      title: { type: "string" },
+                      description: { type: "string" },
+                      canonical_url: { type: "string" },
+                      language: { type: "string" },
+                      favicon: { type: "string" },
+                      open_graph: { type: "object" },
+                      twitter_card: { type: "object" },
+                      json_ld: { type: "array", items: { type: "object" } },
+                      word_count: { type: "integer" },
+                      outbound_link_count: { type: "integer" },
+                      outbound_links: { type: "array", items: { type: "object" } },
+                      timestamp: { type: "string", format: "date-time" },
+                    },
+                  },
+                },
+              },
+            },
+            "402": { description: "Payment Required (MPP Tempo challenge in WWW-Authenticate header)" },
+          },
+        },
+      },
     },
   };
 }
@@ -789,7 +1216,10 @@ export default {
           `- POST ${origin}/v1/tx-sign-guard ($0.005) — Pre-sign EVM transaction & drainer firewall\n` +
           `- GET ${origin}/v1/wallet-approvals?address=0x... ($0.004) — ERC-20 wallet approval scanner\n` +
           `- POST ${origin}/v1/safe-extract ($0.002) — SSRF-safe web-to-Markdown extractor + prompt-injection scan\n` +
-          `- GET ${origin}/v1/token-risk?address=0x...&chain_id=8453 ($0.003) — EVM token honeypot, tax & owner-risk audit\n`
+          `- GET ${origin}/v1/token-risk?address=0x...&chain_id=8453 ($0.003) — EVM token honeypot, tax & owner-risk audit\n` +
+          `- GET ${origin}/v1/gas-oracle?chain=base ($0.001) — Live EVM EIP-1559 gas oracle (Ethereum, Base, Arbitrum, Optimism, Polygon)\n` +
+          `- GET ${origin}/v1/token-price?query=ETH ($0.001) — Live multi-chain token/DEX spot price, 24h change, liquidity & volume\n` +
+          `- POST ${origin}/v1/page-meta ($0.001) — SSRF-safe URL metadata, OpenGraph, JSON-LD, word count & outbound links\n`
       );
     }
 
@@ -950,6 +1380,211 @@ export default {
       }
 
       return jsonResp(normalizeGoPlusTokenRisk(chainId, addrLower, info), 200, receiptHeaders);
+    }
+
+    if (routeKey === "GET /v1/gas-oracle") {
+      const rawChain = (url.searchParams.get("chain") || "base").trim().toLowerCase();
+      const canonical = GAS_CHAIN_ALIASES[rawChain];
+      const cfg = canonical ? GAS_ORACLE_CHAINS[canonical] : null;
+      if (!cfg) {
+        return jsonResp(
+          { error: "Unsupported chain. Supported chains: ethereum, base, arbitrum, optimism, polygon" },
+          400,
+          receiptHeaders
+        );
+      }
+
+      let gasPriceHex = null;
+      let priorityFeeHex = "0x0";
+      let blockHex = null;
+      let rpcUsed = "";
+      let lastErr = null;
+
+      for (const rpcUrl of cfg.rpcs) {
+        try {
+          const [gp, pf, bn] = await Promise.all([
+            evmJsonRpc(rpcUrl, "eth_gasPrice"),
+            evmJsonRpc(rpcUrl, "eth_maxPriorityFeePerGas").catch(() => "0x0"),
+            evmJsonRpc(rpcUrl, "eth_blockNumber"),
+          ]);
+          gasPriceHex = gp;
+          priorityFeeHex = pf || "0x0";
+          blockHex = bn;
+          rpcUsed = rpcUrl;
+          break;
+        } catch (err) {
+          lastErr = err;
+        }
+      }
+
+      if (!gasPriceHex || !blockHex) {
+        return jsonResp(
+          { error: `All public RPC endpoints failed for ${cfg.chain}: ${lastErr?.message || "unknown error"}` },
+          502,
+          receiptHeaders
+        );
+      }
+
+      const nativeUsd = await fetchNativeUsdPrice(cfg.native_symbol, cfg.fallback_usd);
+      const gasPriceWei = BigInt(gasPriceHex);
+      const priorityFeeWei = BigInt(priorityFeeHex);
+      const blockNumber = Number(BigInt(blockHex));
+      const gasPriceGwei = Number(gasPriceWei) / 1e9;
+      const maxPriorityFeeGwei = Number(priorityFeeWei) / 1e9;
+      const estimatedBaseFeeGwei = Math.max(0, gasPriceGwei - maxPriorityFeeGwei);
+      const transfer21kUsd = Number((((gasPriceGwei * 21000) / 1e9) * nativeUsd).toFixed(6));
+      const swap150kUsd = Number((((gasPriceGwei * 150000) / 1e9) * nativeUsd).toFixed(6));
+
+      return jsonResp(
+        {
+          chain: cfg.chain,
+          chain_id: cfg.chain_id,
+          native_symbol: cfg.native_symbol,
+          native_usd_price: Number(nativeUsd.toFixed(4)),
+          block_number: blockNumber,
+          gas_price_wei: gasPriceWei.toString(),
+          gas_price_gwei: Number(gasPriceGwei.toFixed(6)),
+          max_priority_fee_gwei: Number(maxPriorityFeeGwei.toFixed(6)),
+          estimated_base_fee_gwei: Number(estimatedBaseFeeGwei.toFixed(6)),
+          estimates_usd: {
+            transfer_21k: transfer21kUsd,
+            swap_150k: swap150kUsd,
+          },
+          rpc_used: rpcUsed,
+          timestamp: new Date().toISOString(),
+        },
+        200,
+        receiptHeaders
+      );
+    }
+
+    if (routeKey === "GET /v1/token-price") {
+      const rawQuery = (
+        url.searchParams.get("query") ||
+        url.searchParams.get("q") ||
+        url.searchParams.get("address") ||
+        ""
+      ).trim();
+      if (!rawQuery || rawQuery.length > 128) {
+        return jsonResp(
+          { error: "Missing or invalid required query param: query (token symbol, name, or 0x address)" },
+          400,
+          receiptHeaders
+        );
+      }
+      const chainFilter = (url.searchParams.get("chain") || "").trim().toLowerCase() || null;
+      const isAddress = /^0x[a-fA-F0-9]{40}$/.test(rawQuery);
+      const dexUrl = isAddress
+        ? `https://api.dexscreener.com/latest/dex/tokens/${rawQuery}`
+        : `https://api.dexscreener.com/latest/dex/search?q=${encodeURIComponent(rawQuery)}`;
+
+      let dexRes;
+      try {
+        dexRes = await fetch(dexUrl, {
+          method: "GET",
+          signal: AbortSignal.timeout(6000),
+          headers: { Accept: "application/json", "User-Agent": "SkillShield-TokenPrice/1.0" },
+        });
+      } catch (err) {
+        return jsonResp({ error: `DexScreener API fetch failed: ${err?.message || String(err)}` }, 502, receiptHeaders);
+      }
+
+      if (!dexRes.ok) {
+        return jsonResp({ error: `DexScreener API returned HTTP ${dexRes.status}` }, 502, receiptHeaders);
+      }
+
+      let dexData;
+      try {
+        dexData = await dexRes.json();
+      } catch {
+        return jsonResp({ error: "Invalid JSON from DexScreener API" }, 502, receiptHeaders);
+      }
+
+      let pairs = Array.isArray(dexData?.pairs) ? dexData.pairs : [];
+      if (chainFilter) {
+        pairs = pairs.filter((p) => String(p?.chainId || "").toLowerCase() === chainFilter);
+      }
+
+      pairs.sort((a, b) => {
+        const liqDiff = Number(b?.liquidity?.usd || 0) - Number(a?.liquidity?.usd || 0);
+        if (liqDiff !== 0) return liqDiff;
+        return Number(b?.volume?.h24 || 0) - Number(a?.volume?.h24 || 0);
+      });
+
+      if (pairs.length === 0) {
+        return jsonResp(
+          { error: "No matching DEX pairs found", query: rawQuery, chain_filter: chainFilter },
+          404,
+          receiptHeaders
+        );
+      }
+
+      const normalized = pairs.slice(0, 5).map(normalizeDexPair);
+      return jsonResp(
+        {
+          query: rawQuery,
+          chain_filter: chainFilter,
+          pairs_matched: pairs.length,
+          top_pair: normalized[0],
+          top_pairs: normalized,
+          timestamp: new Date().toISOString(),
+        },
+        200,
+        receiptHeaders
+      );
+    }
+
+    if (routeKey === "POST /v1/page-meta") {
+      let body = {};
+      try {
+        body = await request.json();
+      } catch {
+        return jsonResp({ error: "Invalid JSON body" }, 400, receiptHeaders);
+      }
+
+      const urlCheck = validateSafePublicUrl(body.url);
+      if (!urlCheck.ok) {
+        return jsonResp({ error: urlCheck.error }, 400, receiptHeaders);
+      }
+
+      const rawMaxLinks = Number(body.max_links ?? 50);
+      const maxLinks = Number.isFinite(rawMaxLinks) ? Math.min(200, Math.max(1, Math.floor(rawMaxLinks))) : 50;
+
+      let upstream;
+      try {
+        upstream = await fetch(urlCheck.url, {
+          method: "GET",
+          redirect: "follow",
+          signal: AbortSignal.timeout(8000),
+          headers: {
+            "User-Agent": "SkillShield-PageMeta/1.0",
+            Accept: "text/html, application/xhtml+xml;q=0.9, */*;q=0.1",
+          },
+        });
+      } catch (err) {
+        return jsonResp({ error: `Upstream fetch failed: ${err?.message || String(err)}` }, 502, receiptHeaders);
+      }
+
+      const finalUrl = upstream.url || urlCheck.url;
+      const finalCheck = validateSafePublicUrl(finalUrl);
+      if (!finalCheck.ok) {
+        return jsonResp({ error: `Redirect blocked: ${finalCheck.error}` }, 400, receiptHeaders);
+      }
+
+      const rawHtml = await upstream.text();
+      const meta = extractPageMetadata(rawHtml, finalUrl, maxLinks);
+
+      return jsonResp(
+        {
+          url: finalUrl,
+          status: upstream.status,
+          content_type: upstream.headers.get("content-type") || "",
+          ...meta,
+          timestamp: new Date().toISOString(),
+        },
+        200,
+        receiptHeaders
+      );
     }
 
     const txRoutes = createTxGuardRoutes();
