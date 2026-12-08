@@ -1,14 +1,14 @@
 {
-  "updated_at": "2026-12-07T18:14:36Z",
-  "updated_at_display": "2026-12-07 18:14 UTC",
+  "updated_at": "2026-12-08T00:28:30Z",
+  "updated_at_display": "2026-12-08 00:28 UTC",
   "source": "live_bounties.json",
   "stats": {
-    "total_active_prize_pool_usd": 245160.0,
+    "total_active_prize_pool_usd": 235200.0,
     "hackathon_pool_usd": 235000,
-    "bounty_pool_usd": 10160.0,
+    "bounty_pool_usd": 200.0,
     "live_bounties_count": 5,
     "hackathons_count": 5,
-    "algora_count": 3,
+    "algora_count": 2,
     "crypto_count": 0,
     "github_count": 5
   },
@@ -91,26 +91,6 @@
   ],
   "bounties": [
     {
-      "id": "bounty-4bbf78dd553f",
-      "type": "bounty",
-      "repo": "commaai/opendbc",
-      "title": "[$10k bounty] Ford F-150 2026 (TRON) support",
-      "reward": "$10,000",
-      "reward_usd": 10000.0,
-      "labels": [
-        "ford",
-        "car port",
-        "bounty"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-07",
-      "url": "https://github.com/commaai/opendbc/issues/3426",
-      "source": "live_bounties.json"
-    },
-    {
       "id": "bounty-f847fbc61777",
       "type": "bounty",
       "repo": "Nexussyn/ai-growth-platform",
@@ -131,6 +111,24 @@
       "source": "live_bounties.json"
     },
     {
+      "id": "bounty-a464dab5e247",
+      "type": "bounty",
+      "repo": "sybil-solutions/local-ai-registry",
+      "title": "Bounty scope request: revalidate the legacy RTX 5080 Qwen3.5-9B 256K recipe",
+      "reward": "$50",
+      "reward_usd": 50.0,
+      "labels": [
+        "recipe"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-07",
+      "url": "https://github.com/sybil-solutions/local-ai-registry/issues/683",
+      "source": "live_bounties.json"
+    },
+    {
       "id": "bounty-72c326bbb60c",
       "type": "bounty",
       "repo": "xpex-systems-ai/GXEON-Wallet-Command-Center",
@@ -148,38 +146,41 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-b8e18b08044d",
+      "id": "bounty-6cdf9015dd68",
       "type": "bounty",
-      "repo": "speakers-in-tech/conference-data",
-      "title": "Add QCon to the conference data tracker",
-      "reward": "$10",
-      "reward_usd": 10.0,
+      "repo": "relayhop/sn-monetization-runtime",
+      "title": "[radar] SN open bounty 2026-12-07T21:44",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
       "labels": [
-        "\ud83d\udc8e Bounty"
+        "radar",
+        "sn",
+        "bounty"
       ],
       "categories": [
-        "github",
-        "algora"
+        "github"
       ],
-      "platform": "Algora",
-      "updated": "2026-12-07",
-      "url": "https://github.com/speakers-in-tech/conference-data/issues/11",
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-08",
+      "url": "https://github.com/relayhop/sn-monetization-runtime/issues/1461",
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-ae9f99d50ad2",
+      "id": "bounty-6fec0a45053f",
       "type": "bounty",
-      "repo": "paraloom-labs/paraloom-core",
-      "title": "[BOUNTY] Low: PeerRegistry grows without bound via unauthenticated peer-identity churn",
+      "repo": "freedom-winds/BountyScout",
+      "title": "\ud83c\udfaf Bounty Alert: 25 New Opportunityies found",
       "reward": "Unspecified",
       "reward_usd": 0.0,
-      "labels": [],
+      "labels": [
+        "bounty-alert"
+      ],
       "categories": [
         "github"
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-07",
-      "url": "https://github.com/paraloom-labs/paraloom-core/issues/1795",
+      "url": "https://github.com/freedom-winds/BountyScout/issues/1484",
       "source": "live_bounties.json"
     }
   ]
