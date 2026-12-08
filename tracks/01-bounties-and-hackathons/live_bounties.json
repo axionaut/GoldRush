@@ -1,23 +1,49 @@
 {
-  "scanned_at": "2026-12-08T12:16:40Z",
-  "count": 10,
+  "scanned_at": "2026-12-08T18:15:03Z",
+  "count": 11,
   "items": [
     {
-      "repo": "iii123iii/Crystal-PDF",
-      "title": "Bug bounty 100 usd to whoever makes my landing page responsive for mobile",
+      "repo": "claude-builders-bounty/claude-builders-bounty",
+      "title": "[BOUNTY $150] AGENT: Claude Code sub-agent that reviews a PR and posts a structured comment",
       "source": "Opire",
-      "reward": "$100",
-      "score": 100.0,
+      "reward": "$150",
+      "score": 150.0,
       "labels": [
-        "bug",
         "bounty",
-        "opire",
-        "100$",
-        "money"
+        "agent"
       ],
       "updated": "2026-12-08",
-      "url": "https://github.com/iii123iii/Crystal-PDF/issues/3",
-      "comments": 75
+      "url": "https://github.com/claude-builders-bounty/claude-builders-bounty/issues/4",
+      "comments": 1653
+    },
+    {
+      "repo": "claude-builders-bounty/claude-builders-bounty",
+      "title": "[BOUNTY $75] TEMPLATE: CLAUDE.md for a Next.js + SQLite SaaS project",
+      "source": "Opire",
+      "reward": "$75",
+      "score": 75.0,
+      "labels": [
+        "bounty",
+        "template"
+      ],
+      "updated": "2026-12-08",
+      "url": "https://github.com/claude-builders-bounty/claude-builders-bounty/issues/2",
+      "comments": 1625
+    },
+    {
+      "repo": "claude-builders-bounty/claude-builders-bounty",
+      "title": "[BOUNTY $50] SKILL: Generate a structured CHANGELOG from git history",
+      "source": "Opire",
+      "reward": "$50",
+      "score": 50.0,
+      "labels": [
+        "bounty",
+        "skill",
+        "good first issue"
+      ],
+      "updated": "2026-12-08",
+      "url": "https://github.com/claude-builders-bounty/claude-builders-bounty/issues/1",
+      "comments": 2430
     },
     {
       "repo": "xpex-systems-ai/GXEON-Wallet-Command-Center",
@@ -31,15 +57,83 @@
       "comments": 14
     },
     {
-      "repo": "paraspell/xcm-tools",
-      "title": "[Bug bounty] SDK (Dedot, PAPI): getFromRpc returns raw number/undefined on Dedot (diverging Snowbridge generateMessageId & rejecting 32-byte hex senders) and throws TypeError on unset storage in PAPI",
+      "repo": "bad-antics/lateralus-lang",
+      "title": "[bounty] HashMap inventory tracker tutorial",
+      "source": "GitHub Bounty",
+      "reward": "$25",
+      "score": 25.0,
+      "labels": [
+        "enhancement"
+      ],
+      "updated": "2026-12-08",
+      "url": "https://github.com/bad-antics/lateralus-lang/issues/1762",
+      "comments": 1
+    },
+    {
+      "repo": "agent402-dev/agent402-toolkit",
+      "title": "Example: an agent framework buys a job with a seller bond and claims it when nothing arrives",
+      "source": "Opire",
+      "reward": "Unspecified",
+      "score": 0.0,
+      "labels": [
+        "💰 Reward"
+      ],
+      "updated": "2026-12-08",
+      "url": "https://github.com/agent402-dev/agent402-toolkit/issues/26",
+      "comments": 32
+    },
+    {
+      "repo": "hanzoai/research",
+      "title": "Community bounty: World-model and continual-learning literature review",
+      "source": "GitHub Bounty",
+      "reward": "Unspecified",
+      "score": 0.0,
+      "labels": [
+        "help wanted",
+        "bounty"
+      ],
+      "updated": "2026-12-08",
+      "url": "https://github.com/hanzoai/research/issues/9",
+      "comments": 4
+    },
+    {
+      "repo": "hanzoai/research",
+      "title": "Community bounty: Active inference and epistemic planning benchmark",
+      "source": "GitHub Bounty",
+      "reward": "Unspecified",
+      "score": 0.0,
+      "labels": [
+        "help wanted",
+        "bounty"
+      ],
+      "updated": "2026-12-08",
+      "url": "https://github.com/hanzoai/research/issues/5",
+      "comments": 2
+    },
+    {
+      "repo": "hanzoai/research",
+      "title": "Community bounty: Action-conditioned latent world model benchmark",
+      "source": "GitHub Bounty",
+      "reward": "Unspecified",
+      "score": 0.0,
+      "labels": [
+        "help wanted",
+        "bounty"
+      ],
+      "updated": "2026-12-08",
+      "url": "https://github.com/hanzoai/research/issues/4",
+      "comments": 1
+    },
+    {
+      "repo": "paraloom-labs/paraloom-core",
+      "title": "[BOUNTY] Medium: LeaderSelector::select_leader is non-deterministic across nodes due to unsorted HashMap iteration",
       "source": "GitHub Bounty",
       "reward": "Unspecified",
       "score": 0.0,
       "labels": [],
       "updated": "2026-12-08",
-      "url": "https://github.com/paraspell/xcm-tools/issues/2781",
-      "comments": 0
+      "url": "https://github.com/paraloom-labs/paraloom-core/issues/1792",
+      "comments": 1
     },
     {
       "repo": "janzeerOrg/janzeer-docs",
@@ -54,98 +148,7 @@
       ],
       "updated": "2026-12-08",
       "url": "https://github.com/janzeerOrg/janzeer-docs/issues/1",
-      "comments": 4
-    },
-    {
-      "repo": "janzeerOrg/janzeer-sdk-ts",
-      "title": "[100 JNZ] Discord bot example",
-      "source": "GitHub Bounty",
-      "reward": "Unspecified",
-      "score": 0.0,
-      "labels": [
-        "enhancement",
-        "help wanted",
-        "bounty"
-      ],
-      "updated": "2026-12-08",
-      "url": "https://github.com/janzeerOrg/janzeer-sdk-ts/issues/12",
-      "comments": 5
-    },
-    {
-      "repo": "janzeerOrg/janzeer-sdk-python",
-      "title": "[100 JNZ] \"Latest block\" ticker for a Raspberry Pi with a small display",
-      "source": "GitHub Bounty",
-      "reward": "Unspecified",
-      "score": 0.0,
-      "labels": [
-        "enhancement",
-        "help wanted",
-        "bounty"
-      ],
-      "updated": "2026-12-08",
-      "url": "https://github.com/janzeerOrg/janzeer-sdk-python/issues/13",
-      "comments": 4
-    },
-    {
-      "repo": "janzeerOrg/janzeer-node",
-      "title": "[50 JNZ] Grafana dashboard for a validator",
-      "source": "GitHub Bounty",
-      "reward": "Unspecified",
-      "score": 0.0,
-      "labels": [
-        "enhancement",
-        "help wanted",
-        "bounty"
-      ],
-      "updated": "2026-12-08",
-      "url": "https://github.com/janzeerOrg/janzeer-node/issues/4",
-      "comments": 4
-    },
-    {
-      "repo": "janzeerOrg/janzeer-node",
-      "title": "[50 JNZ] Home Assistant sensors for a node",
-      "source": "GitHub Bounty",
-      "reward": "Unspecified",
-      "score": 0.0,
-      "labels": [
-        "enhancement",
-        "help wanted",
-        "bounty"
-      ],
-      "updated": "2026-12-08",
-      "url": "https://github.com/janzeerOrg/janzeer-node/issues/5",
-      "comments": 4
-    },
-    {
-      "repo": "Scottcjn/rustchain-bounties",
-      "title": "[BOUNTY: 5 RTC] Write a Comparison Article — RustChain vs Other Chains",
-      "source": "GitHub Bounty",
-      "reward": "Unspecified",
-      "score": 0.0,
-      "labels": [
-        "bounty",
-        "propagation",
-        "community",
-        "distribution"
-      ],
-      "updated": "2026-12-08",
-      "url": "https://github.com/Scottcjn/rustchain-bounties/issues/727",
-      "comments": 56
-    },
-    {
-      "repo": "Scottcjn/rustchain-bounties",
-      "title": "[EASY BOUNTY: 1 RTC] Set Up Your BoTTube Profile",
-      "source": "GitHub Bounty",
-      "reward": "Unspecified",
-      "score": 0.0,
-      "labels": [
-        "bounty",
-        "easy",
-        "bottube"
-      ],
-      "updated": "2026-12-08",
-      "url": "https://github.com/Scottcjn/rustchain-bounties/issues/1104",
-      "comments": 62
+      "comments": 6
     }
   ]
 }

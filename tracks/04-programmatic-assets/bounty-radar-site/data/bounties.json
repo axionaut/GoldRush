@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-12-08T12:16:40Z",
-  "updated_at_display": "2026-12-08 12:16 UTC",
+  "updated_at": "2026-12-08T18:15:03Z",
+  "updated_at_display": "2026-12-08 18:15 UTC",
   "source": "live_bounties.json",
   "stats": {
-    "total_active_prize_pool_usd": 235150.0,
+    "total_active_prize_pool_usd": 235350.0,
     "hackathon_pool_usd": 235000,
-    "bounty_pool_usd": 150.0,
-    "live_bounties_count": 10,
+    "bounty_pool_usd": 350.0,
+    "live_bounties_count": 11,
     "hackathons_count": 5,
     "algora_count": 1,
-    "crypto_count": 1,
-    "github_count": 10
+    "crypto_count": 0,
+    "github_count": 11
   },
   "hackathons": [
     {
@@ -91,25 +91,61 @@
   ],
   "bounties": [
     {
-      "id": "bounty-6ddaef291001",
+      "id": "bounty-bda14268c789",
       "type": "bounty",
-      "repo": "iii123iii/Crystal-PDF",
-      "title": "Bug bounty 100 usd to whoever makes my landing page responsive for mobile",
-      "reward": "$100",
-      "reward_usd": 100.0,
+      "repo": "claude-builders-bounty/claude-builders-bounty",
+      "title": "[BOUNTY $150] AGENT: Claude Code sub-agent that reviews a PR and posts a structured comment",
+      "reward": "$150",
+      "reward_usd": 150.0,
       "labels": [
-        "bug",
         "bounty",
-        "opire",
-        "100$",
-        "money"
+        "agent"
       ],
       "categories": [
         "github"
       ],
       "platform": "Opire",
       "updated": "2026-12-08",
-      "url": "https://github.com/iii123iii/Crystal-PDF/issues/3",
+      "url": "https://github.com/claude-builders-bounty/claude-builders-bounty/issues/4",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-d1a60f0b5df4",
+      "type": "bounty",
+      "repo": "claude-builders-bounty/claude-builders-bounty",
+      "title": "[BOUNTY $75] TEMPLATE: CLAUDE.md for a Next.js + SQLite SaaS project",
+      "reward": "$75",
+      "reward_usd": 75.0,
+      "labels": [
+        "bounty",
+        "template"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "Opire",
+      "updated": "2026-12-08",
+      "url": "https://github.com/claude-builders-bounty/claude-builders-bounty/issues/2",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-9b60e213f2c2",
+      "type": "bounty",
+      "repo": "claude-builders-bounty/claude-builders-bounty",
+      "title": "[BOUNTY $50] SKILL: Generate a structured CHANGELOG from git history",
+      "reward": "$50",
+      "reward_usd": 50.0,
+      "labels": [
+        "bounty",
+        "skill",
+        "good first issue"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "Opire",
+      "updated": "2026-12-08",
+      "url": "https://github.com/claude-builders-bounty/claude-builders-bounty/issues/1",
       "source": "live_bounties.json"
     },
     {
@@ -130,20 +166,112 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-14b1bb4644ce",
+      "id": "bounty-5ae28dcfc713",
       "type": "bounty",
-      "repo": "paraspell/xcm-tools",
-      "title": "[Bug bounty] SDK (Dedot, PAPI): getFromRpc returns raw number/undefined on Dedot (diverging Snowbridge generateMessageId & rejecting 32-byte hex senders) and throws TypeError on unset storage in PAPI",
+      "repo": "bad-antics/lateralus-lang",
+      "title": "[bounty] HashMap inventory tracker tutorial",
+      "reward": "$25",
+      "reward_usd": 25.0,
+      "labels": [
+        "enhancement"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-08",
+      "url": "https://github.com/bad-antics/lateralus-lang/issues/1762",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-ffad573b3452",
+      "type": "bounty",
+      "repo": "agent402-dev/agent402-toolkit",
+      "title": "Example: an agent framework buys a job with a seller bond and claims it when nothing arrives",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "\ud83d\udcb0 Reward"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "Opire",
+      "updated": "2026-12-08",
+      "url": "https://github.com/agent402-dev/agent402-toolkit/issues/26",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-c45844d2196b",
+      "type": "bounty",
+      "repo": "hanzoai/research",
+      "title": "Community bounty: World-model and continual-learning literature review",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "help wanted",
+        "bounty"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-08",
+      "url": "https://github.com/hanzoai/research/issues/9",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-ddeae646720a",
+      "type": "bounty",
+      "repo": "hanzoai/research",
+      "title": "Community bounty: Active inference and epistemic planning benchmark",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "help wanted",
+        "bounty"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-08",
+      "url": "https://github.com/hanzoai/research/issues/5",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-f80c0db1af1e",
+      "type": "bounty",
+      "repo": "hanzoai/research",
+      "title": "Community bounty: Action-conditioned latent world model benchmark",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "help wanted",
+        "bounty"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-08",
+      "url": "https://github.com/hanzoai/research/issues/4",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-d07ae06efcfe",
+      "type": "bounty",
+      "repo": "paraloom-labs/paraloom-core",
+      "title": "[BOUNTY] Medium: LeaderSelector::select_leader is non-deterministic across nodes due to unsorted HashMap iteration",
       "reward": "Unspecified",
       "reward_usd": 0.0,
       "labels": [],
       "categories": [
-        "github",
-        "crypto"
+        "github"
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-08",
-      "url": "https://github.com/paraspell/xcm-tools/issues/2781",
+      "url": "https://github.com/paraloom-labs/paraloom-core/issues/1792",
       "source": "live_bounties.json"
     },
     {
@@ -164,127 +292,6 @@
       "platform": "GitHub Bounty",
       "updated": "2026-12-08",
       "url": "https://github.com/janzeerOrg/janzeer-docs/issues/1",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-52ebd18443dc",
-      "type": "bounty",
-      "repo": "janzeerOrg/janzeer-sdk-ts",
-      "title": "[100 JNZ] Discord bot example",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [
-        "enhancement",
-        "help wanted",
-        "bounty"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-08",
-      "url": "https://github.com/janzeerOrg/janzeer-sdk-ts/issues/12",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-093e7aa9f4b9",
-      "type": "bounty",
-      "repo": "janzeerOrg/janzeer-sdk-python",
-      "title": "[100 JNZ] \"Latest block\" ticker for a Raspberry Pi with a small display",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [
-        "enhancement",
-        "help wanted",
-        "bounty"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-08",
-      "url": "https://github.com/janzeerOrg/janzeer-sdk-python/issues/13",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-215c7ee28173",
-      "type": "bounty",
-      "repo": "janzeerOrg/janzeer-node",
-      "title": "[50 JNZ] Grafana dashboard for a validator",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [
-        "enhancement",
-        "help wanted",
-        "bounty"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-08",
-      "url": "https://github.com/janzeerOrg/janzeer-node/issues/4",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-027b5541dfa8",
-      "type": "bounty",
-      "repo": "janzeerOrg/janzeer-node",
-      "title": "[50 JNZ] Home Assistant sensors for a node",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [
-        "enhancement",
-        "help wanted",
-        "bounty"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-08",
-      "url": "https://github.com/janzeerOrg/janzeer-node/issues/5",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-6605849a247b",
-      "type": "bounty",
-      "repo": "Scottcjn/rustchain-bounties",
-      "title": "[BOUNTY: 5 RTC] Write a Comparison Article \u2014 RustChain vs Other Chains",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [
-        "bounty",
-        "propagation",
-        "community",
-        "distribution"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-08",
-      "url": "https://github.com/Scottcjn/rustchain-bounties/issues/727",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-2116856fc787",
-      "type": "bounty",
-      "repo": "Scottcjn/rustchain-bounties",
-      "title": "[EASY BOUNTY: 1 RTC] Set Up Your BoTTube Profile",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [
-        "bounty",
-        "easy",
-        "bottube"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-08",
-      "url": "https://github.com/Scottcjn/rustchain-bounties/issues/1104",
       "source": "live_bounties.json"
     }
   ]
