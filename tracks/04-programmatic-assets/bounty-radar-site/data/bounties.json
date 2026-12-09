@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-12-09T12:20:18Z",
-  "updated_at_display": "2026-12-09 12:20 UTC",
+  "updated_at": "2026-12-09T18:15:29Z",
+  "updated_at_display": "2026-12-09 18:15 UTC",
   "source": "live_bounties.json",
   "stats": {
-    "total_active_prize_pool_usd": 235075.0,
+    "total_active_prize_pool_usd": 235080.0,
     "hackathon_pool_usd": 235000,
-    "bounty_pool_usd": 75.0,
-    "live_bounties_count": 3,
+    "bounty_pool_usd": 80.0,
+    "live_bounties_count": 6,
     "hackathons_count": 5,
-    "algora_count": 1,
-    "crypto_count": 0,
-    "github_count": 3
+    "algora_count": 3,
+    "crypto_count": 1,
+    "github_count": 6
   },
   "hackathons": [
     {
@@ -108,38 +108,99 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-dce7d06ed399",
+      "id": "bounty-5156ad9497b4",
       "type": "bounty",
-      "repo": "bad-antics/lateralus-lang",
-      "title": "[bounty] Port Collatz total-steps sum from Python to native Lateralus ($25)",
-      "reward": "$25",
-      "reward_usd": 25.0,
-      "labels": [],
+      "repo": "flowese/UdioWrapper",
+      "title": "500 Server Error - Auto Solve hcapcha",
+      "reward": "$20",
+      "reward_usd": 20.0,
+      "labels": [
+        "\ud83d\udcb0 Reward"
+      ],
       "categories": [
         "github"
       ],
-      "platform": "GitHub Bounty",
+      "platform": "Opire",
       "updated": "2026-12-09",
-      "url": "https://github.com/bad-antics/lateralus-lang/issues/1782",
+      "url": "https://github.com/flowese/UdioWrapper/issues/7",
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-8f695d521072",
+      "id": "bounty-e67c1cf604c0",
       "type": "bounty",
-      "repo": "tari-project/special_contributions",
-      "title": "Retro bounty for GHSA-r7qj-2rhc-877v",
+      "repo": "SmartTasksStudio/jarvis-bounty-test",
+      "title": "word_count miscounts words with multiple spaces, tabs or newlines (bounty $10, test)",
+      "reward": "$10",
+      "reward_usd": 10.0,
+      "labels": [
+        "\ud83d\udc8e Bounty",
+        "$10"
+      ],
+      "categories": [
+        "github",
+        "algora"
+      ],
+      "platform": "Algora",
+      "updated": "2026-12-09",
+      "url": "https://github.com/SmartTasksStudio/jarvis-bounty-test/issues/1",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-c6587c6328bf",
+      "type": "bounty",
+      "repo": "incidere/solana-agent-bounties",
+      "title": "\ud83c\udfae [Bounty + Game Arena] [0.10 SOL + 800 VLOOP] TMA-01: 9:16 One-Thumb Physics Ricochet & Merge Roguelite Mini-Game (t=26)",
       "reward": "Unspecified",
       "reward_usd": 0.0,
       "labels": [
-        "retro-bounty",
-        "bounty-S"
+        "bounty"
+      ],
+      "categories": [
+        "github",
+        "crypto"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-09",
+      "url": "https://github.com/incidere/solana-agent-bounties/issues/13",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-f77e47e84e6d",
+      "type": "bounty",
+      "repo": "coollabsio/coolify",
+      "title": "[Enhancement]: Deploy from Github on release",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "\ud83d\udc65 Core Team Only",
+        "\u2728 Enhancement",
+        "\u23f8\ufe0f Hold"
+      ],
+      "categories": [
+        "github",
+        "algora"
+      ],
+      "platform": "Algora",
+      "updated": "2026-12-09",
+      "url": "https://github.com/coollabsio/coolify/issues/4972",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-a14a28162586",
+      "type": "bounty",
+      "repo": "bad-antics/lateralus-lang",
+      "title": "[bounty] parser accepts a try statement without recover/ensure and emits invalid Python",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "bug"
       ],
       "categories": [
         "github"
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-09",
-      "url": "https://github.com/tari-project/special_contributions/issues/813",
+      "url": "https://github.com/bad-antics/lateralus-lang/issues/1787",
       "source": "live_bounties.json"
     }
   ]

@@ -1,6 +1,14 @@
 {
-  "updated_at": "2026-12-09T18:04:27Z",
+  "updated_at": "2026-12-09T18:15:29Z",
   "entries": [
+    {
+      "id": "evt-08d3a413a7",
+      "timestamp": "2026-12-09T18:15:29Z",
+      "category": "bounty",
+      "title": "Automated 6h Bounty Radar Refresh",
+      "detail": "Rescanned GitHub open bounties and rebuilt Bounty Radar JSON feed.",
+      "link": "tracks/04-programmatic-assets/bounty-radar-site/index.html"
+    },
     {
       "id": "evt-110eac62bb",
       "timestamp": "2026-12-09T18:04:27Z",
@@ -792,14 +800,6 @@
       "title": "Full-Width Mission Control Live",
       "detail": "Upgraded Command Center to full-width layout with 30s live operations stream, GitHub Actions/Commits feed, live bounty/scout panels, new-tab app launches, and in-page Markdown reader.",
       "link": ""
-    },
-    {
-      "id": "evt-sprint3-005",
-      "timestamp": "2026-12-05T05:01:00Z",
-      "category": "sprint",
-      "title": "Sprint 3 Shipped: 402Gate, llms.txt & Zero-KYC Targets",
-      "detail": "Launched 402Gate (HTTP 402 L402 Lightning proxy + 5 passing tests), added AI/SEO discovery (llms.txt, sitemap.xml, DISTRIBUTION_QUEUE.md), and ranked zero-KYC Lightning bounties in ZERO_KYC_TARGETS.md.",
-      "link": "tracks/05-402gate/index.html"
     }
   ]
 }
