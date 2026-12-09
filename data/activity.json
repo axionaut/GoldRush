@@ -1,6 +1,14 @@
 {
-  "updated_at": "2026-12-09T12:22:03Z",
+  "updated_at": "2026-12-09T14:16:16Z",
   "entries": [
+    {
+      "id": "evt-83a36af581",
+      "timestamp": "2026-12-09T14:16:16Z",
+      "category": "treasury",
+      "title": "Quant Engines Scan (7/7 Live)",
+      "detail": "Funding #1: PONS-PERP 30.11% APY; Paper $10,089.20 | Spot #1: LINK net -0.0867% | DeFi #1: veranta USDC 21.45% APY | Pred #1: 2359.85% APY (Polymarket (USDC)) | Tri #1: -0.003% (Kraken) | BugHunter: 41/463 scopes (0 findings) | SeedHunter: OP flash $0.000566/tx",
+      "link": ""
+    },
     {
       "id": "evt-2da4681215",
       "timestamp": "2026-12-09T12:22:03Z",
@@ -792,14 +800,6 @@
       "title": "Live on GitHub Pages (axionaut.github.io/GoldRush)",
       "detail": "Published Command Center and all tracks to GitHub Pages with $0 automated CI/CD deployment and 6-hour scheduled bounty & scout refresh workflows.",
       "link": "https://axionaut.github.io/GoldRush/"
-    },
-    {
-      "id": "evt-treasury-002",
-      "timestamp": "2026-12-05T04:26:50Z",
-      "category": "treasury",
-      "title": "Self-Custodial Bitcoin & BOLT12 Lightning Wallet Synced",
-      "detail": "Hardened entire portfolio to Zero-KYC / No-ID rails and synced Phoenix Taproot (bc1p...) + BOLT12 (lno1...) across all active track configs.",
-      "link": "treasury/HANDOVER.md"
     }
   ]
 }
