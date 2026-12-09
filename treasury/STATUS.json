@@ -1,41 +1,41 @@
 {
-  "generated_at": "2026-12-09T08:19:26Z",
+  "generated_at": "2026-12-09T10:15:29Z",
   "ledger_updated_at": "2026-12-05T03:51:06Z",
   "active_task": "Task #1 (1.0 BTC)",
   "target_btc": 1.0,
   "target_sats": 100000000,
-  "btc_price_usd": 48151.82,
+  "btc_price_usd": 48448.62,
   "price_source": "coinbase",
-  "usd_inr_rate": 92.44,
+  "usd_inr_rate": 92.54,
   "fx_source": "coinbase",
   "totals": {
     "btc": 0.0,
     "sats": 0,
     "usd": 0.0,
     "inr": 0.0,
-    "usdc": 0.012
+    "usdc": 0.013
   },
   "combined": {
-    "btc_equivalent": 2.5e-07,
-    "sats_equivalent": 25,
-    "usd_equivalent": 0.012,
-    "inr_equivalent": 1.11,
-    "remaining_btc": 0.99999975,
-    "remaining_sats": 99999975,
+    "btc_equivalent": 2.7e-07,
+    "sats_equivalent": 27,
+    "usd_equivalent": 0.013,
+    "inr_equivalent": 1.2,
+    "remaining_btc": 0.99999973,
+    "remaining_sats": 99999973,
     "progress_percent": 0.0
   },
   "onchain_base_usdc": {
     "address": "0x57c566173084465f10EeBcf89834D38cF42F8731",
-    "balance": 0.012,
+    "balance": 0.013,
     "source": "base_rpc",
     "explorer_url": "https://basescan.org/address/0x57c566173084465f10EeBcf89834D38cF42F8731#tokentxns",
     "revenue_breakdown": {
-      "total_recorded_usdc": 0.012,
-      "verification_probes_usdc": 0.012,
+      "total_recorded_usdc": 0.013,
+      "verification_probes_usdc": 0.013,
       "external_sales_usdc": 0,
       "unattributed_usdc": 0.0,
-      "tx_count": 8,
-      "verification_probe_count": 8,
+      "tx_count": 9,
+      "verification_probe_count": 9,
       "external_sale_count": 0
     }
   },
@@ -44,6 +44,20 @@
   "by_rail": {},
   "recent_entries": [],
   "recent_transactions": [
+    {
+      "tx_hash": "0x390b143bf1d39c725532d32360526533f39a98ac1db47ec3db4569f252cb98d1",
+      "timestamp_utc": "2026-12-09T10:04:51Z",
+      "block_number": 68101578,
+      "amount_usdc": 0.001,
+      "route": "Base USDC x402",
+      "payer": "0x171d8021b98c53dcbb3c9c30cbbbeb1b01850fca",
+      "category": "verification_probe",
+      "source_label": "PayAPI Market Verification",
+      "facilitator": "PayAI Facilitator",
+      "network": "eip155:8453",
+      "explorer_url": "https://basescan.org/tx/0x390b143bf1d39c725532d32360526533f39a98ac1db47ec3db4569f252cb98d1",
+      "note": "Detected automatically via Base RPC USDC Transfer log"
+    },
     {
       "tx_hash": "0xb13ebc6c4ab840802eb4d1effe17fd985600be1fa22ec66d845114d449ef1941",
       "timestamp_utc": "2026-12-06T15:47:34Z",

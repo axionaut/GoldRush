@@ -5,8 +5,8 @@
   "token_contract": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
   "vault_address": "0x57c566173084465f10EeBcf89834D38cF42F8731",
   "explorer_address_url": "https://basescan.org/address/0x57c566173084465f10EeBcf89834D38cF42F8731#tokentxns",
-  "last_scanned_block": 68069952,
-  "updated_at": "2026-12-09T08:19:26Z",
+  "last_scanned_block": 68104768,
+  "updated_at": "2026-12-09T10:15:29Z",
   "known_payers": {
     "0x171d8021b98c53dcbb3c9c30cbbbeb1b01850fca": {
       "category": "verification_probe",
@@ -20,6 +20,20 @@
     }
   },
   "transactions": [
+    {
+      "tx_hash": "0x390b143bf1d39c725532d32360526533f39a98ac1db47ec3db4569f252cb98d1",
+      "timestamp_utc": "2026-12-09T10:04:51Z",
+      "block_number": 68101578,
+      "amount_usdc": 0.001,
+      "route": "Base USDC x402",
+      "payer": "0x171d8021b98c53dcbb3c9c30cbbbeb1b01850fca",
+      "category": "verification_probe",
+      "source_label": "PayAPI Market Verification",
+      "facilitator": "PayAI Facilitator",
+      "network": "eip155:8453",
+      "explorer_url": "https://basescan.org/tx/0x390b143bf1d39c725532d32360526533f39a98ac1db47ec3db4569f252cb98d1",
+      "note": "Detected automatically via Base RPC USDC Transfer log"
+    },
     {
       "tx_hash": "0xb13ebc6c4ab840802eb4d1effe17fd985600be1fa22ec66d845114d449ef1941",
       "timestamp_utc": "2026-12-06T15:47:34Z",

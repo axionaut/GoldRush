@@ -1,44 +1,39 @@
 {
   "started_at": "2026-12-05T06:05:02Z",
-  "last_updated": "2026-12-09T08:19:17Z",
+  "last_updated": "2026-12-09T10:15:19Z",
   "initial_capital_usd": 10000.0,
-  "equity_usd": 10079.2824,
-  "realized_funding_usd": 79.2824,
+  "equity_usd": 10082.5763,
+  "realized_funding_usd": 82.5763,
   "positions": [
     {
       "symbol": "SAGA-PERP",
       "asset": "SAGA",
       "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 3359.76,
-      "apy_pct": 310.23,
-      "accrued_usd": 25.3158,
-      "opened_at": "2026-12-09T08:19:17Z"
-    },
-    {
-      "symbol": "PONS-PERP",
-      "asset": "PONS",
-      "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 3359.76,
-      "apy_pct": 68.99,
-      "accrued_usd": 0.751,
-      "opened_at": "2026-12-09T08:19:17Z"
+      "notional_usd": 3360.86,
+      "apy_pct": 233.63,
+      "accrued_usd": 27.0489,
+      "opened_at": "2026-12-09T10:15:19Z"
     },
     {
       "symbol": "XTEN-PERP",
       "asset": "XTEN",
       "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 3359.76,
-      "apy_pct": 30.81,
-      "accrued_usd": 0.0,
-      "opened_at": "2026-12-09T08:19:17Z"
+      "notional_usd": 3360.86,
+      "apy_pct": 164.3,
+      "accrued_usd": 1.2188,
+      "opened_at": "2026-12-09T10:15:19Z"
+    },
+    {
+      "symbol": "PONS-PERP",
+      "asset": "PONS",
+      "venue": "Hyperliquid (Zero-KYC DEX)",
+      "notional_usd": 3360.86,
+      "apy_pct": 46.1,
+      "accrued_usd": 1.093,
+      "opened_at": "2026-12-09T10:15:19Z"
     }
   ],
   "history": [
-    {
-      "timestamp": "2026-12-05T08:14:41Z",
-      "equity_usd": 10005.3518,
-      "accrued_tick_usd": 2.4168
-    },
     {
       "timestamp": "2026-12-05T09:33:21Z",
       "equity_usd": 10006.4565,
@@ -283,6 +278,11 @@
       "timestamp": "2026-12-09T08:19:17Z",
       "equity_usd": 10079.2824,
       "accrued_tick_usd": 4.1281
+    },
+    {
+      "timestamp": "2026-12-09T10:15:19Z",
+      "equity_usd": 10082.5763,
+      "accrued_tick_usd": 3.2939
     }
   ]
 }
