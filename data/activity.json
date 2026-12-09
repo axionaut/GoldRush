@@ -1,6 +1,14 @@
 {
-  "updated_at": "2026-12-09T12:04:36Z",
+  "updated_at": "2026-12-09T12:20:18Z",
   "entries": [
+    {
+      "id": "evt-0b69c31fcf",
+      "timestamp": "2026-12-09T12:20:18Z",
+      "category": "bounty",
+      "title": "Automated 6h Bounty Radar Refresh",
+      "detail": "Rescanned GitHub open bounties and rebuilt Bounty Radar JSON feed.",
+      "link": "tracks/04-programmatic-assets/bounty-radar-site/index.html"
+    },
     {
       "id": "evt-f5cecfa1d8",
       "timestamp": "2026-12-09T12:04:36Z",
@@ -792,14 +800,6 @@
       "title": "Continuous Idea & Inspiration Scout Activated (4h Daemon)",
       "detail": "Captured 88 live HN/GitHub signals, 10 real-world indie case studies, and 12 scored asymmetric ideas. Daemon runs every 4 hours locally + 6h on GitHub Actions.",
       "link": "scout/INSPIRATIONS_AND_IDEAS.md"
-    },
-    {
-      "id": "evt-sprint0-000",
-      "timestamp": "2026-12-05T03:30:00Z",
-      "category": "sprint",
-      "title": "GoldRush 1.00000000 BTC Portfolio Initialized",
-      "detail": "Built Track 1 (Bounty Scanner), Track 2 (1 BTC Grid + Worker/KV), Track 3 (RepoLaunchKit & ScopeShield), Track 4 (Bounty Radar Directory), and Central Treasury.",
-      "link": "GOLDRUSH.md"
     }
   ]
 }
