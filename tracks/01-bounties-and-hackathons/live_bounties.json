@@ -1,7 +1,29 @@
 {
-  "scanned_at": "2026-12-09T00:29:02Z",
-  "count": 7,
+  "scanned_at": "2026-12-09T06:23:40Z",
+  "count": 11,
   "items": [
+    {
+      "repo": "paraloom-labs/paraloom-core",
+      "title": "[BUG BOUNTY] Low: The prover-wasm crate's only round-trip test does not compile — the SPL asset_id wiring has no executable end-to-end coverage (paraloom-prover-wasm)",
+      "source": "GitHub Bounty",
+      "reward": "$3,000",
+      "score": 3000.0,
+      "labels": [],
+      "updated": "2026-12-09",
+      "url": "https://github.com/paraloom-labs/paraloom-core/issues/1647",
+      "comments": 1
+    },
+    {
+      "repo": "ilhamraduanbis-source/toyol-digital",
+      "title": "🧟 Toyol Radar — calon ganjaran untuk disahkan",
+      "source": "Algora",
+      "reward": "$1,000",
+      "score": 1000.0,
+      "labels": [],
+      "updated": "2026-12-09",
+      "url": "https://github.com/ilhamraduanbis-source/toyol-digital/issues/1",
+      "comments": 2
+    },
     {
       "repo": "xpex-systems-ai/GXEON-Wallet-Command-Center",
       "title": "Money Truth: reconcile Stripe LIVE orders and prove first external buyer checkout→credits→delivery",
@@ -14,18 +36,86 @@
       "comments": 14
     },
     {
-      "repo": "superdupersimple/simple",
-      "title": "ops: directory @bounty ($0.50) ≠ BOUNTY_WALLET_KEY payer (drained to $0.003)",
+      "repo": "Ayush441-python/AUREN",
+      "title": "[API Integration Bounty] AUREN Portfolio Risk Monitor — external agent with snapshot diffing ($25 USDC)",
       "source": "GitHub Bounty",
-      "reward": "$0.50",
-      "score": 0.5,
+      "reward": "$25",
+      "score": 25.0,
+      "labels": [],
+      "updated": "2026-12-09",
+      "url": "https://github.com/Ayush441-python/AUREN/issues/564",
+      "comments": 4
+    },
+    {
+      "repo": "Ayush441-python/AUREN",
+      "title": "[API Integration Bounty] AUREN Risk Drift Monitor - external agent with snapshot history and score drift",
+      "source": "GitHub Bounty",
+      "reward": "$25",
+      "score": 25.0,
+      "labels": [],
+      "updated": "2026-12-09",
+      "url": "https://github.com/Ayush441-python/AUREN/issues/568",
+      "comments": 3
+    },
+    {
+      "repo": "tari-project/special_contributions",
+      "title": "Security report: bulletproof plus: GHSA-ff77-75hv-4fq9 bounty-s retro-bounty",
+      "source": "GitHub Bounty",
+      "reward": "Unspecified",
+      "score": 0.0,
       "labels": [
-        "bug",
-        "bounty:$0.005"
+        "retro-bounty",
+        "bounty-S"
       ],
       "updated": "2026-12-09",
-      "url": "https://github.com/superdupersimple/simple/issues/188",
+      "url": "https://github.com/tari-project/special_contributions/issues/811",
       "comments": 0
+    },
+    {
+      "repo": "paraloom-labs/paraloom-prover-wasm",
+      "title": "[BOUNTY] High: prove_transact and prove_withdrawal_v2 accept shielded pubkeys, commitments, nullifiers, and secret witnesses as L1 recipient, prove_transact/prove_transfer_v2 allow commitment/nullifier collisions in output pubkeys/blindings, and proving_key deserialization panics on corrupted length prefixes",
+      "source": "GitHub Bounty",
+      "reward": "Unspecified",
+      "score": 0.0,
+      "labels": [],
+      "updated": "2026-12-09",
+      "url": "https://github.com/paraloom-labs/paraloom-prover-wasm/issues/57",
+      "comments": 1
+    },
+    {
+      "repo": "paraloom-labs/paraloom-prover-wasm",
+      "title": "[BOUNTY] Medium: hex32 silently trims whitespace causing cross-layer parser differentials, witness JSON structs accept unknown fields, and rng_from_entropy panics on CSPRNG failure",
+      "source": "GitHub Bounty",
+      "reward": "Unspecified",
+      "score": 0.0,
+      "labels": [],
+      "updated": "2026-12-09",
+      "url": "https://github.com/paraloom-labs/paraloom-prover-wasm/issues/32",
+      "comments": 1
+    },
+    {
+      "repo": "paraloom-labs/paraloom-prover-wasm",
+      "title": "[BOUNTY] Medium: prove_transact and prove_withdrawal_v2 allow sub-400 withdrawal amounts that truncate WITHDRAWAL_FEE_BPS to 0, accept poisoned asset_id_hex values, and commitment helpers accept colliding witness parameters",
+      "source": "GitHub Bounty",
+      "reward": "Unspecified",
+      "score": 0.0,
+      "labels": [],
+      "updated": "2026-12-09",
+      "url": "https://github.com/paraloom-labs/paraloom-prover-wasm/issues/49",
+      "comments": 1
+    },
+    {
+      "repo": "agent402-dev/agent402-toolkit",
+      "title": "Example: an agent framework buys a job with a seller bond and claims it when nothing arrives",
+      "source": "Opire",
+      "reward": "Unspecified",
+      "score": 0.0,
+      "labels": [
+        "💰 Reward"
+      ],
+      "updated": "2026-12-09",
+      "url": "https://github.com/agent402-dev/agent402-toolkit/issues/26",
+      "comments": 49
     },
     {
       "repo": "dmarzzz/bounty-tmplpath",
@@ -38,56 +128,6 @@
       ],
       "updated": "2026-12-09",
       "url": "https://github.com/dmarzzz/bounty-tmplpath/issues/8",
-      "comments": 1
-    },
-    {
-      "repo": "dmarzzz/bounty-tmplpath",
-      "title": "[loaders] Expand `~` and environment variables in search paths",
-      "source": "GitHub Bounty",
-      "reward": "Unspecified",
-      "score": 0.0,
-      "labels": [
-        "bounty"
-      ],
-      "updated": "2026-12-09",
-      "url": "https://github.com/dmarzzz/bounty-tmplpath/issues/7",
-      "comments": 3
-    },
-    {
-      "repo": "dmarzzz/bounty-tmplpath",
-      "title": "[loaders] Transform names before lookup",
-      "source": "GitHub Bounty",
-      "reward": "Unspecified",
-      "score": 0.0,
-      "labels": [
-        "bounty"
-      ],
-      "updated": "2026-12-09",
-      "url": "https://github.com/dmarzzz/bounty-tmplpath/issues/6",
-      "comments": 2
-    },
-    {
-      "repo": "paraloom-labs/paraloom-core",
-      "title": "[Bug Bounty - Medium] Persisted bridge_cursor with in-memory ShieldedPool::new() permanently drops pre-restart commitments and supply on node restart",
-      "source": "GitHub Bounty",
-      "reward": "Unspecified",
-      "score": 0.0,
-      "labels": [],
-      "updated": "2026-12-08",
-      "url": "https://github.com/paraloom-labs/paraloom-core/issues/1793",
-      "comments": 1
-    },
-    {
-      "repo": "dmarzzz/bounty-tmplpath",
-      "title": "[loaders] Remember where a template was found",
-      "source": "GitHub Bounty",
-      "reward": "Unspecified",
-      "score": 0.0,
-      "labels": [
-        "bounty"
-      ],
-      "updated": "2026-12-08",
-      "url": "https://github.com/dmarzzz/bounty-tmplpath/issues/5",
       "comments": 2
     }
   ]
