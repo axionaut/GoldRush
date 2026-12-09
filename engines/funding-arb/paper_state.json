@@ -1,18 +1,18 @@
 {
   "started_at": "2026-12-05T06:05:02Z",
-  "last_updated": "2026-12-08T22:10:22Z",
+  "last_updated": "2026-12-09T00:30:58Z",
   "initial_capital_usd": 10000.0,
-  "equity_usd": 10053.0711,
-  "realized_funding_usd": 53.0711,
+  "equity_usd": 10062.4333,
+  "realized_funding_usd": 62.4333,
   "positions": [
     {
       "symbol": "SAGA-PERP",
       "asset": "SAGA",
       "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 10053.07,
-      "apy_pct": 181.97,
-      "accrued_usd": 0.0,
-      "opened_at": "2026-12-08T22:10:22Z"
+      "notional_usd": 10062.43,
+      "apy_pct": 348.13,
+      "accrued_usd": 9.3622,
+      "opened_at": "2026-12-09T00:30:58Z"
     }
   ],
   "history": [
@@ -255,6 +255,11 @@
       "timestamp": "2026-12-08T22:10:22Z",
       "equity_usd": 10053.0711,
       "accrued_tick_usd": 0.2468
+    },
+    {
+      "timestamp": "2026-12-09T00:30:58Z",
+      "equity_usd": 10062.4333,
+      "accrued_tick_usd": 9.3622
     }
   ]
 }
