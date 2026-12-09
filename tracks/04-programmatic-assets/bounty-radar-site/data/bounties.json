@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-12-08T18:15:03Z",
-  "updated_at_display": "2026-12-08 18:15 UTC",
+  "updated_at": "2026-12-09T00:29:02Z",
+  "updated_at_display": "2026-12-09 00:29 UTC",
   "source": "live_bounties.json",
   "stats": {
-    "total_active_prize_pool_usd": 235350.0,
+    "total_active_prize_pool_usd": 235050.5,
     "hackathon_pool_usd": 235000,
-    "bounty_pool_usd": 350.0,
-    "live_bounties_count": 11,
+    "bounty_pool_usd": 50.5,
+    "live_bounties_count": 7,
     "hackathons_count": 5,
     "algora_count": 1,
     "crypto_count": 0,
-    "github_count": 11
+    "github_count": 7
   },
   "hackathons": [
     {
@@ -91,64 +91,6 @@
   ],
   "bounties": [
     {
-      "id": "bounty-bda14268c789",
-      "type": "bounty",
-      "repo": "claude-builders-bounty/claude-builders-bounty",
-      "title": "[BOUNTY $150] AGENT: Claude Code sub-agent that reviews a PR and posts a structured comment",
-      "reward": "$150",
-      "reward_usd": 150.0,
-      "labels": [
-        "bounty",
-        "agent"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "Opire",
-      "updated": "2026-12-08",
-      "url": "https://github.com/claude-builders-bounty/claude-builders-bounty/issues/4",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-d1a60f0b5df4",
-      "type": "bounty",
-      "repo": "claude-builders-bounty/claude-builders-bounty",
-      "title": "[BOUNTY $75] TEMPLATE: CLAUDE.md for a Next.js + SQLite SaaS project",
-      "reward": "$75",
-      "reward_usd": 75.0,
-      "labels": [
-        "bounty",
-        "template"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "Opire",
-      "updated": "2026-12-08",
-      "url": "https://github.com/claude-builders-bounty/claude-builders-bounty/issues/2",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-9b60e213f2c2",
-      "type": "bounty",
-      "repo": "claude-builders-bounty/claude-builders-bounty",
-      "title": "[BOUNTY $50] SKILL: Generate a structured CHANGELOG from git history",
-      "reward": "$50",
-      "reward_usd": 50.0,
-      "labels": [
-        "bounty",
-        "skill",
-        "good first issue"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "Opire",
-      "updated": "2026-12-08",
-      "url": "https://github.com/claude-builders-bounty/claude-builders-bounty/issues/1",
-      "source": "live_bounties.json"
-    },
-    {
       "id": "bounty-72c326bbb60c",
       "type": "bounty",
       "repo": "xpex-systems-ai/GXEON-Wallet-Command-Center",
@@ -166,103 +108,83 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-5ae28dcfc713",
+      "id": "bounty-66f474656b21",
       "type": "bounty",
-      "repo": "bad-antics/lateralus-lang",
-      "title": "[bounty] HashMap inventory tracker tutorial",
-      "reward": "$25",
-      "reward_usd": 25.0,
+      "repo": "superdupersimple/simple",
+      "title": "ops: directory @bounty ($0.50) \u2260 BOUNTY_WALLET_KEY payer (drained to $0.003)",
+      "reward": "$0.50",
+      "reward_usd": 0.5,
       "labels": [
-        "enhancement"
+        "bug",
+        "bounty:$0.005"
       ],
       "categories": [
         "github"
       ],
       "platform": "GitHub Bounty",
-      "updated": "2026-12-08",
-      "url": "https://github.com/bad-antics/lateralus-lang/issues/1762",
+      "updated": "2026-12-09",
+      "url": "https://github.com/superdupersimple/simple/issues/188",
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-ffad573b3452",
+      "id": "bounty-cfd1fc15b9ca",
       "type": "bounty",
-      "repo": "agent402-dev/agent402-toolkit",
-      "title": "Example: an agent framework buys a job with a seller bond and claims it when nothing arrives",
+      "repo": "dmarzzz/bounty-tmplpath",
+      "title": "[loaders] Hide templates from listings",
       "reward": "Unspecified",
       "reward_usd": 0.0,
       "labels": [
-        "\ud83d\udcb0 Reward"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "Opire",
-      "updated": "2026-12-08",
-      "url": "https://github.com/agent402-dev/agent402-toolkit/issues/26",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-c45844d2196b",
-      "type": "bounty",
-      "repo": "hanzoai/research",
-      "title": "Community bounty: World-model and continual-learning literature review",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [
-        "help wanted",
         "bounty"
       ],
       "categories": [
         "github"
       ],
       "platform": "GitHub Bounty",
-      "updated": "2026-12-08",
-      "url": "https://github.com/hanzoai/research/issues/9",
+      "updated": "2026-12-09",
+      "url": "https://github.com/dmarzzz/bounty-tmplpath/issues/8",
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-ddeae646720a",
+      "id": "bounty-5bd32625feba",
       "type": "bounty",
-      "repo": "hanzoai/research",
-      "title": "Community bounty: Active inference and epistemic planning benchmark",
+      "repo": "dmarzzz/bounty-tmplpath",
+      "title": "[loaders] Expand `~` and environment variables in search paths",
       "reward": "Unspecified",
       "reward_usd": 0.0,
       "labels": [
-        "help wanted",
         "bounty"
       ],
       "categories": [
         "github"
       ],
       "platform": "GitHub Bounty",
-      "updated": "2026-12-08",
-      "url": "https://github.com/hanzoai/research/issues/5",
+      "updated": "2026-12-09",
+      "url": "https://github.com/dmarzzz/bounty-tmplpath/issues/7",
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-f80c0db1af1e",
+      "id": "bounty-a33a1f3696cc",
       "type": "bounty",
-      "repo": "hanzoai/research",
-      "title": "Community bounty: Action-conditioned latent world model benchmark",
+      "repo": "dmarzzz/bounty-tmplpath",
+      "title": "[loaders] Transform names before lookup",
       "reward": "Unspecified",
       "reward_usd": 0.0,
       "labels": [
-        "help wanted",
         "bounty"
       ],
       "categories": [
         "github"
       ],
       "platform": "GitHub Bounty",
-      "updated": "2026-12-08",
-      "url": "https://github.com/hanzoai/research/issues/4",
+      "updated": "2026-12-09",
+      "url": "https://github.com/dmarzzz/bounty-tmplpath/issues/6",
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-d07ae06efcfe",
+      "id": "bounty-436521510ea3",
       "type": "bounty",
       "repo": "paraloom-labs/paraloom-core",
-      "title": "[BOUNTY] Medium: LeaderSelector::select_leader is non-deterministic across nodes due to unsorted HashMap iteration",
+      "title": "[Bug Bounty - Medium] Persisted bridge_cursor with in-memory ShieldedPool::new() permanently drops pre-restart commitments and supply on node restart",
       "reward": "Unspecified",
       "reward_usd": 0.0,
       "labels": [],
@@ -271,19 +193,17 @@
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-08",
-      "url": "https://github.com/paraloom-labs/paraloom-core/issues/1792",
+      "url": "https://github.com/paraloom-labs/paraloom-core/issues/1793",
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-60f98acd0287",
+      "id": "bounty-369f87cb3ff7",
       "type": "bounty",
-      "repo": "janzeerOrg/janzeer-docs",
-      "title": "[50 JNZ] Translate the user guide into your language",
+      "repo": "dmarzzz/bounty-tmplpath",
+      "title": "[loaders] Remember where a template was found",
       "reward": "Unspecified",
       "reward_usd": 0.0,
       "labels": [
-        "documentation",
-        "help wanted",
         "bounty"
       ],
       "categories": [
@@ -291,7 +211,7 @@
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-08",
-      "url": "https://github.com/janzeerOrg/janzeer-docs/issues/1",
+      "url": "https://github.com/dmarzzz/bounty-tmplpath/issues/5",
       "source": "live_bounties.json"
     }
   ]

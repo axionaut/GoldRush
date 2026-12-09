@@ -1,50 +1,7 @@
 {
-  "scanned_at": "2026-12-08T18:15:03Z",
-  "count": 11,
+  "scanned_at": "2026-12-09T00:29:02Z",
+  "count": 7,
   "items": [
-    {
-      "repo": "claude-builders-bounty/claude-builders-bounty",
-      "title": "[BOUNTY $150] AGENT: Claude Code sub-agent that reviews a PR and posts a structured comment",
-      "source": "Opire",
-      "reward": "$150",
-      "score": 150.0,
-      "labels": [
-        "bounty",
-        "agent"
-      ],
-      "updated": "2026-12-08",
-      "url": "https://github.com/claude-builders-bounty/claude-builders-bounty/issues/4",
-      "comments": 1653
-    },
-    {
-      "repo": "claude-builders-bounty/claude-builders-bounty",
-      "title": "[BOUNTY $75] TEMPLATE: CLAUDE.md for a Next.js + SQLite SaaS project",
-      "source": "Opire",
-      "reward": "$75",
-      "score": 75.0,
-      "labels": [
-        "bounty",
-        "template"
-      ],
-      "updated": "2026-12-08",
-      "url": "https://github.com/claude-builders-bounty/claude-builders-bounty/issues/2",
-      "comments": 1625
-    },
-    {
-      "repo": "claude-builders-bounty/claude-builders-bounty",
-      "title": "[BOUNTY $50] SKILL: Generate a structured CHANGELOG from git history",
-      "source": "Opire",
-      "reward": "$50",
-      "score": 50.0,
-      "labels": [
-        "bounty",
-        "skill",
-        "good first issue"
-      ],
-      "updated": "2026-12-08",
-      "url": "https://github.com/claude-builders-bounty/claude-builders-bounty/issues/1",
-      "comments": 2430
-    },
     {
       "repo": "xpex-systems-ai/GXEON-Wallet-Command-Center",
       "title": "Money Truth: reconcile Stripe LIVE orders and prove first external buyer checkout→credits→delivery",
@@ -57,98 +14,81 @@
       "comments": 14
     },
     {
-      "repo": "bad-antics/lateralus-lang",
-      "title": "[bounty] HashMap inventory tracker tutorial",
+      "repo": "superdupersimple/simple",
+      "title": "ops: directory @bounty ($0.50) ≠ BOUNTY_WALLET_KEY payer (drained to $0.003)",
       "source": "GitHub Bounty",
-      "reward": "$25",
-      "score": 25.0,
+      "reward": "$0.50",
+      "score": 0.5,
       "labels": [
-        "enhancement"
+        "bug",
+        "bounty:$0.005"
       ],
-      "updated": "2026-12-08",
-      "url": "https://github.com/bad-antics/lateralus-lang/issues/1762",
+      "updated": "2026-12-09",
+      "url": "https://github.com/superdupersimple/simple/issues/188",
+      "comments": 0
+    },
+    {
+      "repo": "dmarzzz/bounty-tmplpath",
+      "title": "[loaders] Hide templates from listings",
+      "source": "GitHub Bounty",
+      "reward": "Unspecified",
+      "score": 0.0,
+      "labels": [
+        "bounty"
+      ],
+      "updated": "2026-12-09",
+      "url": "https://github.com/dmarzzz/bounty-tmplpath/issues/8",
       "comments": 1
     },
     {
-      "repo": "agent402-dev/agent402-toolkit",
-      "title": "Example: an agent framework buys a job with a seller bond and claims it when nothing arrives",
-      "source": "Opire",
-      "reward": "Unspecified",
-      "score": 0.0,
-      "labels": [
-        "💰 Reward"
-      ],
-      "updated": "2026-12-08",
-      "url": "https://github.com/agent402-dev/agent402-toolkit/issues/26",
-      "comments": 32
-    },
-    {
-      "repo": "hanzoai/research",
-      "title": "Community bounty: World-model and continual-learning literature review",
+      "repo": "dmarzzz/bounty-tmplpath",
+      "title": "[loaders] Expand `~` and environment variables in search paths",
       "source": "GitHub Bounty",
       "reward": "Unspecified",
       "score": 0.0,
       "labels": [
-        "help wanted",
         "bounty"
       ],
-      "updated": "2026-12-08",
-      "url": "https://github.com/hanzoai/research/issues/9",
-      "comments": 4
+      "updated": "2026-12-09",
+      "url": "https://github.com/dmarzzz/bounty-tmplpath/issues/7",
+      "comments": 3
     },
     {
-      "repo": "hanzoai/research",
-      "title": "Community bounty: Active inference and epistemic planning benchmark",
+      "repo": "dmarzzz/bounty-tmplpath",
+      "title": "[loaders] Transform names before lookup",
       "source": "GitHub Bounty",
       "reward": "Unspecified",
       "score": 0.0,
       "labels": [
-        "help wanted",
         "bounty"
       ],
-      "updated": "2026-12-08",
-      "url": "https://github.com/hanzoai/research/issues/5",
+      "updated": "2026-12-09",
+      "url": "https://github.com/dmarzzz/bounty-tmplpath/issues/6",
       "comments": 2
     },
     {
-      "repo": "hanzoai/research",
-      "title": "Community bounty: Action-conditioned latent world model benchmark",
-      "source": "GitHub Bounty",
-      "reward": "Unspecified",
-      "score": 0.0,
-      "labels": [
-        "help wanted",
-        "bounty"
-      ],
-      "updated": "2026-12-08",
-      "url": "https://github.com/hanzoai/research/issues/4",
-      "comments": 1
-    },
-    {
       "repo": "paraloom-labs/paraloom-core",
-      "title": "[BOUNTY] Medium: LeaderSelector::select_leader is non-deterministic across nodes due to unsorted HashMap iteration",
+      "title": "[Bug Bounty - Medium] Persisted bridge_cursor with in-memory ShieldedPool::new() permanently drops pre-restart commitments and supply on node restart",
       "source": "GitHub Bounty",
       "reward": "Unspecified",
       "score": 0.0,
       "labels": [],
       "updated": "2026-12-08",
-      "url": "https://github.com/paraloom-labs/paraloom-core/issues/1792",
+      "url": "https://github.com/paraloom-labs/paraloom-core/issues/1793",
       "comments": 1
     },
     {
-      "repo": "janzeerOrg/janzeer-docs",
-      "title": "[50 JNZ] Translate the user guide into your language",
+      "repo": "dmarzzz/bounty-tmplpath",
+      "title": "[loaders] Remember where a template was found",
       "source": "GitHub Bounty",
       "reward": "Unspecified",
       "score": 0.0,
       "labels": [
-        "documentation",
-        "help wanted",
         "bounty"
       ],
       "updated": "2026-12-08",
-      "url": "https://github.com/janzeerOrg/janzeer-docs/issues/1",
-      "comments": 6
+      "url": "https://github.com/dmarzzz/bounty-tmplpath/issues/5",
+      "comments": 2
     }
   ]
 }
