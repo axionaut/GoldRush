@@ -1,18 +1,27 @@
 {
   "started_at": "2026-12-05T06:05:02Z",
-  "last_updated": "2026-12-09T00:30:58Z",
+  "last_updated": "2026-12-09T02:17:23Z",
   "initial_capital_usd": 10000.0,
-  "equity_usd": 10062.4333,
-  "realized_funding_usd": 62.4333,
+  "equity_usd": 10067.3353,
+  "realized_funding_usd": 67.3353,
   "positions": [
     {
       "symbol": "SAGA-PERP",
       "asset": "SAGA",
       "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 10062.43,
-      "apy_pct": 348.13,
-      "accrued_usd": 9.3622,
-      "opened_at": "2026-12-09T00:30:58Z"
+      "notional_usd": 5033.67,
+      "apy_pct": 240.58,
+      "accrued_usd": 14.2642,
+      "opened_at": "2026-12-09T02:17:23Z"
+    },
+    {
+      "symbol": "PONS-PERP",
+      "asset": "PONS",
+      "venue": "Hyperliquid (Zero-KYC DEX)",
+      "notional_usd": 5033.67,
+      "apy_pct": 24.72,
+      "accrued_usd": 0.0,
+      "opened_at": "2026-12-09T02:17:23Z"
     }
   ],
   "history": [
@@ -260,6 +269,11 @@
       "timestamp": "2026-12-09T00:30:58Z",
       "equity_usd": 10062.4333,
       "accrued_tick_usd": 9.3622
+    },
+    {
+      "timestamp": "2026-12-09T02:17:23Z",
+      "equity_usd": 10067.3353,
+      "accrued_tick_usd": 4.902
     }
   ]
 }
