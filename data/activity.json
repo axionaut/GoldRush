@@ -1,6 +1,14 @@
 {
-  "updated_at": "2026-12-09T20:14:40Z",
+  "updated_at": "2026-12-09T22:13:59Z",
   "entries": [
+    {
+      "id": "evt-3c6757ca56",
+      "timestamp": "2026-12-09T22:13:59Z",
+      "category": "treasury",
+      "title": "Quant Engines Scan (7/7 Live)",
+      "detail": "Funding #1: BTC-PERP 10.95% APY; Paper $10,090.20 | Spot #1: LINK net -0.0693% | DeFi #1: midas-rwa USDC 26.1% APY | Pred #1: 2911.25% APY (Polymarket (USDC)) | Tri #1: -0.009% (Kraken) | BugHunter: 41/463 scopes (0 findings) | SeedHunter: OP flash $0.000531/tx",
+      "link": ""
+    },
     {
       "id": "evt-b29d26bca3",
       "timestamp": "2026-12-09T20:14:40Z",
@@ -792,14 +800,6 @@
       "title": "Shipped TelemetryAudit, Results-Only UI & Live Nostr Broadcast",
       "detail": "Built Track 6 (TelemetryAudit), stripped all internal docs/launch kits from Command Center, verified CodyTseng/jumble#157 blocker, and broadcast live across 3/3 Nostr relays.",
       "link": "tracks/06-telemetry-audit/index.html"
-    },
-    {
-      "id": "evt-df36588efe",
-      "timestamp": "2026-12-05T05:45:29Z",
-      "category": "scout",
-      "title": "Daemon Scout Run #1: 94 Live Signals + 3 New Zero-KYC Ideas",
-      "detail": "Scoured HN/GitHub & web trends; added Service-With-A-Software Audits (84/100), NWC-MCP Lightning Bridge (82/100), and TelemetryAudit (80/100) to INSPIRATIONS_AND_IDEAS.md.",
-      "link": "scout/INSPIRATIONS_AND_IDEAS.md"
     }
   ]
 }
