@@ -1,26 +1,21 @@
 {
   "started_at": "2026-12-05T06:05:02Z",
-  "last_updated": "2026-12-09T14:16:09Z",
+  "last_updated": "2026-12-09T16:16:53Z",
   "initial_capital_usd": 10000.0,
-  "equity_usd": 10089.197,
-  "realized_funding_usd": 89.197,
+  "equity_usd": 10089.4508,
+  "realized_funding_usd": 89.4508,
   "positions": [
     {
       "symbol": "PONS-PERP",
       "asset": "PONS",
       "venue": "Hyperliquid (Zero-KYC DEX)",
       "notional_usd": 10089.2,
-      "apy_pct": 30.11,
-      "accrued_usd": 1.6879,
+      "apy_pct": 10.95,
+      "accrued_usd": 1.9417,
       "opened_at": "2026-12-09T14:16:09Z"
     }
   ],
   "history": [
-    {
-      "timestamp": "2026-12-05T12:16:17Z",
-      "equity_usd": 10009.0122,
-      "accrued_tick_usd": 0.901
-    },
     {
       "timestamp": "2026-12-05T14:11:26Z",
       "equity_usd": 10012.1479,
@@ -265,6 +260,11 @@
       "timestamp": "2026-12-09T14:16:09Z",
       "equity_usd": 10089.197,
       "accrued_tick_usd": 3.7448
+    },
+    {
+      "timestamp": "2026-12-09T16:16:53Z",
+      "equity_usd": 10089.4508,
+      "accrued_tick_usd": 0.2538
     }
   ]
 }

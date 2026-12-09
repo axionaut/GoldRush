@@ -1,6 +1,14 @@
 {
-  "updated_at": "2026-12-09T14:16:16Z",
+  "updated_at": "2026-12-09T16:17:03Z",
   "entries": [
+    {
+      "id": "evt-6e67fa54f0",
+      "timestamp": "2026-12-09T16:17:03Z",
+      "category": "treasury",
+      "title": "Quant Engines Scan (7/7 Live)",
+      "detail": "Funding #1: LTC-PERP 10.95% APY; Paper $10,089.45 | Spot #1: AVAX net -0.0966% | DeFi #1: veranta USDC 21.45% APY | Pred #1: 5705.75% APY (Polymarket (USDC)) | Tri #1: +0.028% (Kraken) | BugHunter: 41/463 scopes (0 findings) | SeedHunter: OP flash $0.000812/tx",
+      "link": ""
+    },
     {
       "id": "evt-83a36af581",
       "timestamp": "2026-12-09T14:16:16Z",
@@ -792,14 +800,6 @@
       "title": "Zero-KYC Lightning Bounty Targets Ranked",
       "detail": "Identified CodyTseng/jumble#157 (2,000 sats, fast merges), PrimalHQ translation bounties (150,010 sats combined), and bounties.monero.social#166 (1.000 XMR).",
       "link": "tracks/01-bounties-and-hackathons/ZERO_KYC_TARGETS.md"
-    },
-    {
-      "id": "evt-deploy-003",
-      "timestamp": "2026-12-05T04:43:56Z",
-      "category": "deploy",
-      "title": "Live on GitHub Pages (axionaut.github.io/GoldRush)",
-      "detail": "Published Command Center and all tracks to GitHub Pages with $0 automated CI/CD deployment and 6-hour scheduled bounty & scout refresh workflows.",
-      "link": "https://axionaut.github.io/GoldRush/"
     }
   ]
 }
