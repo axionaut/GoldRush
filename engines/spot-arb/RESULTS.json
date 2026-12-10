@@ -1,6 +1,6 @@
 {
   "engine": "spot-arb",
-  "updated_at": "2026-12-10T18:17:24Z",
+  "updated_at": "2026-12-10T20:13:42Z",
   "fee_assumption_pct": 0.2,
   "venues_status": {
     "Hyperliquid": "OK (6 assets)",
@@ -9,93 +9,93 @@
   },
   "spreads": [
     {
+      "asset": "LINK",
+      "buy_venue": "Coinbase",
+      "buy_price": 7.3025,
+      "sell_venue": "Hyperliquid",
+      "sell_price": 7.3136,
+      "gross_spread_pct": 0.1513,
+      "net_spread_pct": -0.0487,
+      "actionable": false,
+      "quotes": {
+        "Coinbase": 7.3025,
+        "Kraken": 7.303,
+        "Hyperliquid": 7.3136
+      }
+    },
+    {
       "asset": "BTC",
       "buy_venue": "Kraken",
-      "buy_price": 47567.1,
+      "buy_price": 47466.7,
       "sell_venue": "Hyperliquid",
-      "sell_price": 47604.5,
-      "gross_spread_pct": 0.0786,
-      "net_spread_pct": -0.1214,
+      "sell_price": 47507.5,
+      "gross_spread_pct": 0.086,
+      "net_spread_pct": -0.114,
       "actionable": false,
       "quotes": {
-        "Kraken": 47567.1,
-        "Coinbase": 47578.045,
-        "Hyperliquid": 47604.5
-      }
-    },
-    {
-      "asset": "AVAX",
-      "buy_venue": "Kraken",
-      "buy_price": 5.705,
-      "sell_venue": "Coinbase",
-      "sell_price": 5.708,
-      "gross_spread_pct": 0.0526,
-      "net_spread_pct": -0.1474,
-      "actionable": false,
-      "quotes": {
-        "Kraken": 5.705,
-        "Hyperliquid": 5.7068,
-        "Coinbase": 5.708
-      }
-    },
-    {
-      "asset": "ETH",
-      "buy_venue": "Kraken",
-      "buy_price": 1469.37,
-      "sell_venue": "Hyperliquid",
-      "sell_price": 1469.95,
-      "gross_spread_pct": 0.0395,
-      "net_spread_pct": -0.1605,
-      "actionable": false,
-      "quotes": {
-        "Kraken": 1469.37,
-        "Coinbase": 1469.575,
-        "Hyperliquid": 1469.95
-      }
-    },
-    {
-      "asset": "LINK",
-      "buy_venue": "Kraken",
-      "buy_price": 7.3486,
-      "sell_venue": "Hyperliquid",
-      "sell_price": 7.3502,
-      "gross_spread_pct": 0.0215,
-      "net_spread_pct": -0.1785,
-      "actionable": false,
-      "quotes": {
-        "Kraken": 7.3486,
-        "Coinbase": 7.349,
-        "Hyperliquid": 7.3502
+        "Kraken": 47466.7,
+        "Coinbase": 47488.395,
+        "Hyperliquid": 47507.5
       }
     },
     {
       "asset": "DOGE",
       "buy_venue": "Coinbase",
-      "buy_price": 0.0482,
+      "buy_price": 0.0479,
       "sell_venue": "Hyperliquid",
-      "sell_price": 0.0482,
-      "gross_spread_pct": 0.0208,
-      "net_spread_pct": -0.1792,
+      "sell_price": 0.0479,
+      "gross_spread_pct": 0.0522,
+      "net_spread_pct": -0.1478,
       "actionable": false,
       "quotes": {
-        "Coinbase": 0.0482,
-        "Kraken": 0.0482,
-        "Hyperliquid": 0.0482
+        "Coinbase": 0.0479,
+        "Kraken": 0.0479,
+        "Hyperliquid": 0.0479
+      }
+    },
+    {
+      "asset": "AVAX",
+      "buy_venue": "Coinbase",
+      "buy_price": 5.7185,
+      "sell_venue": "Kraken",
+      "sell_price": 5.721,
+      "gross_spread_pct": 0.0437,
+      "net_spread_pct": -0.1563,
+      "actionable": false,
+      "quotes": {
+        "Coinbase": 5.7185,
+        "Hyperliquid": 5.7203,
+        "Kraken": 5.721
+      }
+    },
+    {
+      "asset": "ETH",
+      "buy_venue": "Kraken",
+      "buy_price": 1472.56,
+      "sell_venue": "Hyperliquid",
+      "sell_price": 1473.15,
+      "gross_spread_pct": 0.0401,
+      "net_spread_pct": -0.1599,
+      "actionable": false,
+      "quotes": {
+        "Kraken": 1472.56,
+        "Coinbase": 1472.615,
+        "Hyperliquid": 1473.15
       }
     },
     {
       "asset": "SOL",
       "buy_venue": "Coinbase",
-      "buy_price": 59.385,
+      "buy_price": 59.325,
       "sell_venue": "Hyperliquid",
-      "sell_price": 59.3915,
-      "gross_spread_pct": 0.0109,
-      "net_spread_pct": -0.1891,
+      "sell_price": 59.3375,
+      "gross_spread_pct": 0.0211,
+      "net_spread_pct": -0.1789,
       "actionable": false,
       "quotes": {
-        "Coinbase": 59.385,
-        "Kraken": 59.39,
-        "Hyperliquid": 59.3915
+        "Coinbase": 59.325,
+        "Kraken": 59.33,
+        "Hyperliquid": 59.3375
       }
     }
   ]
