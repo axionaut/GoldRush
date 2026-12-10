@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-12-09T18:15:29Z",
-  "updated_at_display": "2026-12-09 18:15 UTC",
+  "updated_at": "2026-12-10T00:32:25Z",
+  "updated_at_display": "2026-12-10 00:32 UTC",
   "source": "live_bounties.json",
   "stats": {
-    "total_active_prize_pool_usd": 235080.0,
+    "total_active_prize_pool_usd": 235070.0,
     "hackathon_pool_usd": 235000,
-    "bounty_pool_usd": 80.0,
-    "live_bounties_count": 6,
+    "bounty_pool_usd": 70.0,
+    "live_bounties_count": 5,
     "hackathons_count": 5,
-    "algora_count": 3,
-    "crypto_count": 1,
-    "github_count": 6
+    "algora_count": 1,
+    "crypto_count": 0,
+    "github_count": 5
   },
   "hackathons": [
     {
@@ -121,86 +121,62 @@
         "github"
       ],
       "platform": "Opire",
-      "updated": "2026-12-09",
+      "updated": "2026-12-10",
       "url": "https://github.com/flowese/UdioWrapper/issues/7",
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-e67c1cf604c0",
+      "id": "bounty-84f1b1abdf72",
       "type": "bounty",
-      "repo": "SmartTasksStudio/jarvis-bounty-test",
-      "title": "word_count miscounts words with multiple spaces, tabs or newlines (bounty $10, test)",
-      "reward": "$10",
-      "reward_usd": 10.0,
-      "labels": [
-        "\ud83d\udc8e Bounty",
-        "$10"
-      ],
-      "categories": [
-        "github",
-        "algora"
-      ],
-      "platform": "Algora",
-      "updated": "2026-12-09",
-      "url": "https://github.com/SmartTasksStudio/jarvis-bounty-test/issues/1",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-c6587c6328bf",
-      "type": "bounty",
-      "repo": "incidere/solana-agent-bounties",
-      "title": "\ud83c\udfae [Bounty + Game Arena] [0.10 SOL + 800 VLOOP] TMA-01: 9:16 One-Thumb Physics Ricochet & Merge Roguelite Mini-Game (t=26)",
+      "repo": "SPLURT-Station/S.P.L.U.R.T-tg",
+      "title": "[BOUNTY] Suggestion #1357",
       "reward": "Unspecified",
       "reward_usd": 0.0,
       "labels": [
         "bounty"
       ],
       "categories": [
-        "github",
-        "crypto"
+        "github"
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-09",
-      "url": "https://github.com/incidere/solana-agent-bounties/issues/13",
+      "url": "https://github.com/SPLURT-Station/S.P.L.U.R.T-tg/issues/1463",
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-f77e47e84e6d",
+      "id": "bounty-8d3f7b06c77a",
       "type": "bounty",
-      "repo": "coollabsio/coolify",
-      "title": "[Enhancement]: Deploy from Github on release",
+      "repo": "SPLURT-Station/S.P.L.U.R.T-tg",
+      "title": "[BOUNTY] Suggestion #1359",
       "reward": "Unspecified",
       "reward_usd": 0.0,
       "labels": [
-        "\ud83d\udc65 Core Team Only",
-        "\u2728 Enhancement",
-        "\u23f8\ufe0f Hold"
-      ],
-      "categories": [
-        "github",
-        "algora"
-      ],
-      "platform": "Algora",
-      "updated": "2026-12-09",
-      "url": "https://github.com/coollabsio/coolify/issues/4972",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-a14a28162586",
-      "type": "bounty",
-      "repo": "bad-antics/lateralus-lang",
-      "title": "[bounty] parser accepts a try statement without recover/ensure and emits invalid Python",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [
-        "bug"
+        "bounty"
       ],
       "categories": [
         "github"
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-09",
-      "url": "https://github.com/bad-antics/lateralus-lang/issues/1787",
+      "url": "https://github.com/SPLURT-Station/S.P.L.U.R.T-tg/issues/1462",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-b758b6a7ea6e",
+      "type": "bounty",
+      "repo": "SPLURT-Station/S.P.L.U.R.T-tg",
+      "title": "[BOUNTY] Suggestion #1311",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "bounty"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-09",
+      "url": "https://github.com/SPLURT-Station/S.P.L.U.R.T-tg/issues/1461",
       "source": "live_bounties.json"
     }
   ]
