@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-12-10T00:32:25Z",
-  "updated_at_display": "2026-12-10 00:32 UTC",
+  "updated_at": "2026-12-10T06:24:14Z",
+  "updated_at_display": "2026-12-10 06:24 UTC",
   "source": "live_bounties.json",
   "stats": {
-    "total_active_prize_pool_usd": 235070.0,
+    "total_active_prize_pool_usd": 236350.0,
     "hackathon_pool_usd": 235000,
-    "bounty_pool_usd": 70.0,
-    "live_bounties_count": 5,
+    "bounty_pool_usd": 1350.0,
+    "live_bounties_count": 4,
     "hackathons_count": 5,
-    "algora_count": 1,
+    "algora_count": 2,
     "crypto_count": 0,
-    "github_count": 5
+    "github_count": 4
   },
   "hackathons": [
     {
@@ -91,6 +91,41 @@
   ],
   "bounties": [
     {
+      "id": "bounty-102ec2aa7a5f",
+      "type": "bounty",
+      "repo": "ilhamraduanbis-source/toyol-digital",
+      "title": "\ud83e\udddf Toyol Radar \u2014 calon ganjaran untuk disahkan",
+      "reward": "$1,000",
+      "reward_usd": 1000.0,
+      "labels": [],
+      "categories": [
+        "github",
+        "algora"
+      ],
+      "platform": "Algora",
+      "updated": "2026-12-10",
+      "url": "https://github.com/ilhamraduanbis-source/toyol-digital/issues/1",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-e5b9bc96e82b",
+      "type": "bounty",
+      "repo": "OrcaSlicer/OrcaSlicer",
+      "title": "Global non-interference travel option [$300 Bounty]",
+      "reward": "$300",
+      "reward_usd": 300.0,
+      "labels": [
+        "enhancement"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-10",
+      "url": "https://github.com/OrcaSlicer/OrcaSlicer/issues/17866",
+      "source": "live_bounties.json"
+    },
+    {
       "id": "bounty-72c326bbb60c",
       "type": "bounty",
       "repo": "xpex-systems-ai/GXEON-Wallet-Command-Center",
@@ -108,75 +143,19 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-5156ad9497b4",
+      "id": "bounty-55097b2af4e0",
       "type": "bounty",
-      "repo": "flowese/UdioWrapper",
-      "title": "500 Server Error - Auto Solve hcapcha",
-      "reward": "$20",
-      "reward_usd": 20.0,
-      "labels": [
-        "\ud83d\udcb0 Reward"
-      ],
+      "repo": "Ayush441-python/AUREN",
+      "title": "[Bug Bounty] Classic Risk Passport PNG paints a 0.1% holding 25 pixels beyond the allocation bar",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [],
       "categories": [
         "github"
       ],
-      "platform": "Opire",
+      "platform": "GitHub Bounty",
       "updated": "2026-12-10",
-      "url": "https://github.com/flowese/UdioWrapper/issues/7",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-84f1b1abdf72",
-      "type": "bounty",
-      "repo": "SPLURT-Station/S.P.L.U.R.T-tg",
-      "title": "[BOUNTY] Suggestion #1357",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [
-        "bounty"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-09",
-      "url": "https://github.com/SPLURT-Station/S.P.L.U.R.T-tg/issues/1463",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-8d3f7b06c77a",
-      "type": "bounty",
-      "repo": "SPLURT-Station/S.P.L.U.R.T-tg",
-      "title": "[BOUNTY] Suggestion #1359",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [
-        "bounty"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-09",
-      "url": "https://github.com/SPLURT-Station/S.P.L.U.R.T-tg/issues/1462",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-b758b6a7ea6e",
-      "type": "bounty",
-      "repo": "SPLURT-Station/S.P.L.U.R.T-tg",
-      "title": "[BOUNTY] Suggestion #1311",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [
-        "bounty"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-09",
-      "url": "https://github.com/SPLURT-Station/S.P.L.U.R.T-tg/issues/1461",
+      "url": "https://github.com/Ayush441-python/AUREN/issues/608",
       "source": "live_bounties.json"
     }
   ]
