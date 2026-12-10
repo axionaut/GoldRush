@@ -1,22 +1,34 @@
 {
   "engine": "funding-arb",
-  "updated_at": "2026-12-10T04:17:54Z",
+  "updated_at": "2026-12-10T06:26:31Z",
   "venues_status": {
-    "hyperliquid": "OK (67 pairs)",
+    "hyperliquid": "OK (68 pairs)",
     "bybit": "ERR: HTTP Error 403: Forbidden"
   },
-  "total_opportunities": 67,
+  "total_opportunities": 68,
   "top_opportunities": [
+    {
+      "symbol": "XTEN-PERP",
+      "asset": "XTEN",
+      "venue": "Hyperliquid (Zero-KYC DEX)",
+      "interval": "1h",
+      "rate_pct": 0.03669,
+      "apy_pct": 321.43,
+      "mark_price": 0.1607,
+      "volume_24h_usd": 1886548.0,
+      "breakeven_days": 0.11,
+      "strategy": "Long Spot + Short Perp"
+    },
     {
       "symbol": "CASHCAT-PERP",
       "asset": "CASHCAT",
       "venue": "Hyperliquid (Zero-KYC DEX)",
       "interval": "1h",
-      "rate_pct": 0.00511,
-      "apy_pct": 44.73,
-      "mark_price": 0.0533,
-      "volume_24h_usd": 2285174.0,
-      "breakeven_days": 0.82,
+      "rate_pct": 0.00361,
+      "apy_pct": 31.66,
+      "mark_price": 0.0523,
+      "volume_24h_usd": 2339818.0,
+      "breakeven_days": 1.15,
       "strategy": "Long Spot + Short Perp"
     },
     {
@@ -26,20 +38,8 @@
       "interval": "1h",
       "rate_pct": 0.00125,
       "apy_pct": 10.95,
-      "mark_price": 48916.0,
-      "volume_24h_usd": 5030309527.0,
-      "breakeven_days": 3.33,
-      "strategy": "Long Spot + Short Perp"
-    },
-    {
-      "symbol": "LTC-PERP",
-      "asset": "LTC",
-      "venue": "Hyperliquid (Zero-KYC DEX)",
-      "interval": "1h",
-      "rate_pct": 0.00125,
-      "apy_pct": 10.95,
-      "mark_price": 35.545,
-      "volume_24h_usd": 2508417.0,
+      "mark_price": 48709.0,
+      "volume_24h_usd": 5085676538.0,
       "breakeven_days": 3.33,
       "strategy": "Long Spot + Short Perp"
     },
@@ -50,20 +50,8 @@
       "interval": "1h",
       "rate_pct": 0.00125,
       "apy_pct": 10.95,
-      "mark_price": 0.195,
-      "volume_24h_usd": 551427.0,
-      "breakeven_days": 3.33,
-      "strategy": "Long Spot + Short Perp"
-    },
-    {
-      "symbol": "LINK-PERP",
-      "asset": "LINK",
-      "venue": "Hyperliquid (Zero-KYC DEX)",
-      "interval": "1h",
-      "rate_pct": 0.00125,
-      "apy_pct": 10.95,
-      "mark_price": 7.432,
-      "volume_24h_usd": 5137565.0,
+      "mark_price": 0.1948,
+      "volume_24h_usd": 577104.0,
       "breakeven_days": 3.33,
       "strategy": "Long Spot + Short Perp"
     },
@@ -74,20 +62,8 @@
       "interval": "1h",
       "rate_pct": 0.00125,
       "apy_pct": 10.95,
-      "mark_price": 0.2085,
-      "volume_24h_usd": 427813.0,
-      "breakeven_days": 3.33,
-      "strategy": "Long Spot + Short Perp"
-    },
-    {
-      "symbol": "kSHIB-PERP",
-      "asset": "kSHIB",
-      "venue": "Hyperliquid (Zero-KYC DEX)",
-      "interval": "1h",
-      "rate_pct": 0.00125,
-      "apy_pct": 10.95,
-      "mark_price": 0.0033,
-      "volume_24h_usd": 671414.0,
+      "mark_price": 0.2091,
+      "volume_24h_usd": 414930.0,
       "breakeven_days": 3.33,
       "strategy": "Long Spot + Short Perp"
     },
@@ -98,32 +74,8 @@
       "interval": "1h",
       "rate_pct": 0.00125,
       "apy_pct": 10.95,
-      "mark_price": 3.9045,
-      "volume_24h_usd": 6246226.0,
-      "breakeven_days": 3.33,
-      "strategy": "Long Spot + Short Perp"
-    },
-    {
-      "symbol": "SEI-PERP",
-      "asset": "SEI",
-      "venue": "Hyperliquid (Zero-KYC DEX)",
-      "interval": "1h",
-      "rate_pct": 0.00125,
-      "apy_pct": 10.95,
-      "mark_price": 0.031,
-      "volume_24h_usd": 390227.0,
-      "breakeven_days": 3.33,
-      "strategy": "Long Spot + Short Perp"
-    },
-    {
-      "symbol": "RUNE-PERP",
-      "asset": "RUNE",
-      "venue": "Hyperliquid (Zero-KYC DEX)",
-      "interval": "1h",
-      "rate_pct": 0.00125,
-      "apy_pct": 10.95,
-      "mark_price": 0.4535,
-      "volume_24h_usd": 562341.0,
+      "mark_price": 3.9096,
+      "volume_24h_usd": 6291643.0,
       "breakeven_days": 3.33,
       "strategy": "Long Spot + Short Perp"
     },
@@ -134,8 +86,8 @@
       "interval": "1h",
       "rate_pct": 0.00125,
       "apy_pct": 10.95,
-      "mark_price": 0.6948,
-      "volume_24h_usd": 6798634.0,
+      "mark_price": 0.6965,
+      "volume_24h_usd": 5368809.0,
       "breakeven_days": 3.33,
       "strategy": "Long Spot + Short Perp"
     },
@@ -146,8 +98,8 @@
       "interval": "1h",
       "rate_pct": 0.00125,
       "apy_pct": 10.95,
-      "mark_price": 0.0253,
-      "volume_24h_usd": 625642.0,
+      "mark_price": 0.0255,
+      "volume_24h_usd": 608912.0,
       "breakeven_days": 3.33,
       "strategy": "Long Spot + Short Perp"
     },
@@ -158,8 +110,8 @@
       "interval": "1h",
       "rate_pct": 0.00125,
       "apy_pct": 10.95,
-      "mark_price": 14.618,
-      "volume_24h_usd": 461164.0,
+      "mark_price": 14.755,
+      "volume_24h_usd": 387019.0,
       "breakeven_days": 3.33,
       "strategy": "Long Spot + Short Perp"
     },
@@ -170,38 +122,95 @@
       "interval": "1h",
       "rate_pct": 0.00125,
       "apy_pct": 10.95,
-      "mark_price": 0.9818,
-      "volume_24h_usd": 898948.0,
+      "mark_price": 0.9768,
+      "volume_24h_usd": 897075.0,
       "breakeven_days": 3.33,
       "strategy": "Long Spot + Short Perp"
     },
     {
-      "symbol": "kBONK-PERP",
-      "asset": "kBONK",
+      "symbol": "NEAR-PERP",
+      "asset": "NEAR",
       "venue": "Hyperliquid (Zero-KYC DEX)",
       "interval": "1h",
       "rate_pct": 0.00125,
       "apy_pct": 10.95,
-      "mark_price": 0.0019,
-      "volume_24h_usd": 390203.0,
+      "mark_price": 2.7894,
+      "volume_24h_usd": 80698651.0,
+      "breakeven_days": 3.33,
+      "strategy": "Long Spot + Short Perp"
+    },
+    {
+      "symbol": "JTO-PERP",
+      "asset": "JTO",
+      "venue": "Hyperliquid (Zero-KYC DEX)",
+      "interval": "1h",
+      "rate_pct": 0.00125,
+      "apy_pct": 10.95,
+      "mark_price": 0.1564,
+      "volume_24h_usd": 354761.0,
+      "breakeven_days": 3.33,
+      "strategy": "Long Spot + Short Perp"
+    },
+    {
+      "symbol": "ACE-PERP",
+      "asset": "ACE",
+      "venue": "Hyperliquid (Zero-KYC DEX)",
+      "interval": "1h",
+      "rate_pct": 0.00125,
+      "apy_pct": 10.95,
+      "mark_price": 0.0777,
+      "volume_24h_usd": 259442.0,
+      "breakeven_days": 3.33,
+      "strategy": "Long Spot + Short Perp"
+    },
+    {
+      "symbol": "WIF-PERP",
+      "asset": "WIF",
+      "venue": "Hyperliquid (Zero-KYC DEX)",
+      "interval": "1h",
+      "rate_pct": 0.00125,
+      "apy_pct": 10.95,
+      "mark_price": 0.1177,
+      "volume_24h_usd": 1395139.0,
+      "breakeven_days": 3.33,
+      "strategy": "Long Spot + Short Perp"
+    },
+    {
+      "symbol": "AR-PERP",
+      "asset": "AR",
+      "venue": "Hyperliquid (Zero-KYC DEX)",
+      "interval": "1h",
+      "rate_pct": 0.00125,
+      "apy_pct": 10.95,
+      "mark_price": 1.9965,
+      "volume_24h_usd": 261468.0,
       "breakeven_days": 3.33,
       "strategy": "Long Spot + Short Perp"
     }
   ],
   "paper_portfolio": {
     "initial_capital_usd": 10000.0,
-    "equity_usd": 10092.2148,
-    "realized_funding_usd": 92.2148,
-    "roi_pct": 0.9221,
+    "equity_usd": 10092.9967,
+    "realized_funding_usd": 92.9967,
+    "roi_pct": 0.93,
     "positions": [
+      {
+        "symbol": "XTEN-PERP",
+        "asset": "XTEN",
+        "venue": "Hyperliquid (Zero-KYC DEX)",
+        "notional_usd": 5046.5,
+        "apy_pct": 321.43,
+        "accrued_usd": 0.0,
+        "opened_at": "2026-12-10T06:26:31Z"
+      },
       {
         "symbol": "CASHCAT-PERP",
         "asset": "CASHCAT",
         "venue": "Hyperliquid (Zero-KYC DEX)",
-        "notional_usd": 10092.21,
-        "apy_pct": 44.73,
-        "accrued_usd": 1.7143,
-        "opened_at": "2026-12-10T04:17:54Z"
+        "notional_usd": 5046.5,
+        "apy_pct": 31.66,
+        "accrued_usd": 2.4962,
+        "opened_at": "2026-12-10T06:26:31Z"
       }
     ]
   }
