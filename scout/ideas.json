@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-10T00:08:24Z",
-  "total_signals": 619,
-  "new_this_run": 25,
-  "updated_this_run": 65,
+  "generated_at": "2026-12-10T06:05:48Z",
+  "total_signals": 638,
+  "new_this_run": 19,
+  "updated_this_run": 71,
   "sources_status": [
     {
       "id": "hn_show_hn",
@@ -46,9 +46,9 @@
       "summary": "让你的命令行 Agent 在后台自己接活、自己跟进到底；平时不烦你，遇到拿不准的事才发卡片找你拍板。",
       "author": "KKKKhazix",
       "metric_primary_label": "stars",
-      "metric_primary": 7300,
+      "metric_primary": 7312,
       "metric_secondary_label": "forks",
-      "metric_secondary": 1334,
+      "metric_secondary": 1335,
       "language": "TypeScript",
       "tags": [
         "cli",
@@ -68,7 +68,7 @@
       },
       "created_at": "2026-11-03T08:02:11Z",
       "first_seen_at": "2026-12-05T03:53:58Z",
-      "last_seen_at": "2026-12-10T00:08:24Z"
+      "last_seen_at": "2026-12-10T06:05:48Z"
     },
     {
       "id": "gh-wrong-nebula--sculta",
@@ -81,9 +81,9 @@
       "summary": "A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server",
       "author": "wrong-nebula",
       "metric_primary_label": "stars",
-      "metric_primary": 15881,
+      "metric_primary": 16244,
       "metric_secondary_label": "forks",
-      "metric_secondary": 1285,
+      "metric_secondary": 1318,
       "language": "Rust",
       "tags": [
         "cli",
@@ -101,41 +101,7 @@
       },
       "created_at": "2026-12-02T18:09:07Z",
       "first_seen_at": "2026-12-07T18:04:01Z",
-      "last_seen_at": "2026-12-10T00:08:24Z"
-    },
-    {
-      "id": "gh-simplexai-labs--linger",
-      "dedupe_key": "url:https://github.com/simplexai-labs/linger",
-      "source": "github_rising",
-      "source_label": "GitHub Rising Repos",
-      "title": "simplexai-labs/linger",
-      "url": "https://github.com/simplexai-labs/linger",
-      "discussion_url": "https://github.com/simplexai-labs/linger",
-      "summary": "Linger is An Open-Source Personal Agent That Runs Fully on Your PC.  We aim to break Big Tech’s grip on AI by bringing powerful local AI to everyday computers through efficient model–harness co-design, so everyone can run their own.",
-      "author": "simplexai-labs",
-      "metric_primary_label": "stars",
-      "metric_primary": 6475,
-      "metric_secondary_label": "forks",
-      "metric_secondary": 575,
-      "language": "TypeScript",
-      "tags": [
-        "agent",
-        "mcp",
-        "llm",
-        "ai",
-        "self-hosted"
-      ],
-      "suggested_rail": "BTC/Lightning + Stripe",
-      "score": 66,
-      "score_breakdown": {
-        "engagement": 35,
-        "monetization": 16,
-        "hook": 4,
-        "recency": 11
-      },
-      "created_at": "2026-11-10T03:50:38Z",
-      "first_seen_at": "2026-12-05T03:53:58Z",
-      "last_seen_at": "2026-12-10T00:08:24Z"
+      "last_seen_at": "2026-12-10T06:05:48Z"
     },
     {
       "id": "gh-nexu-io--opengame",
@@ -148,9 +114,9 @@
       "summary": "The Super Game Agent — ship your first $100K game with AI. Unity & Unreal for 20+ coding agents (Claude Code, Codex, DeepSeek) with 100+ viral games to remix. Publish 3D & mini-games to TapTap, WeChat, Douyin, Telegram & itch.io, and playable ads to 9 networks (AppLovin, Meta, Ti",
       "author": "nexu-io",
       "metric_primary_label": "stars",
-      "metric_primary": 6468,
+      "metric_primary": 6510,
       "metric_secondary_label": "forks",
-      "metric_secondary": 977,
+      "metric_secondary": 982,
       "language": "TypeScript",
       "tags": [
         "agent",
@@ -169,7 +135,41 @@
       },
       "created_at": "2026-11-25T10:35:45Z",
       "first_seen_at": "2026-12-05T03:53:58Z",
-      "last_seen_at": "2026-12-10T00:08:24Z"
+      "last_seen_at": "2026-12-10T06:05:48Z"
+    },
+    {
+      "id": "gh-simplexai-labs--linger",
+      "dedupe_key": "url:https://github.com/simplexai-labs/linger",
+      "source": "github_rising",
+      "source_label": "GitHub Rising Repos",
+      "title": "simplexai-labs/linger",
+      "url": "https://github.com/simplexai-labs/linger",
+      "discussion_url": "https://github.com/simplexai-labs/linger",
+      "summary": "Linger is An Open-Source Personal Agent That Runs Fully on Your PC.  We aim to break Big Tech’s grip on AI by bringing powerful local AI to everyday computers through efficient model–harness co-design, so everyone can run their own.",
+      "author": "simplexai-labs",
+      "metric_primary_label": "stars",
+      "metric_primary": 6489,
+      "metric_secondary_label": "forks",
+      "metric_secondary": 578,
+      "language": "TypeScript",
+      "tags": [
+        "agent",
+        "mcp",
+        "llm",
+        "ai",
+        "self-hosted"
+      ],
+      "suggested_rail": "BTC/Lightning + Stripe",
+      "score": 66,
+      "score_breakdown": {
+        "engagement": 35,
+        "monetization": 16,
+        "hook": 4,
+        "recency": 7
+      },
+      "created_at": "2026-11-10T03:50:38Z",
+      "first_seen_at": "2026-12-05T03:53:58Z",
+      "last_seen_at": "2026-12-10T06:05:48Z"
     },
     {
       "id": "gh-xinatian--mroffice",
@@ -248,9 +248,9 @@
       "summary": "Turn an old Android phone into a customizable desk panel and touch control deck for Windows, Linux and macOS. 124 widgets and 30 templates for system stats, AI coding, media and automation, in 13 languages. USB or paired Wi-Fi. No cloud required.",
       "author": "ersinkoc",
       "metric_primary_label": "stars",
-      "metric_primary": 14686,
+      "metric_primary": 14784,
       "metric_secondary_label": "forks",
-      "metric_secondary": 1461,
+      "metric_secondary": 1471,
       "language": "JavaScript",
       "tags": [
         "automation",
@@ -268,7 +268,7 @@
       },
       "created_at": "2026-11-07T16:45:16Z",
       "first_seen_at": "2026-12-05T03:53:58Z",
-      "last_seen_at": "2026-12-10T00:08:24Z"
+      "last_seen_at": "2026-12-10T06:05:48Z"
     },
     {
       "id": "gh-microsoft--freehand",
@@ -278,12 +278,12 @@
       "title": "microsoft/FreeHand",
       "url": "https://github.com/microsoft/FreeHand",
       "discussion_url": "https://github.com/microsoft/FreeHand",
-      "summary": "An agent harness that leaves the decisions to the model: one bash tool, a ~200-word prompt, a context the model manages itself, and a meter for context, cost and time. Preset workflows help weaker models but hold frontier ones back; with frontier models, Freehand is better, cheap",
+      "summary": "The bitter lesson, applied to agent harnesses: preset workflows help weaker models but hold frontier ones back. Freehand keeps only one bash tool, a ~200-word prompt, a context the model manages itself, and a meter for context, cost and time, and leaves the rest to the model.",
       "author": "microsoft",
       "metric_primary_label": "stars",
-      "metric_primary": 9270,
+      "metric_primary": 9412,
       "metric_secondary_label": "forks",
-      "metric_secondary": 668,
+      "metric_secondary": 679,
       "language": "Python",
       "tags": [
         "cli",
@@ -301,7 +301,7 @@
       },
       "created_at": "2026-11-17T09:07:41Z",
       "first_seen_at": "2026-12-07T18:04:01Z",
-      "last_seen_at": "2026-12-10T00:08:24Z"
+      "last_seen_at": "2026-12-10T06:05:48Z"
     },
     {
       "id": "hn-50797973",
@@ -344,9 +344,9 @@
       "summary": "Rewrite your app in Rust, piece by piece, checked against the original at every step. Works with TypeScript, JavaScript, Python, Go, Ruby, Java, C, PHP, C#, Kotlin, PowerShell and Swift.",
       "author": "erkamyaman",
       "metric_primary_label": "stars",
-      "metric_primary": 15671,
+      "metric_primary": 15742,
       "metric_secondary_label": "forks",
-      "metric_secondary": 1333,
+      "metric_secondary": 1344,
       "language": "Rust",
       "tags": [
         "cli",
@@ -363,7 +363,7 @@
       },
       "created_at": "2026-11-16T12:10:36Z",
       "first_seen_at": "2026-12-05T03:53:58Z",
-      "last_seen_at": "2026-12-10T00:08:24Z"
+      "last_seen_at": "2026-12-10T06:05:48Z"
     },
     {
       "id": "gh-el4cteo--fast-anything",
@@ -376,9 +376,9 @@
       "summary": "Don't rewrite it in Rust. Rewrite the 5% that's slow: profile your app, port the hot functions with your coding agent, prove they behave the same.",
       "author": "EL4CTEO",
       "metric_primary_label": "stars",
-      "metric_primary": 7153,
+      "metric_primary": 7173,
       "metric_secondary_label": "forks",
-      "metric_secondary": 565,
+      "metric_secondary": 564,
       "language": "Rust",
       "tags": [
         "agent",
@@ -395,7 +395,7 @@
       },
       "created_at": "2026-11-21T14:40:27Z",
       "first_seen_at": "2026-12-05T03:53:58Z",
-      "last_seen_at": "2026-12-10T00:08:24Z"
+      "last_seen_at": "2026-12-10T06:05:48Z"
     },
     {
       "id": "hn-50808749",
@@ -408,9 +408,9 @@
       "summary": "I don't think I'm alone, or at least I don't want to think that I am, when I say that I'm equally excited about all the things that AI, agentic coding, and frontier models are allowing us to do. Yet at the same time, I don't think I've been this burnt out in my entire career. It ",
       "author": "allanmacgregor",
       "metric_primary_label": "points",
-      "metric_primary": 1106,
+      "metric_primary": 1114,
       "metric_secondary_label": "comments",
-      "metric_secondary": 612,
+      "metric_secondary": 624,
       "language": null,
       "tags": [
         "ai"
@@ -425,7 +425,7 @@
       },
       "created_at": "2026-12-08T14:25:02Z",
       "first_seen_at": "2026-12-08T18:03:56Z",
-      "last_seen_at": "2026-12-10T00:08:24Z"
+      "last_seen_at": "2026-12-10T06:05:48Z"
     },
     {
       "id": "hn-50796504",
@@ -468,24 +468,24 @@
       "summary": "In this age of AI and machine-written text, it can be hard to find suitable resources and examples to learn from, when needing to improve writing technical articles for engineers, stakeholders and other more general readers. Search is no longer useful, assuming it hasn't been rep",
       "author": "mobiuscog",
       "metric_primary_label": "points",
-      "metric_primary": 237,
+      "metric_primary": 324,
       "metric_secondary_label": "comments",
-      "metric_secondary": 173,
+      "metric_secondary": 215,
       "language": null,
       "tags": [
         "ai"
       ],
       "suggested_rail": "Stripe",
-      "score": 57,
+      "score": 58,
       "score_breakdown": {
-        "engagement": 34,
+        "engagement": 35,
         "monetization": 3,
         "hook": 5,
         "recency": 15
       },
       "created_at": "2026-12-09T10:29:58Z",
       "first_seen_at": "2026-12-09T12:04:31Z",
-      "last_seen_at": "2026-12-10T00:08:24Z"
+      "last_seen_at": "2026-12-10T06:05:48Z"
     },
     {
       "id": "hn-50805617",
@@ -554,9 +554,9 @@
       "summary": "Beyond Linux, CUDA, and the OS: bare-metal UEFI Ring-0 self-evolving AI OS running Qwen4-35B-A3B on a single RTX 3090 in pure x86-64 NASM & SM86 SASS (150 tok/s, 64K ctx in 22 GB VRAM, Tiny C + hot-reload).",
       "author": "alesha-pro",
       "metric_primary_label": "stars",
-      "metric_primary": 6867,
+      "metric_primary": 6902,
       "metric_secondary_label": "forks",
-      "metric_secondary": 1013,
+      "metric_secondary": 1017,
       "language": "Assembly",
       "tags": [
         "llm",
@@ -572,7 +572,7 @@
       },
       "created_at": "2026-11-25T07:28:51Z",
       "first_seen_at": "2026-12-05T03:53:58Z",
-      "last_seen_at": "2026-12-10T00:08:24Z"
+      "last_seen_at": "2026-12-10T06:05:48Z"
     },
     {
       "id": "gh-deadinternetstudios--100x-engineer-skill",
@@ -636,7 +636,7 @@
       },
       "created_at": "2026-09-06T20:37:23Z",
       "first_seen_at": "2026-12-05T03:53:58Z",
-      "last_seen_at": "2026-12-10T00:08:24Z"
+      "last_seen_at": "2026-12-10T06:05:48Z"
     },
     {
       "id": "hn-50649864",
@@ -692,7 +692,7 @@
       },
       "created_at": "2026-12-08T13:59:44Z",
       "first_seen_at": "2026-12-08T18:03:56Z",
-      "last_seen_at": "2026-12-10T00:08:24Z"
+      "last_seen_at": "2026-12-10T06:05:48Z"
     },
     {
       "id": "hn-50752017",
@@ -737,9 +737,9 @@
       "summary": "larp (CNF Build) - GPL-3.0-or-later Xbox Series to Windows D3D12 compatibility layer source (commit 1c2a608). No game files, code, or assets.",
       "author": "larpcity",
       "metric_primary_label": "stars",
-      "metric_primary": 14102,
+      "metric_primary": 14572,
       "metric_secondary_label": "forks",
-      "metric_secondary": 2250,
+      "metric_secondary": 2331,
       "language": "HLSL",
       "tags": [],
       "suggested_rail": "Stripe (API/SaaS) + Lightning",
@@ -752,7 +752,7 @@
       },
       "created_at": "2026-12-05T11:09:19Z",
       "first_seen_at": "2026-12-07T06:06:24Z",
-      "last_seen_at": "2026-12-10T00:08:24Z"
+      "last_seen_at": "2026-12-10T06:05:48Z"
     },
     {
       "id": "gh-4lwayz--portwatch-vi",
@@ -765,7 +765,7 @@
       "summary": "Does GTA VI run on PC yet? A live tracker of community recompilation and emulation efforts, updated daily.",
       "author": "4lwayz",
       "metric_primary_label": "stars",
-      "metric_primary": 9039,
+      "metric_primary": 9055,
       "metric_secondary_label": "forks",
       "metric_secondary": 281,
       "language": "JavaScript",
@@ -782,7 +782,7 @@
       },
       "created_at": "2026-11-21T23:16:41Z",
       "first_seen_at": "2026-12-05T03:53:58Z",
-      "last_seen_at": "2026-12-10T00:08:24Z"
+      "last_seen_at": "2026-12-10T06:05:48Z"
     },
     {
       "id": "gh-krisgfx9--wireless-device-battery-monitor",
@@ -795,7 +795,7 @@
       "summary": "Show the battery level of wireless mice, headsets, keyboards and controllers on the Windows 10/11 taskbar. Lightweight tray app, no vendor software needed. Supports Logitech, Razer, SteelSeries, Corsair, HyperX, Glorious, PS4/PS5 DualSense, Xbox and Bluetooth devices.",
       "author": "krisgfx9",
       "metric_primary_label": "stars",
-      "metric_primary": 6849,
+      "metric_primary": 6871,
       "metric_secondary_label": "forks",
       "metric_secondary": 581,
       "language": "C++",
@@ -812,7 +812,7 @@
       },
       "created_at": "2026-11-16T19:28:29Z",
       "first_seen_at": "2026-12-05T03:53:58Z",
-      "last_seen_at": "2026-12-10T00:08:24Z"
+      "last_seen_at": "2026-12-10T06:05:48Z"
     },
     {
       "id": "gh-mxhm11cr--wsm",
@@ -825,9 +825,9 @@
       "summary": "Run macOS applications on your Windows desktop, with a background runtime and integrated app windows.",
       "author": "mxhm11cr",
       "metric_primary_label": "stars",
-      "metric_primary": 6527,
+      "metric_primary": 6672,
       "metric_secondary_label": "forks",
-      "metric_secondary": 420,
+      "metric_secondary": 434,
       "language": "C++",
       "tags": [],
       "suggested_rail": "Stripe (API/SaaS) + Lightning",
@@ -840,7 +840,7 @@
       },
       "created_at": "2026-12-02T08:36:55Z",
       "first_seen_at": "2026-12-08T12:03:57Z",
-      "last_seen_at": "2026-12-10T00:08:24Z"
+      "last_seen_at": "2026-12-10T06:05:48Z"
     },
     {
       "id": "gh-gamingwithhomie--larp",
@@ -971,9 +971,9 @@
       "summary": "Agent Native, Rust based, high performance way to build apps on web, iOS, macOS, Android, Linux and other platforms.",
       "author": "expo",
       "metric_primary_label": "stars",
-      "metric_primary": 6084,
+      "metric_primary": 6089,
       "metric_secondary_label": "forks",
-      "metric_secondary": 214,
+      "metric_secondary": 216,
       "language": "Rust",
       "tags": [
         "agent",
@@ -989,7 +989,7 @@
       },
       "created_at": "2026-11-02T01:29:01Z",
       "first_seen_at": "2026-12-05T03:53:58Z",
-      "last_seen_at": "2026-12-10T00:08:24Z"
+      "last_seen_at": "2026-12-10T06:05:48Z"
     },
     {
       "id": "gh-janestreet--agent_skills",
@@ -1002,9 +1002,9 @@
       "summary": "Agent skills",
       "author": "janestreet",
       "metric_primary_label": "stars",
-      "metric_primary": 18088,
+      "metric_primary": 18143,
       "metric_secondary_label": "forks",
-      "metric_secondary": 1209,
+      "metric_secondary": 1211,
       "language": null,
       "tags": [
         "agent"
@@ -1019,7 +1019,7 @@
       },
       "created_at": "2026-11-03T16:50:21Z",
       "first_seen_at": "2026-12-05T03:53:58Z",
-      "last_seen_at": "2026-12-10T00:08:24Z"
+      "last_seen_at": "2026-12-10T06:05:48Z"
     },
     {
       "id": "gh-huami1314--gestaltx",
@@ -1032,7 +1032,7 @@
       "summary": "An MobileGestalt editor for iOS 27.x, featuring region-code tweaks, device presets, backups.",
       "author": "huami1314",
       "metric_primary_label": "stars",
-      "metric_primary": 9463,
+      "metric_primary": 9470,
       "metric_secondary_label": "forks",
       "metric_secondary": 2807,
       "language": "Swift",
@@ -1047,7 +1047,7 @@
       },
       "created_at": "2026-11-09T05:15:48Z",
       "first_seen_at": "2026-12-05T03:53:58Z",
-      "last_seen_at": "2026-12-10T00:08:24Z"
+      "last_seen_at": "2026-12-10T06:05:48Z"
     },
     {
       "id": "gh-nvdriver--nvdriver",
@@ -1060,9 +1060,9 @@
       "summary": "Topics: ",
       "author": "nvdriver",
       "metric_primary_label": "stars",
-      "metric_primary": 7839,
+      "metric_primary": 7852,
       "metric_secondary_label": "forks",
-      "metric_secondary": 996,
+      "metric_secondary": 1000,
       "language": "Rust",
       "tags": [],
       "suggested_rail": "Stripe (API/SaaS) + Lightning",
@@ -1075,7 +1075,7 @@
       },
       "created_at": "2026-11-27T20:42:34Z",
       "first_seen_at": "2026-12-05T03:53:58Z",
-      "last_seen_at": "2026-12-10T00:08:24Z"
+      "last_seen_at": "2026-12-10T06:05:48Z"
     },
     {
       "id": "gh-hut-hzf--ung220z-tool",
@@ -1088,9 +1088,9 @@
       "summary": "ung220z-tool 是一个针对 UNG220Z，另含中兴/烽火/华为/九联多厂商适配、固件指纹识别与分家族排障建议的一键凭据提取工具，仅限在你自己的设备上用于找回忘记的管理密码、迁移宽带配置或安全自查。",
       "author": "Hut-hzf",
       "metric_primary_label": "stars",
-      "metric_primary": 7777,
+      "metric_primary": 7826,
       "metric_secondary_label": "forks",
-      "metric_secondary": 1653,
+      "metric_secondary": 1660,
       "language": "Python",
       "tags": [],
       "suggested_rail": "Stripe (API/SaaS) + Lightning",
@@ -1103,7 +1103,7 @@
       },
       "created_at": "2026-11-15T11:16:46Z",
       "first_seen_at": "2026-12-05T03:53:58Z",
-      "last_seen_at": "2026-12-10T00:08:24Z"
+      "last_seen_at": "2026-12-10T06:05:48Z"
     },
     {
       "id": "gh-pithings--unkernel",
@@ -1116,9 +1116,9 @@
       "summary": "A real Linux kernel, compiled to WebAssembly. It boots to a shell in less than a second.",
       "author": "pithings",
       "metric_primary_label": "stars",
-      "metric_primary": 7048,
+      "metric_primary": 7078,
       "metric_secondary_label": "forks",
-      "metric_secondary": 545,
+      "metric_secondary": 551,
       "language": "TypeScript",
       "tags": [],
       "suggested_rail": "Stripe (API/SaaS) + Lightning",
@@ -1131,7 +1131,7 @@
       },
       "created_at": "2026-11-12T22:06:00Z",
       "first_seen_at": "2026-12-05T03:53:58Z",
-      "last_seen_at": "2026-12-10T00:08:24Z"
+      "last_seen_at": "2026-12-10T06:05:48Z"
     },
     {
       "id": "gh-eynnzerr--telemetrycleaner",
@@ -1144,9 +1144,9 @@
       "summary": "基于 Shizuku 免 Root 清除国产安卓 SystemHelper、RegService 等系统预装隐私数据收集模块",
       "author": "Eynnzerr",
       "metric_primary_label": "stars",
-      "metric_primary": 6441,
+      "metric_primary": 6572,
       "metric_secondary_label": "forks",
-      "metric_secondary": 413,
+      "metric_secondary": 419,
       "language": "Kotlin",
       "tags": [],
       "suggested_rail": "Stripe (API/SaaS) + Lightning",
@@ -1159,7 +1159,7 @@
       },
       "created_at": "2026-11-11T06:25:10Z",
       "first_seen_at": "2026-12-05T03:53:58Z",
-      "last_seen_at": "2026-12-10T00:08:24Z"
+      "last_seen_at": "2026-12-10T06:05:48Z"
     },
     {
       "id": "gh-afk-surf--xnulinux",
@@ -1172,9 +1172,9 @@
       "summary": "XNU as a loadable kernel module inside Linux (macOS personality for arm64 Linux)",
       "author": "AFK-surf",
       "metric_primary_label": "stars",
-      "metric_primary": 6135,
+      "metric_primary": 6194,
       "metric_secondary_label": "forks",
-      "metric_secondary": 361,
+      "metric_secondary": 364,
       "language": "C",
       "tags": [],
       "suggested_rail": "Stripe (API/SaaS) + Lightning",
@@ -1187,7 +1187,7 @@
       },
       "created_at": "2026-11-20T10:18:31Z",
       "first_seen_at": "2026-12-05T03:53:58Z",
-      "last_seen_at": "2026-12-10T00:08:24Z"
+      "last_seen_at": "2026-12-10T06:05:48Z"
     },
     {
       "id": "gh-jenkinwoo--sheeridverify",
@@ -1200,9 +1200,9 @@
       "summary": "Topics: ",
       "author": "JenkinWoo",
       "metric_primary_label": "stars",
-      "metric_primary": 5894,
+      "metric_primary": 5967,
       "metric_secondary_label": "forks",
-      "metric_secondary": 2386,
+      "metric_secondary": 2409,
       "language": "JavaScript",
       "tags": [],
       "suggested_rail": "Stripe (API/SaaS) + Lightning",
@@ -1215,7 +1215,7 @@
       },
       "created_at": "2026-11-06T09:28:09Z",
       "first_seen_at": "2026-12-05T03:53:58Z",
-      "last_seen_at": "2026-12-10T00:08:24Z"
+      "last_seen_at": "2026-12-10T06:05:48Z"
     },
     {
       "id": "gh-whitebr1ck--agy-powertools",
@@ -1435,9 +1435,9 @@
       "summary": "Small, fast containers on macOS, Windows and Linux, plus free public links to share what you're running.",
       "author": "libracoder",
       "metric_primary_label": "stars",
-      "metric_primary": 17104,
+      "metric_primary": 17184,
       "metric_secondary_label": "forks",
-      "metric_secondary": 847,
+      "metric_secondary": 849,
       "language": "Rust",
       "tags": [],
       "suggested_rail": "Stripe (API/SaaS) + Lightning",
@@ -1450,7 +1450,7 @@
       },
       "created_at": "2026-11-02T16:11:30Z",
       "first_seen_at": "2026-12-05T03:53:58Z",
-      "last_seen_at": "2026-12-10T00:08:24Z"
+      "last_seen_at": "2026-12-10T06:05:48Z"
     },
     {
       "id": "gh-minireel--hghub",
@@ -1463,9 +1463,9 @@
       "summary": "Plug-in media player",
       "author": "Minireel",
       "metric_primary_label": "stars",
-      "metric_primary": 13606,
+      "metric_primary": 13646,
       "metric_secondary_label": "forks",
-      "metric_secondary": 9701,
+      "metric_secondary": 9707,
       "language": "Rust",
       "tags": [],
       "suggested_rail": "Stripe (API/SaaS) + Lightning",
@@ -1478,7 +1478,7 @@
       },
       "created_at": "2026-11-03T14:04:27Z",
       "first_seen_at": "2026-12-05T03:53:58Z",
-      "last_seen_at": "2026-12-10T00:08:24Z"
+      "last_seen_at": "2026-12-10T06:05:48Z"
     },
     {
       "id": "gh-koimsurai--arke",
@@ -1491,9 +1491,9 @@
       "summary": "A fast, beautiful file explorer for Windows that never makes you wait. Built with Rust and GPUI.",
       "author": "Koimsurai",
       "metric_primary_label": "stars",
-      "metric_primary": 6897,
+      "metric_primary": 7186,
       "metric_secondary_label": "forks",
-      "metric_secondary": 306,
+      "metric_secondary": 320,
       "language": "Rust",
       "tags": [],
       "suggested_rail": "Stripe (API/SaaS) + Lightning",
@@ -1506,7 +1506,7 @@
       },
       "created_at": "2026-11-08T17:57:47Z",
       "first_seen_at": "2026-12-09T00:06:25Z",
-      "last_seen_at": "2026-12-10T00:08:24Z"
+      "last_seen_at": "2026-12-10T06:05:48Z"
     },
     {
       "id": "hn-49037971",
@@ -1537,7 +1537,7 @@
       },
       "created_at": "2026-07-24T16:27:58Z",
       "first_seen_at": "2026-12-05T03:53:58Z",
-      "last_seen_at": "2026-12-10T00:08:24Z"
+      "last_seen_at": "2026-12-10T06:05:48Z"
     },
     {
       "id": "hn-50713247",
@@ -1595,7 +1595,7 @@
       },
       "created_at": "2026-12-08T18:27:23Z",
       "first_seen_at": "2026-12-09T00:06:25Z",
-      "last_seen_at": "2026-12-10T00:08:24Z"
+      "last_seen_at": "2026-12-10T06:05:48Z"
     },
     {
       "id": "hn-49181766",
@@ -1628,7 +1628,7 @@
       },
       "created_at": "2026-08-05T12:16:12Z",
       "first_seen_at": "2026-12-05T03:53:58Z",
-      "last_seen_at": "2026-12-10T00:08:24Z"
+      "last_seen_at": "2026-12-10T06:05:48Z"
     },
     {
       "id": "hn-50776426",
@@ -1765,7 +1765,7 @@
       "metric_primary_label": "points",
       "metric_primary": 7,
       "metric_secondary_label": "comments",
-      "metric_secondary": 17,
+      "metric_secondary": 18,
       "language": null,
       "tags": [
         "crypto"
@@ -1780,7 +1780,7 @@
       },
       "created_at": "2026-12-08T17:48:47Z",
       "first_seen_at": "2026-12-08T18:03:56Z",
-      "last_seen_at": "2026-12-10T00:08:24Z"
+      "last_seen_at": "2026-12-10T06:05:48Z"
     },
     {
       "id": "hn-50825833",
@@ -1935,6 +1935,36 @@
       "last_seen_at": "2026-12-06T12:03:42Z"
     },
     {
+      "id": "hn-50821360",
+      "dedupe_key": "url:https://news.ycombinator.com/item?id=50821360",
+      "source": "hn_ask_pain",
+      "source_label": "HN Ask HN (Pain Points)",
+      "title": "Ask HN: How would you verify a developer's skills in the age of AI?",
+      "url": "https://news.ycombinator.com/item?id=50821360",
+      "discussion_url": "https://news.ycombinator.com/item?id=50821360",
+      "summary": "I built and currently run a job platform, and one problem I'm trying to solve is technical skill verification. Good developers are struggling to find jobs, while employers are overwhelmed with spam applications. Coding tests are easy to pass with AI, and technical interviews are ",
+      "author": "josephzhang0602",
+      "metric_primary_label": "points",
+      "metric_primary": 8,
+      "metric_secondary_label": "comments",
+      "metric_secondary": 9,
+      "language": null,
+      "tags": [
+        "ai"
+      ],
+      "suggested_rail": "Stripe",
+      "score": 38,
+      "score_breakdown": {
+        "engagement": 15,
+        "monetization": 3,
+        "hook": 5,
+        "recency": 15
+      },
+      "created_at": "2026-12-09T11:35:32Z",
+      "first_seen_at": "2026-12-09T12:04:31Z",
+      "last_seen_at": "2026-12-10T06:05:48Z"
+    },
+    {
       "id": "hn-50784899",
       "dedupe_key": "url:https://news.ycombinator.com/item?id=50784899",
       "source": "hn_ask_pain",
@@ -2055,7 +2085,7 @@
       },
       "created_at": "2026-12-08T14:35:56Z",
       "first_seen_at": "2026-12-08T18:03:56Z",
-      "last_seen_at": "2026-12-10T00:08:24Z"
+      "last_seen_at": "2026-12-10T06:05:48Z"
     },
     {
       "id": "hn-50803342",
@@ -2234,7 +2264,7 @@
       },
       "created_at": "2026-11-01T19:50:56Z",
       "first_seen_at": "2026-12-05T03:53:58Z",
-      "last_seen_at": "2026-12-10T00:08:24Z"
+      "last_seen_at": "2026-12-10T06:05:48Z"
     },
     {
       "id": "hn-50800511",
@@ -2299,34 +2329,32 @@
       "last_seen_at": "2026-12-06T12:03:42Z"
     },
     {
-      "id": "hn-50821360",
-      "dedupe_key": "url:https://news.ycombinator.com/item?id=50821360",
-      "source": "hn_ask_pain",
-      "source_label": "HN Ask HN (Pain Points)",
-      "title": "Ask HN: How would you verify a developer's skills in the age of AI?",
-      "url": "https://news.ycombinator.com/item?id=50821360",
-      "discussion_url": "https://news.ycombinator.com/item?id=50821360",
-      "summary": "I built and currently run a job platform, and one problem I'm trying to solve is technical skill verification. Good developers are struggling to find jobs, while employers are overwhelmed with spam applications. Coding tests are easy to pass with AI, and technical interviews are ",
-      "author": "josephzhang0602",
+      "id": "hn-50831784",
+      "dedupe_key": "url:https://canaryfile.com",
+      "source": "hn_show_hn",
+      "source_label": "HN Show HN",
+      "title": "Show HN: Canaryfile. Post-quantum E2EE file sending",
+      "url": "https://canaryfile.com",
+      "discussion_url": "https://news.ycombinator.com/item?id=50831784",
+      "summary": "For the curious and the paranoid. Encrypted on your device with AES-256-GCM. Hybrid ML-KEM + X25519 protects the file key.",
+      "author": "flood1980",
       "metric_primary_label": "points",
-      "metric_primary": 6,
+      "metric_primary": 27,
       "metric_secondary_label": "comments",
-      "metric_secondary": 8,
+      "metric_secondary": 6,
       "language": null,
-      "tags": [
-        "ai"
-      ],
+      "tags": [],
       "suggested_rail": "Stripe",
       "score": 36,
       "score_breakdown": {
-        "engagement": 13,
-        "monetization": 3,
-        "hook": 5,
+        "engagement": 18,
+        "monetization": 0,
+        "hook": 3,
         "recency": 15
       },
-      "created_at": "2026-12-09T11:35:32Z",
-      "first_seen_at": "2026-12-09T12:04:31Z",
-      "last_seen_at": "2026-12-10T00:08:24Z"
+      "created_at": "2026-12-10T00:56:54Z",
+      "first_seen_at": "2026-12-10T06:05:48Z",
+      "last_seen_at": "2026-12-10T06:05:48Z"
     },
     {
       "id": "hn-50801595",
@@ -2422,7 +2450,7 @@
       },
       "created_at": "2026-12-09T14:06:39Z",
       "first_seen_at": "2026-12-09T18:04:23Z",
-      "last_seen_at": "2026-12-10T00:08:24Z"
+      "last_seen_at": "2026-12-10T06:05:48Z"
     },
     {
       "id": "hn-50780608",
@@ -2485,7 +2513,7 @@
       },
       "created_at": "2026-10-01T15:18:07Z",
       "first_seen_at": "2026-12-05T03:53:58Z",
-      "last_seen_at": "2026-12-10T00:08:24Z"
+      "last_seen_at": "2026-12-10T06:05:48Z"
     },
     {
       "id": "hn-50781207",
@@ -2575,7 +2603,7 @@
       },
       "created_at": "2026-12-08T13:08:08Z",
       "first_seen_at": "2026-12-08T18:03:56Z",
-      "last_seen_at": "2026-12-10T00:08:24Z"
+      "last_seen_at": "2026-12-10T06:05:48Z"
     },
     {
       "id": "hn-50716611",
@@ -2781,6 +2809,36 @@
       "last_seen_at": "2026-12-09T06:05:37Z"
     },
     {
+      "id": "hn-50814968",
+      "dedupe_key": "url:https://news.ycombinator.com/item?id=50814968",
+      "source": "hn_ask_pain",
+      "source_label": "HN Ask HN (Pain Points)",
+      "title": "Ask HN: Is anyone else concerned about online banking these days?",
+      "url": "https://news.ycombinator.com/item?id=50814968",
+      "discussion_url": "https://news.ycombinator.com/item?id=50814968",
+      "summary": "How is everyone handling banking these days? With the recent NSA cryptography announcement, the widespread outages of many large companies, and large scale LLM hacking attempts, it feels increasingly risky to have a large fraction of your money in one, digitally accessible place.",
+      "author": "losvedir",
+      "metric_primary_label": "points",
+      "metric_primary": 3,
+      "metric_secondary_label": "comments",
+      "metric_secondary": 5,
+      "language": null,
+      "tags": [
+        "llm"
+      ],
+      "suggested_rail": "Stripe",
+      "score": 34,
+      "score_breakdown": {
+        "engagement": 10,
+        "monetization": 4,
+        "hook": 5,
+        "recency": 15
+      },
+      "created_at": "2026-12-08T21:37:21Z",
+      "first_seen_at": "2026-12-09T00:06:25Z",
+      "last_seen_at": "2026-12-10T06:05:48Z"
+    },
+    {
       "id": "hn-50771349",
       "dedupe_key": "url:https://news.ycombinator.com/item?id=50771349",
       "source": "hn_ask_pain",
@@ -2841,7 +2899,7 @@
       },
       "created_at": "2026-12-09T22:59:07Z",
       "first_seen_at": "2026-12-10T00:08:24Z",
-      "last_seen_at": "2026-12-10T00:08:24Z"
+      "last_seen_at": "2026-12-10T06:05:48Z"
     },
     {
       "id": "hn-50777205",
@@ -2963,36 +3021,6 @@
       "created_at": "2026-12-07T01:12:37Z",
       "first_seen_at": "2026-12-07T06:06:24Z",
       "last_seen_at": "2026-12-07T06:06:24Z"
-    },
-    {
-      "id": "hn-50814968",
-      "dedupe_key": "url:https://news.ycombinator.com/item?id=50814968",
-      "source": "hn_ask_pain",
-      "source_label": "HN Ask HN (Pain Points)",
-      "title": "Ask HN: Is anyone else concerned about online banking these days?",
-      "url": "https://news.ycombinator.com/item?id=50814968",
-      "discussion_url": "https://news.ycombinator.com/item?id=50814968",
-      "summary": "How is everyone handling banking these days? With the recent NSA cryptography announcement, the widespread outages of many large companies, and large scale LLM hacking attempts, it feels increasingly risky to have a large fraction of your money in one, digitally accessible place.",
-      "author": "losvedir",
-      "metric_primary_label": "points",
-      "metric_primary": 2,
-      "metric_secondary_label": "comments",
-      "metric_secondary": 5,
-      "language": null,
-      "tags": [
-        "llm"
-      ],
-      "suggested_rail": "Stripe",
-      "score": 33,
-      "score_breakdown": {
-        "engagement": 9,
-        "monetization": 4,
-        "hook": 5,
-        "recency": 15
-      },
-      "created_at": "2026-12-08T21:37:21Z",
-      "first_seen_at": "2026-12-09T00:06:25Z",
-      "last_seen_at": "2026-12-10T00:08:24Z"
     },
     {
       "id": "hn-50805391",
@@ -3356,6 +3384,36 @@
       "last_seen_at": "2026-12-05T03:55:12Z"
     },
     {
+      "id": "hn-50831767",
+      "dedupe_key": "url:https://earthskip.com?place=starbase&trace=hn",
+      "source": "hn_show_hn",
+      "source_label": "HN Show HN",
+      "title": "Show HN: I'm building SpaceX Starbase at 1:1 scale in the browser (Three.js)",
+      "url": "https://earthskip.com/?place=starbase&trace=hn",
+      "discussion_url": "https://news.ycombinator.com/item?id=50831767",
+      "summary": "Hi HN — I'm building Earthskip, a browser-based 1:1 playable replica of real-world places in Three.js/WebGL with zero app install (Santa Monica Promenade, Paris, Kyoto, SF, and for the last two days SpaceX Starbase in Boca Chica, TX). I'm linking directly to Starbase because it's",
+      "author": "kevinl8888",
+      "metric_primary_label": "points",
+      "metric_primary": 3,
+      "metric_secondary_label": "comments",
+      "metric_secondary": 4,
+      "language": null,
+      "tags": [
+        "browser"
+      ],
+      "suggested_rail": "Stripe",
+      "score": 31,
+      "score_breakdown": {
+        "engagement": 10,
+        "monetization": 0,
+        "hook": 6,
+        "recency": 15
+      },
+      "created_at": "2026-12-10T00:55:26Z",
+      "first_seen_at": "2026-12-10T06:05:48Z",
+      "last_seen_at": "2026-12-10T06:05:48Z"
+    },
+    {
       "id": "hn-50805363",
       "dedupe_key": "url:https://modeloop.app",
       "source": "hn_show_hn",
@@ -3444,7 +3502,7 @@
       },
       "created_at": "2026-12-08T21:23:27Z",
       "first_seen_at": "2026-12-09T00:06:25Z",
-      "last_seen_at": "2026-12-10T00:08:24Z"
+      "last_seen_at": "2026-12-10T06:05:48Z"
     },
     {
       "id": "hn-50825231",
@@ -4143,6 +4201,36 @@
       "last_seen_at": "2026-12-06T00:07:02Z"
     },
     {
+      "id": "hn-50833546",
+      "dedupe_key": "url:https://news.ycombinator.com/item?id=50833546",
+      "source": "hn_ask_pain",
+      "source_label": "HN Ask HN (Pain Points)",
+      "title": "Who owns my AI data",
+      "url": "https://news.ycombinator.com/item?id=50833546",
+      "discussion_url": "https://news.ycombinator.com/item?id=50833546",
+      "summary": "There are now widespread usage of AI in just about everything on the internet. So when I interact with AI (coding, analyzing emails, all the other truly dumb things that have AI in them (my TV ...really?)do I own the data that is the queries and results or does the AI company own",
+      "author": "Berniek",
+      "metric_primary_label": "points",
+      "metric_primary": 2,
+      "metric_secondary_label": "comments",
+      "metric_secondary": 2,
+      "language": null,
+      "tags": [
+        "ai"
+      ],
+      "suggested_rail": "Stripe",
+      "score": 30,
+      "score_breakdown": {
+        "engagement": 7,
+        "monetization": 3,
+        "hook": 5,
+        "recency": 15
+      },
+      "created_at": "2026-12-10T04:35:13Z",
+      "first_seen_at": "2026-12-10T06:05:48Z",
+      "last_seen_at": "2026-12-10T06:05:48Z"
+    },
+    {
       "id": "hn-50821277",
       "dedupe_key": "url:https://contextwaise.com",
       "source": "hn_show_hn",
@@ -4295,6 +4383,37 @@
       "created_at": "2026-12-02T18:35:02Z",
       "first_seen_at": "2026-12-06T06:04:17Z",
       "last_seen_at": "2026-12-06T06:04:17Z"
+    },
+    {
+      "id": "hn-50832927",
+      "dedupe_key": "url:https://github.com/standardapplied/helios-benchmark",
+      "source": "hn_show_hn",
+      "source_label": "HN Show HN",
+      "title": "Show HN: Benchmarking six Java AI agent libs on scripted local server",
+      "url": "https://github.com/standardapplied/helios-benchmark",
+      "discussion_url": "https://news.ycombinator.com/item?id=50832927",
+      "summary": "",
+      "author": "uday_singlr",
+      "metric_primary_label": "points",
+      "metric_primary": 1,
+      "metric_secondary_label": "comments",
+      "metric_secondary": 1,
+      "language": null,
+      "tags": [
+        "agent",
+        "ai"
+      ],
+      "suggested_rail": "BTC/Lightning + Stripe",
+      "score": 30,
+      "score_breakdown": {
+        "engagement": 5,
+        "monetization": 7,
+        "hook": 3,
+        "recency": 15
+      },
+      "created_at": "2026-12-10T03:03:16Z",
+      "first_seen_at": "2026-12-10T06:05:48Z",
+      "last_seen_at": "2026-12-10T06:05:48Z"
     },
     {
       "id": "hn-50828821",
@@ -4633,6 +4752,36 @@
       "last_seen_at": "2026-12-05T12:04:02Z"
     },
     {
+      "id": "hn-50833056",
+      "dedupe_key": "url:https://github.com/tanin47/programmable-tooltip",
+      "source": "hn_show_hn",
+      "source_label": "HN Show HN",
+      "title": "Show HN: Programmable Tooltip for Mac – Select text on any app and take action",
+      "url": "https://github.com/tanin47/programmable-tooltip",
+      "discussion_url": "https://news.ycombinator.com/item?id=50833056",
+      "summary": "Hi HNers, I've made Programmable Tooltip for Mac. Select text in any app, activate the tooltip, and choose the action you want to perform. You program the available actions based on the input using a Ruby or Python script (or any language, really). At Stripe, I used it 100+ times",
+      "author": "tanin",
+      "metric_primary_label": "points",
+      "metric_primary": 3,
+      "metric_secondary_label": "comments",
+      "metric_secondary": 0,
+      "language": null,
+      "tags": [
+        "stripe"
+      ],
+      "suggested_rail": "Stripe",
+      "score": 29,
+      "score_breakdown": {
+        "engagement": 5,
+        "monetization": 6,
+        "hook": 3,
+        "recency": 15
+      },
+      "created_at": "2026-12-10T03:18:51Z",
+      "first_seen_at": "2026-12-10T06:05:48Z",
+      "last_seen_at": "2026-12-10T06:05:48Z"
+    },
+    {
       "id": "hn-50818149",
       "dedupe_key": "url:https://github.com/Muthu324/shiv-cli",
       "source": "hn_show_hn",
@@ -4934,6 +5083,34 @@
       "last_seen_at": "2026-12-09T12:04:31Z"
     },
     {
+      "id": "hn-50833907",
+      "dedupe_key": "url:https://awill.co/uwb-pt1",
+      "source": "hn_show_hn",
+      "source_label": "HN Show HN",
+      "title": "Show HN: Ultra-wideband pt. 1 – how it works",
+      "url": "https://awill.co/uwb-pt1",
+      "discussion_url": "https://news.ycombinator.com/item?id=50833907",
+      "summary": "an introduction to magical technology known as ultra-wideband(uwb).",
+      "author": "aaronw122",
+      "metric_primary_label": "points",
+      "metric_primary": 5,
+      "metric_secondary_label": "comments",
+      "metric_secondary": 2,
+      "language": null,
+      "tags": [],
+      "suggested_rail": "Stripe",
+      "score": 28,
+      "score_breakdown": {
+        "engagement": 10,
+        "monetization": 0,
+        "hook": 3,
+        "recency": 15
+      },
+      "created_at": "2026-12-10T05:26:16Z",
+      "first_seen_at": "2026-12-10T06:05:48Z",
+      "last_seen_at": "2026-12-10T06:05:48Z"
+    },
+    {
       "id": "hn-50802843",
       "dedupe_key": "url:https://mouthfle.hahamoment.dev",
       "source": "hn_show_hn",
@@ -5165,7 +5342,7 @@
       },
       "created_at": "2026-12-09T08:37:47Z",
       "first_seen_at": "2026-12-09T12:04:31Z",
-      "last_seen_at": "2026-12-10T00:08:24Z"
+      "last_seen_at": "2026-12-10T06:05:48Z"
     },
     {
       "id": "hn-50820947",
@@ -5343,7 +5520,7 @@
       },
       "created_at": "2026-12-09T16:57:41Z",
       "first_seen_at": "2026-12-09T18:04:23Z",
-      "last_seen_at": "2026-12-10T00:08:24Z"
+      "last_seen_at": "2026-12-10T06:05:48Z"
     },
     {
       "id": "hn-50823711",
@@ -5371,7 +5548,7 @@
       },
       "created_at": "2026-12-09T15:24:05Z",
       "first_seen_at": "2026-12-09T18:04:23Z",
-      "last_seen_at": "2026-12-10T00:08:24Z"
+      "last_seen_at": "2026-12-10T06:05:48Z"
     },
     {
       "id": "hn-50823726",
@@ -5401,7 +5578,7 @@
       },
       "created_at": "2026-12-09T15:24:54Z",
       "first_seen_at": "2026-12-09T18:04:23Z",
-      "last_seen_at": "2026-12-10T00:08:24Z"
+      "last_seen_at": "2026-12-10T06:05:48Z"
     },
     {
       "id": "hn-50820839",
@@ -5959,7 +6136,7 @@
       },
       "created_at": "2026-06-08T02:32:21Z",
       "first_seen_at": "2026-12-05T03:53:58Z",
-      "last_seen_at": "2026-12-10T00:08:24Z"
+      "last_seen_at": "2026-12-10T06:05:48Z"
     },
     {
       "id": "hn-50814458",
@@ -6163,7 +6340,7 @@
       },
       "created_at": "2026-12-09T09:57:37Z",
       "first_seen_at": "2026-12-09T12:04:31Z",
-      "last_seen_at": "2026-12-10T00:08:24Z"
+      "last_seen_at": "2026-12-10T06:05:48Z"
     },
     {
       "id": "hn-50799475",
@@ -6849,36 +7026,6 @@
       "last_seen_at": "2026-12-06T18:03:33Z"
     },
     {
-      "id": "hn-50785524",
-      "dedupe_key": "url:https://github.com/HimitsuShell/HimitsuObfuscator",
-      "source": "hn_show_hn",
-      "source_label": "HN Show HN",
-      "title": "Show HN: HimitsuObfuscator – Whitelist LLVM C++ Obfuscator Against AI/Reversers",
-      "url": "https://github.com/HimitsuShell/HimitsuObfuscator",
-      "discussion_url": "https://news.ycombinator.com/item?id=50785524",
-      "summary": "",
-      "author": "mushstory",
-      "metric_primary_label": "points",
-      "metric_primary": 3,
-      "metric_secondary_label": "comments",
-      "metric_secondary": 0,
-      "language": null,
-      "tags": [
-        "ai"
-      ],
-      "suggested_rail": "Stripe",
-      "score": 26,
-      "score_breakdown": {
-        "engagement": 5,
-        "monetization": 3,
-        "hook": 3,
-        "recency": 15
-      },
-      "created_at": "2026-12-06T17:13:52Z",
-      "first_seen_at": "2026-12-06T18:03:33Z",
-      "last_seen_at": "2026-12-06T18:03:33Z"
-    },
-    {
       "id": "hn-50776821",
       "dedupe_key": "url:https://original-thinking.github.io",
       "source": "hn_show_hn",
@@ -7027,6 +7174,36 @@
       "created_at": "2026-12-04T22:06:00Z",
       "first_seen_at": "2026-12-05T03:53:58Z",
       "last_seen_at": "2026-12-05T03:55:12Z"
+    },
+    {
+      "id": "hn-50830951",
+      "dedupe_key": "url:https://github.com/sandover/plasmite",
+      "source": "hn_show_hn",
+      "source_label": "HN Show HN",
+      "title": "Show HN: Plasmite 2.0 – Schemaless IPC for agent swarms and small devices",
+      "url": "https://github.com/sandover/plasmite",
+      "discussion_url": "https://news.ycombinator.com/item?id=50830951",
+      "summary": "Plasmite is a schemaless, minimal, inspectable IPC library that is (IMHO) fun to use. I'm seeking to make it the easiest default choice for (a) agents communicating (b) sensors and small devices exchanging data. Programs, agents and devices pub & sub messages to channels called \"",
+      "author": "sandover",
+      "metric_primary_label": "points",
+      "metric_primary": 2,
+      "metric_secondary_label": "comments",
+      "metric_secondary": 0,
+      "language": null,
+      "tags": [
+        "agent"
+      ],
+      "suggested_rail": "BTC/Lightning + Stripe",
+      "score": 26,
+      "score_breakdown": {
+        "engagement": 4,
+        "monetization": 4,
+        "hook": 3,
+        "recency": 15
+      },
+      "created_at": "2026-12-09T23:38:48Z",
+      "first_seen_at": "2026-12-10T00:08:24Z",
+      "last_seen_at": "2026-12-10T06:05:48Z"
     },
     {
       "id": "hn-50828281",
@@ -7509,32 +7686,32 @@
       "last_seen_at": "2026-12-05T12:04:02Z"
     },
     {
-      "id": "hn-50806747",
-      "dedupe_key": "url:https://news.ycombinator.com/item?id=50806747",
-      "source": "hn_ask_pain",
-      "source_label": "HN Ask HN (Pain Points)",
-      "title": "The Lean Bug-Free Hypothesis: An Implicit Assumption That Should Be Explicit",
-      "url": "https://news.ycombinator.com/item?id=50806747",
-      "discussion_url": "https://news.ycombinator.com/item?id=50806747",
-      "summary": "Whenever we claim that a theorem has been proved in Lean, we should explicitly state what we could call the Lean Bug-Free Hypothesis. So for example what as been proved recently would be LBFH => RH. One could argue that traditional mathematical proofs also rely on implicit assump",
-      "author": "IcarusOverTheVo",
+      "id": "hn-50832931",
+      "dedupe_key": "url:https://github.com/HimitsuShell/HimitsuObfuscator",
+      "source": "hn_show_hn",
+      "source_label": "HN Show HN",
+      "title": "Show HN: HimitsuObfuscator – a stable C/C++ obfuscator built on LLVM 17",
+      "url": "https://github.com/HimitsuShell/HimitsuObfuscator",
+      "discussion_url": "https://news.ycombinator.com/item?id=50832931",
+      "summary": "",
+      "author": "mushstory",
       "metric_primary_label": "points",
       "metric_primary": 1,
       "metric_secondary_label": "comments",
-      "metric_secondary": 3,
+      "metric_secondary": 0,
       "language": null,
       "tags": [],
       "suggested_rail": "Stripe",
       "score": 26,
       "score_breakdown": {
-        "engagement": 6,
+        "engagement": 3,
         "monetization": 0,
-        "hook": 5,
+        "hook": 3,
         "recency": 15
       },
-      "created_at": "2026-12-08T11:06:28Z",
-      "first_seen_at": "2026-12-08T12:03:57Z",
-      "last_seen_at": "2026-12-10T00:08:24Z"
+      "created_at": "2026-12-10T03:03:39Z",
+      "first_seen_at": "2026-12-06T18:03:33Z",
+      "last_seen_at": "2026-12-10T06:05:48Z"
     },
     {
       "id": "hn-50823118",
@@ -7564,6 +7741,64 @@
       },
       "created_at": "2026-12-09T14:38:22Z",
       "first_seen_at": "2026-12-09T18:04:23Z",
+      "last_seen_at": "2026-12-10T06:05:48Z"
+    },
+    {
+      "id": "hn-50831799",
+      "dedupe_key": "url:https://github.com/bizbooks-pro/bizbooks-pro-mcp",
+      "source": "hn_show_hn",
+      "source_label": "HN Show HN",
+      "title": "Show HN: Let Claude read your small-business books (read-only MCP and OAuth)",
+      "url": "https://github.com/bizbooks-pro/bizbooks-pro-mcp",
+      "discussion_url": "https://news.ycombinator.com/item?id=50831799",
+      "summary": "",
+      "author": "KenBeckwitt",
+      "metric_primary_label": "points",
+      "metric_primary": 1,
+      "metric_secondary_label": "comments",
+      "metric_secondary": 0,
+      "language": null,
+      "tags": [
+        "mcp"
+      ],
+      "suggested_rail": "BTC/Lightning + Stripe",
+      "score": 26,
+      "score_breakdown": {
+        "engagement": 3,
+        "monetization": 5,
+        "hook": 3,
+        "recency": 15
+      },
+      "created_at": "2026-12-10T00:59:23Z",
+      "first_seen_at": "2026-12-10T06:05:48Z",
+      "last_seen_at": "2026-12-10T06:05:48Z"
+    },
+    {
+      "id": "hn-50806747",
+      "dedupe_key": "url:https://news.ycombinator.com/item?id=50806747",
+      "source": "hn_ask_pain",
+      "source_label": "HN Ask HN (Pain Points)",
+      "title": "The Lean Bug-Free Hypothesis: An Implicit Assumption That Should Be Explicit",
+      "url": "https://news.ycombinator.com/item?id=50806747",
+      "discussion_url": "https://news.ycombinator.com/item?id=50806747",
+      "summary": "Whenever we claim that a theorem has been proved in Lean, we should explicitly state what we could call the Lean Bug-Free Hypothesis. So for example what as been proved recently would be LBFH => RH. One could argue that traditional mathematical proofs also rely on implicit assump",
+      "author": "IcarusOverTheVo",
+      "metric_primary_label": "points",
+      "metric_primary": 1,
+      "metric_secondary_label": "comments",
+      "metric_secondary": 3,
+      "language": null,
+      "tags": [],
+      "suggested_rail": "Stripe",
+      "score": 26,
+      "score_breakdown": {
+        "engagement": 6,
+        "monetization": 0,
+        "hook": 5,
+        "recency": 15
+      },
+      "created_at": "2026-12-08T11:06:28Z",
+      "first_seen_at": "2026-12-08T12:03:57Z",
       "last_seen_at": "2026-12-10T00:08:24Z"
     },
     {
@@ -8121,6 +8356,64 @@
       "created_at": "2026-09-02T12:17:19Z",
       "first_seen_at": "2026-12-06T12:03:42Z",
       "last_seen_at": "2026-12-06T12:03:42Z"
+    },
+    {
+      "id": "hn-50832616",
+      "dedupe_key": "url:https://research.callable.com.ai/lipsync",
+      "source": "hn_show_hn",
+      "source_label": "HN Show HN",
+      "title": "Show HN: A 2.4M lipsync model that runs in the browser",
+      "url": "https://research.callable.com.ai/lipsync/",
+      "discussion_url": "https://news.ycombinator.com/item?id=50832616",
+      "summary": "no idea why no such thing existed so i trained and then distilled it. try it with a mic or a custom file. seems pretty fucking SOTA to me for it's size out of everything open-source/open-weight. the model takes in speech and outputs parameters for the face rig called FLAME2023-Op",
+      "author": "hidoba",
+      "metric_primary_label": "points",
+      "metric_primary": 2,
+      "metric_secondary_label": "comments",
+      "metric_secondary": 0,
+      "language": null,
+      "tags": [
+        "browser"
+      ],
+      "suggested_rail": "Stripe",
+      "score": 25,
+      "score_breakdown": {
+        "engagement": 4,
+        "monetization": 0,
+        "hook": 6,
+        "recency": 15
+      },
+      "created_at": "2026-12-10T02:25:28Z",
+      "first_seen_at": "2026-12-10T06:05:48Z",
+      "last_seen_at": "2026-12-10T06:05:48Z"
+    },
+    {
+      "id": "hn-50832583",
+      "dedupe_key": "url:https://rarestdaily.com",
+      "source": "hn_show_hn",
+      "source_label": "HN Show HN",
+      "title": "Show HN: A daily trivia game where rarer right answers score higher",
+      "url": "https://rarestdaily.com/",
+      "discussion_url": "https://news.ycombinator.com/item?id=50832583",
+      "summary": "",
+      "author": "ludydev",
+      "metric_primary_label": "points",
+      "metric_primary": 2,
+      "metric_secondary_label": "comments",
+      "metric_secondary": 2,
+      "language": null,
+      "tags": [],
+      "suggested_rail": "Stripe",
+      "score": 25,
+      "score_breakdown": {
+        "engagement": 7,
+        "monetization": 0,
+        "hook": 3,
+        "recency": 15
+      },
+      "created_at": "2026-12-10T02:23:31Z",
+      "first_seen_at": "2026-12-10T06:05:48Z",
+      "last_seen_at": "2026-12-10T06:05:48Z"
     },
     {
       "id": "hn-50829476",
@@ -8779,37 +9072,7 @@
       },
       "created_at": "2026-05-24T18:49:35Z",
       "first_seen_at": "2026-12-05T03:53:58Z",
-      "last_seen_at": "2026-12-10T00:08:24Z"
-    },
-    {
-      "id": "hn-50830951",
-      "dedupe_key": "url:https://github.com/sandover/plasmite",
-      "source": "hn_show_hn",
-      "source_label": "HN Show HN",
-      "title": "Show HN: Plasmite 2.0 – Schemaless IPC for agent swarms and small devices",
-      "url": "https://github.com/sandover/plasmite",
-      "discussion_url": "https://news.ycombinator.com/item?id=50830951",
-      "summary": "Plasmite is a schemaless, minimal, inspectable IPC library that is (IMHO) fun to use. I'm seeking to make it the easiest default choice for (a) agents communicating (b) sensors and small devices exchanging data. Programs, agents and devices pub & sub messages to channels called \"",
-      "author": "sandover",
-      "metric_primary_label": "points",
-      "metric_primary": 1,
-      "metric_secondary_label": "comments",
-      "metric_secondary": 0,
-      "language": null,
-      "tags": [
-        "agent"
-      ],
-      "suggested_rail": "BTC/Lightning + Stripe",
-      "score": 25,
-      "score_breakdown": {
-        "engagement": 3,
-        "monetization": 4,
-        "hook": 3,
-        "recency": 15
-      },
-      "created_at": "2026-12-09T23:38:48Z",
-      "first_seen_at": "2026-12-10T00:08:24Z",
-      "last_seen_at": "2026-12-10T00:08:24Z"
+      "last_seen_at": "2026-12-10T06:05:48Z"
     },
     {
       "id": "hn-50830815",
@@ -8839,7 +9102,37 @@
       },
       "created_at": "2026-12-09T23:28:15Z",
       "first_seen_at": "2026-12-10T00:08:24Z",
-      "last_seen_at": "2026-12-10T00:08:24Z"
+      "last_seen_at": "2026-12-10T06:05:48Z"
+    },
+    {
+      "id": "hn-50832312",
+      "dedupe_key": "url:https://yeet.xheldon.com",
+      "source": "hn_show_hn",
+      "source_label": "HN Show HN",
+      "title": "Show HN: Yeet – Trigger Mac Antigravity Agent from iOS Share and Translate",
+      "url": "https://yeet.xheldon.com",
+      "discussion_url": "https://news.ycombinator.com/item?id=50832312",
+      "summary": "",
+      "author": "Xheldon",
+      "metric_primary_label": "points",
+      "metric_primary": 1,
+      "metric_secondary_label": "comments",
+      "metric_secondary": 0,
+      "language": null,
+      "tags": [
+        "agent"
+      ],
+      "suggested_rail": "BTC/Lightning + Stripe",
+      "score": 25,
+      "score_breakdown": {
+        "engagement": 3,
+        "monetization": 4,
+        "hook": 3,
+        "recency": 15
+      },
+      "created_at": "2026-12-10T01:54:12Z",
+      "first_seen_at": "2026-12-10T06:05:48Z",
+      "last_seen_at": "2026-12-10T06:05:48Z"
     },
     {
       "id": "hn-50824970",
@@ -9615,7 +9908,35 @@
       },
       "created_at": "2026-06-15T07:22:03Z",
       "first_seen_at": "2026-12-05T03:53:58Z",
-      "last_seen_at": "2026-12-10T00:08:24Z"
+      "last_seen_at": "2026-12-10T06:05:48Z"
+    },
+    {
+      "id": "hn-50832216",
+      "dedupe_key": "url:https://github.com/natsuku-lab/batchplan",
+      "source": "hn_show_hn",
+      "source_label": "HN Show HN",
+      "title": "Show HN: Batchplan – plan many robot arms at once, on GPUs without CUDA",
+      "url": "https://github.com/natsuku-lab/batchplan",
+      "discussion_url": "https://news.ycombinator.com/item?id=50832216",
+      "summary": "",
+      "author": "natsuku",
+      "metric_primary_label": "points",
+      "metric_primary": 4,
+      "metric_secondary_label": "comments",
+      "metric_secondary": 0,
+      "language": null,
+      "tags": [],
+      "suggested_rail": "Stripe",
+      "score": 24,
+      "score_breakdown": {
+        "engagement": 6,
+        "monetization": 0,
+        "hook": 3,
+        "recency": 15
+      },
+      "created_at": "2026-12-10T01:44:11Z",
+      "first_seen_at": "2026-12-10T06:05:48Z",
+      "last_seen_at": "2026-12-10T06:05:48Z"
     },
     {
       "id": "hn-50797857",
@@ -9703,7 +10024,7 @@
       },
       "created_at": "2026-08-31T22:40:32Z",
       "first_seen_at": "2026-12-05T03:53:58Z",
-      "last_seen_at": "2026-12-10T00:08:24Z"
+      "last_seen_at": "2026-12-10T06:05:48Z"
     },
     {
       "id": "hn-50821736",
@@ -9731,7 +10052,7 @@
       },
       "created_at": "2026-12-09T12:23:35Z",
       "first_seen_at": "2026-12-09T18:04:23Z",
-      "last_seen_at": "2026-12-10T00:08:24Z"
+      "last_seen_at": "2026-12-10T06:05:48Z"
     },
     {
       "id": "hn-50828098",
@@ -10096,6 +10417,66 @@
       "created_at": "2026-12-05T14:30:08Z",
       "first_seen_at": "2026-12-05T18:03:34Z",
       "last_seen_at": "2026-12-05T18:03:34Z"
+    },
+    {
+      "id": "hn-50833977",
+      "dedupe_key": "url:https://embarko.ai",
+      "source": "hn_show_hn",
+      "source_label": "HN Show HN",
+      "title": "Show HN: Embarko – The shared home for work created with AI",
+      "url": "https://embarko.ai",
+      "discussion_url": "https://news.ycombinator.com/item?id=50833977",
+      "summary": "",
+      "author": "ankit100",
+      "metric_primary_label": "points",
+      "metric_primary": 1,
+      "metric_secondary_label": "comments",
+      "metric_secondary": 0,
+      "language": null,
+      "tags": [
+        "ai"
+      ],
+      "suggested_rail": "Stripe",
+      "score": 24,
+      "score_breakdown": {
+        "engagement": 3,
+        "monetization": 3,
+        "hook": 3,
+        "recency": 15
+      },
+      "created_at": "2026-12-10T05:39:17Z",
+      "first_seen_at": "2026-12-10T06:05:48Z",
+      "last_seen_at": "2026-12-10T06:05:48Z"
+    },
+    {
+      "id": "hn-50832555",
+      "dedupe_key": "url:https://nexaiz.com/free-apis",
+      "source": "hn_show_hn",
+      "source_label": "HN Show HN",
+      "title": "Show HN: 2,880 live-verified free public APIs and $0-token AI endpoints",
+      "url": "https://nexaiz.com/free-apis",
+      "discussion_url": "https://news.ycombinator.com/item?id=50832555",
+      "summary": "",
+      "author": "asifniaz_ai",
+      "metric_primary_label": "points",
+      "metric_primary": 1,
+      "metric_secondary_label": "comments",
+      "metric_secondary": 0,
+      "language": null,
+      "tags": [
+        "ai"
+      ],
+      "suggested_rail": "Stripe",
+      "score": 24,
+      "score_breakdown": {
+        "engagement": 3,
+        "monetization": 3,
+        "hook": 3,
+        "recency": 15
+      },
+      "created_at": "2026-12-10T02:20:48Z",
+      "first_seen_at": "2026-12-10T06:05:48Z",
+      "last_seen_at": "2026-12-10T06:05:48Z"
     },
     {
       "id": "hn-50830058",
@@ -11803,7 +12184,7 @@
       },
       "created_at": "2026-06-19T11:21:58Z",
       "first_seen_at": "2026-12-05T03:53:58Z",
-      "last_seen_at": "2026-12-10T00:08:24Z"
+      "last_seen_at": "2026-12-10T06:05:48Z"
     },
     {
       "id": "hn-50820995",
@@ -12139,7 +12520,35 @@
       },
       "created_at": "2026-12-09T09:11:41Z",
       "first_seen_at": "2026-12-09T12:04:31Z",
-      "last_seen_at": "2026-12-10T00:08:24Z"
+      "last_seen_at": "2026-12-10T06:05:48Z"
+    },
+    {
+      "id": "hn-50831073",
+      "dedupe_key": "url:https://myhn.mertdev.dev",
+      "source": "hn_show_hn",
+      "source_label": "HN Show HN",
+      "title": "Show HN: MyHN – HN Personalised with Jev",
+      "url": "https://myhn.mertdev.dev/",
+      "discussion_url": "https://news.ycombinator.com/item?id=50831073",
+      "summary": "You type your HN username and myHN re-rank today's top 200 HN stories for you. - reads your comments, submissions and favs - for each post, asks Jev \"would this reader click this post\" and \"would a typical HN user click the post\" - shows the 30 posts where you beat the typical re",
+      "author": "warthog",
+      "metric_primary_label": "points",
+      "metric_primary": 1,
+      "metric_secondary_label": "comments",
+      "metric_secondary": 1,
+      "language": null,
+      "tags": [],
+      "suggested_rail": "Stripe",
+      "score": 23,
+      "score_breakdown": {
+        "engagement": 5,
+        "monetization": 0,
+        "hook": 3,
+        "recency": 15
+      },
+      "created_at": "2026-12-09T23:47:11Z",
+      "first_seen_at": "2026-12-10T00:08:24Z",
+      "last_seen_at": "2026-12-10T06:05:48Z"
     },
     {
       "id": "hn-50827049",
@@ -12643,7 +13052,63 @@
       },
       "created_at": "2026-12-09T23:26:51Z",
       "first_seen_at": "2026-12-10T00:08:24Z",
-      "last_seen_at": "2026-12-10T00:08:24Z"
+      "last_seen_at": "2026-12-10T06:05:48Z"
+    },
+    {
+      "id": "hn-50832172",
+      "dedupe_key": "url:https://github.com/inkandswitch/universal-plugin",
+      "source": "hn_show_hn",
+      "source_label": "HN Show HN",
+      "title": "Show HN: Live-program synths and effects in JavaScript inside Logic and Ableton",
+      "url": "https://github.com/inkandswitch/universal-plugin",
+      "discussion_url": "https://news.ycombinator.com/item?id=50832172",
+      "summary": "",
+      "author": "awarth",
+      "metric_primary_label": "points",
+      "metric_primary": 2,
+      "metric_secondary_label": "comments",
+      "metric_secondary": 0,
+      "language": null,
+      "tags": [],
+      "suggested_rail": "Stripe",
+      "score": 22,
+      "score_breakdown": {
+        "engagement": 4,
+        "monetization": 0,
+        "hook": 3,
+        "recency": 15
+      },
+      "created_at": "2026-12-10T01:40:25Z",
+      "first_seen_at": "2026-12-10T06:05:48Z",
+      "last_seen_at": "2026-12-10T06:05:48Z"
+    },
+    {
+      "id": "hn-50831844",
+      "dedupe_key": "url:https://mcp.hermitbox.dev",
+      "source": "hn_show_hn",
+      "source_label": "HN Show HN",
+      "title": "Show HN: Paste one URL into Claude Code and it gets its own Linux machine",
+      "url": "https://mcp.hermitbox.dev",
+      "discussion_url": "https://news.ycombinator.com/item?id=50831844",
+      "summary": "",
+      "author": "v0id_user",
+      "metric_primary_label": "points",
+      "metric_primary": 2,
+      "metric_secondary_label": "comments",
+      "metric_secondary": 0,
+      "language": null,
+      "tags": [],
+      "suggested_rail": "Stripe",
+      "score": 22,
+      "score_breakdown": {
+        "engagement": 4,
+        "monetization": 0,
+        "hook": 3,
+        "recency": 15
+      },
+      "created_at": "2026-12-10T01:04:04Z",
+      "first_seen_at": "2026-12-10T06:05:48Z",
+      "last_seen_at": "2026-12-10T06:05:48Z"
     },
     {
       "id": "hn-50829595",
@@ -13934,7 +14399,7 @@
       },
       "created_at": "2026-10-29T18:35:50Z",
       "first_seen_at": "2026-12-05T03:53:58Z",
-      "last_seen_at": "2026-12-10T00:08:24Z"
+      "last_seen_at": "2026-12-10T06:05:48Z"
     },
     {
       "id": "hn-50102048",
@@ -13965,7 +14430,7 @@
       },
       "created_at": "2026-10-15T11:11:21Z",
       "first_seen_at": "2026-12-05T03:53:58Z",
-      "last_seen_at": "2026-12-10T00:08:24Z"
+      "last_seen_at": "2026-12-10T06:05:48Z"
     },
     {
       "id": "hn-49784264",
@@ -13996,7 +14461,7 @@
       },
       "created_at": "2026-09-21T07:46:22Z",
       "first_seen_at": "2026-12-05T03:53:58Z",
-      "last_seen_at": "2026-12-10T00:08:24Z"
+      "last_seen_at": "2026-12-10T06:05:48Z"
     },
     {
       "id": "hn-50831139",
@@ -14024,18 +14489,18 @@
       },
       "created_at": "2026-12-09T23:53:22Z",
       "first_seen_at": "2026-12-10T00:08:24Z",
-      "last_seen_at": "2026-12-10T00:08:24Z"
+      "last_seen_at": "2026-12-10T06:05:48Z"
     },
     {
-      "id": "hn-50831073",
-      "dedupe_key": "url:https://myhn.mertdev.dev",
+      "id": "hn-50833669",
+      "dedupe_key": "url:https://isaacquadron.dev",
       "source": "hn_show_hn",
       "source_label": "HN Show HN",
-      "title": "Show HN: MyHN – HN Personalised with Jev",
-      "url": "https://myhn.mertdev.dev/",
-      "discussion_url": "https://news.ycombinator.com/item?id=50831073",
-      "summary": "You type your HN username and myHN re-rank today's top 200 HN stories for you. - reads your comments, submissions and favs - for each post, asks Jev \"would this reader click this post\" and \"would a typical HN user click the post\" - shows the 30 posts where you beat the typical re",
-      "author": "warthog",
+      "title": "Show HN: Isaac SIM game for learning robot policy",
+      "url": "https://isaacquadron.dev",
+      "discussion_url": "https://news.ycombinator.com/item?id=50833669",
+      "summary": "Train locomotion and strategy policies that are submitted and run through a gauntlet to compete against other quad robots. All robots underneath are Unitree B2 robots fitted with turrets. Matches are run in Isaac Sim for full physics simulation.",
+      "author": "closetnerd",
       "metric_primary_label": "points",
       "metric_primary": 1,
       "metric_secondary_label": "comments",
@@ -14050,9 +14515,93 @@
         "hook": 3,
         "recency": 15
       },
-      "created_at": "2026-12-09T23:47:11Z",
-      "first_seen_at": "2026-12-10T00:08:24Z",
-      "last_seen_at": "2026-12-10T00:08:24Z"
+      "created_at": "2026-12-10T04:52:54Z",
+      "first_seen_at": "2026-12-10T06:05:48Z",
+      "last_seen_at": "2026-12-10T06:05:48Z"
+    },
+    {
+      "id": "hn-50832841",
+      "dedupe_key": "url:https://funsoundboard.com",
+      "source": "hn_show_hn",
+      "source_label": "HN Show HN",
+      "title": "Show HN: FunSoundboard – A free online meme soundboard and custom board maker",
+      "url": "https://www.funsoundboard.com",
+      "discussion_url": "https://news.ycombinator.com/item?id=50832841",
+      "summary": "",
+      "author": "zhonglinxin",
+      "metric_primary_label": "points",
+      "metric_primary": 1,
+      "metric_secondary_label": "comments",
+      "metric_secondary": 0,
+      "language": null,
+      "tags": [],
+      "suggested_rail": "Stripe",
+      "score": 21,
+      "score_breakdown": {
+        "engagement": 3,
+        "monetization": 0,
+        "hook": 3,
+        "recency": 15
+      },
+      "created_at": "2026-12-10T02:52:08Z",
+      "first_seen_at": "2026-12-10T06:05:48Z",
+      "last_seen_at": "2026-12-10T06:05:48Z"
+    },
+    {
+      "id": "hn-50832701",
+      "dedupe_key": "url:https://worldislands.org",
+      "source": "hn_show_hn",
+      "source_label": "HN Show HN",
+      "title": "Show HN: WorldIslands, a geography game where you grow an island as you learn",
+      "url": "https://worldislands.org",
+      "discussion_url": "https://news.ycombinator.com/item?id=50832701",
+      "summary": "",
+      "author": "egavizon",
+      "metric_primary_label": "points",
+      "metric_primary": 1,
+      "metric_secondary_label": "comments",
+      "metric_secondary": 0,
+      "language": null,
+      "tags": [],
+      "suggested_rail": "Stripe",
+      "score": 21,
+      "score_breakdown": {
+        "engagement": 3,
+        "monetization": 0,
+        "hook": 3,
+        "recency": 15
+      },
+      "created_at": "2026-12-10T02:35:08Z",
+      "first_seen_at": "2026-12-10T06:05:48Z",
+      "last_seen_at": "2026-12-10T06:05:48Z"
+    },
+    {
+      "id": "hn-50831958",
+      "dedupe_key": "url:https://nixieterminal.com",
+      "source": "hn_show_hn",
+      "source_label": "HN Show HN",
+      "title": "Show HN: I built a trading terminal style FIRE simulation suite",
+      "url": "https://nixieterminal.com",
+      "discussion_url": "https://news.ycombinator.com/item?id=50831958",
+      "summary": "Hey HN! This one is for all of you FIRE folks out there (and financial independence enthusiasts in general). If you're like me and obsessed with FIRE calculators and running Monte Carlo simulations, you probably realized that the offerings out there are subpar. Most of them are n",
+      "author": "JeppyG",
+      "metric_primary_label": "points",
+      "metric_primary": 1,
+      "metric_secondary_label": "comments",
+      "metric_secondary": 0,
+      "language": null,
+      "tags": [],
+      "suggested_rail": "Stripe",
+      "score": 21,
+      "score_breakdown": {
+        "engagement": 3,
+        "monetization": 0,
+        "hook": 3,
+        "recency": 15
+      },
+      "created_at": "2026-12-10T01:18:21Z",
+      "first_seen_at": "2026-12-10T06:05:48Z",
+      "last_seen_at": "2026-12-10T06:05:48Z"
     },
     {
       "id": "hn-50830010",
@@ -17863,7 +18412,7 @@
       },
       "created_at": "2026-06-12T14:18:58Z",
       "first_seen_at": "2026-12-05T03:53:58Z",
-      "last_seen_at": "2026-12-10T00:08:24Z"
+      "last_seen_at": "2026-12-10T06:05:48Z"
     },
     {
       "id": "hn-49027099",
@@ -17983,7 +18532,7 @@
       },
       "created_at": "2026-06-24T12:04:14Z",
       "first_seen_at": "2026-12-05T03:53:58Z",
-      "last_seen_at": "2026-12-10T00:08:24Z"
+      "last_seen_at": "2026-12-10T06:05:48Z"
     },
     {
       "id": "hn-48268326",
@@ -18097,7 +18646,7 @@
       },
       "created_at": "2026-08-28T19:06:01Z",
       "first_seen_at": "2026-12-05T03:53:58Z",
-      "last_seen_at": "2026-12-10T00:08:24Z"
+      "last_seen_at": "2026-12-10T06:05:48Z"
     },
     {
       "id": "hn-49373709",
@@ -18155,7 +18704,7 @@
       },
       "created_at": "2026-06-03T14:27:12Z",
       "first_seen_at": "2026-12-05T03:53:58Z",
-      "last_seen_at": "2026-12-10T00:08:24Z"
+      "last_seen_at": "2026-12-10T06:05:48Z"
     }
   ]
 }
