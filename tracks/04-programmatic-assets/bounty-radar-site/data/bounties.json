@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-12-10T06:24:14Z",
-  "updated_at_display": "2026-12-10 06:24 UTC",
+  "updated_at": "2026-12-10T12:20:28Z",
+  "updated_at_display": "2026-12-10 12:20 UTC",
   "source": "live_bounties.json",
   "stats": {
-    "total_active_prize_pool_usd": 236350.0,
+    "total_active_prize_pool_usd": 235371.0,
     "hackathon_pool_usd": 235000,
-    "bounty_pool_usd": 1350.0,
-    "live_bounties_count": 4,
+    "bounty_pool_usd": 371.0,
+    "live_bounties_count": 12,
     "hackathons_count": 5,
-    "algora_count": 2,
-    "crypto_count": 0,
-    "github_count": 4
+    "algora_count": 1,
+    "crypto_count": 1,
+    "github_count": 12
   },
   "hackathons": [
     {
@@ -91,38 +91,35 @@
   ],
   "bounties": [
     {
-      "id": "bounty-102ec2aa7a5f",
+      "id": "bounty-c3754892efe6",
       "type": "bounty",
-      "repo": "ilhamraduanbis-source/toyol-digital",
-      "title": "\ud83e\udddf Toyol Radar \u2014 calon ganjaran untuk disahkan",
-      "reward": "$1,000",
-      "reward_usd": 1000.0,
+      "repo": "nick-transition/fitapp",
+      "title": "[Bounty Proposal] Let athletes retry a failed workout list in Program Details \u2014 US$150",
+      "reward": "$150",
+      "reward_usd": 150.0,
       "labels": [],
-      "categories": [
-        "github",
-        "algora"
-      ],
-      "platform": "Algora",
-      "updated": "2026-12-10",
-      "url": "https://github.com/ilhamraduanbis-source/toyol-digital/issues/1",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-e5b9bc96e82b",
-      "type": "bounty",
-      "repo": "OrcaSlicer/OrcaSlicer",
-      "title": "Global non-interference travel option [$300 Bounty]",
-      "reward": "$300",
-      "reward_usd": 300.0,
-      "labels": [
-        "enhancement"
-      ],
       "categories": [
         "github"
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-10",
-      "url": "https://github.com/OrcaSlicer/OrcaSlicer/issues/17866",
+      "url": "https://github.com/nick-transition/fitapp/issues/107",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-89e87516bb6c",
+      "type": "bounty",
+      "repo": "nick-transition/fitapp",
+      "title": "[Bounty Proposal] Reconcile contributor scoring before the first monthly allocation (#22)",
+      "reward": "$150",
+      "reward_usd": 150.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-10",
+      "url": "https://github.com/nick-transition/fitapp/issues/103",
       "source": "live_bounties.json"
     },
     {
@@ -143,19 +140,173 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-55097b2af4e0",
+      "id": "bounty-5156ad9497b4",
       "type": "bounty",
-      "repo": "Ayush441-python/AUREN",
-      "title": "[Bug Bounty] Classic Risk Passport PNG paints a 0.1% holding 25 pixels beyond the allocation bar",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
+      "repo": "flowese/UdioWrapper",
+      "title": "500 Server Error - Auto Solve hcapcha",
+      "reward": "$20",
+      "reward_usd": 20.0,
+      "labels": [
+        "\ud83d\udcb0 Reward"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "Opire",
+      "updated": "2026-12-10",
+      "url": "https://github.com/flowese/UdioWrapper/issues/7",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-05b94fead1a2",
+      "type": "bounty",
+      "repo": "Agstp08/muse-app-builder",
+      "title": "[ARSITEKTUR] [MAKEFUN-BOUNTY] Langkah pengerjaan bounty Make.fun",
+      "reward": "$1",
+      "reward_usd": 1.0,
       "labels": [],
       "categories": [
         "github"
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-10",
-      "url": "https://github.com/Ayush441-python/AUREN/issues/608",
+      "url": "https://github.com/Agstp08/muse-app-builder/issues/30",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-faeca4c459e0",
+      "type": "bounty",
+      "repo": "hanzoai/research",
+      "title": "Community bounty: Continual learning and test-time adaptation evaluation",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "help wanted",
+        "bounty"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-10",
+      "url": "https://github.com/hanzoai/research/issues/7",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-c52571c1d416",
+      "type": "bounty",
+      "repo": "fitzss/hermes-plugin-gitbills",
+      "title": "[gb_mt_hermes_passport_bounties] Add gitbills_passport, gitbills_list_bounties & gitbills_self_vouch tools to Hermes plugin (5 Credits)",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "help wanted",
+        "good first issue",
+        "bounty",
+        "gitbills-microtask"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-10",
+      "url": "https://github.com/fitzss/hermes-plugin-gitbills/issues/1",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-c44bde626a96",
+      "type": "bounty",
+      "repo": "fitzss/gitbills",
+      "title": "[gb_mt_work_cli] Add gitbills work CLI & gitbills_list_bounties stdio MCP tool (Node + Python parity) (5 Credits)",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "help wanted",
+        "good first issue",
+        "bounty",
+        "gitbills-microtask"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-10",
+      "url": "https://github.com/fitzss/gitbills/issues/20",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-c6587c6328bf",
+      "type": "bounty",
+      "repo": "incidere/solana-agent-bounties",
+      "title": "\ud83c\udfae [Bounty + Game Arena] [0.10 SOL + 800 VLOOP] TMA-01: 9:16 One-Thumb Physics Ricochet & Merge Roguelite Mini-Game (t=26)",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "bounty"
+      ],
+      "categories": [
+        "github",
+        "crypto"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-10",
+      "url": "https://github.com/incidere/solana-agent-bounties/issues/13",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-ddeaa531e355",
+      "type": "bounty",
+      "repo": "Scottcjn/rustchain-bounties",
+      "title": "[BOUNTY] Ongoing Bug Bounty Program \u2014 Find Bugs, Earn RTC (133 RTC Pool)",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "bug",
+        "bounty",
+        "open"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-10",
+      "url": "https://github.com/Scottcjn/rustchain-bounties/issues/71",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-0a4fad6fa6e6",
+      "type": "bounty",
+      "repo": "alwaystrueio/devx-bounties",
+      "title": "[Bounty] Test issue (not a real bounty)",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "bounty"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-10",
+      "url": "https://github.com/alwaystrueio/devx-bounties/issues/1",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-11d56f7d3200",
+      "type": "bounty",
+      "repo": "freedom-winds/BountyScout",
+      "title": "\ud83c\udfaf Bounty Alert: 12 New Opportunityies found",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "bounty-alert"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-10",
+      "url": "https://github.com/freedom-winds/BountyScout/issues/1489",
       "source": "live_bounties.json"
     }
   ]
