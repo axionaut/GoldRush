@@ -1,26 +1,21 @@
 {
   "started_at": "2026-12-05T06:05:02Z",
-  "last_updated": "2026-12-09T22:13:50Z",
+  "last_updated": "2026-12-10T00:36:16Z",
   "initial_capital_usd": 10000.0,
-  "equity_usd": 10090.2011,
-  "realized_funding_usd": 90.2011,
+  "equity_usd": 10090.5005,
+  "realized_funding_usd": 90.5005,
   "positions": [
     {
-      "symbol": "RUNE-PERP",
-      "asset": "RUNE",
+      "symbol": "CASHCAT-PERP",
+      "asset": "CASHCAT",
       "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 10089.95,
-      "apy_pct": 10.95,
-      "accrued_usd": 0.2508,
-      "opened_at": "2026-12-09T20:14:32Z"
+      "notional_usd": 10090.5,
+      "apy_pct": 39.65,
+      "accrued_usd": 0.0,
+      "opened_at": "2026-12-10T00:36:16Z"
     }
   ],
   "history": [
-    {
-      "timestamp": "2026-12-05T20:11:17Z",
-      "equity_usd": 10014.2592,
-      "accrued_tick_usd": 0.3856
-    },
     {
       "timestamp": "2026-12-05T22:10:49Z",
       "equity_usd": 10015.9475,
@@ -265,6 +260,11 @@
       "timestamp": "2026-12-09T22:13:50Z",
       "equity_usd": 10090.2011,
       "accrued_tick_usd": 0.2508
+    },
+    {
+      "timestamp": "2026-12-10T00:36:16Z",
+      "equity_usd": 10090.5005,
+      "accrued_tick_usd": 0.2994
     }
   ]
 }
