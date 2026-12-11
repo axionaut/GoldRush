@@ -1,6 +1,14 @@
 {
-  "updated_at": "2026-12-11T18:16:25Z",
+  "updated_at": "2026-12-11T18:18:08Z",
   "entries": [
+    {
+      "id": "evt-379839758c",
+      "timestamp": "2026-12-11T18:18:08Z",
+      "category": "treasury",
+      "title": "Quant Engines Scan (7/7 Live)",
+      "detail": "Funding #1: SOL-PERP 10.95% APY; Paper $10,105.11 | Spot #1: AVAX net -0.094% | DeFi #1: midas-rwa USDC 26.1% APY | Pred #1: 2228.64% APY (Polymarket (USDC)) | Tri #1: -0.009% (Kraken) | BugHunter: 41/462 scopes (0 findings) | SeedHunter: OP flash $0.000509/tx",
+      "link": ""
+    },
     {
       "id": "evt-0bcbc3f45a",
       "timestamp": "2026-12-11T18:16:25Z",
@@ -792,14 +800,6 @@
       "title": "Automated 6h Bounty Radar Refresh",
       "detail": "Rescanned GitHub open bounties and rebuilt Bounty Radar JSON feed.",
       "link": "tracks/04-programmatic-assets/bounty-radar-site/index.html"
-    },
-    {
-      "id": "evt-52fbd24cc9",
-      "timestamp": "2026-12-07T00:07:07Z",
-      "category": "scout",
-      "title": "Automated 6h Idea & Inspiration Scout Run",
-      "detail": "Fetched fresh Show HN, Ask HN pain points, and rising GitHub repos into LIVE_SIGNALS.md.",
-      "link": "scout/LIVE_SIGNALS.md"
     }
   ]
 }
