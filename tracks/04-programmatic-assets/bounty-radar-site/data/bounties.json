@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-12-11T06:23:30Z",
-  "updated_at_display": "2026-12-11 06:23 UTC",
+  "updated_at": "2026-12-11T12:19:00Z",
+  "updated_at_display": "2026-12-11 12:19 UTC",
   "source": "live_bounties.json",
   "stats": {
-    "total_active_prize_pool_usd": 245450.0,
+    "total_active_prize_pool_usd": 235263.0,
     "hackathon_pool_usd": 235000,
-    "bounty_pool_usd": 10450.0,
+    "bounty_pool_usd": 263.0,
     "live_bounties_count": 10,
     "hackathons_count": 5,
-    "algora_count": 1,
-    "crypto_count": 0,
+    "algora_count": 2,
+    "crypto_count": 1,
     "github_count": 10
   },
   "hackathons": [
@@ -91,91 +91,22 @@
   ],
   "bounties": [
     {
-      "id": "bounty-4bbf78dd553f",
-      "type": "bounty",
-      "repo": "commaai/opendbc",
-      "title": "[$10k bounty] Ford F-150 2026 (TRON) support",
-      "reward": "$10,000",
-      "reward_usd": 10000.0,
-      "labels": [
-        "ford",
-        "car port",
-        "bounty"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-11",
-      "url": "https://github.com/commaai/opendbc/issues/3426",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-ed829f7bd755",
+      "id": "bounty-8bac4fbb95b4",
       "type": "bounty",
       "repo": "claude-builders-bounty/claude-builders-bounty",
-      "title": "[BOUNTY $100] HOOK: Pre-tool-use hook that blocks destructive bash commands",
-      "reward": "$100",
-      "reward_usd": 100.0,
+      "title": "[BOUNTY $200] WORKFLOW: n8n + Claude Code \u2014 automated weekly dev summary",
+      "reward": "$200",
+      "reward_usd": 200.0,
       "labels": [
         "bounty",
-        "hook",
-        "security"
+        "workflow"
       ],
       "categories": [
         "github"
       ],
       "platform": "Opire",
       "updated": "2026-12-11",
-      "url": "https://github.com/claude-builders-bounty/claude-builders-bounty/issues/3",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-9d5db065d065",
-      "type": "bounty",
-      "repo": "Tarsnap/kivaloo",
-      "title": "[bug bounty] serverpool: pruneaddrs() deletes the last remaining address, crashing serverpool_pick() (assert/SIGFPE), skips elements, and calls overlapping memcpy",
-      "reward": "$100",
-      "reward_usd": 100.0,
-      "labels": [],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-11",
-      "url": "https://github.com/Tarsnap/kivaloo/issues/448",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-6e3c56dd600d",
-      "type": "bounty",
-      "repo": "Tarsnap/kivaloo",
-      "title": "[bug bounty] s3: s3_request_queue_flush() does not decrement Q->reqsip, permanently deadlocking kivaloo-s3 after client disconnects",
-      "reward": "$100",
-      "reward_usd": 100.0,
-      "labels": [],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-11",
-      "url": "https://github.com/Tarsnap/kivaloo/issues/445",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-048c155dea7c",
-      "type": "bounty",
-      "repo": "Tarsnap/kivaloo",
-      "title": "[bug bounty] lbs-s3: deleteto_stop() frees struct deleteto on error while S3 callbacks still hold pointers to it (heap-use-after-free)",
-      "reward": "$100",
-      "reward_usd": 100.0,
-      "labels": [],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-11",
-      "url": "https://github.com/Tarsnap/kivaloo/issues/443",
+      "url": "https://github.com/claude-builders-bounty/claude-builders-bounty/issues/5",
       "source": "live_bounties.json"
     },
     {
@@ -196,71 +127,158 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-dbabb9caf6c8",
+      "id": "bounty-53194ba9a531",
       "type": "bounty",
-      "repo": "sidan-lab/vodka",
-      "title": "GitHoney bounty test (Preprod)",
+      "repo": "YieldAnchor/yield-general",
+      "title": "fix: initialize is unauthenticated, so a front-runner can capture admin on a fresh vault",
+      "reward": "$10",
+      "reward_usd": 10.0,
+      "labels": [
+        "bug"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-11",
+      "url": "https://github.com/YieldAnchor/yield-general/issues/8",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-102ec2aa7a5f",
+      "type": "bounty",
+      "repo": "ilhamraduanbis-source/toyol-digital",
+      "title": "\ud83e\udddf Toyol Radar \u2014 calon ganjaran untuk disahkan",
+      "reward": "$3",
+      "reward_usd": 3.0,
+      "labels": [],
+      "categories": [
+        "github",
+        "algora"
+      ],
+      "platform": "Algora",
+      "updated": "2026-12-11",
+      "url": "https://github.com/ilhamraduanbis-source/toyol-digital/issues/1",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-454d74e19451",
+      "type": "bounty",
+      "repo": "tari-project/special_contributions",
+      "title": "bounty for GHSA-mj9q-3cxw-wj55",
       "reward": "Unspecified",
       "reward_usd": 0.0,
       "labels": [
-        "githoney-bounty"
+        "retro-bounty",
+        "bounty-M"
       ],
       "categories": [
         "github"
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-11",
-      "url": "https://github.com/sidan-lab/vodka/issues/41",
+      "url": "https://github.com/tari-project/special_contributions/issues/819",
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-1a811fa0d69b",
+      "id": "bounty-e3b7431ab12d",
       "type": "bounty",
-      "repo": "freedom-winds/BountyScout",
-      "title": "\ud83c\udfaf Bounty Alert: 13 New Opportunityies found",
+      "repo": "janzeerOrg/janzeer-node",
+      "title": "[20 JNZ] Field report: a watch-only node for 7 days on your hardware",
       "reward": "Unspecified",
       "reward_usd": 0.0,
       "labels": [
-        "bounty-alert"
+        "documentation",
+        "help wanted",
+        "bounty"
       ],
       "categories": [
         "github"
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-11",
-      "url": "https://github.com/freedom-winds/BountyScout/issues/1490",
+      "url": "https://github.com/janzeerOrg/janzeer-node/issues/12",
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-ef568ca1a293",
+      "id": "bounty-6a14df4e2cb5",
       "type": "bounty",
-      "repo": "Tarsnap/kivaloo",
-      "title": "[bug bounty] lbs-s3: findlast.c:head() checks pointer status == 0 instead of hd.status == 0",
+      "repo": "janzeerOrg/janzeer-sdk-kotlin",
+      "title": "[100 JNZ] Android sample app",
       "reward": "Unspecified",
       "reward_usd": 0.0,
-      "labels": [],
+      "labels": [
+        "enhancement",
+        "help wanted",
+        "bounty"
+      ],
       "categories": [
         "github"
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-11",
-      "url": "https://github.com/Tarsnap/kivaloo/issues/450",
+      "url": "https://github.com/janzeerOrg/janzeer-sdk-kotlin/issues/14",
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-e517179b0716",
+      "id": "bounty-9f84f1e3ffec",
       "type": "bounty",
-      "repo": "Tarsnap/kivaloo",
-      "title": "[bug bounty] proto_s3: proto_s3_request_put() passes NULL to memcpy(..., 0) on zero-byte PUTs during normal lbs-s3 operation",
+      "repo": "janzeerOrg/janzeer-node",
+      "title": "[50 JNZ] Docker Compose: node, Prometheus and the Grafana dashboard",
       "reward": "Unspecified",
       "reward_usd": 0.0,
-      "labels": [],
+      "labels": [
+        "enhancement",
+        "help wanted",
+        "bounty"
+      ],
+      "categories": [
+        "github",
+        "crypto"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-11",
+      "url": "https://github.com/janzeerOrg/janzeer-node/issues/11",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-2b4d89414b72",
+      "type": "bounty",
+      "repo": "janzeerOrg/janzeer-cli",
+      "title": "[50 JNZ] Native macOS build of jz in CI",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "enhancement",
+        "help wanted",
+        "bounty"
+      ],
       "categories": [
         "github"
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-11",
-      "url": "https://github.com/Tarsnap/kivaloo/issues/449",
+      "url": "https://github.com/janzeerOrg/janzeer-cli/issues/13",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-c814b6d3fcc0",
+      "type": "bounty",
+      "repo": "janzeerOrg/janzeer-sdk-python",
+      "title": "[50 JNZ] Telegram bot example",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "enhancement",
+        "help wanted",
+        "bounty"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-11",
+      "url": "https://github.com/janzeerOrg/janzeer-sdk-python/issues/16",
       "source": "live_bounties.json"
     }
   ]

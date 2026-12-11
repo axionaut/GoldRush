@@ -1,19 +1,19 @@
 # Live Open GitHub Bounties
 
-*Last scanned: 2026-12-11 06:23 UTC | Verified open unassigned issues: 10 | Spam/non-bounty filtered: 55*
+*Last scanned: 2026-12-11 12:19 UTC | Verified open unassigned issues: 10 | Spam/non-bounty filtered: 55*
 
 > **Scanner Notes:**
 > - Query `"opire.dev" is:issue is:open no:assignee`: GitHub API rate limit/access block (HTTP 403). Stopped further queries while preserving collected results.
 
 | # | Repo | Issue Title | Source | Est. Reward | Labels | Updated | Link |
 |---|---|---|---|---|---|---|---|
-| 1 | `commaai/opendbc` | [$10k bounty] Ford F-150 2026 (TRON) support | GitHub Bounty | **$10,000** | ford, car port, bounty | 2026-12-11 | [Open Issue](https://github.com/commaai/opendbc/issues/3426) |
-| 2 | `claude-builders-bounty/claude-bu...` | [BOUNTY $100] HOOK: Pre-tool-use hook that blocks destructive bash... | Opire | **$100** | bounty, hook, security | 2026-12-11 | [Open Issue](https://github.com/claude-builders-bounty/claude-builders-bounty/issues/3) |
-| 3 | `Tarsnap/kivaloo` | [bug bounty] serverpool: pruneaddrs() deletes the last remaining ad... | GitHub Bounty | **$100** | — | 2026-12-11 | [Open Issue](https://github.com/Tarsnap/kivaloo/issues/448) |
-| 4 | `Tarsnap/kivaloo` | [bug bounty] s3: s3_request_queue_flush() does not decrement Q->req... | GitHub Bounty | **$100** | — | 2026-12-11 | [Open Issue](https://github.com/Tarsnap/kivaloo/issues/445) |
-| 5 | `Tarsnap/kivaloo` | [bug bounty] lbs-s3: deleteto_stop() frees struct deleteto on error... | GitHub Bounty | **$100** | — | 2026-12-11 | [Open Issue](https://github.com/Tarsnap/kivaloo/issues/443) |
-| 6 | `xpex-systems-ai/GXEON-Wallet-Com...` | Money Truth: reconcile Stripe LIVE orders and prove first external... | Algora | **$50** | — | 2026-11-04 | [Open Issue](https://github.com/xpex-systems-ai/GXEON-Wallet-Command-Center/issues/57) |
-| 7 | `sidan-lab/vodka` | GitHoney bounty test (Preprod) | GitHub Bounty | **Unspecified** | githoney-bounty | 2026-12-11 | [Open Issue](https://github.com/sidan-lab/vodka/issues/41) |
-| 8 | `freedom-winds/BountyScout` | 🎯 Bounty Alert: 13 New Opportunityies found | GitHub Bounty | **Unspecified** | bounty-alert | 2026-12-11 | [Open Issue](https://github.com/freedom-winds/BountyScout/issues/1490) |
-| 9 | `Tarsnap/kivaloo` | [bug bounty] lbs-s3: findlast.c:head() checks pointer status == 0 i... | GitHub Bounty | **Unspecified** | — | 2026-12-11 | [Open Issue](https://github.com/Tarsnap/kivaloo/issues/450) |
-| 10 | `Tarsnap/kivaloo` | [bug bounty] proto_s3: proto_s3_request_put() passes NULL to memcpy... | GitHub Bounty | **Unspecified** | — | 2026-12-11 | [Open Issue](https://github.com/Tarsnap/kivaloo/issues/449) |
+| 1 | `claude-builders-bounty/claude-bu...` | [BOUNTY $200] WORKFLOW: n8n + Claude Code — automated weekly dev su... | Opire | **$200** | bounty, workflow | 2026-12-11 | [Open Issue](https://github.com/claude-builders-bounty/claude-builders-bounty/issues/5) |
+| 2 | `xpex-systems-ai/GXEON-Wallet-Com...` | Money Truth: reconcile Stripe LIVE orders and prove first external... | Algora | **$50** | — | 2026-11-04 | [Open Issue](https://github.com/xpex-systems-ai/GXEON-Wallet-Command-Center/issues/57) |
+| 3 | `YieldAnchor/yield-general` | fix: initialize is unauthenticated, so a front-runner can capture a... | GitHub Bounty | **$10** | bug | 2026-12-11 | [Open Issue](https://github.com/YieldAnchor/yield-general/issues/8) |
+| 4 | `ilhamraduanbis-source/toyol-digital` | 🧟 Toyol Radar — calon ganjaran untuk disahkan | Algora | **$3** | — | 2026-12-11 | [Open Issue](https://github.com/ilhamraduanbis-source/toyol-digital/issues/1) |
+| 5 | `tari-project/special_contributions` | bounty for GHSA-mj9q-3cxw-wj55 | GitHub Bounty | **Unspecified** | retro-bounty, bounty-M | 2026-12-11 | [Open Issue](https://github.com/tari-project/special_contributions/issues/819) |
+| 6 | `janzeerOrg/janzeer-node` | [20 JNZ] Field report: a watch-only node for 7 days on your hardware | GitHub Bounty | **Unspecified** | documentation, help wanted, bounty | 2026-12-11 | [Open Issue](https://github.com/janzeerOrg/janzeer-node/issues/12) |
+| 7 | `janzeerOrg/janzeer-sdk-kotlin` | [100 JNZ] Android sample app | GitHub Bounty | **Unspecified** | enhancement, help wanted, bounty | 2026-12-11 | [Open Issue](https://github.com/janzeerOrg/janzeer-sdk-kotlin/issues/14) |
+| 8 | `janzeerOrg/janzeer-node` | [50 JNZ] Docker Compose: node, Prometheus and the Grafana dashboard | GitHub Bounty | **Unspecified** | enhancement, help wanted, bounty | 2026-12-11 | [Open Issue](https://github.com/janzeerOrg/janzeer-node/issues/11) |
+| 9 | `janzeerOrg/janzeer-cli` | [50 JNZ] Native macOS build of jz in CI | GitHub Bounty | **Unspecified** | enhancement, help wanted, bounty | 2026-12-11 | [Open Issue](https://github.com/janzeerOrg/janzeer-cli/issues/13) |
+| 10 | `janzeerOrg/janzeer-sdk-python` | [50 JNZ] Telegram bot example | GitHub Bounty | **Unspecified** | enhancement, help wanted, bounty | 2026-12-11 | [Open Issue](https://github.com/janzeerOrg/janzeer-sdk-python/issues/16) |
