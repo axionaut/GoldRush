@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-12-10T18:15:59Z",
-  "updated_at_display": "2026-12-10 18:15 UTC",
+  "updated_at": "2026-12-11T00:32:31Z",
+  "updated_at_display": "2026-12-11 00:32 UTC",
   "source": "live_bounties.json",
   "stats": {
-    "total_active_prize_pool_usd": 235150.0,
+    "total_active_prize_pool_usd": 235470.0,
     "hackathon_pool_usd": 235000,
-    "bounty_pool_usd": 150.0,
-    "live_bounties_count": 2,
+    "bounty_pool_usd": 470.0,
+    "live_bounties_count": 5,
     "hackathons_count": 5,
     "algora_count": 1,
     "crypto_count": 0,
-    "github_count": 2
+    "github_count": 5
   },
   "hackathons": [
     {
@@ -91,23 +91,21 @@
   ],
   "bounties": [
     {
-      "id": "bounty-ed829f7bd755",
+      "id": "bounty-df56900c8e66",
       "type": "bounty",
-      "repo": "claude-builders-bounty/claude-builders-bounty",
-      "title": "[BOUNTY $100] HOOK: Pre-tool-use hook that blocks destructive bash commands",
-      "reward": "$100",
-      "reward_usd": 100.0,
+      "repo": "gqrx-sdr/gqrx",
+      "title": "[Feature request] Basic TX support",
+      "reward": "$420",
+      "reward_usd": 420.0,
       "labels": [
-        "bounty",
-        "hook",
-        "security"
+        "feature"
       ],
       "categories": [
         "github"
       ],
-      "platform": "Opire",
-      "updated": "2026-12-10",
-      "url": "https://github.com/claude-builders-bounty/claude-builders-bounty/issues/3",
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-11",
+      "url": "https://github.com/gqrx-sdr/gqrx/issues/1336",
       "source": "live_bounties.json"
     },
     {
@@ -125,6 +123,61 @@
       "platform": "Algora",
       "updated": "2026-11-04",
       "url": "https://github.com/xpex-systems-ai/GXEON-Wallet-Command-Center/issues/57",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-c1678b7d15e2",
+      "type": "bounty",
+      "repo": "fitzss/valun-open",
+      "title": "Bounty #1 (Drop 1): the 30-second stranger challenge - check a second-hand note, decide, file your receipt",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "drop-1",
+        "e-circ-1"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-11",
+      "url": "https://github.com/fitzss/valun-open/issues/7",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-21ebc6a6b5a5",
+      "type": "bounty",
+      "repo": "Rohank143/BountyScout",
+      "title": "\ud83c\udfaf Bounty Alert: 7 New Opportunityies found",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "bounty-alert"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-10",
+      "url": "https://github.com/Rohank143/BountyScout/issues/184",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-3f41f54622c5",
+      "type": "bounty",
+      "repo": "dev-kp-eloper/BountyScout",
+      "title": "\ud83c\udfaf Bounty Alert: 7 New Opportunityies found",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "bounty-alert"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-10",
+      "url": "https://github.com/dev-kp-eloper/BountyScout/issues/1842",
       "source": "live_bounties.json"
     }
   ]
