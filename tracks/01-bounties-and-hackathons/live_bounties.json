@@ -1,19 +1,69 @@
 {
-  "scanned_at": "2026-12-11T00:32:31Z",
-  "count": 5,
+  "scanned_at": "2026-12-11T06:23:30Z",
+  "count": 10,
   "items": [
     {
-      "repo": "gqrx-sdr/gqrx",
-      "title": "[Feature request] Basic TX support",
+      "repo": "commaai/opendbc",
+      "title": "[$10k bounty] Ford F-150 2026 (TRON) support",
       "source": "GitHub Bounty",
-      "reward": "$420",
-      "score": 420.0,
+      "reward": "$10,000",
+      "score": 10000.0,
       "labels": [
-        "feature"
+        "ford",
+        "car port",
+        "bounty"
       ],
       "updated": "2026-12-11",
-      "url": "https://github.com/gqrx-sdr/gqrx/issues/1336",
-      "comments": 15
+      "url": "https://github.com/commaai/opendbc/issues/3426",
+      "comments": 14
+    },
+    {
+      "repo": "claude-builders-bounty/claude-builders-bounty",
+      "title": "[BOUNTY $100] HOOK: Pre-tool-use hook that blocks destructive bash commands",
+      "source": "Opire",
+      "reward": "$100",
+      "score": 100.0,
+      "labels": [
+        "bounty",
+        "hook",
+        "security"
+      ],
+      "updated": "2026-12-11",
+      "url": "https://github.com/claude-builders-bounty/claude-builders-bounty/issues/3",
+      "comments": 1906
+    },
+    {
+      "repo": "Tarsnap/kivaloo",
+      "title": "[bug bounty] serverpool: pruneaddrs() deletes the last remaining address, crashing serverpool_pick() (assert/SIGFPE), skips elements, and calls overlapping memcpy",
+      "source": "GitHub Bounty",
+      "reward": "$100",
+      "score": 100.0,
+      "labels": [],
+      "updated": "2026-12-11",
+      "url": "https://github.com/Tarsnap/kivaloo/issues/448",
+      "comments": 1
+    },
+    {
+      "repo": "Tarsnap/kivaloo",
+      "title": "[bug bounty] s3: s3_request_queue_flush() does not decrement Q->reqsip, permanently deadlocking kivaloo-s3 after client disconnects",
+      "source": "GitHub Bounty",
+      "reward": "$100",
+      "score": 100.0,
+      "labels": [],
+      "updated": "2026-12-11",
+      "url": "https://github.com/Tarsnap/kivaloo/issues/445",
+      "comments": 1
+    },
+    {
+      "repo": "Tarsnap/kivaloo",
+      "title": "[bug bounty] lbs-s3: deleteto_stop() frees struct deleteto on error while S3 callbacks still hold pointers to it (heap-use-after-free)",
+      "source": "GitHub Bounty",
+      "reward": "$100",
+      "score": 100.0,
+      "labels": [],
+      "updated": "2026-12-11",
+      "url": "https://github.com/Tarsnap/kivaloo/issues/443",
+      "comments": 1
     },
     {
       "repo": "xpex-systems-ai/GXEON-Wallet-Command-Center",
@@ -27,43 +77,51 @@
       "comments": 14
     },
     {
-      "repo": "fitzss/valun-open",
-      "title": "Bounty #1 (Drop 1): the 30-second stranger challenge - check a second-hand note, decide, file your receipt",
+      "repo": "sidan-lab/vodka",
+      "title": "GitHoney bounty test (Preprod)",
       "source": "GitHub Bounty",
       "reward": "Unspecified",
       "score": 0.0,
       "labels": [
-        "drop-1",
-        "e-circ-1"
+        "githoney-bounty"
       ],
       "updated": "2026-12-11",
-      "url": "https://github.com/fitzss/valun-open/issues/7",
-      "comments": 0
+      "url": "https://github.com/sidan-lab/vodka/issues/41",
+      "comments": 6
     },
     {
-      "repo": "Rohank143/BountyScout",
-      "title": "🎯 Bounty Alert: 7 New Opportunityies found",
+      "repo": "freedom-winds/BountyScout",
+      "title": "🎯 Bounty Alert: 13 New Opportunityies found",
       "source": "GitHub Bounty",
       "reward": "Unspecified",
       "score": 0.0,
       "labels": [
         "bounty-alert"
       ],
-      "updated": "2026-12-10",
-      "url": "https://github.com/Rohank143/BountyScout/issues/184",
+      "updated": "2026-12-11",
+      "url": "https://github.com/freedom-winds/BountyScout/issues/1490",
       "comments": 0
     },
     {
-      "repo": "dev-kp-eloper/BountyScout",
-      "title": "🎯 Bounty Alert: 7 New Opportunityies found",
+      "repo": "Tarsnap/kivaloo",
+      "title": "[bug bounty] lbs-s3: findlast.c:head() checks pointer status == 0 instead of hd.status == 0",
       "source": "GitHub Bounty",
       "reward": "Unspecified",
       "score": 0.0,
-      "labels": [
-        "bounty-alert"
-      ],
-      "updated": "2026-12-10",
-      "url": "https://github.com/dev-kp-eloper/BountyScout/issues/1842",
+      "labels": [],
+      "updated": "2026-12-11",
+      "url": "https://github.com/Tarsnap/kivaloo/issues/450",
+      "comments": 0
+    },
+    {
+      "repo": "Tarsnap/kivaloo",
+      "title": "[bug bounty] proto_s3: proto_s3_request_put() passes NULL to memcpy(..., 0) on zero-byte PUTs during normal lbs-s3 operation",
+      "source": "GitHub Bounty",
+      "reward": "Unspecified",
+      "score": 0.0,
+      "labels": [],
+      "updated": "2026-12-11",
+      "url": "https://github.com/Tarsnap/kivaloo/issues/449",
       "comments": 0
     }
   ]
