@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-12-11T12:19:00Z",
-  "updated_at_display": "2026-12-11 12:19 UTC",
+  "updated_at": "2026-12-11T18:16:25Z",
+  "updated_at_display": "2026-12-11 18:16 UTC",
   "source": "live_bounties.json",
   "stats": {
-    "total_active_prize_pool_usd": 235263.0,
+    "total_active_prize_pool_usd": 235360.0,
     "hackathon_pool_usd": 235000,
-    "bounty_pool_usd": 263.0,
-    "live_bounties_count": 10,
+    "bounty_pool_usd": 360.0,
+    "live_bounties_count": 4,
     "hackathons_count": 5,
-    "algora_count": 2,
-    "crypto_count": 1,
-    "github_count": 10
+    "algora_count": 1,
+    "crypto_count": 2,
+    "github_count": 4
   },
   "hackathons": [
     {
@@ -91,22 +91,21 @@
   ],
   "bounties": [
     {
-      "id": "bounty-8bac4fbb95b4",
+      "id": "bounty-e5b9bc96e82b",
       "type": "bounty",
-      "repo": "claude-builders-bounty/claude-builders-bounty",
-      "title": "[BOUNTY $200] WORKFLOW: n8n + Claude Code \u2014 automated weekly dev summary",
-      "reward": "$200",
-      "reward_usd": 200.0,
+      "repo": "OrcaSlicer/OrcaSlicer",
+      "title": "Global non-interference travel option [$300 Bounty]",
+      "reward": "$300",
+      "reward_usd": 300.0,
       "labels": [
-        "bounty",
-        "workflow"
+        "enhancement"
       ],
       "categories": [
         "github"
       ],
-      "platform": "Opire",
+      "platform": "GitHub Bounty",
       "updated": "2026-12-11",
-      "url": "https://github.com/claude-builders-bounty/claude-builders-bounty/issues/5",
+      "url": "https://github.com/OrcaSlicer/OrcaSlicer/issues/17866",
       "source": "live_bounties.json"
     },
     {
@@ -127,110 +126,35 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-53194ba9a531",
+      "id": "bounty-3c6e3a9de2b5",
       "type": "bounty",
-      "repo": "YieldAnchor/yield-general",
-      "title": "fix: initialize is unauthenticated, so a front-runner can capture admin on a fresh vault",
+      "repo": "bad-antics/lateralus-lang",
+      "title": "[bounty] Go to Definition opens the adjacent variable after emoji in the same line",
       "reward": "$10",
       "reward_usd": 10.0,
-      "labels": [
-        "bug"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-11",
-      "url": "https://github.com/YieldAnchor/yield-general/issues/8",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-102ec2aa7a5f",
-      "type": "bounty",
-      "repo": "ilhamraduanbis-source/toyol-digital",
-      "title": "\ud83e\udddf Toyol Radar \u2014 calon ganjaran untuk disahkan",
-      "reward": "$3",
-      "reward_usd": 3.0,
       "labels": [],
       "categories": [
         "github",
-        "algora"
-      ],
-      "platform": "Algora",
-      "updated": "2026-12-11",
-      "url": "https://github.com/ilhamraduanbis-source/toyol-digital/issues/1",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-454d74e19451",
-      "type": "bounty",
-      "repo": "tari-project/special_contributions",
-      "title": "bounty for GHSA-mj9q-3cxw-wj55",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [
-        "retro-bounty",
-        "bounty-M"
-      ],
-      "categories": [
-        "github"
+        "crypto"
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-11",
-      "url": "https://github.com/tari-project/special_contributions/issues/819",
+      "url": "https://github.com/bad-antics/lateralus-lang/issues/1803",
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-e3b7431ab12d",
+      "id": "bounty-a312af3152ba",
       "type": "bounty",
-      "repo": "janzeerOrg/janzeer-node",
-      "title": "[20 JNZ] Field report: a watch-only node for 7 days on your hardware",
+      "repo": "incidere/solana-agent-bounties",
+      "title": "\ud83e\ude99 [Bounty] [0.10 SOL Zero-Gas] Grounded Passage Citation Verifier & Abstention DPO Pair Synthesizer (t=21)",
       "reward": "Unspecified",
       "reward_usd": 0.0,
       "labels": [
-        "documentation",
         "help wanted",
-        "bounty"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-11",
-      "url": "https://github.com/janzeerOrg/janzeer-node/issues/12",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-6a14df4e2cb5",
-      "type": "bounty",
-      "repo": "janzeerOrg/janzeer-sdk-kotlin",
-      "title": "[100 JNZ] Android sample app",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [
-        "enhancement",
-        "help wanted",
-        "bounty"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-11",
-      "url": "https://github.com/janzeerOrg/janzeer-sdk-kotlin/issues/14",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-9f84f1e3ffec",
-      "type": "bounty",
-      "repo": "janzeerOrg/janzeer-node",
-      "title": "[50 JNZ] Docker Compose: node, Prometheus and the Grafana dashboard",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [
-        "enhancement",
-        "help wanted",
-        "bounty"
+        "bounty",
+        "solana",
+        "zero-gas",
+        "ai-agent"
       ],
       "categories": [
         "github",
@@ -238,47 +162,7 @@
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-11",
-      "url": "https://github.com/janzeerOrg/janzeer-node/issues/11",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-2b4d89414b72",
-      "type": "bounty",
-      "repo": "janzeerOrg/janzeer-cli",
-      "title": "[50 JNZ] Native macOS build of jz in CI",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [
-        "enhancement",
-        "help wanted",
-        "bounty"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-11",
-      "url": "https://github.com/janzeerOrg/janzeer-cli/issues/13",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-c814b6d3fcc0",
-      "type": "bounty",
-      "repo": "janzeerOrg/janzeer-sdk-python",
-      "title": "[50 JNZ] Telegram bot example",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [
-        "enhancement",
-        "help wanted",
-        "bounty"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-11",
-      "url": "https://github.com/janzeerOrg/janzeer-sdk-python/issues/16",
+      "url": "https://github.com/incidere/solana-agent-bounties/issues/6",
       "source": "live_bounties.json"
     }
   ]
