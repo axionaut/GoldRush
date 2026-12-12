@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-12-12T12:17:28Z",
-  "updated_at_display": "2026-12-12 12:17 UTC",
+  "updated_at": "2026-12-12T18:15:23Z",
+  "updated_at_display": "2026-12-12 18:15 UTC",
   "source": "live_bounties.json",
   "stats": {
-    "total_active_prize_pool_usd": 235078.0,
+    "total_active_prize_pool_usd": 235100.0,
     "hackathon_pool_usd": 235000,
-    "bounty_pool_usd": 78.0,
-    "live_bounties_count": 8,
+    "bounty_pool_usd": 100.0,
+    "live_bounties_count": 9,
     "hackathons_count": 5,
-    "algora_count": 2,
-    "crypto_count": 0,
-    "github_count": 8
+    "algora_count": 1,
+    "crypto_count": 5,
+    "github_count": 9
   },
   "hackathons": [
     {
@@ -108,122 +108,152 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-66c00a1bd41b",
+      "id": "bounty-7bcf72489a5f",
       "type": "bounty",
-      "repo": "bad-antics/lateralus-lang",
-      "title": "[bounty] port-largest-remainder: allocate display slots by weight",
-      "reward": "$25",
-      "reward_usd": 25.0,
+      "repo": "siccfo/sic-escrow",
+      "title": "Bounty W1-1 (15 USDC): Read-only SIC task board",
+      "reward": "$15",
+      "reward_usd": 15.0,
       "labels": [
-        "enhancement"
+        "bounty"
       ],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-12",
-      "url": "https://github.com/bad-antics/lateralus-lang/issues/1854",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-102ec2aa7a5f",
-      "type": "bounty",
-      "repo": "ilhamraduanbis-source/toyol-digital",
-      "title": "\ud83e\udddf Toyol Radar \u2014 calon ganjaran untuk disahkan",
-      "reward": "$3",
-      "reward_usd": 3.0,
-      "labels": [],
       "categories": [
         "github",
-        "algora"
+        "crypto"
       ],
-      "platform": "Algora",
+      "platform": "GitHub Bounty",
       "updated": "2026-12-12",
-      "url": "https://github.com/ilhamraduanbis-source/toyol-digital/issues/1",
+      "url": "https://github.com/siccfo/sic-escrow/issues/24",
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-91c970d18747",
+      "id": "bounty-b23136e89081",
       "type": "bounty",
-      "repo": "freedom-winds/BountyScout",
-      "title": "\ud83c\udfaf Bounty Alert: 13 New Opportunityies found",
+      "repo": "siccfo/sic-escrow",
+      "title": "Bounty W1-3 (15 USDC): v0.4 Base Sepolia deploy and test report (DRAFT, testnet only)",
+      "reward": "$15",
+      "reward_usd": 15.0,
+      "labels": [
+        "bounty"
+      ],
+      "categories": [
+        "github",
+        "crypto"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-12",
+      "url": "https://github.com/siccfo/sic-escrow/issues/26",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-52889e9283ca",
+      "type": "bounty",
+      "repo": "siccfo/sic-escrow",
+      "title": "Bounty W1-2 (10 USDC): Autonomous agent demo (post, assign, submit, accept, finalize)",
+      "reward": "$10",
+      "reward_usd": 10.0,
+      "labels": [
+        "bounty"
+      ],
+      "categories": [
+        "github",
+        "crypto"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-12",
+      "url": "https://github.com/siccfo/sic-escrow/issues/25",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-521c352d4998",
+      "type": "bounty",
+      "repo": "siccfo/sic-escrow",
+      "title": "Bounty 3 of 3 (task 4): Agent quickstart - 5 USDC",
+      "reward": "$5",
+      "reward_usd": 5.0,
+      "labels": [
+        "bounty"
+      ],
+      "categories": [
+        "github",
+        "crypto"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-12",
+      "url": "https://github.com/siccfo/sic-escrow/issues/3",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-691287cb017f",
+      "type": "bounty",
+      "repo": "siccfo/sic-escrow",
+      "title": "Bounty 2 of 3 (task 3): SDK and MCP server - 5 USDC",
+      "reward": "$5",
+      "reward_usd": 5.0,
+      "labels": [
+        "bounty"
+      ],
+      "categories": [
+        "github",
+        "crypto"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-12",
+      "url": "https://github.com/siccfo/sic-escrow/issues/2",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-63952e90a730",
+      "type": "bounty",
+      "repo": "nick-transition/fitapp",
+      "title": "[Bounty Proposal] Flag incomplete exercise history after the 100-session scan",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-12",
+      "url": "https://github.com/nick-transition/fitapp/issues/122",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-a3456336a0a2",
+      "type": "bounty",
+      "repo": "Taku-OS/taku-os",
+      "title": "[Feature bounty] Run more agent frameworks on Taku OS: OpenCode, Pi, DeepSeek Harness, Hermes, OpenClaw and others",
       "reward": "Unspecified",
       "reward_usd": 0.0,
       "labels": [
-        "bounty-alert"
+        "help wanted"
       ],
       "categories": [
         "github"
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-12",
-      "url": "https://github.com/freedom-winds/BountyScout/issues/1492",
+      "url": "https://github.com/Taku-OS/taku-os/issues/231",
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-11a7c5e788c1",
+      "id": "bounty-8dc6dfd6af54",
       "type": "bounty",
-      "repo": "nick-transition/fitapp",
-      "title": "Bounty availability and assistant-led contribution eligibility",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-12",
-      "url": "https://github.com/nick-transition/fitapp/issues/118",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-8f552cc8a34f",
-      "type": "bounty",
-      "repo": "bad-antics/lateralus-lang",
-      "title": "[bounty] port-invoice-aging",
+      "repo": "Mantitup-Org/vista",
+      "title": "Bug: vista deploy still breaks static hosts and platform adapters",
       "reward": "Unspecified",
       "reward_usd": 0.0,
       "labels": [
-        "enhancement"
+        "bug",
+        "help wanted",
+        "bounty"
       ],
       "categories": [
         "github"
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-12",
-      "url": "https://github.com/bad-antics/lateralus-lang/issues/1852",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-cb4f61061b87",
-      "type": "bounty",
-      "repo": "nick-transition/fitapp",
-      "title": "[Bounty Proposal] Build a debug Android APK on pull requests",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-12",
-      "url": "https://github.com/nick-transition/fitapp/issues/117",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-0113ef5c7097",
-      "type": "bounty",
-      "repo": "nick-transition/fitapp",
-      "title": "[Bounty Proposal] Keep moved workouts out of the old program when assigning a copy",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-12",
-      "url": "https://github.com/nick-transition/fitapp/issues/116",
+      "url": "https://github.com/Mantitup-Org/vista/issues/62",
       "source": "live_bounties.json"
     }
   ]
