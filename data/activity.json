@@ -1,6 +1,14 @@
 {
-  "updated_at": "2026-12-12T00:08:01Z",
+  "updated_at": "2026-12-12T00:32:48Z",
   "entries": [
+    {
+      "id": "evt-9165caeeeb",
+      "timestamp": "2026-12-12T00:32:48Z",
+      "category": "bounty",
+      "title": "Automated 6h Bounty Radar Refresh",
+      "detail": "Rescanned GitHub open bounties and rebuilt Bounty Radar JSON feed.",
+      "link": "tracks/04-programmatic-assets/bounty-radar-site/index.html"
+    },
     {
       "id": "evt-d43d965846",
       "timestamp": "2026-12-12T00:08:01Z",
@@ -791,14 +799,6 @@
       "category": "x402",
       "title": "Sprint 17: EVM TX Sign Guard & Wallet Approvals Live (24 Routes)",
       "detail": "Deployed tx_guard.mjs ($0.03 /v1/tx-sign-guard, $0.02 /v1/wallet-approvals, guard_evm_tx MCP tool) to Cloudflare Worker and indexed across x402scan (23 registered), 402index, Ultravioleta DAO, Official MCP Registry v4.2.0, and 1ly.store.",
-      "link": "https://goldrush-x402-api.goldrush-axionaut.workers.dev/health"
-    },
-    {
-      "id": "evt-sprint16-mcp",
-      "timestamp": "2026-12-07T03:06:00Z",
-      "category": "x402",
-      "title": "Sprint 16: x402 & MCP Crawler 404/405 Fixes Deployed",
-      "detail": "Fixed POST /mcp HTTP 200 JSON-RPC conformance, DELETE/HEAD/batch handling, unpaid GET->402 on POST routes, and added /mcp/server-card, /.well-known/ard.json, /.well-known/ai-catalog.json, /skill.md, and /.well-known/security.txt live.",
       "link": "https://goldrush-x402-api.goldrush-axionaut.workers.dev/health"
     }
   ]
