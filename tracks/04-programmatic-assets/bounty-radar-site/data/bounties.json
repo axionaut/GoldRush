@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-12-12T06:21:27Z",
-  "updated_at_display": "2026-12-12 06:21 UTC",
+  "updated_at": "2026-12-12T12:17:28Z",
+  "updated_at_display": "2026-12-12 12:17 UTC",
   "source": "live_bounties.json",
   "stats": {
-    "total_active_prize_pool_usd": 235053.0,
+    "total_active_prize_pool_usd": 235078.0,
     "hackathon_pool_usd": 235000,
-    "bounty_pool_usd": 53.0,
-    "live_bounties_count": 3,
+    "bounty_pool_usd": 78.0,
+    "live_bounties_count": 8,
     "hackathons_count": 5,
     "algora_count": 2,
     "crypto_count": 0,
-    "github_count": 3
+    "github_count": 8
   },
   "hackathons": [
     {
@@ -108,6 +108,24 @@
       "source": "live_bounties.json"
     },
     {
+      "id": "bounty-66c00a1bd41b",
+      "type": "bounty",
+      "repo": "bad-antics/lateralus-lang",
+      "title": "[bounty] port-largest-remainder: allocate display slots by weight",
+      "reward": "$25",
+      "reward_usd": 25.0,
+      "labels": [
+        "enhancement"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-12",
+      "url": "https://github.com/bad-antics/lateralus-lang/issues/1854",
+      "source": "live_bounties.json"
+    },
+    {
       "id": "bounty-102ec2aa7a5f",
       "type": "bounty",
       "repo": "ilhamraduanbis-source/toyol-digital",
@@ -125,21 +143,87 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-1a1cf79a82f9",
+      "id": "bounty-91c970d18747",
       "type": "bounty",
-      "repo": "Adeolu05/zec-bounty-alerts",
-      "title": "ZecHub bounty: Traducci\u00f3n de Ingl\u00e9s a Espa\u00f1ol | Zcash Shielded News 47 (0.025 ZEC)",
+      "repo": "freedom-winds/BountyScout",
+      "title": "\ud83c\udfaf Bounty Alert: 13 New Opportunityies found",
       "reward": "Unspecified",
       "reward_usd": 0.0,
       "labels": [
-        "zechub-bounty"
+        "bounty-alert"
       ],
       "categories": [
         "github"
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-12",
-      "url": "https://github.com/Adeolu05/zec-bounty-alerts/issues/50",
+      "url": "https://github.com/freedom-winds/BountyScout/issues/1492",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-11a7c5e788c1",
+      "type": "bounty",
+      "repo": "nick-transition/fitapp",
+      "title": "Bounty availability and assistant-led contribution eligibility",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-12",
+      "url": "https://github.com/nick-transition/fitapp/issues/118",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-8f552cc8a34f",
+      "type": "bounty",
+      "repo": "bad-antics/lateralus-lang",
+      "title": "[bounty] port-invoice-aging",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "enhancement"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-12",
+      "url": "https://github.com/bad-antics/lateralus-lang/issues/1852",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-cb4f61061b87",
+      "type": "bounty",
+      "repo": "nick-transition/fitapp",
+      "title": "[Bounty Proposal] Build a debug Android APK on pull requests",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-12",
+      "url": "https://github.com/nick-transition/fitapp/issues/117",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-0113ef5c7097",
+      "type": "bounty",
+      "repo": "nick-transition/fitapp",
+      "title": "[Bounty Proposal] Keep moved workouts out of the old program when assigning a copy",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-12",
+      "url": "https://github.com/nick-transition/fitapp/issues/116",
       "source": "live_bounties.json"
     }
   ]
