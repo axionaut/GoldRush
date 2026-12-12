@@ -1,6 +1,14 @@
 {
-  "updated_at": "2026-12-11T22:14:09Z",
+  "updated_at": "2026-12-12T00:08:01Z",
   "entries": [
+    {
+      "id": "evt-d43d965846",
+      "timestamp": "2026-12-12T00:08:01Z",
+      "category": "scout",
+      "title": "Automated 6h Idea & Inspiration Scout Run",
+      "detail": "Fetched fresh Show HN, Ask HN pain points, and rising GitHub repos into LIVE_SIGNALS.md.",
+      "link": "scout/LIVE_SIGNALS.md"
+    },
     {
       "id": "evt-6bdee6add8",
       "timestamp": "2026-12-11T22:14:09Z",
@@ -792,14 +800,6 @@
       "title": "Sprint 16: x402 & MCP Crawler 404/405 Fixes Deployed",
       "detail": "Fixed POST /mcp HTTP 200 JSON-RPC conformance, DELETE/HEAD/batch handling, unpaid GET->402 on POST routes, and added /mcp/server-card, /.well-known/ard.json, /.well-known/ai-catalog.json, /skill.md, and /.well-known/security.txt live.",
       "link": "https://goldrush-x402-api.goldrush-axionaut.workers.dev/health"
-    },
-    {
-      "id": "evt-fb3bbd2d29",
-      "timestamp": "2026-12-07T02:19:08Z",
-      "category": "treasury",
-      "title": "Quant Engines Scan (7/7 Live)",
-      "detail": "Funding #1: CASHCAT-PERP 33.9% APY; Paper $10,032.40 | Spot #1: BTC net -0.0659% | DeFi #1: midas-rwa USDC 18.3% APY | Pred #1: 368.88% APY (Polymarket (USDC)) | Tri #1: -0.043% (Kraken) | BugHunter: 40/461 scopes (0 findings) | SeedHunter: OP flash $0.000511/tx",
-      "link": ""
     }
   ]
 }
