@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-12-13T12:17:44Z",
-  "updated_at_display": "2026-12-13 12:17 UTC",
+  "updated_at": "2026-12-13T18:15:19Z",
+  "updated_at_display": "2026-12-13 18:15 UTC",
   "source": "live_bounties.json",
   "stats": {
-    "total_active_prize_pool_usd": 235255.0,
+    "total_active_prize_pool_usd": 236160.0,
     "hackathon_pool_usd": 235000,
-    "bounty_pool_usd": 255.0,
-    "live_bounties_count": 8,
+    "bounty_pool_usd": 1160.0,
+    "live_bounties_count": 12,
     "hackathons_count": 5,
-    "algora_count": 1,
-    "crypto_count": 2,
-    "github_count": 8
+    "algora_count": 3,
+    "crypto_count": 3,
+    "github_count": 12
   },
   "hackathons": [
     {
@@ -91,38 +91,20 @@
   ],
   "bounties": [
     {
-      "id": "bounty-c5975f98bbe4",
+      "id": "bounty-102ec2aa7a5f",
       "type": "bounty",
-      "repo": "nick-transition/fitapp",
-      "title": "[Bounty Proposal] Keep the athlete\u2019s session list on the month shown in the calendar",
-      "reward": "$100",
-      "reward_usd": 100.0,
+      "repo": "ilhamraduanbis-source/toyol-digital",
+      "title": "\ud83e\udddf Toyol Radar \u2014 calon ganjaran untuk disahkan",
+      "reward": "$1,000",
+      "reward_usd": 1000.0,
       "labels": [],
       "categories": [
-        "github"
+        "github",
+        "algora"
       ],
-      "platform": "GitHub Bounty",
+      "platform": "Algora",
       "updated": "2026-12-13",
-      "url": "https://github.com/nick-transition/fitapp/issues/140",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-d1a60f0b5df4",
-      "type": "bounty",
-      "repo": "claude-builders-bounty/claude-builders-bounty",
-      "title": "[BOUNTY $75] TEMPLATE: CLAUDE.md for a Next.js + SQLite SaaS project",
-      "reward": "$75",
-      "reward_usd": 75.0,
-      "labels": [
-        "bounty",
-        "template"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "Opire",
-      "updated": "2026-12-13",
-      "url": "https://github.com/claude-builders-bounty/claude-builders-bounty/issues/2",
+      "url": "https://github.com/ilhamraduanbis-source/toyol-digital/issues/1",
       "source": "live_bounties.json"
     },
     {
@@ -143,13 +125,15 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-7bcf72489a5f",
+      "id": "bounty-c0f7643c1fb7",
       "type": "bounty",
-      "repo": "siccfo/sic-escrow",
-      "title": "Bounty W1-1 (15 USDC): Read-only SIC task board",
-      "reward": "$15",
-      "reward_usd": 15.0,
+      "repo": "relayhop/sn-monetization-runtime",
+      "title": "[radar] SN open bounty 2026-12-13T17:25",
+      "reward": "30,000 sats",
+      "reward_usd": 30.0,
       "labels": [
+        "radar",
+        "sn",
         "bounty"
       ],
       "categories": [
@@ -158,7 +142,41 @@
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-13",
-      "url": "https://github.com/siccfo/sic-escrow/issues/24",
+      "url": "https://github.com/relayhop/sn-monetization-runtime/issues/1470",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-5deed00a56ac",
+      "type": "bounty",
+      "repo": "bad-antics/lateralus-lang",
+      "title": "[bounty] Port a 29.97 fps drop-frame timecode converter from Python to Lateralus",
+      "reward": "$25",
+      "reward_usd": 25.0,
+      "labels": [
+        "enhancement"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-13",
+      "url": "https://github.com/bad-antics/lateralus-lang/issues/1942",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-c50f59cf3f60",
+      "type": "bounty",
+      "repo": "bad-antics/lateralus-lang",
+      "title": "[bounty] Native port of a Python Van Eck sequence generator",
+      "reward": "$25",
+      "reward_usd": 25.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-13",
+      "url": "https://github.com/bad-antics/lateralus-lang/issues/1939",
       "source": "live_bounties.json"
     },
     {
@@ -181,30 +199,50 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-1be521605043",
+      "id": "bounty-f6cf9ce04eec",
       "type": "bounty",
-      "repo": "lizTheDeveloper/privacy-the-game",
-      "title": "[opt-out check] TruePeopleSearch: test the removal flow end to end",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
+      "repo": "sharmiaalono/go-github",
+      "title": "\ud83c\udfaf Fix pagination inconsistency and parameter handling when `ListOptions.PerPage` is 0",
+      "reward": "$10",
+      "reward_usd": 10.0,
       "labels": [
         "bounty",
-        "bounty: medium",
-        "data-brokers"
+        "$10",
+        "bountyhub"
       ],
       "categories": [
-        "github"
+        "github",
+        "algora"
       ],
-      "platform": "GitHub Bounty",
+      "platform": "Algora",
       "updated": "2026-12-13",
-      "url": "https://github.com/lizTheDeveloper/privacy-the-game/issues/415",
+      "url": "https://github.com/sharmiaalono/go-github/issues/5",
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-335500520784",
+      "id": "bounty-521c352d4998",
       "type": "bounty",
-      "repo": "Egoushka/ghgate",
-      "title": "bounty: scope defect in PR #30 at .github/workflows/ci.yml:17",
+      "repo": "siccfo/sic-escrow",
+      "title": "Bounty 3 of 3 (task 4): Agent quickstart - 5 USDC",
+      "reward": "$5",
+      "reward_usd": 5.0,
+      "labels": [
+        "bounty"
+      ],
+      "categories": [
+        "github",
+        "crypto"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-13",
+      "url": "https://github.com/siccfo/sic-escrow/issues/3",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-fd727cabde0e",
+      "type": "bounty",
+      "repo": "nick-transition/fitapp",
+      "title": "[Bounty Proposal] Keep a scheduled workout in MCP history when update_session marks it complete",
       "reward": "Unspecified",
       "reward_usd": 0.0,
       "labels": [],
@@ -213,27 +251,55 @@
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-13",
-      "url": "https://github.com/Egoushka/ghgate/issues/31",
+      "url": "https://github.com/nick-transition/fitapp/issues/150",
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-3a8ce51de23d",
+      "id": "bounty-844dfe2e8892",
       "type": "bounty",
-      "repo": "lizTheDeveloper/privacy-the-game",
-      "title": "[find opt-out] Xactus, LLC: find the official opt-out route",
+      "repo": "Tarsnap/tarsnap",
+      "title": "[bug bounty] libarchive ISO9660 parse_rockridge_TF1() calls isodate17() on 7-byte timestamp (heap-buffer-overflow read)",
       "reward": "Unspecified",
       "reward_usd": 0.0,
-      "labels": [
-        "bounty",
-        "bounty: medium",
-        "data-brokers"
-      ],
+      "labels": [],
       "categories": [
         "github"
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-13",
-      "url": "https://github.com/lizTheDeveloper/privacy-the-game/issues/414",
+      "url": "https://github.com/Tarsnap/tarsnap/issues/1053",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-9263b1b882a3",
+      "type": "bounty",
+      "repo": "Tarsnap/tarsnap",
+      "title": "[bug bounty] libarchive ZIP process_extra() underflows unsigned short datasize on 0-length UT (0x5455) field (heap-buffer-overflow read)",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-13",
+      "url": "https://github.com/Tarsnap/tarsnap/issues/1052",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-196b60dfcb24",
+      "type": "bounty",
+      "repo": "Tarsnap/kivaloo",
+      "title": "[bug bounty] dynamodb-kv: capacity.c passes json_find() end pointer to PARSENUM_EX/warnp (heap-buffer-overflow on HTTP 500 or missing capacity fields)",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-13",
+      "url": "https://github.com/Tarsnap/kivaloo/issues/470",
       "source": "live_bounties.json"
     }
   ]
