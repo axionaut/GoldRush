@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-12-13T06:21:09Z",
-  "updated_at_display": "2026-12-13 06:21 UTC",
+  "updated_at": "2026-12-13T12:17:44Z",
+  "updated_at_display": "2026-12-13 12:17 UTC",
   "source": "live_bounties.json",
   "stats": {
-    "total_active_prize_pool_usd": 235285.0,
+    "total_active_prize_pool_usd": 235255.0,
     "hackathon_pool_usd": 235000,
-    "bounty_pool_usd": 285.0,
-    "live_bounties_count": 12,
+    "bounty_pool_usd": 255.0,
+    "live_bounties_count": 8,
     "hackathons_count": 5,
     "algora_count": 1,
     "crypto_count": 2,
-    "github_count": 12
+    "github_count": 8
   },
   "hackathons": [
     {
@@ -91,43 +91,38 @@
   ],
   "bounties": [
     {
-      "id": "bounty-ed829f7bd755",
+      "id": "bounty-c5975f98bbe4",
       "type": "bounty",
-      "repo": "claude-builders-bounty/claude-builders-bounty",
-      "title": "[BOUNTY $100] HOOK: Pre-tool-use hook that blocks destructive bash commands",
+      "repo": "nick-transition/fitapp",
+      "title": "[Bounty Proposal] Keep the athlete\u2019s session list on the month shown in the calendar",
       "reward": "$100",
       "reward_usd": 100.0,
-      "labels": [
-        "bounty",
-        "hook",
-        "security"
-      ],
+      "labels": [],
       "categories": [
         "github"
       ],
-      "platform": "Opire",
+      "platform": "GitHub Bounty",
       "updated": "2026-12-13",
-      "url": "https://github.com/claude-builders-bounty/claude-builders-bounty/issues/3",
+      "url": "https://github.com/nick-transition/fitapp/issues/140",
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-9b60e213f2c2",
+      "id": "bounty-d1a60f0b5df4",
       "type": "bounty",
       "repo": "claude-builders-bounty/claude-builders-bounty",
-      "title": "[BOUNTY $50] SKILL: Generate a structured CHANGELOG from git history",
-      "reward": "$50",
-      "reward_usd": 50.0,
+      "title": "[BOUNTY $75] TEMPLATE: CLAUDE.md for a Next.js + SQLite SaaS project",
+      "reward": "$75",
+      "reward_usd": 75.0,
       "labels": [
         "bounty",
-        "skill",
-        "good first issue"
+        "template"
       ],
       "categories": [
         "github"
       ],
       "platform": "Opire",
       "updated": "2026-12-13",
-      "url": "https://github.com/claude-builders-bounty/claude-builders-bounty/issues/1",
+      "url": "https://github.com/claude-builders-bounty/claude-builders-bounty/issues/2",
       "source": "live_bounties.json"
     },
     {
@@ -145,22 +140,6 @@
       "platform": "Algora",
       "updated": "2026-11-04",
       "url": "https://github.com/xpex-systems-ai/GXEON-Wallet-Command-Center/issues/57",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-8346f8482598",
-      "type": "bounty",
-      "repo": "bad-antics/lateralus-lang",
-      "title": "[bounty] Python port of Stern's diatomic sequence",
-      "reward": "$25",
-      "reward_usd": 25.0,
-      "labels": [],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-13",
-      "url": "https://github.com/bad-antics/lateralus-lang/issues/1907",
       "source": "live_bounties.json"
     },
     {
@@ -202,60 +181,30 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-9e82c3b06a17",
+      "id": "bounty-1be521605043",
       "type": "bounty",
-      "repo": "bad-antics/lateralus-lang",
-      "title": "[bounty] bisection returns infinity for a finite bracket with a representable midpoint",
-      "reward": "$10",
-      "reward_usd": 10.0,
+      "repo": "lizTheDeveloper/privacy-the-game",
+      "title": "[opt-out check] TruePeopleSearch: test the removal flow end to end",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
       "labels": [
-        "bug"
+        "bounty",
+        "bounty: medium",
+        "data-brokers"
       ],
       "categories": [
         "github"
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-13",
-      "url": "https://github.com/bad-antics/lateralus-lang/issues/1908",
+      "url": "https://github.com/lizTheDeveloper/privacy-the-game/issues/415",
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-4d7c7f0b2de1",
+      "id": "bounty-335500520784",
       "type": "bounty",
-      "repo": "bad-antics/lateralus-lang",
-      "title": "[bounty] is_prime raises OverflowError before checking divisor 3 for large odd integers",
-      "reward": "$10",
-      "reward_usd": 10.0,
-      "labels": [],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-13",
-      "url": "https://github.com/bad-antics/lateralus-lang/issues/1906",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-48356db80a9c",
-      "type": "bounty",
-      "repo": "bad-antics/lateralus-lang",
-      "title": "[bounty] exponential_pdf loses a representable density when the exponential factor underflows",
-      "reward": "$10",
-      "reward_usd": 10.0,
-      "labels": [],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-13",
-      "url": "https://github.com/bad-antics/lateralus-lang/issues/1903",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-962ccd4984a7",
-      "type": "bounty",
-      "repo": "nick-transition/fitapp",
-      "title": "[Bounty Proposal] Prevent accidental test.only commits from silently skipping Playwright regression tests in CI",
+      "repo": "Egoushka/ghgate",
+      "title": "bounty: scope defect in PR #30 at .github/workflows/ci.yml:17",
       "reward": "Unspecified",
       "reward_usd": 0.0,
       "labels": [],
@@ -264,39 +213,27 @@
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-13",
-      "url": "https://github.com/nick-transition/fitapp/issues/133",
+      "url": "https://github.com/Egoushka/ghgate/issues/31",
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-1a1eec46234b",
+      "id": "bounty-3a8ce51de23d",
       "type": "bounty",
-      "repo": "Tarsnap/tarsnap",
-      "title": "[Bug bounty] Generated completions treat -I as a flag even though it takes a filename like -T",
+      "repo": "lizTheDeveloper/privacy-the-game",
+      "title": "[find opt-out] Xactus, LLC: find the official opt-out route",
       "reward": "Unspecified",
       "reward_usd": 0.0,
-      "labels": [],
+      "labels": [
+        "bounty",
+        "bounty: medium",
+        "data-brokers"
+      ],
       "categories": [
         "github"
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-13",
-      "url": "https://github.com/Tarsnap/tarsnap/issues/1051",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-fd80284ea479",
-      "type": "bounty",
-      "repo": "nick-transition/fitapp",
-      "title": "[Bounty Proposal] Preview and copy a workout outline from the workout detail screen",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-13",
-      "url": "https://github.com/nick-transition/fitapp/issues/132",
+      "url": "https://github.com/lizTheDeveloper/privacy-the-game/issues/414",
       "source": "live_bounties.json"
     }
   ]
