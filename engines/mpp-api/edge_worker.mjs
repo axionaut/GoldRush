@@ -61,6 +61,11 @@ const ROUTES = {
     amountRaw: "1000",
     description: "SSRF-safe URL metadata, OpenGraph, JSON-LD, canonical URL, word count, and outbound links extractor",
   },
+  "POST /v1/redact": {
+    priceUsd: "0.001",
+    amountRaw: "1000",
+    description: "Deterministic PII & secret redactor (emails, phones, SSNs, credit cards, IPv4, API keys, private keys, JWTs, bearer tokens)",
+  },
 };
 
 const SUPPORTED_TOKEN_RISK_CHAINS = new Set([1, 8453, 42161, 137, 56, 10]);
@@ -571,6 +576,212 @@ function normalizeGoPlusTokenRisk(chainId, address, info) {
   };
 }
 
+function passesLuhn(digits) {
+  let sum = 0;
+  let shouldDouble = false;
+  for (let i = digits.length - 1; i >= 0; i -= 1) {
+    let digit = digits.charCodeAt(i) - 48;
+    if (digit < 0 || digit > 9) return false;
+    if (shouldDouble) {
+      digit *= 2;
+      if (digit > 9) digit -= 9;
+    }
+    sum += digit;
+    shouldDouble = !shouldDouble;
+  }
+  return sum % 10 === 0;
+}
+
+function fnv1aHex(str) {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < str.length; i += 1) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 0x01000193);
+  }
+  return (h >>> 0).toString(16).padStart(8, "0");
+}
+
+async function sha256HexLocal(input) {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(String(input ?? "")));
+  return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+const REDACT_RULES = [
+  {
+    id: "PEM_PRIVATE_KEY",
+    category: "secret",
+    severity: "CRITICAL",
+    regex: /-----BEGIN (?:RSA |EC |OPENSSH |PGP )?PRIVATE KEY-----[\s\S]*?-----END (?:RSA |EC |OPENSSH |PGP )?PRIVATE KEY-----/g,
+  },
+  {
+    id: "ANTHROPIC_KEY",
+    category: "secret",
+    severity: "CRITICAL",
+    regex: /\bsk-ant-[A-Za-z0-9_-]{20,}\b/g,
+  },
+  {
+    id: "OPENAI_KEY",
+    category: "secret",
+    severity: "CRITICAL",
+    regex: /\bsk-(?:proj-|svcacct-)?[A-Za-z0-9_-]{20,}\b/g,
+  },
+  {
+    id: "GITHUB_TOKEN",
+    category: "secret",
+    severity: "CRITICAL",
+    regex: /\b(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{20,}\b|\bgithub_pat_[A-Za-z0-9_]{24,}\b/g,
+  },
+  {
+    id: "AWS_ACCESS_KEY",
+    category: "secret",
+    severity: "HIGH",
+    regex: /\bAKIA[0-9A-Z]{16}\b/g,
+  },
+  {
+    id: "AWS_SECRET_KEY",
+    category: "secret",
+    severity: "CRITICAL",
+    regex: /(?<=\baws[_-]?secret[_-]?(?:access[_-]?)?key\s*[:=]\s*["']?)[A-Za-z0-9/+=]{40}\b/gi,
+  },
+  {
+    id: "STRIPE_SECRET_KEY",
+    category: "secret",
+    severity: "CRITICAL",
+    regex: /\b(?:sk|rk)_live_[0-9a-zA-Z]{16,}\b/g,
+  },
+  {
+    id: "SLACK_TOKEN",
+    category: "secret",
+    severity: "HIGH",
+    regex: /\bxox[baprs]-[0-9A-Za-z-]{16,}\b/g,
+  },
+  {
+    id: "JWT_TOKEN",
+    category: "secret",
+    severity: "MEDIUM",
+    regex: /\beyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\b/g,
+  },
+  {
+    id: "EVM_HEX_PRIVATE_KEY",
+    category: "secret",
+    severity: "CRITICAL",
+    regex: /(?<=\b(?:private[_-]?key|privkey|secret|pk)\s*[:=]\s*["']?)(?:0x)?[a-fA-F0-9]{64}\b/gi,
+  },
+  {
+    id: "BEARER_CREDENTIAL",
+    category: "secret",
+    severity: "HIGH",
+    regex: /\bAuthorization\s*:\s*Bearer\s+[A-Za-z0-9._-]{20,}/gi,
+  },
+  {
+    id: "EMAIL",
+    category: "pii",
+    severity: "MEDIUM",
+    regex: /\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/g,
+  },
+  {
+    id: "SSN",
+    category: "pii",
+    severity: "HIGH",
+    regex: /\b(?!000|666|9\d\d)\d{3}-(?!00)\d{2}-(?!0000)\d{4}\b/g,
+  },
+  {
+    id: "CREDIT_CARD",
+    category: "pii",
+    severity: "HIGH",
+    regex: /\b(?:\d[ -]*?){13,19}\b/g,
+    validate: (matched) => {
+      const digits = matched.replace(/\D/g, "");
+      return digits.length >= 13 && digits.length <= 19 && passesLuhn(digits);
+    },
+  },
+  {
+    id: "PHONE",
+    category: "pii",
+    severity: "MEDIUM",
+    regex: /(?<!\w)(?:\+\d{1,3}[\s.-]?)?(?:\(\d{3}\)|\d{3})[\s.-]\d{3}[\s.-]\d{4}\b/g,
+  },
+  {
+    id: "IPV4",
+    category: "pii",
+    severity: "LOW",
+    regex: /\b(?:(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\.){3}(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\b/g,
+  },
+];
+
+function formatRedactionReplacement(rule, matched, maskStyle, preserveDomains) {
+  if (rule.id === "BEARER_CREDENTIAL") {
+    if (maskStyle === "asterisks") return "Authorization: Bearer ****";
+    if (maskStyle === "hash") return `Authorization: Bearer [REDACTED:TOKEN:${fnv1aHex(matched)}]`;
+    return "Authorization: Bearer [REDACTED:TOKEN]";
+  }
+  if (rule.id === "EMAIL" && preserveDomains) {
+    const atIdx = matched.indexOf("@");
+    const domain = atIdx >= 0 ? matched.slice(atIdx) : "";
+    if (maskStyle === "asterisks") return `***${domain}`;
+    if (maskStyle === "hash") return `[REDACTED:EMAIL:${fnv1aHex(matched)}]${domain}`;
+    return `[REDACTED:EMAIL]${domain}`;
+  }
+  if (maskStyle === "asterisks") {
+    return "*".repeat(Math.min(12, Math.max(4, matched.length)));
+  }
+  if (maskStyle === "hash") {
+    return `[REDACTED:${rule.id}:${fnv1aHex(matched)}]`;
+  }
+  return `[REDACTED:${rule.id}]`;
+}
+
+export async function redactPiiAndSecrets(rawText, options = {}) {
+  const input = String(rawText ?? "");
+  const rawStyle = String(options.mask_style || "tag").toLowerCase().trim();
+  const maskStyle = rawStyle === "asterisks" || rawStyle === "mask"
+    ? "asterisks"
+    : rawStyle === "hash"
+    ? "hash"
+    : "tag";
+  const preserveDomains = Boolean(options.preserve_domains);
+
+  let redacted = input;
+  const findings = [];
+  const categories = {};
+  const categoryTotals = { secret: 0, pii: 0 };
+
+  for (const rule of REDACT_RULES) {
+    rule.regex.lastIndex = 0;
+    redacted = redacted.replace(rule.regex, (matched) => {
+      if (rule.validate && !rule.validate(matched)) {
+        return matched;
+      }
+      const preview =
+        matched.length > 10 ? `${matched.slice(0, 4)}...${matched.slice(-2)}` : "[short]";
+      findings.push({
+        rule_id: rule.id,
+        category: rule.category,
+        severity: rule.severity,
+        masked_preview: preview,
+        length: matched.length,
+      });
+      categories[rule.id] = (categories[rule.id] || 0) + 1;
+      categoryTotals[rule.category] = (categoryTotals[rule.category] || 0) + 1;
+      return formatRedactionReplacement(rule, matched, maskStyle, preserveDomains);
+    });
+  }
+
+  return {
+    redacted_text: redacted,
+    redaction_count: findings.length,
+    contains_sensitive: findings.length > 0,
+    mask_style: maskStyle,
+    preserve_domains: preserveDomains,
+    categories,
+    category_totals: categoryTotals,
+    findings,
+    sha256_input: await sha256HexLocal(input),
+    sha256_output: await sha256HexLocal(redacted),
+    timestamp: new Date().toISOString(),
+  };
+}
+
 const CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
@@ -770,9 +981,9 @@ function buildOpenApi(origin, currency) {
     openapi: "3.1.0",
     info: {
       title: "SkillShield MPP Security API",
-      version: "1.2.0",
+      version: "1.3.0",
       description:
-        "Deterministic AI Agent & MCP static security firewall (SKILL.md / .mcp.json), pre-sign EVM transaction drainer guard, ERC-20 wallet approval scanner, SSRF-safe web-to-Markdown prompt-injection extractor, EVM token honeypot/risk auditor, plus $0.001 impulse-priced EVM gas oracle, multi-chain DEX token price feed, and SSRF-safe URL metadata extractor billed per request over Machine Payments Protocol (MPP) on Tempo mainnet.",
+        "Deterministic AI Agent & MCP static security firewall (SKILL.md / .mcp.json), pre-sign EVM transaction drainer guard, ERC-20 wallet approval scanner, SSRF-safe web-to-Markdown prompt-injection extractor, EVM token honeypot/risk auditor, plus $0.001 impulse-priced deterministic PII & secret redactor, EVM gas oracle, multi-chain DEX token price feed, and SSRF-safe URL metadata extractor billed per request over Machine Payments Protocol (MPP) on Tempo mainnet.",
       contact: {
         name: "Axionaut Lab",
         url: "https://axionaut.github.io/GoldRush/skillshield/",
@@ -1140,6 +1351,70 @@ function buildOpenApi(origin, currency) {
           },
         },
       },
+      "/v1/redact": {
+        post: {
+          operationId: "redactPiiAndSecrets",
+          summary: "Deterministic PII & secret redactor (emails, phones, SSNs, credit cards, IPv4, API keys, private keys, JWTs, bearer tokens)",
+          "x-payment-info": mppProto("0.001"),
+          requestBody: {
+            required: true,
+            content: {
+              "application/json": {
+                schema: {
+                  type: "object",
+                  required: ["text"],
+                  properties: {
+                    text: { type: "string", description: "Raw text, logs, prompts, or transcripts to sanitize" },
+                    mask_style: {
+                      type: "string",
+                      enum: ["tag", "asterisks", "hash"],
+                      default: "tag",
+                      description: "Replacement style: tag ([REDACTED:TYPE]), asterisks (****), or deterministic hash",
+                    },
+                    preserve_domains: {
+                      type: "boolean",
+                      default: false,
+                      description: "Keep @domain.tld visible when redacting email addresses",
+                    },
+                  },
+                },
+              },
+            },
+          },
+          responses: {
+            "200": {
+              description: "Redacted text, redaction counts by category, and non-sensitive finding metadata",
+              content: {
+                "application/json": {
+                  schema: {
+                    type: "object",
+                    properties: {
+                      redacted_text: { type: "string" },
+                      redaction_count: { type: "integer" },
+                      contains_sensitive: { type: "boolean" },
+                      mask_style: { type: "string" },
+                      preserve_domains: { type: "boolean" },
+                      categories: { type: "object", additionalProperties: { type: "integer" } },
+                      category_totals: {
+                        type: "object",
+                        properties: {
+                          secret: { type: "integer" },
+                          pii: { type: "integer" },
+                        },
+                      },
+                      findings: { type: "array", items: { type: "object" } },
+                      sha256_input: { type: "string" },
+                      sha256_output: { type: "string" },
+                      timestamp: { type: "string", format: "date-time" },
+                    },
+                  },
+                },
+              },
+            },
+            "402": { description: "Payment Required (MPP Tempo challenge in WWW-Authenticate header)" },
+          },
+        },
+      },
     },
   };
 }
@@ -1219,7 +1494,8 @@ export default {
           `- GET ${origin}/v1/token-risk?address=0x...&chain_id=8453 ($0.003) — EVM token honeypot, tax & owner-risk audit\n` +
           `- GET ${origin}/v1/gas-oracle?chain=base ($0.001) — Live EVM EIP-1559 gas oracle (Ethereum, Base, Arbitrum, Optimism, Polygon)\n` +
           `- GET ${origin}/v1/token-price?query=ETH ($0.001) — Live multi-chain token/DEX spot price, 24h change, liquidity & volume\n` +
-          `- POST ${origin}/v1/page-meta ($0.001) — SSRF-safe URL metadata, OpenGraph, JSON-LD, word count & outbound links\n`
+          `- POST ${origin}/v1/page-meta ($0.001) — SSRF-safe URL metadata, OpenGraph, JSON-LD, word count & outbound links\n` +
+          `- POST ${origin}/v1/redact ($0.001) — Deterministic PII & secret redactor (emails, phones, SSNs, cards, IPv4, API keys, private keys, JWTs, bearer tokens)\n`
       );
     }
 
@@ -1585,6 +1861,29 @@ export default {
         200,
         receiptHeaders
       );
+    }
+
+    if (routeKey === "POST /v1/redact") {
+      let body = {};
+      try {
+        body = await request.json();
+      } catch {
+        return jsonResp({ error: "Invalid JSON body" }, 400, receiptHeaders);
+      }
+
+      const text = body.text ?? body.content;
+      if (typeof text !== "string") {
+        return jsonResp({ error: "Missing required string field: text" }, 400, receiptHeaders);
+      }
+      if (text.length > 250000) {
+        return jsonResp({ error: "Input text exceeds maximum length of 250000 characters" }, 400, receiptHeaders);
+      }
+
+      const result = await redactPiiAndSecrets(text, {
+        mask_style: body.mask_style,
+        preserve_domains: body.preserve_domains,
+      });
+      return jsonResp(result, 200, receiptHeaders);
     }
 
     const txRoutes = createTxGuardRoutes();
