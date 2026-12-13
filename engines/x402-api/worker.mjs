@@ -2445,6 +2445,46 @@ export function createHandler({ fetchImpl } = {}) {
 
     if (
       request.method === "GET" &&
+      url.pathname === "/.well-known/agent-phonebook.json"
+    ) {
+      return jsonResponse({
+        agents: [
+          {
+            name: "GoldRush x402 Telemetry API + Skill Shield",
+            description:
+              "Autonomous zero-API-key AI agent security firewall, deterministic PII/secret redactor ($0.001), EVM token safety, and pre-sign transaction guard paid via Base USDC x402 v2.",
+            endpoint:
+              "https://goldrush-x402-api.goldrush-axionaut.workers.dev/a2a",
+            protocol: "a2a",
+            homepage: "https://axionaut.github.io/GoldRush/skillshield/",
+            tags: ["security", "x402", "mcp", "redact", "evm", "a2a"],
+          },
+          {
+            name: "SkillShield MCP Security Firewall",
+            description:
+              "Streamable HTTP MCP server auditing SKILL.md files, .mcp.json manifests, untrusted prompts, and pre-sign EVM transaction calldata with zero OAuth friction.",
+            endpoint:
+              "https://goldrush-x402-api.goldrush-axionaut.workers.dev/mcp",
+            protocol: "mcp",
+            homepage: "https://axionaut.github.io/GoldRush/skillshield/",
+            tags: ["security", "mcp", "firewall", "evm", "ai-agents"],
+          },
+          {
+            name: "SkillShield PII & Secret Redactor (x402)",
+            description:
+              "Deterministic $0.001/call PII and API-key redaction endpoint for AI agents over Base USDC x402 (strips emails, phones, cards, JWTs, OpenAI/AWS/GitHub/EVM keys).",
+            endpoint:
+              "https://goldrush-x402-api.goldrush-axionaut.workers.dev/v1/redact",
+            protocol: "http",
+            homepage: "https://axionaut.github.io/GoldRush/skillshield/",
+            tags: ["redact", "pii", "privacy", "x402", "security"],
+          },
+        ],
+      });
+    }
+
+    if (
+      request.method === "GET" &&
       (url.pathname === "/.well-known/mcp.json" ||
         url.pathname === "/.well-known/mcp/server-card.json" ||
         url.pathname === "/mcp/server-card")
