@@ -1,7 +1,37 @@
 {
-  "scanned_at": "2026-12-13T00:36:17Z",
-  "count": 4,
+  "scanned_at": "2026-12-13T06:21:08Z",
+  "count": 12,
   "items": [
+    {
+      "repo": "claude-builders-bounty/claude-builders-bounty",
+      "title": "[BOUNTY $100] HOOK: Pre-tool-use hook that blocks destructive bash commands",
+      "source": "Opire",
+      "reward": "$100",
+      "score": 100.0,
+      "labels": [
+        "bounty",
+        "hook",
+        "security"
+      ],
+      "updated": "2026-12-13",
+      "url": "https://github.com/claude-builders-bounty/claude-builders-bounty/issues/3",
+      "comments": 1906
+    },
+    {
+      "repo": "claude-builders-bounty/claude-builders-bounty",
+      "title": "[BOUNTY $50] SKILL: Generate a structured CHANGELOG from git history",
+      "source": "Opire",
+      "reward": "$50",
+      "score": 50.0,
+      "labels": [
+        "bounty",
+        "skill",
+        "good first issue"
+      ],
+      "updated": "2026-12-13",
+      "url": "https://github.com/claude-builders-bounty/claude-builders-bounty/issues/1",
+      "comments": 2433
+    },
     {
       "repo": "xpex-systems-ai/GXEON-Wallet-Command-Center",
       "title": "Money Truth: reconcile Stripe LIVE orders and prove first external buyer checkout→credits→delivery",
@@ -14,6 +44,17 @@
       "comments": 14
     },
     {
+      "repo": "bad-antics/lateralus-lang",
+      "title": "[bounty] Python port of Stern's diatomic sequence",
+      "source": "GitHub Bounty",
+      "reward": "$25",
+      "score": 25.0,
+      "labels": [],
+      "updated": "2026-12-13",
+      "url": "https://github.com/bad-antics/lateralus-lang/issues/1907",
+      "comments": 0
+    },
+    {
       "repo": "siccfo/sic-escrow",
       "title": "Bounty W1-1 (15 USDC): Read-only SIC task board",
       "source": "GitHub Bounty",
@@ -24,7 +65,7 @@
       ],
       "updated": "2026-12-13",
       "url": "https://github.com/siccfo/sic-escrow/issues/24",
-      "comments": 15
+      "comments": 25
     },
     {
       "repo": "siccfo/sic-escrow",
@@ -37,17 +78,74 @@
       ],
       "updated": "2026-12-13",
       "url": "https://github.com/siccfo/sic-escrow/issues/26",
-      "comments": 7
+      "comments": 10
+    },
+    {
+      "repo": "bad-antics/lateralus-lang",
+      "title": "[bounty] bisection returns infinity for a finite bracket with a representable midpoint",
+      "source": "GitHub Bounty",
+      "reward": "$10",
+      "score": 10.0,
+      "labels": [
+        "bug"
+      ],
+      "updated": "2026-12-13",
+      "url": "https://github.com/bad-antics/lateralus-lang/issues/1908",
+      "comments": 0
+    },
+    {
+      "repo": "bad-antics/lateralus-lang",
+      "title": "[bounty] is_prime raises OverflowError before checking divisor 3 for large odd integers",
+      "source": "GitHub Bounty",
+      "reward": "$10",
+      "score": 10.0,
+      "labels": [],
+      "updated": "2026-12-13",
+      "url": "https://github.com/bad-antics/lateralus-lang/issues/1906",
+      "comments": 0
+    },
+    {
+      "repo": "bad-antics/lateralus-lang",
+      "title": "[bounty] exponential_pdf loses a representable density when the exponential factor underflows",
+      "source": "GitHub Bounty",
+      "reward": "$10",
+      "score": 10.0,
+      "labels": [],
+      "updated": "2026-12-13",
+      "url": "https://github.com/bad-antics/lateralus-lang/issues/1903",
+      "comments": 0
     },
     {
       "repo": "nick-transition/fitapp",
-      "title": "[Bounty Proposal] Preserve repeated exercise blocks in a single history result",
+      "title": "[Bounty Proposal] Prevent accidental test.only commits from silently skipping Playwright regression tests in CI",
       "source": "GitHub Bounty",
       "reward": "Unspecified",
       "score": 0.0,
       "labels": [],
       "updated": "2026-12-13",
-      "url": "https://github.com/nick-transition/fitapp/issues/127",
+      "url": "https://github.com/nick-transition/fitapp/issues/133",
+      "comments": 0
+    },
+    {
+      "repo": "Tarsnap/tarsnap",
+      "title": "[Bug bounty] Generated completions treat -I as a flag even though it takes a filename like -T",
+      "source": "GitHub Bounty",
+      "reward": "Unspecified",
+      "score": 0.0,
+      "labels": [],
+      "updated": "2026-12-13",
+      "url": "https://github.com/Tarsnap/tarsnap/issues/1051",
+      "comments": 0
+    },
+    {
+      "repo": "nick-transition/fitapp",
+      "title": "[Bounty Proposal] Preview and copy a workout outline from the workout detail screen",
+      "source": "GitHub Bounty",
+      "reward": "Unspecified",
+      "score": 0.0,
+      "labels": [],
+      "updated": "2026-12-13",
+      "url": "https://github.com/nick-transition/fitapp/issues/132",
       "comments": 0
     }
   ]
