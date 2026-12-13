@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-13T00:08:56Z",
-  "total_signals": 903,
-  "new_this_run": 24,
-  "updated_this_run": 66,
+  "generated_at": "2026-12-13T06:05:18Z",
+  "total_signals": 925,
+  "new_this_run": 22,
+  "updated_this_run": 68,
   "sources_status": [
     {
       "id": "hn_show_hn",
@@ -46,7 +46,7 @@
       "summary": "让你的命令行 Agent 在后台自己接活、自己跟进到底；平时不烦你，遇到拿不准的事才发卡片找你拍板。",
       "author": "KKKKhazix",
       "metric_primary_label": "stars",
-      "metric_primary": 7367,
+      "metric_primary": 7368,
       "metric_secondary_label": "forks",
       "metric_secondary": 1341,
       "language": "TypeScript",
@@ -68,7 +68,7 @@
       },
       "created_at": "2026-11-03T08:02:11Z",
       "first_seen_at": "2026-12-05T03:53:58Z",
-      "last_seen_at": "2026-12-13T00:08:56Z"
+      "last_seen_at": "2026-12-13T06:05:18Z"
     },
     {
       "id": "gh-wrong-nebula--sculta",
@@ -81,9 +81,9 @@
       "summary": "A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server",
       "author": "wrong-nebula",
       "metric_primary_label": "stars",
-      "metric_primary": 19562,
+      "metric_primary": 20689,
       "metric_secondary_label": "forks",
-      "metric_secondary": 1538,
+      "metric_secondary": 1627,
       "language": "Rust",
       "tags": [
         "cli",
@@ -101,7 +101,7 @@
       },
       "created_at": "2026-12-02T18:09:07Z",
       "first_seen_at": "2026-12-07T18:04:01Z",
-      "last_seen_at": "2026-12-13T00:08:56Z"
+      "last_seen_at": "2026-12-13T06:05:18Z"
     },
     {
       "id": "gh-nexu-io--opengame",
@@ -114,9 +114,9 @@
       "summary": "The Super Game Agent — ship your first $100K game with AI. Unity & Unreal for 20+ coding agents (Claude Code, Codex, DeepSeek) with 100+ viral games to remix. Publish 3D & mini-games to TapTap, WeChat, Douyin, Telegram & itch.io, and playable ads to 9 networks (AppLovin, Meta, Ti",
       "author": "nexu-io",
       "metric_primary_label": "stars",
-      "metric_primary": 6773,
+      "metric_primary": 6786,
       "metric_secondary_label": "forks",
-      "metric_secondary": 1020,
+      "metric_secondary": 1023,
       "language": "TypeScript",
       "tags": [
         "agent",
@@ -135,7 +135,7 @@
       },
       "created_at": "2026-11-25T10:35:45Z",
       "first_seen_at": "2026-12-05T03:53:58Z",
-      "last_seen_at": "2026-12-13T00:08:56Z"
+      "last_seen_at": "2026-12-13T06:05:18Z"
     },
     {
       "id": "gh-simplexai-labs--linger",
@@ -148,9 +148,9 @@
       "summary": "Linger is An Open-Source Personal Agent That Runs Fully on Your PC.  We aim to break Big Tech’s grip on AI by bringing powerful local AI to everyday computers through efficient model–harness co-design, so everyone can run their own.",
       "author": "simplexai-labs",
       "metric_primary_label": "stars",
-      "metric_primary": 6763,
+      "metric_primary": 6783,
       "metric_secondary_label": "forks",
-      "metric_secondary": 600,
+      "metric_secondary": 601,
       "language": "TypeScript",
       "tags": [
         "agent",
@@ -169,7 +169,7 @@
       },
       "created_at": "2026-11-10T03:50:38Z",
       "first_seen_at": "2026-12-05T03:53:58Z",
-      "last_seen_at": "2026-12-13T00:08:56Z"
+      "last_seen_at": "2026-12-13T06:05:18Z"
     },
     {
       "id": "gh-xinatian--mroffice",
@@ -204,6 +204,40 @@
       "created_at": "2026-11-10T17:54:07Z",
       "first_seen_at": "2026-12-05T03:53:58Z",
       "last_seen_at": "2026-12-07T12:04:04Z"
+    },
+    {
+      "id": "gh-el4cteo--fast-anything",
+      "dedupe_key": "url:https://github.com/EL4CTEO/fast-anything",
+      "source": "github_rising",
+      "source_label": "GitHub Rising Repos",
+      "title": "EL4CTEO/fast-anything",
+      "url": "https://github.com/EL4CTEO/fast-anything",
+      "discussion_url": "https://github.com/EL4CTEO/fast-anything",
+      "summary": "Fix the 5% that's slow. Give it the command that feels slow: it profiles the run, tries changes in a private copy and proves the time saved, with the diff and the memory cost. CLI, MCP server and plugin for coding agents.",
+      "author": "EL4CTEO",
+      "metric_primary_label": "stars",
+      "metric_primary": 7374,
+      "metric_secondary_label": "forks",
+      "metric_secondary": 580,
+      "language": "Rust",
+      "tags": [
+        "cli",
+        "agent",
+        "mcp",
+        "ai",
+        "diff"
+      ],
+      "suggested_rail": "BTC/Lightning + Stripe",
+      "score": 65,
+      "score_breakdown": {
+        "engagement": 35,
+        "monetization": 15,
+        "hook": 4,
+        "recency": 11
+      },
+      "created_at": "2026-11-21T14:40:27Z",
+      "first_seen_at": "2026-12-05T03:53:58Z",
+      "last_seen_at": "2026-12-13T06:05:18Z"
     },
     {
       "id": "gh-wrong-nebula--forma",
@@ -248,9 +282,9 @@
       "summary": "Turn an old Android phone into a customizable desk panel and touch control deck for Windows, Linux and macOS. 124 widgets and 30 templates for system stats, AI coding, media and automation, in 13 languages. USB or paired Wi-Fi. No cloud required.",
       "author": "ersinkoc",
       "metric_primary_label": "stars",
-      "metric_primary": 15641,
+      "metric_primary": 15718,
       "metric_secondary_label": "forks",
-      "metric_secondary": 1567,
+      "metric_secondary": 1579,
       "language": "JavaScript",
       "tags": [
         "automation",
@@ -268,7 +302,7 @@
       },
       "created_at": "2026-11-07T16:45:16Z",
       "first_seen_at": "2026-12-05T03:53:58Z",
-      "last_seen_at": "2026-12-13T00:08:56Z"
+      "last_seen_at": "2026-12-13T06:05:18Z"
     },
     {
       "id": "gh-microsoft--freehand",
@@ -281,9 +315,9 @@
       "summary": "The bitter lesson, applied to agent harnesses: preset workflows help weaker models but hold frontier ones back. Freehand keeps only one bash tool, a ~200-word prompt, a context the model manages itself, and a meter for context, cost and time, and leaves the rest to the model.",
       "author": "microsoft",
       "metric_primary_label": "stars",
-      "metric_primary": 10939,
+      "metric_primary": 11042,
       "metric_secondary_label": "forks",
-      "metric_secondary": 846,
+      "metric_secondary": 855,
       "language": "Python",
       "tags": [
         "cli",
@@ -301,7 +335,7 @@
       },
       "created_at": "2026-11-17T09:07:41Z",
       "first_seen_at": "2026-12-07T18:04:01Z",
-      "last_seen_at": "2026-12-13T00:08:56Z"
+      "last_seen_at": "2026-12-13T06:05:18Z"
     },
     {
       "id": "gh-hkuds--game-anything",
@@ -314,9 +348,9 @@
       "summary": "Game-Anything: Play Games. Learn Anything",
       "author": "HKUDS",
       "metric_primary_label": "stars",
-      "metric_primary": 6179,
+      "metric_primary": 6628,
       "metric_secondary_label": "forks",
-      "metric_secondary": 575,
+      "metric_secondary": 629,
       "language": "JavaScript",
       "tags": [
         "llm",
@@ -329,11 +363,11 @@
         "engagement": 35,
         "monetization": 7,
         "hook": 3,
-        "recency": 15
+        "recency": 11
       },
       "created_at": "2026-12-06T05:12:35Z",
       "first_seen_at": "2026-12-11T18:04:33Z",
-      "last_seen_at": "2026-12-11T18:04:33Z"
+      "last_seen_at": "2026-12-13T06:05:18Z"
     },
     {
       "id": "hn-50797973",
@@ -346,7 +380,7 @@
       "summary": "I spent the last 3 years or so and ~3.1k hours building a time tracker that I always wished existed. I was proud of a small design for the timer I had put into the app, so I shared it on Reddit. Soon after, even though I had only really asked for feedback on the timer design, som",
       "author": "dylanhouli",
       "metric_primary_label": "points",
-      "metric_primary": 1029,
+      "metric_primary": 1030,
       "metric_secondary_label": "comments",
       "metric_secondary": 920,
       "language": null,
@@ -363,7 +397,7 @@
       },
       "created_at": "2026-12-07T17:37:36Z",
       "first_seen_at": "2026-12-07T18:04:01Z",
-      "last_seen_at": "2026-12-13T00:08:56Z"
+      "last_seen_at": "2026-12-13T06:05:18Z"
     },
     {
       "id": "gh-erkamyaman--rust-anything",
@@ -376,9 +410,9 @@
       "summary": "Rewrite your app in Rust, piece by piece, checked against the original at every step. Works with TypeScript, JavaScript, Python, Go, Ruby, Java, C, PHP, C#, Kotlin, PowerShell and Swift.",
       "author": "erkamyaman",
       "metric_primary_label": "stars",
-      "metric_primary": 16350,
+      "metric_primary": 16374,
       "metric_secondary_label": "forks",
-      "metric_secondary": 1393,
+      "metric_secondary": 1396,
       "language": "Rust",
       "tags": [
         "cli",
@@ -395,39 +429,7 @@
       },
       "created_at": "2026-11-16T12:10:36Z",
       "first_seen_at": "2026-12-05T03:53:58Z",
-      "last_seen_at": "2026-12-13T00:08:56Z"
-    },
-    {
-      "id": "gh-el4cteo--fast-anything",
-      "dedupe_key": "url:https://github.com/EL4CTEO/fast-anything",
-      "source": "github_rising",
-      "source_label": "GitHub Rising Repos",
-      "title": "EL4CTEO/fast-anything",
-      "url": "https://github.com/EL4CTEO/fast-anything",
-      "discussion_url": "https://github.com/EL4CTEO/fast-anything",
-      "summary": "Don't rewrite it in Rust. Rewrite the 5% that's slow: profile your app, port the hot functions with your coding agent, prove they behave the same.",
-      "author": "EL4CTEO",
-      "metric_primary_label": "stars",
-      "metric_primary": 7345,
-      "metric_secondary_label": "forks",
-      "metric_secondary": 579,
-      "language": "Rust",
-      "tags": [
-        "agent",
-        "mcp",
-        "ai"
-      ],
-      "suggested_rail": "BTC/Lightning + Stripe",
-      "score": 58,
-      "score_breakdown": {
-        "engagement": 35,
-        "monetization": 12,
-        "hook": 0,
-        "recency": 11
-      },
-      "created_at": "2026-11-21T14:40:27Z",
-      "first_seen_at": "2026-12-05T03:53:58Z",
-      "last_seen_at": "2026-12-13T00:08:56Z"
+      "last_seen_at": "2026-12-13T06:05:18Z"
     },
     {
       "id": "hn-50808749",
@@ -457,7 +459,7 @@
       },
       "created_at": "2026-12-08T14:25:02Z",
       "first_seen_at": "2026-12-08T18:03:56Z",
-      "last_seen_at": "2026-12-13T00:08:56Z"
+      "last_seen_at": "2026-12-13T06:05:18Z"
     },
     {
       "id": "hn-50796504",
@@ -470,7 +472,7 @@
       "summary": "Last month at work we had some sharing sessions where people talked about their AI workflows for different purposes. And I am increasingly of the opinion that AI skill is irrelevant, or doesn't really even exist. I think the user's domain knowledge and the model's ability almost ",
       "author": "nonethewiser",
       "metric_primary_label": "points",
-      "metric_primary": 508,
+      "metric_primary": 509,
       "metric_secondary_label": "comments",
       "metric_secondary": 451,
       "language": null,
@@ -487,7 +489,7 @@
       },
       "created_at": "2026-12-07T15:39:06Z",
       "first_seen_at": "2026-12-07T18:04:01Z",
-      "last_seen_at": "2026-12-13T00:08:56Z"
+      "last_seen_at": "2026-12-13T06:05:18Z"
     },
     {
       "id": "hn-50820868",
@@ -500,9 +502,9 @@
       "summary": "In this age of AI and machine-written text, it can be hard to find suitable resources and examples to learn from, when needing to improve writing technical articles for engineers, stakeholders and other more general readers. Search is no longer useful, assuming it hasn't been rep",
       "author": "mobiuscog",
       "metric_primary_label": "points",
-      "metric_primary": 427,
+      "metric_primary": 428,
       "metric_secondary_label": "comments",
-      "metric_secondary": 243,
+      "metric_secondary": 244,
       "language": null,
       "tags": [
         "ai"
@@ -517,7 +519,7 @@
       },
       "created_at": "2026-12-09T10:29:58Z",
       "first_seen_at": "2026-12-09T12:04:31Z",
-      "last_seen_at": "2026-12-13T00:08:56Z"
+      "last_seen_at": "2026-12-13T06:05:18Z"
     },
     {
       "id": "gh-deadinternetstudios--100x-engineer-skill",
@@ -577,7 +579,7 @@
       },
       "created_at": "2026-12-08T08:17:34Z",
       "first_seen_at": "2026-12-08T12:03:57Z",
-      "last_seen_at": "2026-12-13T00:08:56Z"
+      "last_seen_at": "2026-12-13T06:05:18Z"
     },
     {
       "id": "hn-50798828",
@@ -605,7 +607,7 @@
       },
       "created_at": "2026-12-07T18:46:09Z",
       "first_seen_at": "2026-12-08T00:06:30Z",
-      "last_seen_at": "2026-12-13T00:08:56Z"
+      "last_seen_at": "2026-12-13T06:05:18Z"
     },
     {
       "id": "gh-alesha-pro--llm.asm",
@@ -618,9 +620,9 @@
       "summary": "Beyond Linux, CUDA, and the OS: bare-metal UEFI Ring-0 self-evolving AI OS running Qwen4-35B-A3B on a single RTX 3090 in pure x86-64 NASM & SM86 SASS (150 tok/s, 64K ctx in 22 GB VRAM, Tiny C + hot-reload).",
       "author": "alesha-pro",
       "metric_primary_label": "stars",
-      "metric_primary": 7155,
+      "metric_primary": 7210,
       "metric_secondary_label": "forks",
-      "metric_secondary": 1058,
+      "metric_secondary": 1065,
       "language": "Assembly",
       "tags": [
         "llm",
@@ -636,7 +638,7 @@
       },
       "created_at": "2026-11-25T07:28:51Z",
       "first_seen_at": "2026-12-05T03:53:58Z",
-      "last_seen_at": "2026-12-13T00:08:56Z"
+      "last_seen_at": "2026-12-13T06:05:18Z"
     },
     {
       "id": "hn-49590656",
@@ -669,7 +671,7 @@
       },
       "created_at": "2026-09-06T20:37:23Z",
       "first_seen_at": "2026-12-05T03:53:58Z",
-      "last_seen_at": "2026-12-13T00:08:56Z"
+      "last_seen_at": "2026-12-13T06:05:18Z"
     },
     {
       "id": "hn-50649864",
@@ -725,7 +727,7 @@
       },
       "created_at": "2026-12-08T13:59:44Z",
       "first_seen_at": "2026-12-08T18:03:56Z",
-      "last_seen_at": "2026-12-13T00:08:56Z"
+      "last_seen_at": "2026-12-13T06:05:18Z"
     },
     {
       "id": "hn-50752017",
@@ -770,9 +772,9 @@
       "summary": "LarpCity main repository.",
       "author": "larpcity",
       "metric_primary_label": "stars",
-      "metric_primary": 16484,
+      "metric_primary": 16536,
       "metric_secondary_label": "forks",
-      "metric_secondary": 2614,
+      "metric_secondary": 2619,
       "language": "HLSL",
       "tags": [],
       "suggested_rail": "Stripe (API/SaaS) + Lightning",
@@ -785,7 +787,7 @@
       },
       "created_at": "2026-12-05T11:09:19Z",
       "first_seen_at": "2026-12-07T06:06:24Z",
-      "last_seen_at": "2026-12-13T00:08:56Z"
+      "last_seen_at": "2026-12-13T06:05:18Z"
     },
     {
       "id": "gh-tiann--idroid",
@@ -798,9 +800,9 @@
       "summary": "Open an app. You're in iOS.",
       "author": "tiann",
       "metric_primary_label": "stars",
-      "metric_primary": 10046,
+      "metric_primary": 10446,
       "metric_secondary_label": "forks",
-      "metric_secondary": 1075,
+      "metric_secondary": 1116,
       "language": "C++",
       "tags": [],
       "suggested_rail": "Stripe (API/SaaS) + Lightning",
@@ -813,7 +815,7 @@
       },
       "created_at": "2026-12-09T12:52:57Z",
       "first_seen_at": "2026-12-11T12:04:57Z",
-      "last_seen_at": "2026-12-13T00:08:56Z"
+      "last_seen_at": "2026-12-13T06:05:18Z"
     },
     {
       "id": "gh-4lwayz--portwatch-vi",
@@ -826,9 +828,9 @@
       "summary": "Does GTA VI run on PC yet? A live tracker of community recompilation and emulation efforts, updated daily.",
       "author": "4lwayz",
       "metric_primary_label": "stars",
-      "metric_primary": 9188,
+      "metric_primary": 9198,
       "metric_secondary_label": "forks",
-      "metric_secondary": 303,
+      "metric_secondary": 304,
       "language": "JavaScript",
       "tags": [
         "tracker"
@@ -843,7 +845,7 @@
       },
       "created_at": "2026-11-21T23:16:41Z",
       "first_seen_at": "2026-12-05T03:53:58Z",
-      "last_seen_at": "2026-12-13T00:08:56Z"
+      "last_seen_at": "2026-12-13T06:05:18Z"
     },
     {
       "id": "gh-gelenmedya--rustyfiles",
@@ -856,9 +858,9 @@
       "summary": "A fast file manager for Windows and macOS that never freezes: tabs, dual panes, archives as folders, Quick Look-style previews. A File Explorer and Finder alternative written in Rust.",
       "author": "gelenmedya",
       "metric_primary_label": "stars",
-      "metric_primary": 7581,
+      "metric_primary": 7747,
       "metric_secondary_label": "forks",
-      "metric_secondary": 459,
+      "metric_secondary": 473,
       "language": "Rust",
       "tags": [
         "alternative",
@@ -874,7 +876,7 @@
       },
       "created_at": "2026-11-07T19:58:59Z",
       "first_seen_at": "2026-12-12T00:07:57Z",
-      "last_seen_at": "2026-12-13T00:08:56Z"
+      "last_seen_at": "2026-12-13T06:05:18Z"
     },
     {
       "id": "gh-krisgfx9--wireless-device-battery-monitor",
@@ -887,7 +889,7 @@
       "summary": "Show the battery level of wireless mice, headsets, keyboards and controllers on the Windows 10/11 taskbar. Lightweight tray app, no vendor software needed. Supports Logitech, Razer, SteelSeries, Corsair, HyperX, Glorious, PS4/PS5 DualSense, Xbox and Bluetooth devices.",
       "author": "krisgfx9",
       "metric_primary_label": "stars",
-      "metric_primary": 7219,
+      "metric_primary": 7255,
       "metric_secondary_label": "forks",
       "metric_secondary": 605,
       "language": "C++",
@@ -904,7 +906,7 @@
       },
       "created_at": "2026-11-16T19:28:29Z",
       "first_seen_at": "2026-12-05T03:53:58Z",
-      "last_seen_at": "2026-12-13T00:08:56Z"
+      "last_seen_at": "2026-12-13T06:05:18Z"
     },
     {
       "id": "gh-mxhm11cr--wsm",
@@ -917,9 +919,9 @@
       "summary": "Run macOS apps on Windows in their own windows. WSM manages the runtime, with Xcode, iOS Simulator, USB device forwarding and desktop integration. macOS 27 support is experimental.",
       "author": "mxhm11cr",
       "metric_primary_label": "stars",
-      "metric_primary": 7213,
+      "metric_primary": 7237,
       "metric_secondary_label": "forks",
-      "metric_secondary": 466,
+      "metric_secondary": 468,
       "language": "C++",
       "tags": [],
       "suggested_rail": "Stripe (API/SaaS) + Lightning",
@@ -932,7 +934,7 @@
       },
       "created_at": "2026-12-02T08:36:55Z",
       "first_seen_at": "2026-12-08T12:03:57Z",
-      "last_seen_at": "2026-12-13T00:08:56Z"
+      "last_seen_at": "2026-12-13T06:05:18Z"
     },
     {
       "id": "gh-gamingwithhomie--larp",
@@ -1003,9 +1005,9 @@
       "summary": "TLDR: We contributed $250k of our own business funds to our Stripe Global Payouts account. Stripe shut our account down and has held the $226k balance for 4+ months. -- As a technical cofounder I've long been a huge fan and advocate of Stripe. At our previous startup, we processe",
       "author": "joemoon",
       "metric_primary_label": "points",
-      "metric_primary": 56,
+      "metric_primary": 58,
       "metric_secondary_label": "comments",
-      "metric_secondary": 19,
+      "metric_secondary": 23,
       "language": null,
       "tags": [
         "stripe"
@@ -1020,7 +1022,7 @@
       },
       "created_at": "2026-12-11T16:34:39Z",
       "first_seen_at": "2026-12-11T18:04:33Z",
-      "last_seen_at": "2026-12-13T00:08:56Z"
+      "last_seen_at": "2026-12-13T06:05:18Z"
     },
     {
       "id": "gh-deepseek-ai--chat-demo",
@@ -1110,7 +1112,7 @@
       },
       "created_at": "2026-12-10T09:25:20Z",
       "first_seen_at": "2026-12-10T12:05:04Z",
-      "last_seen_at": "2026-12-13T00:08:56Z"
+      "last_seen_at": "2026-12-13T06:05:18Z"
     },
     {
       "id": "hn-50864361",
@@ -1125,7 +1127,7 @@
       "metric_primary_label": "points",
       "metric_primary": 35,
       "metric_secondary_label": "comments",
-      "metric_secondary": 21,
+      "metric_secondary": 23,
       "language": null,
       "tags": [
         "ai",
@@ -1141,7 +1143,7 @@
       },
       "created_at": "2026-12-12T10:19:00Z",
       "first_seen_at": "2026-12-12T12:04:47Z",
-      "last_seen_at": "2026-12-13T00:08:56Z"
+      "last_seen_at": "2026-12-13T06:05:18Z"
     },
     {
       "id": "gh-expo--exact",
@@ -1185,9 +1187,9 @@
       "summary": "Agent skills",
       "author": "janestreet",
       "metric_primary_label": "stars",
-      "metric_primary": 18508,
+      "metric_primary": 18532,
       "metric_secondary_label": "forks",
-      "metric_secondary": 1252,
+      "metric_secondary": 1255,
       "language": null,
       "tags": [
         "agent"
@@ -1202,7 +1204,7 @@
       },
       "created_at": "2026-11-03T16:50:21Z",
       "first_seen_at": "2026-12-05T03:53:58Z",
-      "last_seen_at": "2026-12-13T00:08:56Z"
+      "last_seen_at": "2026-12-13T06:05:18Z"
     },
     {
       "id": "gh-huami1314--gestaltx",
@@ -1215,9 +1217,9 @@
       "summary": "An MobileGestalt editor for iOS 27.x, featuring region-code tweaks, device presets, backups.",
       "author": "huami1314",
       "metric_primary_label": "stars",
-      "metric_primary": 9555,
+      "metric_primary": 9569,
       "metric_secondary_label": "forks",
-      "metric_secondary": 2818,
+      "metric_secondary": 2820,
       "language": "Swift",
       "tags": [],
       "suggested_rail": "Stripe (API/SaaS) + Lightning",
@@ -1230,7 +1232,7 @@
       },
       "created_at": "2026-11-09T05:15:48Z",
       "first_seen_at": "2026-12-05T03:53:58Z",
-      "last_seen_at": "2026-12-13T00:08:56Z"
+      "last_seen_at": "2026-12-13T06:05:18Z"
     },
     {
       "id": "gh-eynnzerr--telemetrycleaner",
@@ -1243,9 +1245,9 @@
       "summary": "基于 Shizuku 免 Root 清除国产安卓 SystemHelper、RegService 等系统预装隐私数据收集模块",
       "author": "Eynnzerr",
       "metric_primary_label": "stars",
-      "metric_primary": 8601,
+      "metric_primary": 8702,
       "metric_secondary_label": "forks",
-      "metric_secondary": 537,
+      "metric_secondary": 539,
       "language": "Kotlin",
       "tags": [],
       "suggested_rail": "Stripe (API/SaaS) + Lightning",
@@ -1258,7 +1260,7 @@
       },
       "created_at": "2026-11-11T06:25:10Z",
       "first_seen_at": "2026-12-05T03:53:58Z",
-      "last_seen_at": "2026-12-13T00:08:56Z"
+      "last_seen_at": "2026-12-13T06:05:18Z"
     },
     {
       "id": "gh-nvdriver--nvdriver",
@@ -1271,9 +1273,9 @@
       "summary": "Topics: ",
       "author": "nvdriver",
       "metric_primary_label": "stars",
-      "metric_primary": 8309,
+      "metric_primary": 8368,
       "metric_secondary_label": "forks",
-      "metric_secondary": 1051,
+      "metric_secondary": 1054,
       "language": "Rust",
       "tags": [],
       "suggested_rail": "Stripe (API/SaaS) + Lightning",
@@ -1286,7 +1288,7 @@
       },
       "created_at": "2026-11-27T20:42:34Z",
       "first_seen_at": "2026-12-05T03:53:58Z",
-      "last_seen_at": "2026-12-13T00:08:56Z"
+      "last_seen_at": "2026-12-13T06:05:18Z"
     },
     {
       "id": "gh-hut-hzf--ung220z-tool",
@@ -1299,9 +1301,9 @@
       "summary": "ung220z-tool 是一个针对 UNG220Z，另含中兴/烽火/华为/九联多厂商适配、固件指纹识别与分家族排障建议的一键凭据提取工具，仅限在你自己的设备上用于找回忘记的管理密码、迁移宽带配置或安全自查。",
       "author": "Hut-hzf",
       "metric_primary_label": "stars",
-      "metric_primary": 8176,
+      "metric_primary": 8216,
       "metric_secondary_label": "forks",
-      "metric_secondary": 1719,
+      "metric_secondary": 1728,
       "language": "Python",
       "tags": [],
       "suggested_rail": "Stripe (API/SaaS) + Lightning",
@@ -1314,7 +1316,7 @@
       },
       "created_at": "2026-11-15T11:16:46Z",
       "first_seen_at": "2026-12-05T03:53:58Z",
-      "last_seen_at": "2026-12-13T00:08:56Z"
+      "last_seen_at": "2026-12-13T06:05:18Z"
     },
     {
       "id": "gh-pithings--unkernel",
@@ -1327,7 +1329,7 @@
       "summary": "A real Linux kernel, compiled to WebAssembly. It boots to a shell in less than a second.",
       "author": "pithings",
       "metric_primary_label": "stars",
-      "metric_primary": 7332,
+      "metric_primary": 7339,
       "metric_secondary_label": "forks",
       "metric_secondary": 581,
       "language": "TypeScript",
@@ -1342,7 +1344,7 @@
       },
       "created_at": "2026-11-12T22:06:00Z",
       "first_seen_at": "2026-12-05T03:53:58Z",
-      "last_seen_at": "2026-12-13T00:08:56Z"
+      "last_seen_at": "2026-12-13T06:05:18Z"
     },
     {
       "id": "gh-afk-surf--xnulinux",
@@ -1543,7 +1545,7 @@
       },
       "created_at": "2026-12-07T15:10:53Z",
       "first_seen_at": "2026-12-07T18:04:01Z",
-      "last_seen_at": "2026-12-13T00:08:56Z"
+      "last_seen_at": "2026-12-13T06:05:18Z"
     },
     {
       "id": "hn-50721327",
@@ -1618,7 +1620,7 @@
       "summary": "Small, fast containers on macOS, Windows and Linux, plus free public links to share what your containers",
       "author": "libracoder",
       "metric_primary_label": "stars",
-      "metric_primary": 17606,
+      "metric_primary": 17624,
       "metric_secondary_label": "forks",
       "metric_secondary": 877,
       "language": "Rust",
@@ -1633,7 +1635,7 @@
       },
       "created_at": "2026-11-02T16:11:30Z",
       "first_seen_at": "2026-12-05T03:53:58Z",
-      "last_seen_at": "2026-12-13T00:08:56Z"
+      "last_seen_at": "2026-12-13T06:05:18Z"
     },
     {
       "id": "gh-minireel--hghub",
@@ -1646,7 +1648,7 @@
       "summary": "Plug-in media player",
       "author": "Minireel",
       "metric_primary_label": "stars",
-      "metric_primary": 13991,
+      "metric_primary": 14004,
       "metric_secondary_label": "forks",
       "metric_secondary": 9771,
       "language": "Rust",
@@ -1661,7 +1663,7 @@
       },
       "created_at": "2026-11-03T14:04:27Z",
       "first_seen_at": "2026-12-05T03:53:58Z",
-      "last_seen_at": "2026-12-13T00:08:56Z"
+      "last_seen_at": "2026-12-13T06:05:18Z"
     },
     {
       "id": "gh-koimsurai--arke",
@@ -1674,9 +1676,9 @@
       "summary": "A fast, beautiful file explorer for Windows that never makes you wait. Built with Rust and GPUI.",
       "author": "Koimsurai",
       "metric_primary_label": "stars",
-      "metric_primary": 11186,
+      "metric_primary": 11499,
       "metric_secondary_label": "forks",
-      "metric_secondary": 460,
+      "metric_secondary": 473,
       "language": "Rust",
       "tags": [],
       "suggested_rail": "Stripe (API/SaaS) + Lightning",
@@ -1689,7 +1691,7 @@
       },
       "created_at": "2026-11-08T17:57:47Z",
       "first_seen_at": "2026-12-09T00:06:25Z",
-      "last_seen_at": "2026-12-13T00:08:56Z"
+      "last_seen_at": "2026-12-13T06:05:18Z"
     },
     {
       "id": "hn-49037971",
@@ -1720,7 +1722,7 @@
       },
       "created_at": "2026-07-24T16:27:58Z",
       "first_seen_at": "2026-12-05T03:53:58Z",
-      "last_seen_at": "2026-12-13T00:08:56Z"
+      "last_seen_at": "2026-12-13T06:05:18Z"
     },
     {
       "id": "hn-50861666",
@@ -1808,7 +1810,7 @@
       },
       "created_at": "2026-12-08T18:27:23Z",
       "first_seen_at": "2026-12-09T00:06:25Z",
-      "last_seen_at": "2026-12-13T00:08:56Z"
+      "last_seen_at": "2026-12-13T06:05:18Z"
     },
     {
       "id": "hn-49181766",
@@ -1841,7 +1843,7 @@
       },
       "created_at": "2026-08-05T12:16:12Z",
       "first_seen_at": "2026-12-05T03:53:58Z",
-      "last_seen_at": "2026-12-13T00:08:56Z"
+      "last_seen_at": "2026-12-13T06:05:18Z"
     },
     {
       "id": "hn-50776426",
@@ -1931,7 +1933,7 @@
       },
       "created_at": "2026-12-09T11:35:32Z",
       "first_seen_at": "2026-12-09T12:04:31Z",
-      "last_seen_at": "2026-12-13T00:08:56Z"
+      "last_seen_at": "2026-12-13T06:05:18Z"
     },
     {
       "id": "hn-50802231",
@@ -2569,7 +2571,7 @@
       },
       "created_at": "2026-12-11T06:28:50Z",
       "first_seen_at": "2026-12-11T12:04:57Z",
-      "last_seen_at": "2026-12-13T00:08:56Z"
+      "last_seen_at": "2026-12-13T06:05:18Z"
     },
     {
       "id": "hn-50329077",
@@ -2602,7 +2604,7 @@
       },
       "created_at": "2026-11-01T19:50:56Z",
       "first_seen_at": "2026-12-05T03:53:58Z",
-      "last_seen_at": "2026-12-13T00:08:56Z"
+      "last_seen_at": "2026-12-13T06:05:18Z"
     },
     {
       "id": "hn-50800511",
@@ -2788,7 +2790,7 @@
       },
       "created_at": "2026-12-09T14:06:39Z",
       "first_seen_at": "2026-12-09T18:04:23Z",
-      "last_seen_at": "2026-12-13T00:08:56Z"
+      "last_seen_at": "2026-12-13T06:05:18Z"
     },
     {
       "id": "hn-50780608",
@@ -2851,7 +2853,7 @@
       },
       "created_at": "2026-10-01T15:18:07Z",
       "first_seen_at": "2026-12-05T03:53:58Z",
-      "last_seen_at": "2026-12-13T00:08:56Z"
+      "last_seen_at": "2026-12-13T06:05:18Z"
     },
     {
       "id": "hn-50781207",
@@ -2970,6 +2972,34 @@
       "created_at": "2026-12-11T00:47:26Z",
       "first_seen_at": "2026-12-11T06:05:39Z",
       "last_seen_at": "2026-12-11T06:05:39Z"
+    },
+    {
+      "id": "hn-50781582",
+      "dedupe_key": "url:https://news.ycombinator.com/item?id=50781582",
+      "source": "hn_ask_pain",
+      "source_label": "HN Ask HN (Pain Points)",
+      "title": "Ask HN: Where can I run a Racket program that generates 1T random characters?",
+      "url": "https://news.ycombinator.com/item?id=50781582",
+      "discussion_url": "https://news.ycombinator.com/item?id=50781582",
+      "summary": "I'm doing a computational experiment to simulate \"the infinite monkey theorem\" with a Racket code that produces randomly the 26 letters in the English alphabet plus the space character. The program matches words in Hamlet and analyzes the outcome. The Racket code is here https://",
+      "author": "nyc111",
+      "metric_primary_label": "points",
+      "metric_primary": 5,
+      "metric_secondary_label": "comments",
+      "metric_secondary": 21,
+      "language": null,
+      "tags": [],
+      "suggested_rail": "Stripe",
+      "score": 35,
+      "score_breakdown": {
+        "engagement": 15,
+        "monetization": 0,
+        "hook": 5,
+        "recency": 15
+      },
+      "created_at": "2026-12-06T06:45:37Z",
+      "first_seen_at": "2026-12-06T12:03:42Z",
+      "last_seen_at": "2026-12-13T06:05:18Z"
     },
     {
       "id": "hn-50807715",
@@ -3123,7 +3153,7 @@
       },
       "created_at": "2026-12-12T23:04:41Z",
       "first_seen_at": "2026-12-13T00:08:56Z",
-      "last_seen_at": "2026-12-13T00:08:56Z"
+      "last_seen_at": "2026-12-13T06:05:18Z"
     },
     {
       "id": "hn-50781750",
@@ -3303,34 +3333,6 @@
       "created_at": "2026-12-12T19:56:37Z",
       "first_seen_at": "2026-12-13T00:08:56Z",
       "last_seen_at": "2026-12-13T00:08:56Z"
-    },
-    {
-      "id": "hn-50781582",
-      "dedupe_key": "url:https://news.ycombinator.com/item?id=50781582",
-      "source": "hn_ask_pain",
-      "source_label": "HN Ask HN (Pain Points)",
-      "title": "Ask HN: Where can I run a Racket program that generates 1T random characters?",
-      "url": "https://news.ycombinator.com/item?id=50781582",
-      "discussion_url": "https://news.ycombinator.com/item?id=50781582",
-      "summary": "I'm doing a computational experiment to simulate \"the infinite monkey theorem\" with a Racket code that produces randomly the 26 letters in the English alphabet plus the space character. The program matches words in Hamlet and analyzes the outcome. The Racket code is here https://",
-      "author": "nyc111",
-      "metric_primary_label": "points",
-      "metric_primary": 4,
-      "metric_secondary_label": "comments",
-      "metric_secondary": 18,
-      "language": null,
-      "tags": [],
-      "suggested_rail": "Stripe",
-      "score": 34,
-      "score_breakdown": {
-        "engagement": 14,
-        "monetization": 0,
-        "hook": 5,
-        "recency": 15
-      },
-      "created_at": "2026-12-06T06:45:37Z",
-      "first_seen_at": "2026-12-06T12:03:42Z",
-      "last_seen_at": "2026-12-09T06:05:37Z"
     },
     {
       "id": "hn-50833546",
@@ -3698,6 +3700,37 @@
       "last_seen_at": "2026-12-07T06:06:24Z"
     },
     {
+      "id": "hn-50872722",
+      "dedupe_key": "url:https://news.ycombinator.com/item?id=50872722",
+      "source": "hn_ask_pain",
+      "source_label": "HN Ask HN (Pain Points)",
+      "title": "A better way to monitor kids screen behaviour",
+      "url": "https://news.ycombinator.com/item?id=50872722",
+      "discussion_url": "https://news.ycombinator.com/item?id=50872722",
+      "summary": "## The problem There are too many context switching on our devices (desktop, mobile phone, browser, apps), we can start with MacOS and iPhone, especially for kids, when they study and do homework, they do need to use apps and browser on their devices, somehow they can't focus lon",
+      "author": "blackbeam",
+      "metric_primary_label": "points",
+      "metric_primary": 2,
+      "metric_secondary_label": "comments",
+      "metric_secondary": 1,
+      "language": null,
+      "tags": [
+        "monitor",
+        "browser"
+      ],
+      "suggested_rail": "Stripe",
+      "score": 33,
+      "score_breakdown": {
+        "engagement": 6,
+        "monetization": 4,
+        "hook": 8,
+        "recency": 15
+      },
+      "created_at": "2026-12-13T04:02:13Z",
+      "first_seen_at": "2026-12-13T06:05:18Z",
+      "last_seen_at": "2026-12-13T06:05:18Z"
+    },
+    {
       "id": "hn-50840728",
       "dedupe_key": "url:https://chromewebstore.google.com/detail/thats-summarized/ndlhomomkpconffcilgmgpjehibmcnol",
       "source": "hn_show_hn",
@@ -4059,7 +4092,7 @@
       },
       "created_at": "2026-12-11T11:21:27Z",
       "first_seen_at": "2026-12-11T12:04:57Z",
-      "last_seen_at": "2026-12-13T00:08:56Z"
+      "last_seen_at": "2026-12-13T06:05:18Z"
     },
     {
       "id": "hn-50867371",
@@ -5368,6 +5401,37 @@
       "last_seen_at": "2026-12-06T00:07:02Z"
     },
     {
+      "id": "hn-50871219",
+      "dedupe_key": "url:https://github.com/Team-silvortex/leselang",
+      "source": "hn_show_hn",
+      "source_label": "HN Show HN",
+      "title": "Show HN: LeseLang, an embeddable language for agents to use GUIs like CLIs",
+      "url": "https://github.com/Team-silvortex/leselang",
+      "discussion_url": "https://news.ycombinator.com/item?id=50871219",
+      "summary": "In the past,i was wondering why GUI softwares must be automatic by OCR or like some new technologies like Cli& MCP drived by agents. If you do like that, OCR costs more Computational consumption and need more powerful models to get quite precise and reliable results。But what if C",
+      "author": "chiharukiryu",
+      "metric_primary_label": "points",
+      "metric_primary": 2,
+      "metric_secondary_label": "comments",
+      "metric_secondary": 0,
+      "language": null,
+      "tags": [
+        "cli",
+        "mcp"
+      ],
+      "suggested_rail": "BTC/Lightning + Stripe",
+      "score": 30,
+      "score_breakdown": {
+        "engagement": 4,
+        "monetization": 8,
+        "hook": 3,
+        "recency": 15
+      },
+      "created_at": "2026-12-12T23:59:37Z",
+      "first_seen_at": "2026-12-13T00:08:56Z",
+      "last_seen_at": "2026-12-13T06:05:18Z"
+    },
+    {
       "id": "hn-50866748",
       "dedupe_key": "url:https://github.com/rithvik-708/turbo.cpp",
       "source": "hn_show_hn",
@@ -6134,6 +6198,36 @@
       "last_seen_at": "2026-12-05T12:04:02Z"
     },
     {
+      "id": "hn-50873017",
+      "dedupe_key": "url:https://new-page.me",
+      "source": "hn_show_hn",
+      "source_label": "HN Show HN",
+      "title": "Show HN: New Page – A start page you make your own",
+      "url": "https://new-page.me/",
+      "discussion_url": "https://news.ycombinator.com/item?id=50873017",
+      "summary": "Your links, notes, clock and weather on a beautiful background, very simple. It is completely free, no accounts, and everything stays in your browser.",
+      "author": "g1eb",
+      "metric_primary_label": "points",
+      "metric_primary": 3,
+      "metric_secondary_label": "comments",
+      "metric_secondary": 2,
+      "language": null,
+      "tags": [
+        "browser"
+      ],
+      "suggested_rail": "Stripe",
+      "score": 29,
+      "score_breakdown": {
+        "engagement": 8,
+        "monetization": 0,
+        "hook": 6,
+        "recency": 15
+      },
+      "created_at": "2026-12-13T05:05:00Z",
+      "first_seen_at": "2026-12-13T06:05:18Z",
+      "last_seen_at": "2026-12-13T06:05:18Z"
+    },
+    {
       "id": "hn-50855796",
       "dedupe_key": "url:https://allhands.fun",
       "source": "hn_show_hn",
@@ -6344,6 +6438,37 @@
       "last_seen_at": "2026-12-06T12:03:42Z"
     },
     {
+      "id": "hn-50873120",
+      "dedupe_key": "url:https://wanmint.com",
+      "source": "hn_show_hn",
+      "source_label": "HN Show HN",
+      "title": "Show HN: WanMint – plan 45s AI video shots and compare per-second API costs",
+      "url": "https://wanmint.com/",
+      "discussion_url": "https://news.ycombinator.com/item?id=50873120",
+      "summary": "",
+      "author": "ycsr1349",
+      "metric_primary_label": "points",
+      "metric_primary": 2,
+      "metric_secondary_label": "comments",
+      "metric_secondary": 0,
+      "language": null,
+      "tags": [
+        "api",
+        "ai"
+      ],
+      "suggested_rail": "BTC/Lightning + Stripe",
+      "score": 29,
+      "score_breakdown": {
+        "engagement": 4,
+        "monetization": 7,
+        "hook": 3,
+        "recency": 15
+      },
+      "created_at": "2026-12-13T05:29:39Z",
+      "first_seen_at": "2026-12-13T06:05:18Z",
+      "last_seen_at": "2026-12-13T06:05:18Z"
+    },
+    {
       "id": "hn-50869745",
       "dedupe_key": "url:https://twitter.com/backnotprop/status/2131854235465912698",
       "source": "hn_show_hn",
@@ -6404,37 +6529,6 @@
       "created_at": "2026-12-07T05:25:09Z",
       "first_seen_at": "2026-12-07T06:06:24Z",
       "last_seen_at": "2026-12-07T06:06:24Z"
-    },
-    {
-      "id": "hn-50871219",
-      "dedupe_key": "url:https://github.com/Team-silvortex/leselang",
-      "source": "hn_show_hn",
-      "source_label": "HN Show HN",
-      "title": "Show HN: LeseLang, an embeddable language for agents to use GUIs like CLIs",
-      "url": "https://github.com/Team-silvortex/leselang",
-      "discussion_url": "https://news.ycombinator.com/item?id=50871219",
-      "summary": "In the past,i was wondering why GUI softwares must be automatic by OCR or like some new technologies like Cli& MCP drived by agents. If you do like that, OCR costs more Computational consumption and need more powerful models to get quite precise and reliable results。But what if C",
-      "author": "chiharukiryu",
-      "metric_primary_label": "points",
-      "metric_primary": 1,
-      "metric_secondary_label": "comments",
-      "metric_secondary": 0,
-      "language": null,
-      "tags": [
-        "cli",
-        "mcp"
-      ],
-      "suggested_rail": "BTC/Lightning + Stripe",
-      "score": 29,
-      "score_breakdown": {
-        "engagement": 3,
-        "monetization": 8,
-        "hook": 3,
-        "recency": 15
-      },
-      "created_at": "2026-12-12T23:59:37Z",
-      "first_seen_at": "2026-12-13T00:08:56Z",
-      "last_seen_at": "2026-12-13T00:08:56Z"
     },
     {
       "id": "hn-50800530",
@@ -6527,6 +6621,34 @@
       "created_at": "2026-12-07T17:07:50Z",
       "first_seen_at": "2026-12-07T18:04:01Z",
       "last_seen_at": "2026-12-07T18:04:01Z"
+    },
+    {
+      "id": "hn-50872399",
+      "dedupe_key": "url:https://afonsopaiva.github.io/kanko",
+      "source": "hn_show_hn",
+      "source_label": "HN Show HN",
+      "title": "Show HN: Local Git hook for active code review (Help needed)",
+      "url": "https://afonsopaiva.github.io/kanko/",
+      "discussion_url": "https://news.ycombinator.com/item?id=50872399",
+      "summary": "Hello I made this tool that basically works around pre-commits, and detects when I make some sensitive changes in my code, changes in sensitive paths like /auth /migration, when i make large changes or with risky words etc. and then it requires me to explain the changes i made be",
+      "author": "paiva01",
+      "metric_primary_label": "points",
+      "metric_primary": 11,
+      "metric_secondary_label": "comments",
+      "metric_secondary": 0,
+      "language": null,
+      "tags": [],
+      "suggested_rail": "Stripe",
+      "score": 28,
+      "score_breakdown": {
+        "engagement": 10,
+        "monetization": 0,
+        "hook": 3,
+        "recency": 15
+      },
+      "created_at": "2026-12-13T02:58:12Z",
+      "first_seen_at": "2026-12-13T06:05:18Z",
+      "last_seen_at": "2026-12-13T06:05:18Z"
     },
     {
       "id": "hn-50867299",
@@ -6817,6 +6939,36 @@
       "created_at": "2026-12-05T05:36:30Z",
       "first_seen_at": "2026-12-05T05:44:43Z",
       "last_seen_at": "2026-12-05T12:04:02Z"
+    },
+    {
+      "id": "hn-50871666",
+      "dedupe_key": "url:https://runlight.sh",
+      "source": "hn_show_hn",
+      "source_label": "HN Show HN",
+      "title": "Show HN: Runlight, open source analytics that runs inside your own app",
+      "url": "https://runlight.sh/",
+      "discussion_url": "https://news.ycombinator.com/item?id=50871666",
+      "summary": "",
+      "author": "jonphillips06",
+      "metric_primary_label": "points",
+      "metric_primary": 2,
+      "metric_secondary_label": "comments",
+      "metric_secondary": 1,
+      "language": null,
+      "tags": [
+        "analytics"
+      ],
+      "suggested_rail": "Stripe",
+      "score": 28,
+      "score_breakdown": {
+        "engagement": 6,
+        "monetization": 4,
+        "hook": 3,
+        "recency": 15
+      },
+      "created_at": "2026-12-13T00:55:34Z",
+      "first_seen_at": "2026-12-13T06:05:18Z",
+      "last_seen_at": "2026-12-13T06:05:18Z"
     },
     {
       "id": "hn-50850732",
@@ -7882,7 +8034,7 @@
       },
       "created_at": "2026-06-08T02:32:21Z",
       "first_seen_at": "2026-12-05T03:53:58Z",
-      "last_seen_at": "2026-12-13T00:08:56Z"
+      "last_seen_at": "2026-12-13T06:05:18Z"
     },
     {
       "id": "hn-50851615",
@@ -7997,6 +8149,36 @@
       "created_at": "2026-12-05T04:40:38Z",
       "first_seen_at": "2026-12-05T05:44:43Z",
       "last_seen_at": "2026-12-05T12:04:02Z"
+    },
+    {
+      "id": "hn-50871796",
+      "dedupe_key": "url:https://github.com/NotYuSheng/TracePcap",
+      "source": "hn_show_hn",
+      "source_label": "HN Show HN",
+      "title": "Show HN: TracePcap – Self-hosted PCAP forensics with Suricata and local LLMs",
+      "url": "https://github.com/NotYuSheng/TracePcap",
+      "discussion_url": "https://news.ycombinator.com/item?id=50871796",
+      "summary": "",
+      "author": "NotYuSheng",
+      "metric_primary_label": "points",
+      "metric_primary": 3,
+      "metric_secondary_label": "comments",
+      "metric_secondary": 0,
+      "language": null,
+      "tags": [
+        "self-hosted"
+      ],
+      "suggested_rail": "Stripe",
+      "score": 27,
+      "score_breakdown": {
+        "engagement": 5,
+        "monetization": 0,
+        "hook": 7,
+        "recency": 15
+      },
+      "created_at": "2026-12-13T01:14:04Z",
+      "first_seen_at": "2026-12-13T06:05:18Z",
+      "last_seen_at": "2026-12-13T06:05:18Z"
     },
     {
       "id": "hn-50869669",
@@ -8177,6 +8359,36 @@
       "created_at": "2026-12-06T06:42:00Z",
       "first_seen_at": "2026-12-06T12:03:42Z",
       "last_seen_at": "2026-12-06T12:03:42Z"
+    },
+    {
+      "id": "hn-50872847",
+      "dedupe_key": "url:https://github.com/buibuibui9527/cortensor-router-sentinel",
+      "source": "hn_show_hn",
+      "source_label": "HN Show HN",
+      "title": "Show HN: Router Sentinel – Auditing OpenMinion 0.1.26, Remote MCP and X402 APIs",
+      "url": "https://github.com/buibuibui9527/cortensor-router-sentinel",
+      "discussion_url": "https://news.ycombinator.com/item?id=50872847",
+      "summary": "",
+      "author": "buibuibui2",
+      "metric_primary_label": "points",
+      "metric_primary": 2,
+      "metric_secondary_label": "comments",
+      "metric_secondary": 0,
+      "language": null,
+      "tags": [
+        "mcp"
+      ],
+      "suggested_rail": "BTC/Lightning + Stripe",
+      "score": 27,
+      "score_breakdown": {
+        "engagement": 4,
+        "monetization": 5,
+        "hook": 3,
+        "recency": 15
+      },
+      "created_at": "2026-12-13T04:27:02Z",
+      "first_seen_at": "2026-12-13T06:05:18Z",
+      "last_seen_at": "2026-12-13T06:05:18Z"
     },
     {
       "id": "hn-50866499",
@@ -8986,6 +9198,34 @@
       "last_seen_at": "2026-12-10T00:08:24Z"
     },
     {
+      "id": "hn-50872111",
+      "dedupe_key": "url:https://unshut.org",
+      "source": "hn_show_hn",
+      "source_label": "HN Show HN",
+      "title": "Show HN: Ask your phone anything with no internet, get the real source passage",
+      "url": "https://unshut.org/",
+      "discussion_url": "https://news.ycombinator.com/item?id=50872111",
+      "summary": "",
+      "author": "retrolover83",
+      "metric_primary_label": "points",
+      "metric_primary": 3,
+      "metric_secondary_label": "comments",
+      "metric_secondary": 2,
+      "language": null,
+      "tags": [],
+      "suggested_rail": "Stripe",
+      "score": 26,
+      "score_breakdown": {
+        "engagement": 8,
+        "monetization": 0,
+        "hook": 3,
+        "recency": 15
+      },
+      "created_at": "2026-12-13T02:04:50Z",
+      "first_seen_at": "2026-12-13T06:05:18Z",
+      "last_seen_at": "2026-12-13T06:05:18Z"
+    },
+    {
       "id": "hn-50867338",
       "dedupe_key": "url:https://twitter.com/AComeau15/status/2131796877485957583",
       "source": "hn_show_hn",
@@ -9364,6 +9604,36 @@
       "created_at": "2026-12-04T22:06:00Z",
       "first_seen_at": "2026-12-05T03:53:58Z",
       "last_seen_at": "2026-12-05T03:55:12Z"
+    },
+    {
+      "id": "hn-50872416",
+      "dedupe_key": "url:https://lotterytax.app",
+      "source": "hn_show_hn",
+      "source_label": "HN Show HN",
+      "title": "Show HN: A US lottery tax and lump-sum vs. annuity calculator",
+      "url": "https://lotterytax.app/",
+      "discussion_url": "https://news.ycombinator.com/item?id=50872416",
+      "summary": "",
+      "author": "ludydev",
+      "metric_primary_label": "points",
+      "metric_primary": 2,
+      "metric_secondary_label": "comments",
+      "metric_secondary": 0,
+      "language": null,
+      "tags": [
+        "calculator"
+      ],
+      "suggested_rail": "Stripe",
+      "score": 26,
+      "score_breakdown": {
+        "engagement": 4,
+        "monetization": 0,
+        "hook": 7,
+        "recency": 15
+      },
+      "created_at": "2026-12-13T03:02:25Z",
+      "first_seen_at": "2026-12-13T06:05:18Z",
+      "last_seen_at": "2026-12-13T06:05:18Z"
     },
     {
       "id": "hn-50870156",
@@ -10081,7 +10351,7 @@
       },
       "created_at": "2026-12-08T11:06:28Z",
       "first_seen_at": "2026-12-08T12:03:57Z",
-      "last_seen_at": "2026-12-13T00:08:56Z"
+      "last_seen_at": "2026-12-13T06:05:18Z"
     },
     {
       "id": "hn-50870239",
@@ -10709,6 +10979,34 @@
       "last_seen_at": "2026-12-06T18:03:33Z"
     },
     {
+      "id": "hn-50872528",
+      "dedupe_key": "url:https://gmnz.xyz/motorlab",
+      "source": "hn_show_hn",
+      "source_label": "HN Show HN",
+      "title": "Show HN: Interactive 3D Engine for Learning",
+      "url": "https://gmnz.xyz/motorlab/",
+      "discussion_url": "https://news.ycombinator.com/item?id=50872528",
+      "summary": "",
+      "author": "lawgimenez",
+      "metric_primary_label": "points",
+      "metric_primary": 5,
+      "metric_secondary_label": "comments",
+      "metric_secondary": 0,
+      "language": null,
+      "tags": [],
+      "suggested_rail": "Stripe",
+      "score": 25,
+      "score_breakdown": {
+        "engagement": 7,
+        "monetization": 0,
+        "hook": 3,
+        "recency": 15
+      },
+      "created_at": "2026-12-13T03:21:00Z",
+      "first_seen_at": "2026-12-13T06:05:18Z",
+      "last_seen_at": "2026-12-13T06:05:18Z"
+    },
+    {
       "id": "hn-50862998",
       "dedupe_key": "url:https://signalandnoise.email/projects/geb-astra",
       "source": "hn_show_hn",
@@ -11074,6 +11372,124 @@
       "created_at": "2026-12-03T17:12:50Z",
       "first_seen_at": "2026-12-07T06:06:24Z",
       "last_seen_at": "2026-12-07T06:06:24Z"
+    },
+    {
+      "id": "hn-50872952",
+      "dedupe_key": "url:https://ausbit.dev",
+      "source": "hn_show_hn",
+      "source_label": "HN Show HN",
+      "title": "Show HN: Hive Synthwave – generative music from live blockchain blocks",
+      "url": "https://ausbit.dev/",
+      "discussion_url": "https://news.ycombinator.com/item?id=50872952",
+      "summary": "",
+      "author": "ausbitbank",
+      "metric_primary_label": "points",
+      "metric_primary": 2,
+      "metric_secondary_label": "comments",
+      "metric_secondary": 2,
+      "language": null,
+      "tags": [],
+      "suggested_rail": "Stripe",
+      "score": 25,
+      "score_breakdown": {
+        "engagement": 7,
+        "monetization": 0,
+        "hook": 3,
+        "recency": 15
+      },
+      "created_at": "2026-12-13T04:47:55Z",
+      "first_seen_at": "2026-12-13T06:05:18Z",
+      "last_seen_at": "2026-12-13T06:05:18Z"
+    },
+    {
+      "id": "hn-50872907",
+      "dedupe_key": "url:https://logicdrawer.app",
+      "source": "hn_show_hn",
+      "source_label": "HN Show HN",
+      "title": "Show HN: LogicDrawer, an open source digital logic simulator in the browser",
+      "url": "https://logicdrawer.app/",
+      "discussion_url": "https://news.ycombinator.com/item?id=50872907",
+      "summary": "Hi HN, I built LogicDrawer, an open-source digital logic editor that runs in the browser. You can create circuits using logic gates, muxes, adders, flip-flops, clocks, displays, and more. It can also generate truth tables and Karnaugh maps directly from your circuits. A few other",
+      "author": "Kaan_Aydinli",
+      "metric_primary_label": "points",
+      "metric_primary": 2,
+      "metric_secondary_label": "comments",
+      "metric_secondary": 0,
+      "language": null,
+      "tags": [
+        "browser"
+      ],
+      "suggested_rail": "Stripe",
+      "score": 25,
+      "score_breakdown": {
+        "engagement": 4,
+        "monetization": 0,
+        "hook": 6,
+        "recency": 15
+      },
+      "created_at": "2026-12-13T04:39:48Z",
+      "first_seen_at": "2026-12-13T06:05:18Z",
+      "last_seen_at": "2026-12-13T06:05:18Z"
+    },
+    {
+      "id": "hn-50872571",
+      "dedupe_key": "url:https://spotdowntime.com",
+      "source": "hn_show_hn",
+      "source_label": "HN Show HN",
+      "title": "Show HN: Uptime monitoring for AI features, not just status codes",
+      "url": "https://spotdowntime.com",
+      "discussion_url": "https://news.ycombinator.com/item?id=50872571",
+      "summary": "",
+      "author": "eswar110",
+      "metric_primary_label": "points",
+      "metric_primary": 2,
+      "metric_secondary_label": "comments",
+      "metric_secondary": 0,
+      "language": null,
+      "tags": [
+        "ai"
+      ],
+      "suggested_rail": "Stripe",
+      "score": 25,
+      "score_breakdown": {
+        "engagement": 4,
+        "monetization": 3,
+        "hook": 3,
+        "recency": 15
+      },
+      "created_at": "2026-12-13T03:28:24Z",
+      "first_seen_at": "2026-12-13T06:05:18Z",
+      "last_seen_at": "2026-12-13T06:05:18Z"
+    },
+    {
+      "id": "hn-50872295",
+      "dedupe_key": "url:https://github.com/itsolutions-global/it-solutions-suite",
+      "source": "hn_show_hn",
+      "source_label": "HN Show HN",
+      "title": "Show HN: NexusShield – local secret, SBoM and license scanner (CLI and Action)",
+      "url": "https://github.com/itsolutions-global/it-solutions-suite",
+      "discussion_url": "https://news.ycombinator.com/item?id=50872295",
+      "summary": "",
+      "author": "itsolutionsglob",
+      "metric_primary_label": "points",
+      "metric_primary": 2,
+      "metric_secondary_label": "comments",
+      "metric_secondary": 0,
+      "language": null,
+      "tags": [
+        "cli"
+      ],
+      "suggested_rail": "BTC/Lightning + Stripe",
+      "score": 25,
+      "score_breakdown": {
+        "engagement": 4,
+        "monetization": 3,
+        "hook": 3,
+        "recency": 15
+      },
+      "created_at": "2026-12-13T02:41:04Z",
+      "first_seen_at": "2026-12-13T06:05:18Z",
+      "last_seen_at": "2026-12-13T06:05:18Z"
     },
     {
       "id": "hn-50870048",
@@ -12174,7 +12590,7 @@
       },
       "created_at": "2026-05-24T18:49:35Z",
       "first_seen_at": "2026-12-05T03:53:58Z",
-      "last_seen_at": "2026-12-13T00:08:56Z"
+      "last_seen_at": "2026-12-13T06:05:18Z"
     },
     {
       "id": "hn-50867547",
@@ -13368,7 +13784,35 @@
       },
       "created_at": "2026-06-15T07:22:03Z",
       "first_seen_at": "2026-12-05T03:53:58Z",
-      "last_seen_at": "2026-12-13T00:08:56Z"
+      "last_seen_at": "2026-12-13T06:05:18Z"
+    },
+    {
+      "id": "hn-50871130",
+      "dedupe_key": "url:https://github.com/NemesisHubris/owl",
+      "source": "hn_show_hn",
+      "source_label": "HN Show HN",
+      "title": "Show HN: Owl my fork of Proton's Lumo Code",
+      "url": "https://github.com/NemesisHubris/owl",
+      "discussion_url": "https://news.ycombinator.com/item?id=50871130",
+      "summary": "This is my first post on Hacker News, so please excuse any mistakes I make with the form or content. I tried posting on Reddit, where \"Reddit's filters\" automatically removed it, so I decided to come over to the strange-looking, slightly foreign Hacker News site and give it a go.",
+      "author": "Robertfrost4214",
+      "metric_primary_label": "points",
+      "metric_primary": 4,
+      "metric_secondary_label": "comments",
+      "metric_secondary": 0,
+      "language": null,
+      "tags": [],
+      "suggested_rail": "Stripe",
+      "score": 24,
+      "score_breakdown": {
+        "engagement": 6,
+        "monetization": 0,
+        "hook": 3,
+        "recency": 15
+      },
+      "created_at": "2026-12-12T23:46:51Z",
+      "first_seen_at": "2026-12-13T00:08:56Z",
+      "last_seen_at": "2026-12-13T06:05:18Z"
     },
     {
       "id": "hn-50868879",
@@ -13540,7 +13984,7 @@
       },
       "created_at": "2026-08-31T22:40:32Z",
       "first_seen_at": "2026-12-05T03:53:58Z",
-      "last_seen_at": "2026-12-13T00:08:56Z"
+      "last_seen_at": "2026-12-13T06:05:18Z"
     },
     {
       "id": "hn-50864973",
@@ -13568,7 +14012,7 @@
       },
       "created_at": "2026-12-12T12:16:34Z",
       "first_seen_at": "2026-12-12T18:04:22Z",
-      "last_seen_at": "2026-12-13T00:08:56Z"
+      "last_seen_at": "2026-12-13T06:05:18Z"
     },
     {
       "id": "hn-50869262",
@@ -14157,6 +14601,36 @@
       "created_at": "2026-12-05T14:30:08Z",
       "first_seen_at": "2026-12-05T18:03:34Z",
       "last_seen_at": "2026-12-05T18:03:34Z"
+    },
+    {
+      "id": "hn-50872628",
+      "dedupe_key": "url:https://apexdriftzero.com",
+      "source": "hn_show_hn",
+      "source_label": "HN Show HN",
+      "title": "Show HN: Apex Drift Zero – 300 km/h browser arcade drift demo (14 tracks, 0 ads)",
+      "url": "https://apexdriftzero.com/",
+      "discussion_url": "https://news.ycombinator.com/item?id=50872628",
+      "summary": "",
+      "author": "shushumong",
+      "metric_primary_label": "points",
+      "metric_primary": 1,
+      "metric_secondary_label": "comments",
+      "metric_secondary": 0,
+      "language": null,
+      "tags": [
+        "browser"
+      ],
+      "suggested_rail": "Stripe",
+      "score": 24,
+      "score_breakdown": {
+        "engagement": 3,
+        "monetization": 0,
+        "hook": 6,
+        "recency": 15
+      },
+      "created_at": "2026-12-13T03:44:42Z",
+      "first_seen_at": "2026-12-13T06:05:18Z",
+      "last_seen_at": "2026-12-13T06:05:18Z"
     },
     {
       "id": "hn-50866903",
@@ -16704,7 +17178,63 @@
       },
       "created_at": "2026-06-19T11:21:58Z",
       "first_seen_at": "2026-12-05T03:53:58Z",
-      "last_seen_at": "2026-12-13T00:08:56Z"
+      "last_seen_at": "2026-12-13T06:05:18Z"
+    },
+    {
+      "id": "hn-50871918",
+      "dedupe_key": "url:https://github.com/blackbox-protocol/blackbox-protocol",
+      "source": "hn_show_hn",
+      "source_label": "HN Show HN",
+      "title": "Show HN: Test your SD-JWT verifier against signed, recheckable EU test cases",
+      "url": "https://github.com/blackbox-protocol/blackbox-protocol",
+      "discussion_url": "https://news.ycombinator.com/item?id=50871918",
+      "summary": "",
+      "author": "blackboxdev",
+      "metric_primary_label": "points",
+      "metric_primary": 3,
+      "metric_secondary_label": "comments",
+      "metric_secondary": 0,
+      "language": null,
+      "tags": [],
+      "suggested_rail": "Stripe",
+      "score": 23,
+      "score_breakdown": {
+        "engagement": 5,
+        "monetization": 0,
+        "hook": 3,
+        "recency": 15
+      },
+      "created_at": "2026-12-13T01:34:11Z",
+      "first_seen_at": "2026-12-13T06:05:18Z",
+      "last_seen_at": "2026-12-13T06:05:18Z"
+    },
+    {
+      "id": "hn-50871331",
+      "dedupe_key": "url:https://dthree.github.io/posts/how-to-build-jarvis",
+      "source": "hn_show_hn",
+      "source_label": "HN Show HN",
+      "title": "Show HN: How to build Jarvis: just surrender your privacy",
+      "url": "https://dthree.github.io/posts/how-to-build-jarvis/",
+      "discussion_url": "https://news.ycombinator.com/item?id=50871331",
+      "summary": "",
+      "author": "frabjoused",
+      "metric_primary_label": "points",
+      "metric_primary": 3,
+      "metric_secondary_label": "comments",
+      "metric_secondary": 0,
+      "language": null,
+      "tags": [],
+      "suggested_rail": "Stripe",
+      "score": 23,
+      "score_breakdown": {
+        "engagement": 5,
+        "monetization": 0,
+        "hook": 3,
+        "recency": 15
+      },
+      "created_at": "2026-12-13T00:12:31Z",
+      "first_seen_at": "2026-12-13T06:05:18Z",
+      "last_seen_at": "2026-12-13T06:05:18Z"
     },
     {
       "id": "hn-50870671",
@@ -18133,6 +18663,90 @@
       "created_at": "2026-05-11T23:22:05Z",
       "first_seen_at": "2026-12-06T12:03:42Z",
       "last_seen_at": "2026-12-10T12:05:04Z"
+    },
+    {
+      "id": "hn-50873131",
+      "dedupe_key": "url:https://github.com/apoorvdarshan/compilm/tree/main/films/four",
+      "source": "hn_show_hn",
+      "source_label": "HN Show HN",
+      "title": "Show HN: Four – a 60s anime horror short, every frame made by Python in Blender",
+      "url": "https://github.com/apoorvdarshan/compilm/tree/main/films/four",
+      "discussion_url": "https://news.ycombinator.com/item?id=50873131",
+      "summary": "",
+      "author": "apoorvdarshan",
+      "metric_primary_label": "points",
+      "metric_primary": 2,
+      "metric_secondary_label": "comments",
+      "metric_secondary": 0,
+      "language": null,
+      "tags": [],
+      "suggested_rail": "Stripe",
+      "score": 22,
+      "score_breakdown": {
+        "engagement": 4,
+        "monetization": 0,
+        "hook": 3,
+        "recency": 15
+      },
+      "created_at": "2026-12-13T05:31:05Z",
+      "first_seen_at": "2026-12-13T06:05:18Z",
+      "last_seen_at": "2026-12-13T06:05:18Z"
+    },
+    {
+      "id": "hn-50872750",
+      "dedupe_key": "url:https://adayfrom.com",
+      "source": "hn_show_hn",
+      "source_label": "HN Show HN",
+      "title": "Show HN: ADayFrom – Write about your day, get one stranger's day back",
+      "url": "https://adayfrom.com",
+      "discussion_url": "https://news.ycombinator.com/item?id=50872750",
+      "summary": "I made a small diary exchange. You write about your day, and once you send it you get one entry written by someone else. You see their text and their country. No names, no dates, no likes, no replies, no feed. It's based on a Japanese app I liked, which has a nice community in Ja",
+      "author": "my12parsecs",
+      "metric_primary_label": "points",
+      "metric_primary": 2,
+      "metric_secondary_label": "comments",
+      "metric_secondary": 0,
+      "language": null,
+      "tags": [],
+      "suggested_rail": "Stripe",
+      "score": 22,
+      "score_breakdown": {
+        "engagement": 4,
+        "monetization": 0,
+        "hook": 3,
+        "recency": 15
+      },
+      "created_at": "2026-12-13T04:08:53Z",
+      "first_seen_at": "2026-12-13T06:05:18Z",
+      "last_seen_at": "2026-12-13T06:05:18Z"
+    },
+    {
+      "id": "hn-50871923",
+      "dedupe_key": "url:https://atlaswhiz.app",
+      "source": "hn_show_hn",
+      "source_label": "HN Show HN",
+      "title": "Show HN: I made an app for learning world geography with spaced repetition",
+      "url": "https://atlaswhiz.app/",
+      "discussion_url": "https://news.ycombinator.com/item?id=50871923",
+      "summary": "A few weeks ago it crossed my mind that in my education I have a pretty big hole when it comes to basic geography. History and social studies weren't my strong suits in school. I wanted to put in dedicated effort to study and learn basic facts about countries - but I wanted it to",
+      "author": "chriscbr",
+      "metric_primary_label": "points",
+      "metric_primary": 2,
+      "metric_secondary_label": "comments",
+      "metric_secondary": 0,
+      "language": null,
+      "tags": [],
+      "suggested_rail": "Stripe",
+      "score": 22,
+      "score_breakdown": {
+        "engagement": 4,
+        "monetization": 0,
+        "hook": 3,
+        "recency": 15
+      },
+      "created_at": "2026-12-13T01:34:52Z",
+      "first_seen_at": "2026-12-13T06:05:18Z",
+      "last_seen_at": "2026-12-13T06:05:18Z"
     },
     {
       "id": "hn-50869712",
@@ -20151,7 +20765,7 @@
       },
       "created_at": "2026-10-29T18:35:50Z",
       "first_seen_at": "2026-12-05T03:53:58Z",
-      "last_seen_at": "2026-12-13T00:08:56Z"
+      "last_seen_at": "2026-12-13T06:05:18Z"
     },
     {
       "id": "hn-50102048",
@@ -20182,7 +20796,7 @@
       },
       "created_at": "2026-10-15T11:11:21Z",
       "first_seen_at": "2026-12-05T03:53:58Z",
-      "last_seen_at": "2026-12-13T00:08:56Z"
+      "last_seen_at": "2026-12-13T06:05:18Z"
     },
     {
       "id": "hn-49784264",
@@ -20213,35 +20827,7 @@
       },
       "created_at": "2026-09-21T07:46:22Z",
       "first_seen_at": "2026-12-05T03:53:58Z",
-      "last_seen_at": "2026-12-13T00:08:56Z"
-    },
-    {
-      "id": "hn-50871130",
-      "dedupe_key": "url:https://github.com/NemesisHubris/owl",
-      "source": "hn_show_hn",
-      "source_label": "HN Show HN",
-      "title": "Show HN: Owl my fork of Proton's Lumo Code",
-      "url": "https://github.com/NemesisHubris/owl",
-      "discussion_url": "https://news.ycombinator.com/item?id=50871130",
-      "summary": "This is my first post on Hacker News, so please excuse any mistakes I make with the form or content. I tried posting on Reddit, where \"Reddit's filters\" automatically removed it, so I decided to come over to the strange-looking, slightly foreign Hacker News site and give it a go.",
-      "author": "Robertfrost4214",
-      "metric_primary_label": "points",
-      "metric_primary": 1,
-      "metric_secondary_label": "comments",
-      "metric_secondary": 0,
-      "language": null,
-      "tags": [],
-      "suggested_rail": "Stripe",
-      "score": 21,
-      "score_breakdown": {
-        "engagement": 3,
-        "monetization": 0,
-        "hook": 3,
-        "recency": 15
-      },
-      "created_at": "2026-12-12T23:46:51Z",
-      "first_seen_at": "2026-12-13T00:08:56Z",
-      "last_seen_at": "2026-12-13T00:08:56Z"
+      "last_seen_at": "2026-12-13T06:05:18Z"
     },
     {
       "id": "hn-50870780",
@@ -20269,7 +20855,63 @@
       },
       "created_at": "2026-12-12T22:59:39Z",
       "first_seen_at": "2026-12-13T00:08:56Z",
-      "last_seen_at": "2026-12-13T00:08:56Z"
+      "last_seen_at": "2026-12-13T06:05:18Z"
+    },
+    {
+      "id": "hn-50871967",
+      "dedupe_key": "url:https://github.com/ZortexHQ/fast-matrix-multiplication-certificates",
+      "source": "hn_show_hn",
+      "source_label": "HN Show HN",
+      "title": "Show HN: Faster matrix multiplication formulas verified across 17B equations",
+      "url": "https://github.com/ZortexHQ/fast-matrix-multiplication-certificates",
+      "discussion_url": "https://news.ycombinator.com/item?id=50871967",
+      "summary": "",
+      "author": "kwunnnn",
+      "metric_primary_label": "points",
+      "metric_primary": 1,
+      "metric_secondary_label": "comments",
+      "metric_secondary": 0,
+      "language": null,
+      "tags": [],
+      "suggested_rail": "Stripe",
+      "score": 21,
+      "score_breakdown": {
+        "engagement": 3,
+        "monetization": 0,
+        "hook": 3,
+        "recency": 15
+      },
+      "created_at": "2026-12-13T01:44:06Z",
+      "first_seen_at": "2026-12-13T06:05:18Z",
+      "last_seen_at": "2026-12-13T06:05:18Z"
+    },
+    {
+      "id": "hn-50871903",
+      "dedupe_key": "url:https://babelgem.app",
+      "source": "hn_show_hn",
+      "source_label": "HN Show HN",
+      "title": "Show HN: BabbleGem.app – send cypher messages to friends",
+      "url": "https://babelgem.app/",
+      "discussion_url": "https://news.ycombinator.com/item?id=50871903",
+      "summary": "Silly, but fun. Another 'Dope Pixels Studio' app by my better half. Feedback appreciated! All apps are at https://dopepixels.studio/",
+      "author": "stevenalowe",
+      "metric_primary_label": "points",
+      "metric_primary": 1,
+      "metric_secondary_label": "comments",
+      "metric_secondary": 0,
+      "language": null,
+      "tags": [],
+      "suggested_rail": "Stripe",
+      "score": 21,
+      "score_breakdown": {
+        "engagement": 3,
+        "monetization": 0,
+        "hook": 3,
+        "recency": 15
+      },
+      "created_at": "2026-12-13T01:30:56Z",
+      "first_seen_at": "2026-12-13T06:05:18Z",
+      "last_seen_at": "2026-12-13T06:05:18Z"
     },
     {
       "id": "hn-50870394",
@@ -26124,7 +26766,7 @@
       },
       "created_at": "2026-06-12T14:18:58Z",
       "first_seen_at": "2026-12-05T03:53:58Z",
-      "last_seen_at": "2026-12-13T00:08:56Z"
+      "last_seen_at": "2026-12-13T06:05:18Z"
     },
     {
       "id": "hn-49027099",
@@ -26244,7 +26886,7 @@
       },
       "created_at": "2026-06-24T12:04:14Z",
       "first_seen_at": "2026-12-05T03:53:58Z",
-      "last_seen_at": "2026-12-13T00:08:56Z"
+      "last_seen_at": "2026-12-13T06:05:18Z"
     },
     {
       "id": "hn-48268326",
@@ -26358,7 +27000,7 @@
       },
       "created_at": "2026-08-28T19:06:01Z",
       "first_seen_at": "2026-12-05T03:53:58Z",
-      "last_seen_at": "2026-12-13T00:08:56Z"
+      "last_seen_at": "2026-12-13T06:05:18Z"
     },
     {
       "id": "hn-49373709",
@@ -26416,7 +27058,7 @@
       },
       "created_at": "2026-06-03T14:27:12Z",
       "first_seen_at": "2026-12-05T03:53:58Z",
-      "last_seen_at": "2026-12-13T00:08:56Z"
+      "last_seen_at": "2026-12-13T06:05:18Z"
     }
   ]
 }
