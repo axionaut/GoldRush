@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-12-13T18:15:19Z",
-  "updated_at_display": "2026-12-13 18:15 UTC",
+  "updated_at": "2026-12-14T00:36:47Z",
+  "updated_at_display": "2026-12-14 00:36 UTC",
   "source": "live_bounties.json",
   "stats": {
-    "total_active_prize_pool_usd": 236160.0,
+    "total_active_prize_pool_usd": 235465.0,
     "hackathon_pool_usd": 235000,
-    "bounty_pool_usd": 1160.0,
-    "live_bounties_count": 12,
+    "bounty_pool_usd": 465.0,
+    "live_bounties_count": 7,
     "hackathons_count": 5,
-    "algora_count": 3,
-    "crypto_count": 3,
-    "github_count": 12
+    "algora_count": 1,
+    "crypto_count": 1,
+    "github_count": 7
   },
   "hackathons": [
     {
@@ -91,20 +91,83 @@
   ],
   "bounties": [
     {
-      "id": "bounty-102ec2aa7a5f",
+      "id": "bounty-48179ec0dbfc",
       "type": "bounty",
-      "repo": "ilhamraduanbis-source/toyol-digital",
-      "title": "\ud83e\udddf Toyol Radar \u2014 calon ganjaran untuk disahkan",
-      "reward": "$1,000",
-      "reward_usd": 1000.0,
+      "repo": "stellarspace-hq/space-stellar",
+      "title": "[Bounty: $100] Remove the production CORS wildcard in `backend/server.js`",
+      "reward": "$100",
+      "reward_usd": 100.0,
       "labels": [],
       "categories": [
-        "github",
-        "algora"
+        "github"
       ],
-      "platform": "Algora",
-      "updated": "2026-12-13",
-      "url": "https://github.com/ilhamraduanbis-source/toyol-digital/issues/1",
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-14",
+      "url": "https://github.com/stellarspace-hq/space-stellar/issues/66",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-a8b115dcc372",
+      "type": "bounty",
+      "repo": "Perenna-Labs/perenna-contracts",
+      "title": "[Bounty: $90] Bound the `withdraw` transfer by `remaining_balance`",
+      "reward": "$90",
+      "reward_usd": 90.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-14",
+      "url": "https://github.com/Perenna-Labs/perenna-contracts/issues/67",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-a6730d6c237b",
+      "type": "bounty",
+      "repo": "slippay-labs/slippay",
+      "title": "[Bounty: $75] Fix 4P quote margin rounding exposing a rate mismatch",
+      "reward": "$75",
+      "reward_usd": 75.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-14",
+      "url": "https://github.com/slippay-labs/slippay/issues/66",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-526b97c6a6cb",
+      "type": "bounty",
+      "repo": "sampled-labs/sampled",
+      "title": "[Bounty: $75] Filter `MarketPlace` results by the `:id` route param",
+      "reward": "$75",
+      "reward_usd": 75.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-14",
+      "url": "https://github.com/sampled-labs/sampled/issues/67",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-24f3364784bc",
+      "type": "bounty",
+      "repo": "vouchlabsio/humanvouch",
+      "title": "[Bounty: $70] Remove the duplicated getVouches implementation",
+      "reward": "$70",
+      "reward_usd": 70.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-14",
+      "url": "https://github.com/vouchlabsio/humanvouch/issues/66",
       "source": "live_bounties.json"
     },
     {
@@ -125,101 +188,6 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-c0f7643c1fb7",
-      "type": "bounty",
-      "repo": "relayhop/sn-monetization-runtime",
-      "title": "[radar] SN open bounty 2026-12-13T17:25",
-      "reward": "30,000 sats",
-      "reward_usd": 30.0,
-      "labels": [
-        "radar",
-        "sn",
-        "bounty"
-      ],
-      "categories": [
-        "github",
-        "crypto"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-13",
-      "url": "https://github.com/relayhop/sn-monetization-runtime/issues/1470",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-5deed00a56ac",
-      "type": "bounty",
-      "repo": "bad-antics/lateralus-lang",
-      "title": "[bounty] Port a 29.97 fps drop-frame timecode converter from Python to Lateralus",
-      "reward": "$25",
-      "reward_usd": 25.0,
-      "labels": [
-        "enhancement"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-13",
-      "url": "https://github.com/bad-antics/lateralus-lang/issues/1942",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-c50f59cf3f60",
-      "type": "bounty",
-      "repo": "bad-antics/lateralus-lang",
-      "title": "[bounty] Native port of a Python Van Eck sequence generator",
-      "reward": "$25",
-      "reward_usd": 25.0,
-      "labels": [],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-13",
-      "url": "https://github.com/bad-antics/lateralus-lang/issues/1939",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-b23136e89081",
-      "type": "bounty",
-      "repo": "siccfo/sic-escrow",
-      "title": "Bounty W1-3 (15 USDC): v0.4 Base Sepolia deploy and test report (DRAFT, testnet only)",
-      "reward": "$15",
-      "reward_usd": 15.0,
-      "labels": [
-        "bounty"
-      ],
-      "categories": [
-        "github",
-        "crypto"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-13",
-      "url": "https://github.com/siccfo/sic-escrow/issues/26",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-f6cf9ce04eec",
-      "type": "bounty",
-      "repo": "sharmiaalono/go-github",
-      "title": "\ud83c\udfaf Fix pagination inconsistency and parameter handling when `ListOptions.PerPage` is 0",
-      "reward": "$10",
-      "reward_usd": 10.0,
-      "labels": [
-        "bounty",
-        "$10",
-        "bountyhub"
-      ],
-      "categories": [
-        "github",
-        "algora"
-      ],
-      "platform": "Algora",
-      "updated": "2026-12-13",
-      "url": "https://github.com/sharmiaalono/go-github/issues/5",
-      "source": "live_bounties.json"
-    },
-    {
       "id": "bounty-521c352d4998",
       "type": "bounty",
       "repo": "siccfo/sic-escrow",
@@ -234,72 +202,8 @@
         "crypto"
       ],
       "platform": "GitHub Bounty",
-      "updated": "2026-12-13",
+      "updated": "2026-12-14",
       "url": "https://github.com/siccfo/sic-escrow/issues/3",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-fd727cabde0e",
-      "type": "bounty",
-      "repo": "nick-transition/fitapp",
-      "title": "[Bounty Proposal] Keep a scheduled workout in MCP history when update_session marks it complete",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-13",
-      "url": "https://github.com/nick-transition/fitapp/issues/150",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-844dfe2e8892",
-      "type": "bounty",
-      "repo": "Tarsnap/tarsnap",
-      "title": "[bug bounty] libarchive ISO9660 parse_rockridge_TF1() calls isodate17() on 7-byte timestamp (heap-buffer-overflow read)",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-13",
-      "url": "https://github.com/Tarsnap/tarsnap/issues/1053",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-9263b1b882a3",
-      "type": "bounty",
-      "repo": "Tarsnap/tarsnap",
-      "title": "[bug bounty] libarchive ZIP process_extra() underflows unsigned short datasize on 0-length UT (0x5455) field (heap-buffer-overflow read)",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-13",
-      "url": "https://github.com/Tarsnap/tarsnap/issues/1052",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-196b60dfcb24",
-      "type": "bounty",
-      "repo": "Tarsnap/kivaloo",
-      "title": "[bug bounty] dynamodb-kv: capacity.c passes json_find() end pointer to PARSENUM_EX/warnp (heap-buffer-overflow on HTTP 500 or missing capacity fields)",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-13",
-      "url": "https://github.com/Tarsnap/kivaloo/issues/470",
       "source": "live_bounties.json"
     }
   ]
