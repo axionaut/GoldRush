@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-12-14T06:31:55Z",
-  "updated_at_display": "2026-12-14 06:31 UTC",
+  "updated_at": "2026-12-14T12:20:18Z",
+  "updated_at_display": "2026-12-14 12:20 UTC",
   "source": "live_bounties.json",
   "stats": {
-    "total_active_prize_pool_usd": 235060.0,
+    "total_active_prize_pool_usd": 235065.0,
     "hackathon_pool_usd": 235000,
-    "bounty_pool_usd": 60.0,
-    "live_bounties_count": 6,
+    "bounty_pool_usd": 65.0,
+    "live_bounties_count": 5,
     "hackathons_count": 5,
     "algora_count": 1,
-    "crypto_count": 0,
-    "github_count": 6
+    "crypto_count": 1,
+    "github_count": 5
   },
   "hackathons": [
     {
@@ -108,63 +108,70 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-8ae3ed88647a",
+      "id": "bounty-b23136e89081",
       "type": "bounty",
-      "repo": "bad-antics/lateralus-lang",
-      "title": "[bounty] convolve and cross_correlate emit phantom samples for an empty input",
-      "reward": "$10",
-      "reward_usd": 10.0,
-      "labels": [],
+      "repo": "siccfo/sic-escrow",
+      "title": "Bounty W1-3 (15 USDC): v0.4 Base Sepolia deploy and test report (DRAFT, testnet only)",
+      "reward": "$15",
+      "reward_usd": 15.0,
+      "labels": [
+        "bounty"
+      ],
       "categories": [
-        "github"
+        "github",
+        "crypto"
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-14",
-      "url": "https://github.com/bad-antics/lateralus-lang/issues/1962",
+      "url": "https://github.com/siccfo/sic-escrow/issues/26",
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-a60dace3f221",
+      "id": "bounty-d1487031aad5",
       "type": "bounty",
-      "repo": "Taku-OS/taku-os",
-      "title": "[Feature bounty] Launcher color themes: switch in one tap from Settings or by asking the agent",
+      "repo": "Adeolu05/zec-bounty-alerts",
+      "title": "ZecHub bounty: Traducci\u00f3n de Ingl\u00e9s a Espa\u00f1ol | Zcash Shielded News 48 (0.029 ZEC)",
       "reward": "Unspecified",
       "reward_usd": 0.0,
       "labels": [
-        "help wanted"
+        "zechub-bounty"
       ],
       "categories": [
         "github"
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-14",
-      "url": "https://github.com/Taku-OS/taku-os/issues/230",
+      "url": "https://github.com/Adeolu05/zec-bounty-alerts/issues/54",
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-c2e2c67605dd",
+      "id": "bounty-fe9fd6acd8d4",
       "type": "bounty",
-      "repo": "hanzoai/research",
-      "title": "Community bounty: Persistent local belief graphs and multimodal event evaluation",
+      "repo": "zoo-apps/papers",
+      "title": "Open evidence and reasoning verification",
       "reward": "Unspecified",
       "reward_usd": 0.0,
       "labels": [
         "help wanted",
-        "bounty"
+        "bounty",
+        "p1",
+        "research",
+        "thinking-chains",
+        "hip-1352"
       ],
       "categories": [
         "github"
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-14",
-      "url": "https://github.com/hanzoai/research/issues/6",
+      "url": "https://github.com/zoo-apps/papers/issues/8",
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-fcbb41aa534b",
+      "id": "bounty-8338b91dacb9",
       "type": "bounty",
-      "repo": "sunlabuiuc/PyHealth",
-      "title": "Bounty board",
+      "repo": "Tubo/intro-to-git",
+      "title": "Bounty",
       "reward": "Unspecified",
       "reward_usd": 0.0,
       "labels": [],
@@ -173,25 +180,7 @@
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-14",
-      "url": "https://github.com/sunlabuiuc/PyHealth/issues/1489",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-d7b3f1379ed4",
-      "type": "bounty",
-      "repo": "bad-antics/lateralus-lang",
-      "title": "[bounty] Python port of a finite-buffer queue replay with an independent delay check",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [
-        "enhancement"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-14",
-      "url": "https://github.com/bad-antics/lateralus-lang/issues/1964",
+      "url": "https://github.com/Tubo/intro-to-git/issues/2",
       "source": "live_bounties.json"
     }
   ]
