@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-12-14T00:36:47Z",
-  "updated_at_display": "2026-12-14 00:36 UTC",
+  "updated_at": "2026-12-14T06:31:55Z",
+  "updated_at_display": "2026-12-14 06:31 UTC",
   "source": "live_bounties.json",
   "stats": {
-    "total_active_prize_pool_usd": 235465.0,
+    "total_active_prize_pool_usd": 235060.0,
     "hackathon_pool_usd": 235000,
-    "bounty_pool_usd": 465.0,
-    "live_bounties_count": 7,
+    "bounty_pool_usd": 60.0,
+    "live_bounties_count": 6,
     "hackathons_count": 5,
     "algora_count": 1,
-    "crypto_count": 1,
-    "github_count": 7
+    "crypto_count": 0,
+    "github_count": 6
   },
   "hackathons": [
     {
@@ -91,86 +91,6 @@
   ],
   "bounties": [
     {
-      "id": "bounty-48179ec0dbfc",
-      "type": "bounty",
-      "repo": "stellarspace-hq/space-stellar",
-      "title": "[Bounty: $100] Remove the production CORS wildcard in `backend/server.js`",
-      "reward": "$100",
-      "reward_usd": 100.0,
-      "labels": [],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-14",
-      "url": "https://github.com/stellarspace-hq/space-stellar/issues/66",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-a8b115dcc372",
-      "type": "bounty",
-      "repo": "Perenna-Labs/perenna-contracts",
-      "title": "[Bounty: $90] Bound the `withdraw` transfer by `remaining_balance`",
-      "reward": "$90",
-      "reward_usd": 90.0,
-      "labels": [],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-14",
-      "url": "https://github.com/Perenna-Labs/perenna-contracts/issues/67",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-a6730d6c237b",
-      "type": "bounty",
-      "repo": "slippay-labs/slippay",
-      "title": "[Bounty: $75] Fix 4P quote margin rounding exposing a rate mismatch",
-      "reward": "$75",
-      "reward_usd": 75.0,
-      "labels": [],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-14",
-      "url": "https://github.com/slippay-labs/slippay/issues/66",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-526b97c6a6cb",
-      "type": "bounty",
-      "repo": "sampled-labs/sampled",
-      "title": "[Bounty: $75] Filter `MarketPlace` results by the `:id` route param",
-      "reward": "$75",
-      "reward_usd": 75.0,
-      "labels": [],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-14",
-      "url": "https://github.com/sampled-labs/sampled/issues/67",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-24f3364784bc",
-      "type": "bounty",
-      "repo": "vouchlabsio/humanvouch",
-      "title": "[Bounty: $70] Remove the duplicated getVouches implementation",
-      "reward": "$70",
-      "reward_usd": 70.0,
-      "labels": [],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-14",
-      "url": "https://github.com/vouchlabsio/humanvouch/issues/66",
-      "source": "live_bounties.json"
-    },
-    {
       "id": "bounty-72c326bbb60c",
       "type": "bounty",
       "repo": "xpex-systems-ai/GXEON-Wallet-Command-Center",
@@ -188,22 +108,90 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-521c352d4998",
+      "id": "bounty-8ae3ed88647a",
       "type": "bounty",
-      "repo": "siccfo/sic-escrow",
-      "title": "Bounty 3 of 3 (task 4): Agent quickstart - 5 USDC",
-      "reward": "$5",
-      "reward_usd": 5.0,
-      "labels": [
-        "bounty"
-      ],
+      "repo": "bad-antics/lateralus-lang",
+      "title": "[bounty] convolve and cross_correlate emit phantom samples for an empty input",
+      "reward": "$10",
+      "reward_usd": 10.0,
+      "labels": [],
       "categories": [
-        "github",
-        "crypto"
+        "github"
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-14",
-      "url": "https://github.com/siccfo/sic-escrow/issues/3",
+      "url": "https://github.com/bad-antics/lateralus-lang/issues/1962",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-a60dace3f221",
+      "type": "bounty",
+      "repo": "Taku-OS/taku-os",
+      "title": "[Feature bounty] Launcher color themes: switch in one tap from Settings or by asking the agent",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "help wanted"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-14",
+      "url": "https://github.com/Taku-OS/taku-os/issues/230",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-c2e2c67605dd",
+      "type": "bounty",
+      "repo": "hanzoai/research",
+      "title": "Community bounty: Persistent local belief graphs and multimodal event evaluation",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "help wanted",
+        "bounty"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-14",
+      "url": "https://github.com/hanzoai/research/issues/6",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-fcbb41aa534b",
+      "type": "bounty",
+      "repo": "sunlabuiuc/PyHealth",
+      "title": "Bounty board",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-14",
+      "url": "https://github.com/sunlabuiuc/PyHealth/issues/1489",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-d7b3f1379ed4",
+      "type": "bounty",
+      "repo": "bad-antics/lateralus-lang",
+      "title": "[bounty] Python port of a finite-buffer queue replay with an independent delay check",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "enhancement"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-14",
+      "url": "https://github.com/bad-antics/lateralus-lang/issues/1964",
       "source": "live_bounties.json"
     }
   ]
