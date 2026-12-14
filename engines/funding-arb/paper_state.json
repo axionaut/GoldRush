@@ -1,17 +1,17 @@
 {
   "started_at": "2026-12-05T06:05:02Z",
-  "last_updated": "2026-12-14T06:35:05Z",
+  "last_updated": "2026-12-14T08:22:00Z",
   "initial_capital_usd": 10000.0,
-  "equity_usd": 10145.4438,
-  "realized_funding_usd": 145.4438,
+  "equity_usd": 10145.6698,
+  "realized_funding_usd": 145.6698,
   "positions": [
     {
       "symbol": "XTEN-PERP",
       "asset": "XTEN",
       "venue": "Hyperliquid (Zero-KYC DEX)",
       "notional_usd": 5072.72,
-      "apy_pct": 65.67,
-      "accrued_usd": 0.5725,
+      "apy_pct": 10.95,
+      "accrued_usd": 0.6855,
       "opened_at": "2026-12-14T06:35:05Z"
     },
     {
@@ -19,17 +19,12 @@
       "asset": "CASHCAT",
       "venue": "Hyperliquid (Zero-KYC DEX)",
       "notional_usd": 5072.72,
-      "apy_pct": 34.62,
-      "accrued_usd": 2.2052,
+      "apy_pct": 10.95,
+      "accrued_usd": 2.3182,
       "opened_at": "2026-12-14T06:35:05Z"
     }
   ],
   "history": [
-    {
-      "timestamp": "2026-12-10T04:17:54Z",
-      "equity_usd": 10092.2148,
-      "accrued_tick_usd": 0.9891
-    },
     {
       "timestamp": "2026-12-10T06:26:31Z",
       "equity_usd": 10092.9967,
@@ -274,6 +269,11 @@
       "timestamp": "2026-12-14T06:35:05Z",
       "equity_usd": 10145.4438,
       "accrued_tick_usd": 0.9698
+    },
+    {
+      "timestamp": "2026-12-14T08:22:00Z",
+      "equity_usd": 10145.6698,
+      "accrued_tick_usd": 0.226
     }
   ]
 }
