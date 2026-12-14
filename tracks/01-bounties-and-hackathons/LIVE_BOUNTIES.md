@@ -1,14 +1,18 @@
 # Live Open GitHub Bounties
 
-*Last scanned: 2026-12-14 12:20 UTC | Verified open unassigned issues: 5 | Spam/non-bounty filtered: 60*
+*Last scanned: 2026-12-14 18:15 UTC | Verified open unassigned issues: 9 | Spam/non-bounty filtered: 56*
 
 > **Scanner Notes:**
 > - Query `"opire.dev" is:issue is:open no:assignee`: GitHub API rate limit/access block (HTTP 403). Stopped further queries while preserving collected results.
 
 | # | Repo | Issue Title | Source | Est. Reward | Labels | Updated | Link |
 |---|---|---|---|---|---|---|---|
-| 1 | `xpex-systems-ai/GXEON-Wallet-Com...` | Money Truth: reconcile Stripe LIVE orders and prove first external... | Algora | **$50** | — | 2026-11-04 | [Open Issue](https://github.com/xpex-systems-ai/GXEON-Wallet-Command-Center/issues/57) |
-| 2 | `siccfo/sic-escrow` | Bounty W1-3 (15 USDC): v0.4 Base Sepolia deploy and test report (DR... | GitHub Bounty | **$15** | bounty | 2026-12-14 | [Open Issue](https://github.com/siccfo/sic-escrow/issues/26) |
-| 3 | `Adeolu05/zec-bounty-alerts` | ZecHub bounty: Traducción de Inglés a Español \| Zcash Shielded New... | GitHub Bounty | **Unspecified** | zechub-bounty | 2026-12-14 | [Open Issue](https://github.com/Adeolu05/zec-bounty-alerts/issues/54) |
-| 4 | `zoo-apps/papers` | Open evidence and reasoning verification | GitHub Bounty | **Unspecified** | help wanted, bounty, p1, research | 2026-12-14 | [Open Issue](https://github.com/zoo-apps/papers/issues/8) |
-| 5 | `Tubo/intro-to-git` | Bounty | GitHub Bounty | **Unspecified** | — | 2026-12-14 | [Open Issue](https://github.com/Tubo/intro-to-git/issues/2) |
+| 1 | `Spectral-Finance/lux` | Rust Core Integration Setup $500 | GitHub Bounty | **$500** | enhancement, bounty, rust | 2026-12-14 | [Open Issue](https://github.com/Spectral-Finance/lux/issues/94) |
+| 2 | `Clawland-AI/picclaw` | bounty: edge reporter module | GitHub Bounty | **$400** | — | 2026-12-14 | [Open Issue](https://github.com/Clawland-AI/picclaw/issues/24) |
+| 3 | `claude-builders-bounty/claude-bu...` | [BOUNTY $100] HOOK: Pre-tool-use hook that blocks destructive bash... | Opire | **$100** | bounty, hook, security | 2026-12-14 | [Open Issue](https://github.com/claude-builders-bounty/claude-builders-bounty/issues/3) |
+| 4 | `xpex-systems-ai/GXEON-Wallet-Com...` | Money Truth: reconcile Stripe LIVE orders and prove first external... | Algora | **$50** | — | 2026-11-04 | [Open Issue](https://github.com/xpex-systems-ai/GXEON-Wallet-Command-Center/issues/57) |
+| 5 | `RudyRH247/the-open-ring` | Bounty packet catch: B3 - F(50) is 12586269025 | GitHub Bounty | **$40** | — | 2026-12-14 | [Open Issue](https://github.com/RudyRH247/the-open-ring/issues/13) |
+| 6 | `bad-antics/lateralus-lang` | [bounty] N-body benchmark reports a mismatch between Python 3.12 an... | GitHub Bounty | **$10** | bug | 2026-12-14 | [Open Issue](https://github.com/bad-antics/lateralus-lang/issues/1996) |
+| 7 | `sunlabuiuc/PyHealth` | Bounty board | GitHub Bounty | **Unspecified** | — | 2026-12-14 | [Open Issue](https://github.com/sunlabuiuc/PyHealth/issues/1489) |
+| 8 | `nick-transition/fitapp` | [Bounty Proposal] Export scheduled workouts from the web calendar a... | GitHub Bounty | **Unspecified** | — | 2026-12-14 | [Open Issue](https://github.com/nick-transition/fitapp/issues/165) |
+| 9 | `nick-transition/fitapp` | [Bounty Proposal] Make get_workout_plan discoverable and callable b... | GitHub Bounty | **Unspecified** | — | 2026-12-14 | [Open Issue](https://github.com/nick-transition/fitapp/issues/163) |
