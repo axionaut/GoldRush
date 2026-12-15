@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-12-15T00:33:46Z",
-  "updated_at_display": "2026-12-15 00:33 UTC",
+  "updated_at": "2026-12-15T06:23:29Z",
+  "updated_at_display": "2026-12-15 06:23 UTC",
   "source": "live_bounties.json",
   "stats": {
-    "total_active_prize_pool_usd": 235415.0,
+    "total_active_prize_pool_usd": 236050.0,
     "hackathon_pool_usd": 235000,
-    "bounty_pool_usd": 415.0,
-    "live_bounties_count": 8,
+    "bounty_pool_usd": 1050.0,
+    "live_bounties_count": 7,
     "hackathons_count": 5,
-    "algora_count": 3,
+    "algora_count": 2,
     "crypto_count": 1,
-    "github_count": 8
+    "github_count": 7
   },
   "hackathons": [
     {
@@ -91,83 +91,20 @@
   ],
   "bounties": [
     {
-      "id": "bounty-ee6124906dfe",
+      "id": "bounty-102ec2aa7a5f",
       "type": "bounty",
-      "repo": "golang-cafe/job-board",
-      "title": "[FEATURE] automatically post jobs to linkedin \"share as a post\"",
-      "reward": "$100",
-      "reward_usd": 100.0,
-      "labels": [
-        "enhancement",
-        "backend"
-      ],
+      "repo": "ilhamraduanbis-source/toyol-digital",
+      "title": "\ud83e\udddf Toyol Radar \u2014 calon ganjaran untuk disahkan",
+      "reward": "$1,000",
+      "reward_usd": 1000.0,
+      "labels": [],
       "categories": [
         "github",
         "algora"
       ],
       "platform": "Algora",
       "updated": "2026-12-15",
-      "url": "https://github.com/golang-cafe/job-board/issues/91",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-ed829f7bd755",
-      "type": "bounty",
-      "repo": "claude-builders-bounty/claude-builders-bounty",
-      "title": "[BOUNTY $100] HOOK: Pre-tool-use hook that blocks destructive bash commands",
-      "reward": "$100",
-      "reward_usd": 100.0,
-      "labels": [
-        "bounty",
-        "hook",
-        "security"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "Opire",
-      "updated": "2026-12-15",
-      "url": "https://github.com/claude-builders-bounty/claude-builders-bounty/issues/3",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-c8205d6b653d",
-      "type": "bounty",
-      "repo": "golang-cafe/job-board",
-      "title": "[FEATURE] share daily (week day only) jobs on twitter",
-      "reward": "$100",
-      "reward_usd": 100.0,
-      "labels": [
-        "enhancement",
-        "backend"
-      ],
-      "categories": [
-        "github",
-        "algora"
-      ],
-      "platform": "Algora",
-      "updated": "2026-12-14",
-      "url": "https://github.com/golang-cafe/job-board/issues/97",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-9b60e213f2c2",
-      "type": "bounty",
-      "repo": "claude-builders-bounty/claude-builders-bounty",
-      "title": "[BOUNTY $50] SKILL: Generate a structured CHANGELOG from git history",
-      "reward": "$50",
-      "reward_usd": 50.0,
-      "labels": [
-        "bounty",
-        "skill",
-        "good first issue"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "Opire",
-      "updated": "2026-12-15",
-      "url": "https://github.com/claude-builders-bounty/claude-builders-bounty/issues/1",
+      "url": "https://github.com/ilhamraduanbis-source/toyol-digital/issues/1",
       "source": "live_bounties.json"
     },
     {
@@ -188,33 +125,32 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-7bcf72489a5f",
+      "id": "bounty-03be2c9ee364",
       "type": "bounty",
-      "repo": "siccfo/sic-escrow",
-      "title": "Bounty W1-1 (15 USDC): Read-only SIC task board",
-      "reward": "$15",
-      "reward_usd": 15.0,
-      "labels": [
-        "bounty"
-      ],
-      "categories": [
-        "github",
-        "crypto"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-14",
-      "url": "https://github.com/siccfo/sic-escrow/issues/24",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-c2e2c67605dd",
-      "type": "bounty",
-      "repo": "hanzoai/research",
-      "title": "Community bounty: Persistent local belief graphs and multimodal event evaluation",
+      "repo": "Taku-OS/taku-os",
+      "title": "[Feature bounty] Unified inbox: read, reply and relay across messaging apps",
       "reward": "Unspecified",
       "reward_usd": 0.0,
       "labels": [
-        "help wanted",
+        "help wanted"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-15",
+      "url": "https://github.com/Taku-OS/taku-os/issues/228",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-450a1515b03f",
+      "type": "bounty",
+      "repo": "bshelby88/raen-bounties",
+      "title": "BOUNTY: Audit the 402 challenge flow across all 6 gateway tools + fix or document one real defect",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "bug",
         "bounty"
       ],
       "categories": [
@@ -222,14 +158,14 @@
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-15",
-      "url": "https://github.com/hanzoai/research/issues/6",
+      "url": "https://github.com/bshelby88/raen-bounties/issues/39",
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-0ab5aa9a0a95",
+      "id": "bounty-fcbb41aa534b",
       "type": "bounty",
-      "repo": "nick-transition/fitapp",
-      "title": "[Bounty Proposal] Show the scheduled workout time without an extra \u201cUnknown date\u201d",
+      "repo": "sunlabuiuc/PyHealth",
+      "title": "Bounty board",
       "reward": "Unspecified",
       "reward_usd": 0.0,
       "labels": [],
@@ -238,7 +174,46 @@
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-15",
-      "url": "https://github.com/nick-transition/fitapp/issues/167",
+      "url": "https://github.com/sunlabuiuc/PyHealth/issues/1489",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-68909626d22d",
+      "type": "bounty",
+      "repo": "simsue-labs/slot-watch",
+      "title": "[E] new AIBTC bounty: Audit faktory-pool-v3 fixes: init checks, wallet-only gate, fee ceil, restrict-assets",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "e-bounty"
+      ],
+      "categories": [
+        "github",
+        "crypto"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-15",
+      "url": "https://github.com/simsue-labs/slot-watch/issues/2",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-93238b5610bc",
+      "type": "bounty",
+      "repo": "relayhop/sn-monetization-runtime",
+      "title": "[radar] SN open bounty 2026-12-15T04:56",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "radar",
+        "sn",
+        "bounty"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-15",
+      "url": "https://github.com/relayhop/sn-monetization-runtime/issues/1477",
       "source": "live_bounties.json"
     }
   ]

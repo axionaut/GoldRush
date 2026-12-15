@@ -1,17 +1,16 @@
 # Live Open GitHub Bounties
 
-*Last scanned: 2026-12-15 00:33 UTC | Verified open unassigned issues: 8 | Spam/non-bounty filtered: 57*
+*Last scanned: 2026-12-15 06:23 UTC | Verified open unassigned issues: 7 | Spam/non-bounty filtered: 58*
 
 > **Scanner Notes:**
 > - Query `"opire.dev" is:issue is:open no:assignee`: GitHub API rate limit/access block (HTTP 403). Stopped further queries while preserving collected results.
 
 | # | Repo | Issue Title | Source | Est. Reward | Labels | Updated | Link |
 |---|---|---|---|---|---|---|---|
-| 1 | `golang-cafe/job-board` | [FEATURE] automatically post jobs to linkedin "share as a post" | Algora | **$100** | enhancement, backend | 2026-12-15 | [Open Issue](https://github.com/golang-cafe/job-board/issues/91) |
-| 2 | `claude-builders-bounty/claude-bu...` | [BOUNTY $100] HOOK: Pre-tool-use hook that blocks destructive bash... | Opire | **$100** | bounty, hook, security | 2026-12-15 | [Open Issue](https://github.com/claude-builders-bounty/claude-builders-bounty/issues/3) |
-| 3 | `golang-cafe/job-board` | [FEATURE] share daily (week day only) jobs on twitter | Algora | **$100** | enhancement, backend | 2026-12-14 | [Open Issue](https://github.com/golang-cafe/job-board/issues/97) |
-| 4 | `claude-builders-bounty/claude-bu...` | [BOUNTY $50] SKILL: Generate a structured CHANGELOG from git history | Opire | **$50** | bounty, skill, good first issue | 2026-12-15 | [Open Issue](https://github.com/claude-builders-bounty/claude-builders-bounty/issues/1) |
-| 5 | `xpex-systems-ai/GXEON-Wallet-Com...` | Money Truth: reconcile Stripe LIVE orders and prove first external... | Algora | **$50** | — | 2026-11-04 | [Open Issue](https://github.com/xpex-systems-ai/GXEON-Wallet-Command-Center/issues/57) |
-| 6 | `siccfo/sic-escrow` | Bounty W1-1 (15 USDC): Read-only SIC task board | GitHub Bounty | **$15** | bounty | 2026-12-14 | [Open Issue](https://github.com/siccfo/sic-escrow/issues/24) |
-| 7 | `hanzoai/research` | Community bounty: Persistent local belief graphs and multimodal eve... | GitHub Bounty | **Unspecified** | help wanted, bounty | 2026-12-15 | [Open Issue](https://github.com/hanzoai/research/issues/6) |
-| 8 | `nick-transition/fitapp` | [Bounty Proposal] Show the scheduled workout time without an extra... | GitHub Bounty | **Unspecified** | — | 2026-12-15 | [Open Issue](https://github.com/nick-transition/fitapp/issues/167) |
+| 1 | `ilhamraduanbis-source/toyol-digital` | 🧟 Toyol Radar — calon ganjaran untuk disahkan | Algora | **$1,000** | — | 2026-12-15 | [Open Issue](https://github.com/ilhamraduanbis-source/toyol-digital/issues/1) |
+| 2 | `xpex-systems-ai/GXEON-Wallet-Com...` | Money Truth: reconcile Stripe LIVE orders and prove first external... | Algora | **$50** | — | 2026-11-04 | [Open Issue](https://github.com/xpex-systems-ai/GXEON-Wallet-Command-Center/issues/57) |
+| 3 | `Taku-OS/taku-os` | [Feature bounty] Unified inbox: read, reply and relay across messag... | GitHub Bounty | **Unspecified** | help wanted | 2026-12-15 | [Open Issue](https://github.com/Taku-OS/taku-os/issues/228) |
+| 4 | `bshelby88/raen-bounties` | BOUNTY: Audit the 402 challenge flow across all 6 gateway tools + f... | GitHub Bounty | **Unspecified** | bug, bounty | 2026-12-15 | [Open Issue](https://github.com/bshelby88/raen-bounties/issues/39) |
+| 5 | `sunlabuiuc/PyHealth` | Bounty board | GitHub Bounty | **Unspecified** | — | 2026-12-15 | [Open Issue](https://github.com/sunlabuiuc/PyHealth/issues/1489) |
+| 6 | `simsue-labs/slot-watch` | [E] new AIBTC bounty: Audit faktory-pool-v3 fixes: init checks, wal... | GitHub Bounty | **Unspecified** | e-bounty | 2026-12-15 | [Open Issue](https://github.com/simsue-labs/slot-watch/issues/2) |
+| 7 | `relayhop/sn-monetization-runtime` | [radar] SN open bounty 2026-12-15T04:56 | GitHub Bounty | **Unspecified** | radar, sn, bounty | 2026-12-15 | [Open Issue](https://github.com/relayhop/sn-monetization-runtime/issues/1477) |
