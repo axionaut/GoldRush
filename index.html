@@ -264,10 +264,23 @@
       }
 
       .left-col {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-auto-flow: dense;
+        gap: 14px;
+        align-items: start;
+        min-width: 0;
+      }
+
+      .right-col {
         display: flex;
         flex-direction: column;
         gap: 14px;
         min-width: 0;
+      }
+
+      .card-span-full {
+        grid-column: 1 / -1;
       }
 
       .panel-box {
@@ -279,6 +292,74 @@
         flex-direction: column;
         gap: 10px;
         min-width: 0;
+        transition: opacity 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      }
+
+      .draggable-card.card-dragging {
+        opacity: 0.55;
+        cursor: grabbing;
+      }
+
+      .draggable-card.card-drop-target {
+        border: 1.5px dashed var(--amber) !important;
+        box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.18);
+      }
+
+      .card-title-group {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-width: 0;
+      }
+
+      .drag-handle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1;
+        letter-spacing: -1px;
+        padding: 2px 4px;
+        border-radius: 4px;
+        cursor: grab;
+        user-select: none;
+        opacity: 0.65;
+        flex-shrink: 0;
+        transition: opacity 0.15s ease, color 0.15s ease, background 0.15s ease;
+      }
+
+      .drag-handle:hover {
+        opacity: 1;
+        color: var(--amber);
+        background: rgba(251, 191, 36, 0.12);
+      }
+
+      .drag-handle:active {
+        cursor: grabbing;
+      }
+
+      .draggable-card > .section-head,
+      .draggable-card > .stream-header,
+      .draggable-card > .phase2-head {
+        cursor: grab;
+      }
+
+      .draggable-card > .section-head a,
+      .draggable-card > .section-head button,
+      .draggable-card > .stream-header a,
+      .draggable-card > .stream-header button {
+        cursor: pointer;
+      }
+
+      .left-col .stream-panel {
+        position: static;
+        height: 520px;
+        grid-column: 1 / -1;
+      }
+
+      .right-col .panel-box {
+        width: 100%;
       }
 
       .section-head {
@@ -717,6 +798,7 @@
         .telemetry-strip { grid-template-columns: 1fr; }
         .telemetry-right { justify-content: flex-start; }
         .mc-grid { grid-template-columns: 1fr; }
+        .left-col { grid-template-columns: 1fr; }
         .stream-panel { position: static; height: 500px; }
         .sub-grid { grid-template-columns: 1fr; }
       }
@@ -786,18 +868,21 @@
         <div class="telemetry-right">
           <span class="badge-mode">Autonomous Execution · Open-Core</span>
           <span class="poll-meta" id="pollMeta">Refresh in 30s</span>
+          <button type="button" class="btn" id="resetLayoutBtn" title="Restore default dashboard card order">Reset Layout</button>
           <button type="button" class="btn" id="refreshNowBtn">Refresh</button>
         </div>
       </header>
 
       <main class="mc-grid">
         <!-- Left: 3 Live People-Free Engines -->
-        <div class="left-col">
+        <div class="left-col" id="leftCol">
           <!-- Phase 1: Active ₹0 Execution (Live Today) -->
-          <div class="sub-grid">
-            <section class="panel-box">
-              <div class="section-head">
+          <section class="panel-box draggable-card" data-card-id="phase-1a-x402" draggable="true">
+            <div class="section-head">
+              <div class="card-title-group">
+                <span class="drag-handle" title="Drag to reorder card" aria-label="Drag to reorder card">⋮⋮</span>
                 <h2 class="section-title">Phase 1A · GoldRush x402 Paid API &amp; MCP (Live Execution)</h2>
+              </div>
                 <span class="poll-meta" id="x402LiveMeta">Probing worker...</span>
               </div>
               <div class="table-wrap">
@@ -840,9 +925,12 @@
               </div>
             </section>
 
-            <section class="panel-box">
+            <section class="panel-box draggable-card" data-card-id="phase-1b-audits" draggable="true">
               <div class="section-head">
-                <h2 class="section-title">Phase 1B · Active Zero-KYC Security Audits (PoC Execution)</h2>
+                <div class="card-title-group">
+                  <span class="drag-handle" title="Drag to reorder card" aria-label="Drag to reorder card">⋮⋮</span>
+                  <h2 class="section-title">Phase 1B · Active Zero-KYC Security Audits (PoC Execution)</h2>
+                </div>
                 <span class="poll-meta">Up to $100k ETH/USDC</span>
               </div>
               <div class="table-wrap">
@@ -878,12 +966,12 @@
                 </table>
               </div>
             </section>
-          </div>
 
           <!-- Phase 1C: Unseen Scale YouTube Channel Telemetry -->
-          <section class="panel-box" id="ytTelemetrySection" aria-label="Unseen Scale YouTube Channel Telemetry">
+          <section class="panel-box card-span-full draggable-card" id="ytTelemetrySection" data-card-id="unseen-scale-youtube" draggable="true" aria-label="Unseen Scale YouTube Channel Telemetry">
             <div class="section-head">
               <div class="yt-head-left">
+                <span class="drag-handle" title="Drag to reorder card" aria-label="Drag to reorder card">⋮⋮</span>
                 <h2 class="section-title">Unseen Scale — YouTube Channel</h2>
                 <span class="live-pill" id="ytStatusPill"><span class="live-dot"></span> LIVE · @UnseenScaleTV</span>
               </div>
@@ -938,10 +1026,13 @@
             </div>
           </section>
 
-          <section class="panel-box" style="padding:10px 14px;border-color:rgba(245,158,11,0.35);">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:12px;">
+          <section class="panel-box card-span-full draggable-card" data-card-id="phase-2-radar-banner" draggable="true" style="padding:10px 14px;border-color:rgba(245,158,11,0.35);">
+            <div class="phase2-head" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:12px;">
               <div>
-                <strong style="color:var(--amber);">PHASE 2 · READ-ONLY CAPITAL RADAR (DORMANT — NO TRADES OR BETS PLACED)</strong>
+                <div class="card-title-group">
+                  <span class="drag-handle" title="Drag to reorder card" aria-label="Drag to reorder card">⋮⋮</span>
+                  <strong style="color:var(--amber);">PHASE 2 · READ-ONLY CAPITAL RADAR (DORMANT — NO TRADES OR BETS PLACED)</strong>
+                </div>
                 <span style="color:var(--muted);display:block;margin-top:2px;">Engines 1–5 &amp; 7 scan live orderbooks/yields only; automated execution requires &ge; ₹2,000 ($25 USDC) seed capital. Engine 6 lists zero-KYC audit scopes.</span>
               </div>
               <span class="pill" style="background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.4);color:#fcd34d;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700;">CAPITAL-GATED</span>
@@ -949,9 +1040,12 @@
           </section>
 
           <!-- Engine 1: Live Funding Arbitrage Telemetry -->
-          <section class="panel-box">
+          <section class="panel-box card-span-full draggable-card" data-card-id="engine-1-funding" draggable="true">
             <div class="section-head">
-              <h2 class="section-title">Engine 1 · Delta-Neutral Perp Funding Arbitrage (Long Spot + Short Perp)</h2>
+              <div class="card-title-group">
+                <span class="drag-handle" title="Drag to reorder card" aria-label="Drag to reorder card">⋮⋮</span>
+                <h2 class="section-title">Engine 1 · Delta-Neutral Perp Funding Arbitrage (Long Spot + Short Perp)</h2>
+              </div>
               <span class="poll-meta" id="fundingMeta">Loading...</span>
             </div>
 
@@ -976,12 +1070,14 @@
           </section>
 
           <!-- Engine 2 & Engine 3 Side-by-Side -->
-          <div class="sub-grid">
-            <section class="panel-box">
-              <div class="section-head">
+          <section class="panel-box draggable-card" data-card-id="engine-2-spot" draggable="true">
+            <div class="section-head">
+              <div class="card-title-group">
+                <span class="drag-handle" title="Drag to reorder card" aria-label="Drag to reorder card">⋮⋮</span>
                 <h2 class="section-title">Engine 2 · Cross-Exchange Spot Spreads</h2>
-                <span class="poll-meta" id="spotMeta">Loading...</span>
               </div>
+              <span class="poll-meta" id="spotMeta">Loading...</span>
+            </div>
               <div class="table-wrap">
                 <table class="data-table">
                   <thead>
@@ -999,11 +1095,14 @@
               </div>
             </section>
 
-            <section class="panel-box">
-              <div class="section-head">
+          <section class="panel-box draggable-card" data-card-id="engine-3-defi" draggable="true">
+            <div class="section-head">
+              <div class="card-title-group">
+                <span class="drag-handle" title="Drag to reorder card" aria-label="Drag to reorder card">⋮⋮</span>
                 <h2 class="section-title">Engine 3 · Zero-KYC On-Chain Yield (0 IL, Institutional TVL)</h2>
-                <span class="poll-meta" id="defiMeta">Loading...</span>
               </div>
+              <span class="poll-meta" id="defiMeta">Loading...</span>
+            </div>
               <div class="table-wrap">
                 <table class="data-table">
                   <thead>
@@ -1020,15 +1119,16 @@
                 </table>
               </div>
             </section>
-          </div>
 
           <!-- Engine 4 & Engine 5 Side-by-Side -->
-          <div class="sub-grid">
-            <section class="panel-box">
-              <div class="section-head">
+          <section class="panel-box draggable-card" data-card-id="engine-4-pred" draggable="true">
+            <div class="section-head">
+              <div class="card-title-group">
+                <span class="drag-handle" title="Drag to reorder card" aria-label="Drag to reorder card">⋮⋮</span>
                 <h2 class="section-title">Engine 4 · Prediction Market Mispricing &amp; Bonding Yield</h2>
-                <span class="poll-meta" id="predMeta">Loading...</span>
               </div>
+              <span class="poll-meta" id="predMeta">Loading...</span>
+            </div>
               <div class="table-wrap">
                 <table class="data-table">
                   <thead>
@@ -1046,11 +1146,14 @@
               </div>
             </section>
 
-            <section class="panel-box">
-              <div class="section-head">
+          <section class="panel-box draggable-card" data-card-id="engine-5-tri" draggable="true">
+            <div class="section-head">
+              <div class="card-title-group">
+                <span class="drag-handle" title="Drag to reorder card" aria-label="Drag to reorder card">⋮⋮</span>
                 <h2 class="section-title">Engine 5 · Triangular Cycles &amp; Stablecoin Pegs</h2>
-                <span class="poll-meta" id="triMeta">Loading...</span>
               </div>
+              <span class="poll-meta" id="triMeta">Loading...</span>
+            </div>
               <div class="table-wrap">
                 <table class="data-table">
                   <thead>
@@ -1067,15 +1170,16 @@
                 </table>
               </div>
             </section>
-          </div>
 
           <!-- Engine 6 & 7 Sub-Grid -->
-          <div class="sub-grid">
-            <section class="panel-box">
-              <div class="section-head">
+          <section class="panel-box draggable-card" data-card-id="engine-6-bug" draggable="true">
+            <div class="section-head">
+              <div class="card-title-group">
+                <span class="drag-handle" title="Drag to reorder card" aria-label="Drag to reorder card">⋮⋮</span>
                 <h2 class="section-title">Engine 6 · Zero-KYC Security Bounty Scopes</h2>
-                <span class="poll-meta" id="bugMeta">Loading...</span>
               </div>
+              <span class="poll-meta" id="bugMeta">Loading...</span>
+            </div>
               <div class="table-wrap">
                 <table class="data-table">
                   <thead>
@@ -1093,11 +1197,14 @@
               </div>
             </section>
 
-            <section class="panel-box">
-              <div class="section-head">
+          <section class="panel-box draggable-card" data-card-id="engine-7-seed" draggable="true">
+            <div class="section-head">
+              <div class="card-title-group">
+                <span class="drag-handle" title="Drag to reorder card" aria-label="Drag to reorder card">⋮⋮</span>
                 <h2 class="section-title">Engine 7 · L2 Flash-Loan Gas &amp; Seed Rails</h2>
-                <span class="poll-meta" id="seedMeta">Loading...</span>
               </div>
+              <span class="poll-meta" id="seedMeta">Loading...</span>
+            </div>
               <div class="table-wrap">
                 <table class="data-table">
                   <thead>
@@ -1114,30 +1221,32 @@
                 </table>
               </div>
             </section>
-          </div>
         </div>
 
         <!-- Right: Sticky Live Stream -->
-        <aside class="stream-panel" aria-label="Live Engine Stream">
-          <div class="stream-header">
-            <h2>
-              Live Engine Stream
-              <span class="live-pill"><span class="live-dot"></span> 30s</span>
-            </h2>
-            <span class="poll-meta" id="streamCount">0 events</span>
-          </div>
+        <div class="right-col" id="rightCol">
+          <aside class="stream-panel draggable-card" data-card-id="live-engine-stream" draggable="true" aria-label="Live Engine Stream">
+            <div class="stream-header">
+              <h2>
+                <span class="drag-handle" title="Drag to reorder card" aria-label="Drag to reorder card">⋮⋮</span>
+                Live Engine Stream
+                <span class="live-pill"><span class="live-dot"></span> 30s</span>
+              </h2>
+              <span class="poll-meta" id="streamCount">0 events</span>
+            </div>
 
-          <div class="filter-pills" id="streamFilters">
-            <button type="button" class="chip active" data-filter="all">All</button>
-            <button type="button" class="chip" data-filter="agent">Engines</button>
-            <button type="button" class="chip" data-filter="commit">Commits</button>
-            <button type="button" class="chip" data-filter="action">Automation</button>
-          </div>
+            <div class="filter-pills" id="streamFilters">
+              <button type="button" class="chip active" data-filter="all">All</button>
+              <button type="button" class="chip" data-filter="agent">Engines</button>
+              <button type="button" class="chip" data-filter="commit">Commits</button>
+              <button type="button" class="chip" data-filter="action">Automation</button>
+            </div>
 
-          <div class="stream-list" id="streamList">
-            <div class="poll-meta">Connecting to live feeds...</div>
-          </div>
-        </aside>
+            <div class="stream-list" id="streamList">
+              <div class="poll-meta">Connecting to live feeds...</div>
+            </div>
+          </aside>
+        </div>
       </main>
     </div>
 
@@ -1219,6 +1328,7 @@
         const REFRESH_SECONDS = 30;
         const GITHUB_POLL_MS = 300000;
         const TARGET_STORAGE_KEY = "goldrush_target_inr";
+        const LAYOUT_STORAGE_KEY = "goldrush_dashboard_layout_v1";
         const DEFAULT_TARGET_INR = 100000;
 
         let countdown = REFRESH_SECONDS;
@@ -1257,7 +1367,10 @@
           valPct: document.getElementById("valPct"),
           progressFill: document.getElementById("progressFill"),
           pollMeta: document.getElementById("pollMeta"),
+          resetLayoutBtn: document.getElementById("resetLayoutBtn"),
           refreshNowBtn: document.getElementById("refreshNowBtn"),
+          leftCol: document.getElementById("leftCol"),
+          rightCol: document.getElementById("rightCol"),
           x402LiveMeta: document.getElementById("x402LiveMeta"),
           x402LiveBody: document.getElementById("x402LiveBody"),
           fundingMeta: document.getElementById("fundingMeta"),
@@ -1822,6 +1935,14 @@
           }
         }
 
+        function sanitizeAuthorName(rawName) {
+          const name = String(rawName || "").trim();
+          if (name === "github-actions[bot]" || name === "Axionaut Lab") {
+            return name;
+          }
+          return "Axionaut Lab";
+        }
+
         function renderStream() {
           const filtered = mergedEvents.filter((ev) => {
             if (activeStreamFilter === "all") return true;
@@ -1914,7 +2035,7 @@
             for (const c of commitsData) {
               const sha = (c.sha || "").slice(0, 7);
               const msg = (c.commit?.message || "").split("\n")[0];
-              const author = c.commit?.author?.name || "git";
+              const author = sanitizeAuthorName(c.commit?.author?.name);
               events.push({
                 kind: "commit",
                 cssCategory: "commit",
@@ -2100,6 +2221,206 @@
             closeVaultModal();
           }
         });
+
+        /* Drag-and-Drop Dashboard Card Reordering + localStorage Persistence */
+        (function initDashboardDragAndDrop() {
+          if (!els.leftCol || !els.rightCol) return;
+
+          const getDirectCards = (container) =>
+            Array.from(container.querySelectorAll(":scope > [data-card-id]"));
+
+          const defaultLayout = {
+            left: getDirectCards(els.leftCol).map((el) => el.dataset.cardId),
+            right: getDirectCards(els.rightCol).map((el) => el.dataset.cardId),
+          };
+
+          const getCardMap = () => {
+            const map = new Map();
+            for (const el of [...getDirectCards(els.leftCol), ...getDirectCards(els.rightCol)]) {
+              if (el.dataset.cardId) map.set(el.dataset.cardId, el);
+            }
+            return map;
+          };
+
+          const applyLayout = (layout) => {
+            if (!layout || typeof layout !== "object") return;
+            const map = getCardMap();
+            const placed = new Set();
+
+            const leftIds = Array.isArray(layout.left) ? layout.left : [];
+            const rightIds = Array.isArray(layout.right) ? layout.right : [];
+
+            for (const id of leftIds) {
+              const card = map.get(id);
+              if (card && !placed.has(id)) {
+                els.leftCol.appendChild(card);
+                placed.add(id);
+              }
+            }
+            for (const id of rightIds) {
+              const card = map.get(id);
+              if (card && !placed.has(id)) {
+                els.rightCol.appendChild(card);
+                placed.add(id);
+              }
+            }
+
+            // Append any unplaced cards (e.g. newly added panels) to their default column
+            for (const id of defaultLayout.left) {
+              const card = map.get(id);
+              if (card && !placed.has(id)) {
+                els.leftCol.appendChild(card);
+                placed.add(id);
+              }
+            }
+            for (const id of defaultLayout.right) {
+              const card = map.get(id);
+              if (card && !placed.has(id)) {
+                els.rightCol.appendChild(card);
+                placed.add(id);
+              }
+            }
+
+            // Ensure right column is never left empty
+            if (getDirectCards(els.rightCol).length === 0) {
+              const fallback = map.get("live-engine-stream");
+              if (fallback) els.rightCol.appendChild(fallback);
+            }
+          };
+
+          const saveLayout = () => {
+            try {
+              const payload = {
+                left: getDirectCards(els.leftCol).map((el) => el.dataset.cardId),
+                right: getDirectCards(els.rightCol).map((el) => el.dataset.cardId),
+              };
+              localStorage.setItem(LAYOUT_STORAGE_KEY, JSON.stringify(payload));
+            } catch {
+              // Ignore storage quota/private mode errors
+            }
+          };
+
+          const loadLayout = () => {
+            try {
+              const raw = localStorage.getItem(LAYOUT_STORAGE_KEY);
+              if (!raw) return;
+              const parsed = JSON.parse(raw);
+              if (parsed && (Array.isArray(parsed.left) || Array.isArray(parsed.right))) {
+                applyLayout(parsed);
+              }
+            } catch {
+              // Ignore corrupt storage payload
+            }
+          };
+
+          const resetLayout = () => {
+            try {
+              localStorage.removeItem(LAYOUT_STORAGE_KEY);
+            } catch {
+              // Ignore storage errors
+            }
+            applyLayout(defaultLayout);
+          };
+
+          const swapNodes = (nodeA, nodeB) => {
+            const parentA = nodeA.parentNode;
+            const parentB = nodeB.parentNode;
+            if (!parentA || !parentB) return;
+            const placeholder = document.createComment("card-swap");
+            parentA.insertBefore(placeholder, nodeA);
+            parentB.insertBefore(nodeA, nodeB);
+            parentA.insertBefore(nodeB, placeholder);
+            parentA.removeChild(placeholder);
+          };
+
+          let draggedCard = null;
+          let activeDropTarget = null;
+          let lastPointerTarget = null;
+
+          const clearDropHighlight = () => {
+            if (activeDropTarget) {
+              activeDropTarget.classList.remove("card-drop-target");
+              activeDropTarget = null;
+            }
+          };
+
+          document.addEventListener("pointerdown", (evt) => {
+            lastPointerTarget = evt.target instanceof Element ? evt.target : null;
+          });
+
+          const allCards = [...getDirectCards(els.leftCol), ...getDirectCards(els.rightCol)];
+          for (const card of allCards) {
+            card.addEventListener("dragstart", (evt) => {
+              if (lastPointerTarget) {
+                if (lastPointerTarget.closest("a, button, input, select, textarea, .chip")) {
+                  evt.preventDefault();
+                  return;
+                }
+                const inHeader = lastPointerTarget.closest(".drag-handle, .section-head, .stream-header, .phase2-head");
+                if (!inHeader || !card.contains(inHeader)) {
+                  evt.preventDefault();
+                  return;
+                }
+              }
+              draggedCard = card;
+              card.classList.add("card-dragging");
+              if (evt.dataTransfer) {
+                evt.dataTransfer.effectAllowed = "move";
+                evt.dataTransfer.setData("text/plain", card.dataset.cardId || "");
+              }
+            });
+
+            card.addEventListener("dragover", (evt) => {
+              if (!draggedCard || draggedCard === card) return;
+              evt.preventDefault();
+              if (evt.dataTransfer) evt.dataTransfer.dropEffect = "move";
+              if (activeDropTarget !== card) {
+                clearDropHighlight();
+                activeDropTarget = card;
+                card.classList.add("card-drop-target");
+              }
+            });
+
+            card.addEventListener("dragleave", (evt) => {
+              if (activeDropTarget === card && (!evt.relatedTarget || !card.contains(evt.relatedTarget))) {
+                clearDropHighlight();
+              }
+            });
+
+            card.addEventListener("drop", (evt) => {
+              evt.preventDefault();
+              clearDropHighlight();
+              if (!draggedCard || draggedCard === card) return;
+
+              if (draggedCard.parentElement === card.parentElement) {
+                const draggedIsBefore = Boolean(
+                  draggedCard.compareDocumentPosition(card) & Node.DOCUMENT_POSITION_FOLLOWING
+                );
+                if (draggedIsBefore) {
+                  card.after(draggedCard);
+                } else {
+                  card.before(draggedCard);
+                }
+              } else {
+                swapNodes(draggedCard, card);
+              }
+              saveLayout();
+            });
+
+            card.addEventListener("dragend", () => {
+              card.classList.remove("card-dragging");
+              clearDropHighlight();
+              draggedCard = null;
+              lastPointerTarget = null;
+            });
+          }
+
+          if (els.resetLayoutBtn) {
+            els.resetLayoutBtn.addEventListener("click", resetLayout);
+          }
+
+          loadLayout();
+        })();
 
         els.refreshNowBtn.addEventListener("click", refreshAll);
 
