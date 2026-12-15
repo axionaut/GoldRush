@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-12-14T18:15:59Z",
-  "updated_at_display": "2026-12-14 18:15 UTC",
+  "updated_at": "2026-12-15T00:33:46Z",
+  "updated_at_display": "2026-12-15 00:33 UTC",
   "source": "live_bounties.json",
   "stats": {
-    "total_active_prize_pool_usd": 236100.0,
+    "total_active_prize_pool_usd": 235415.0,
     "hackathon_pool_usd": 235000,
-    "bounty_pool_usd": 1100.0,
-    "live_bounties_count": 9,
+    "bounty_pool_usd": 415.0,
+    "live_bounties_count": 8,
     "hackathons_count": 5,
-    "algora_count": 1,
-    "crypto_count": 0,
-    "github_count": 9
+    "algora_count": 3,
+    "crypto_count": 1,
+    "github_count": 8
   },
   "hackathons": [
     {
@@ -91,39 +91,23 @@
   ],
   "bounties": [
     {
-      "id": "bounty-7f2cffe88bf3",
+      "id": "bounty-ee6124906dfe",
       "type": "bounty",
-      "repo": "Spectral-Finance/lux",
-      "title": "Rust Core Integration Setup $500",
-      "reward": "$500",
-      "reward_usd": 500.0,
+      "repo": "golang-cafe/job-board",
+      "title": "[FEATURE] automatically post jobs to linkedin \"share as a post\"",
+      "reward": "$100",
+      "reward_usd": 100.0,
       "labels": [
         "enhancement",
-        "bounty",
-        "rust"
+        "backend"
       ],
       "categories": [
-        "github"
+        "github",
+        "algora"
       ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-14",
-      "url": "https://github.com/Spectral-Finance/lux/issues/94",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-5d9afeffb8df",
-      "type": "bounty",
-      "repo": "Clawland-AI/picclaw",
-      "title": "bounty: edge reporter module",
-      "reward": "$400",
-      "reward_usd": 400.0,
-      "labels": [],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-14",
-      "url": "https://github.com/Clawland-AI/picclaw/issues/24",
+      "platform": "Algora",
+      "updated": "2026-12-15",
+      "url": "https://github.com/golang-cafe/job-board/issues/91",
       "source": "live_bounties.json"
     },
     {
@@ -142,8 +126,48 @@
         "github"
       ],
       "platform": "Opire",
-      "updated": "2026-12-14",
+      "updated": "2026-12-15",
       "url": "https://github.com/claude-builders-bounty/claude-builders-bounty/issues/3",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-c8205d6b653d",
+      "type": "bounty",
+      "repo": "golang-cafe/job-board",
+      "title": "[FEATURE] share daily (week day only) jobs on twitter",
+      "reward": "$100",
+      "reward_usd": 100.0,
+      "labels": [
+        "enhancement",
+        "backend"
+      ],
+      "categories": [
+        "github",
+        "algora"
+      ],
+      "platform": "Algora",
+      "updated": "2026-12-14",
+      "url": "https://github.com/golang-cafe/job-board/issues/97",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-9b60e213f2c2",
+      "type": "bounty",
+      "repo": "claude-builders-bounty/claude-builders-bounty",
+      "title": "[BOUNTY $50] SKILL: Generate a structured CHANGELOG from git history",
+      "reward": "$50",
+      "reward_usd": 50.0,
+      "labels": [
+        "bounty",
+        "skill",
+        "good first issue"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "Opire",
+      "updated": "2026-12-15",
+      "url": "https://github.com/claude-builders-bounty/claude-builders-bounty/issues/1",
       "source": "live_bounties.json"
     },
     {
@@ -164,76 +188,48 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-e4c33b0e8bad",
+      "id": "bounty-7bcf72489a5f",
       "type": "bounty",
-      "repo": "RudyRH247/the-open-ring",
-      "title": "Bounty packet catch: B3 - F(50) is 12586269025",
-      "reward": "$40",
-      "reward_usd": 40.0,
-      "labels": [],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-14",
-      "url": "https://github.com/RudyRH247/the-open-ring/issues/13",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-e6d3d29d5486",
-      "type": "bounty",
-      "repo": "bad-antics/lateralus-lang",
-      "title": "[bounty] N-body benchmark reports a mismatch between Python 3.12 and Node",
-      "reward": "$10",
-      "reward_usd": 10.0,
+      "repo": "siccfo/sic-escrow",
+      "title": "Bounty W1-1 (15 USDC): Read-only SIC task board",
+      "reward": "$15",
+      "reward_usd": 15.0,
       "labels": [
-        "bug"
+        "bounty"
       ],
       "categories": [
-        "github"
+        "github",
+        "crypto"
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-14",
-      "url": "https://github.com/bad-antics/lateralus-lang/issues/1996",
+      "url": "https://github.com/siccfo/sic-escrow/issues/24",
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-fcbb41aa534b",
+      "id": "bounty-c2e2c67605dd",
       "type": "bounty",
-      "repo": "sunlabuiuc/PyHealth",
-      "title": "Bounty board",
+      "repo": "hanzoai/research",
+      "title": "Community bounty: Persistent local belief graphs and multimodal event evaluation",
       "reward": "Unspecified",
       "reward_usd": 0.0,
-      "labels": [],
+      "labels": [
+        "help wanted",
+        "bounty"
+      ],
       "categories": [
         "github"
       ],
       "platform": "GitHub Bounty",
-      "updated": "2026-12-14",
-      "url": "https://github.com/sunlabuiuc/PyHealth/issues/1489",
+      "updated": "2026-12-15",
+      "url": "https://github.com/hanzoai/research/issues/6",
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-9894cf0a888a",
-      "type": "bounty",
-      "repo": "nick-transition/fitapp",
-      "title": "[Bounty Proposal] Export scheduled workouts from the web calendar as an .ics file",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-14",
-      "url": "https://github.com/nick-transition/fitapp/issues/165",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-912a2c618b15",
+      "id": "bounty-0ab5aa9a0a95",
       "type": "bounty",
       "repo": "nick-transition/fitapp",
-      "title": "[Bounty Proposal] Make get_workout_plan discoverable and callable by plan ID",
+      "title": "[Bounty Proposal] Show the scheduled workout time without an extra \u201cUnknown date\u201d",
       "reward": "Unspecified",
       "reward_usd": 0.0,
       "labels": [],
@@ -241,8 +237,8 @@
         "github"
       ],
       "platform": "GitHub Bounty",
-      "updated": "2026-12-14",
-      "url": "https://github.com/nick-transition/fitapp/issues/163",
+      "updated": "2026-12-15",
+      "url": "https://github.com/nick-transition/fitapp/issues/167",
       "source": "live_bounties.json"
     }
   ]
