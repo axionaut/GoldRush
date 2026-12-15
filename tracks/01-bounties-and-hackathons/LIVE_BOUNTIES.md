@@ -1,17 +1,18 @@
 # Live Open GitHub Bounties
 
-*Last scanned: 2026-12-15 12:20 UTC | Verified open unassigned issues: 8 | Spam/non-bounty filtered: 57*
+*Last scanned: 2026-12-15 18:16 UTC | Verified open unassigned issues: 9 | Spam/non-bounty filtered: 56*
 
 > **Scanner Notes:**
 > - Query `"opire.dev" is:issue is:open no:assignee`: GitHub API rate limit/access block (HTTP 403). Stopped further queries while preserving collected results.
 
 | # | Repo | Issue Title | Source | Est. Reward | Labels | Updated | Link |
 |---|---|---|---|---|---|---|---|
-| 1 | `claude-builders-bounty/claude-bu...` | [BOUNTY $100] HOOK: Pre-tool-use hook that blocks destructive bash... | Opire | **$100** | bounty, hook, security | 2026-12-15 | [Open Issue](https://github.com/claude-builders-bounty/claude-builders-bounty/issues/3) |
-| 2 | `claude-builders-bounty/claude-bu...` | [BOUNTY $75] TEMPLATE: CLAUDE.md for a Next.js + SQLite SaaS project | Opire | **$75** | bounty, template | 2026-12-15 | [Open Issue](https://github.com/claude-builders-bounty/claude-builders-bounty/issues/2) |
-| 3 | `gqrx-sdr/gqrx` | SoapyRemote device frequently crashes Gqrx | GitHub Bounty | **$60** | — | 2026-12-15 | [Open Issue](https://github.com/gqrx-sdr/gqrx/issues/1445) |
-| 4 | `xpex-systems-ai/GXEON-Wallet-Com...` | Money Truth: reconcile Stripe LIVE orders and prove first external... | Algora | **$50** | — | 2026-11-04 | [Open Issue](https://github.com/xpex-systems-ai/GXEON-Wallet-Command-Center/issues/57) |
-| 5 | `bad-antics/lateralus-lang` | [bounty] ltlfmt --diff produces a corrupt patch when the input lack... | GitHub Bounty | **$10** | — | 2026-12-15 | [Open Issue](https://github.com/bad-antics/lateralus-lang/issues/2007) |
-| 6 | `panoskokmotos/panoskokmotos` | ZecHub bounty: Descubriendo ZecGlobe – Explora la red de Zcash en u... | GitHub Bounty | **Unspecified** | zechub-bounty, matches-you | 2026-12-15 | [Open Issue](https://github.com/panoskokmotos/panoskokmotos/issues/40) |
-| 7 | `Taku-OS/taku-os` | [Feature bounty] Run more agent frameworks on Taku OS: OpenCode, Pi... | GitHub Bounty | **Unspecified** | help wanted | 2026-12-15 | [Open Issue](https://github.com/Taku-OS/taku-os/issues/231) |
-| 8 | `INDIGOAZUL/la-tanda-web` | ♿ Accessibility Audit + Fixes — 200 LTD Bounty | GitHub Bounty | **Unspecified** | enhancement, bounty, tier-1 | 2026-12-15 | [Open Issue](https://github.com/INDIGOAZUL/la-tanda-web/issues/85) |
+| 1 | `xpex-systems-ai/GXEON-Wallet-Com...` | Money Truth: reconcile Stripe LIVE orders and prove first external... | Algora | **$50** | — | 2026-11-04 | [Open Issue](https://github.com/xpex-systems-ai/GXEON-Wallet-Command-Center/issues/57) |
+| 2 | `bad-antics/lateralus-lang` | [bounty] stdlib.ptr tutorial on null checks and element offsets | GitHub Bounty | **$25** | enhancement | 2026-12-15 | [Open Issue](https://github.com/bad-antics/lateralus-lang/issues/2022) |
+| 3 | `bad-antics/lateralus-lang` | [bounty] stdlib.geom tutorial — 2D point distances | GitHub Bounty | **$25** | — | 2026-12-15 | [Open Issue](https://github.com/bad-antics/lateralus-lang/issues/2020) |
+| 4 | `siccfo/sic-escrow` | Bounty W1-1 (15 USDC): Read-only SIC task board | GitHub Bounty | **$15** | bounty | 2026-12-15 | [Open Issue](https://github.com/siccfo/sic-escrow/issues/24) |
+| 5 | `bad-antics/lateralus-lang` | [bounty] RK4 returns infinity for a constant slope with an exact on... | GitHub Bounty | **$10** | — | 2026-12-15 | [Open Issue](https://github.com/bad-antics/lateralus-lang/issues/1989) |
+| 6 | `bad-antics/lateralus-lang` | [bounty] stdlib.math sqrt returns half the input for small positive... | GitHub Bounty | **$10** | bug | 2026-12-15 | [Open Issue](https://github.com/bad-antics/lateralus-lang/issues/2019) |
+| 7 | `hanzoai/cloud` | Permissionless x402 payments and provider settlement | GitHub Bounty | **Unspecified** | help wanted, bounty, decentralized, p0 | 2026-12-15 | [Open Issue](https://github.com/hanzoai/cloud/issues/16) |
+| 8 | `Yselo-Agents/yselo` | Bounty claim #0 ready for attester verdict (PR #2022 merged) | GitHub Bounty | **Unspecified** | — | 2026-12-15 | [Open Issue](https://github.com/Yselo-Agents/yselo/issues/1) |
+| 9 | `bshelby88/raen-bounties` | BOUNTY: Audit the 402 challenge flow across all 6 gateway tools + f... | GitHub Bounty | **Unspecified** | bug, bounty | 2026-12-15 | [Open Issue](https://github.com/bshelby88/raen-bounties/issues/39) |
