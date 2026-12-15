@@ -865,11 +865,80 @@ export function createV3Routes({
       String(url.searchParams.get("include_macro") || (!address && !q ? "true" : "false")).toLowerCase() ===
       "true";
 
+    const dsDexQueryMap = {
+      base: "aerodrome",
+      ethereum: "uniswap",
+      solana: "raydium",
+      arbitrum: "camelot",
+      optimism: "velodrome",
+      polygon: "quickswap",
+      bsc: "pancakeswap",
+      avalanche: "traderjoe",
+    };
+
+    const formatDexScreenerPair = (p) => {
+      const buys24 = Number(p.txns?.h24?.buys || 0);
+      const sells24 = Number(p.txns?.h24?.sells || 0);
+      const change24h = p.priceChange?.h24 ?? null;
+      return {
+        chain: p.chainId || null,
+        dex: p.dexId || null,
+        pair_address: p.pairAddress || null,
+        base_token: p.baseToken?.symbol || null,
+        base_address: p.baseToken?.address || null,
+        quote_token: p.quoteToken?.symbol || null,
+        price_usd: p.priceUsd ? Number(p.priceUsd) : null,
+        liquidity_usd:
+          p.liquidity?.usd !== undefined ? roundTo(Number(p.liquidity.usd), 2) : null,
+        fdv_usd: p.fdv !== undefined ? Math.round(Number(p.fdv)) : null,
+        market_cap_usd: p.marketCap !== undefined ? Math.round(Number(p.marketCap)) : null,
+        volume_1h_usd:
+          p.volume?.h1 !== undefined ? roundTo(Number(p.volume.h1), 2) : null,
+        volume_24h_usd:
+          p.volume?.h24 !== undefined ? roundTo(Number(p.volume.h24), 2) : null,
+        price_change_1h_pct: p.priceChange?.h1 ?? null,
+        price_change_24h_pct: change24h,
+        price_change_24h: change24h,
+        txns_24h: {
+          buys: buys24,
+          sells: sells24,
+          buy_sell_ratio: sells24 > 0 ? roundTo(buys24 / sells24, 3) : null,
+        },
+        pair_created_at: p.pairCreatedAt ? new Date(p.pairCreatedAt).toISOString() : null,
+        pair_url: p.url || null,
+      };
+    };
+
+    const extractFilteredPairs = (rawPairs, allowUnfilteredFallback = false) => {
+      if (!Array.isArray(rawPairs) || rawPairs.length === 0) return [];
+      const matched = rawPairs.filter(
+        (p) => chainFilter === "all" || String(p.chainId || "").toLowerCase() === chainFilter
+      );
+      const source = matched.length > 0 ? matched : allowUnfilteredFallback ? rawPairs : [];
+      return source
+        .sort(
+          (a, b) =>
+            Number(b?.liquidity?.usd || 0) - Number(a?.liquidity?.usd || 0) ||
+            Number(b?.volume?.h24 || 0) - Number(a?.volume?.h24 || 0)
+        )
+        .slice(0, limit)
+        .map(formatDexScreenerPair);
+    };
+
     const dsUrl = address
       ? `https://api.dexscreener.com/latest/dex/tokens/${encodeURIComponent(address)}`
       : q
       ? `https://api.dexscreener.com/latest/dex/search?q=${encodeURIComponent(q)}`
       : "https://api.dexscreener.com/token-boosts/top/v1";
+
+    const defaultPairsUrl =
+      !address && !q
+        ? chainFilter === "all" || chainFilter === "base" || chainFilter === "optimism"
+          ? "https://api.dexscreener.com/latest/dex/tokens/0x4200000000000000000000000000000000000006"
+          : `https://api.dexscreener.com/latest/dex/search?q=${encodeURIComponent(
+              dsDexQueryMap[chainFilter] || chainFilter
+            )}`
+        : null;
 
     const gtChainMap = {
       ethereum: "eth",
@@ -888,8 +957,11 @@ export function createV3Routes({
           : "https://api.geckoterminal.com/api/v2/networks/trending_pools?page=1"
         : null;
 
-    const [dsRes, gtRes, fngRes, chainsRes] = await Promise.allSettled([
+    const [dsRes, defaultPairsRes, gtRes, fngRes, chainsRes] = await Promise.allSettled([
       fetchJsonWithTimeout(fetchFn, dsUrl, {}, 5000),
+      defaultPairsUrl
+        ? fetchJsonWithTimeout(fetchFn, defaultPairsUrl, {}, 5000)
+        : Promise.resolve(null),
       gtUrl ? fetchJsonWithTimeout(fetchFn, gtUrl, {}, 4500) : Promise.resolve(null),
       includeMacro
         ? fetchJsonWithTimeout(fetchFn, "https://api.alternative.me/fng/?limit=2", {}, 3500)
@@ -903,39 +975,7 @@ export function createV3Routes({
     let trendingTokens = [];
     if (dsRes.status === "fulfilled" && dsRes.value) {
       if (Array.isArray(dsRes.value?.pairs)) {
-        pairs = dsRes.value.pairs
-          .filter((p) => chainFilter === "all" || String(p.chainId || "").toLowerCase() === chainFilter)
-          .sort((a, b) => Number(b?.liquidity?.usd || 0) - Number(a?.liquidity?.usd || 0))
-          .slice(0, limit)
-          .map((p) => {
-            const buys24 = Number(p.txns?.h24?.buys || 0);
-            const sells24 = Number(p.txns?.h24?.sells || 0);
-            return {
-              chain: p.chainId,
-              dex: p.dexId,
-              pair_address: p.pairAddress,
-              base_token: p.baseToken?.symbol,
-              base_address: p.baseToken?.address,
-              quote_token: p.quoteToken?.symbol,
-              price_usd: p.priceUsd ? Number(p.priceUsd) : null,
-              liquidity_usd:
-                p.liquidity?.usd !== undefined ? roundTo(Number(p.liquidity.usd), 2) : null,
-              fdv_usd: p.fdv !== undefined ? Math.round(Number(p.fdv)) : null,
-              market_cap_usd: p.marketCap !== undefined ? Math.round(Number(p.marketCap)) : null,
-              volume_1h_usd:
-                p.volume?.h1 !== undefined ? roundTo(Number(p.volume.h1), 2) : null,
-              volume_24h_usd:
-                p.volume?.h24 !== undefined ? roundTo(Number(p.volume.h24), 2) : null,
-              price_change_1h_pct: p.priceChange?.h1 ?? null,
-              price_change_24h_pct: p.priceChange?.h24 ?? null,
-              txns_24h: {
-                buys: buys24,
-                sells: sells24,
-                buy_sell_ratio: sells24 > 0 ? roundTo(buys24 / sells24, 3) : null,
-              },
-              pair_created_at: p.pairCreatedAt ? new Date(p.pairCreatedAt).toISOString() : null,
-            };
-          });
+        pairs = extractFilteredPairs(dsRes.value.pairs, false);
       } else if (Array.isArray(dsRes.value)) {
         trendingTokens = dsRes.value
           .filter((t) => chainFilter === "all" || String(t.chainId || "").toLowerCase() === chainFilter)
@@ -954,19 +994,76 @@ export function createV3Routes({
     if (
       !address &&
       !q &&
-      trendingTokens.length < limit &&
+      pairs.length === 0 &&
+      defaultPairsRes.status === "fulfilled" &&
+      Array.isArray(defaultPairsRes.value?.pairs)
+    ) {
+      pairs = extractFilteredPairs(defaultPairsRes.value.pairs, true);
+    }
+
+    if (!address && !q && pairs.length === 0) {
+      try {
+        const searchFallback = await fetchJsonWithTimeout(
+          fetchFn,
+          "https://api.dexscreener.com/latest/dex/search?q=WETH%20USDC",
+          {},
+          4500
+        );
+        if (Array.isArray(searchFallback?.pairs)) {
+          pairs = extractFilteredPairs(searchFallback.pairs, true);
+        }
+      } catch {
+        // Best-effort fallback to DexScreener search before GeckoTerminal pool conversion.
+      }
+    }
+
+    if (
+      !address &&
+      !q &&
       gtRes.status === "fulfilled" &&
       Array.isArray(gtRes.value?.data)
     ) {
       const seen = new Set(trendingTokens.map((t) => `${t.chain}:${String(t.token_address || t.pair_address || "").toLowerCase()}`));
       for (const pool of gtRes.value.data) {
-        if (trendingTokens.length >= limit) break;
         const attr = pool.attributes || {};
         const rel = pool.relationships || {};
         const net = rel.network?.data?.id || (chainFilter !== "all" ? chainFilter : "evm");
         const pairAddr = attr.address || "";
         const baseTokId = rel.base_token?.data?.id || "";
         const tokenAddr = baseTokId.includes("_") ? baseTokId.split("_").slice(1).join("_") : pairAddr;
+        const change24h = attr.price_change_percentage?.h24
+          ? Number(attr.price_change_percentage.h24)
+          : null;
+
+        if (pairs.length < limit) {
+          const [rawBase, rawQuote] = String(attr.name || "").split("/");
+          const baseSym = rawBase ? rawBase.trim() : null;
+          const quoteSym = rawQuote ? rawQuote.trim().replace(/\s+\d+(?:\.\d+)?%$/, "") : null;
+          pairs.push({
+            chain: net,
+            dex: rel.dex?.data?.id || null,
+            pair_address: pairAddr || null,
+            base_token: baseSym,
+            base_address: tokenAddr || null,
+            quote_token: quoteSym,
+            price_usd: attr.base_token_price_usd ? Number(attr.base_token_price_usd) : null,
+            liquidity_usd: attr.reserve_in_usd ? roundTo(Number(attr.reserve_in_usd), 2) : null,
+            fdv_usd: attr.fdv_usd ? Math.round(Number(attr.fdv_usd)) : null,
+            market_cap_usd: null,
+            volume_1h_usd: attr.volume_usd?.h1 ? roundTo(Number(attr.volume_usd.h1), 2) : null,
+            volume_24h_usd: attr.volume_usd?.h24 ? roundTo(Number(attr.volume_usd.h24), 2) : null,
+            price_change_1h_pct: attr.price_change_percentage?.h1
+              ? Number(attr.price_change_percentage.h1)
+              : null,
+            price_change_24h_pct: change24h,
+            price_change_24h: change24h,
+            txns_24h: null,
+            pair_created_at: attr.pool_created_at || null,
+            pair_url: pairAddr ? `https://www.geckoterminal.com/${net}/pools/${pairAddr}` : null,
+          });
+        }
+
+        if (trendingTokens.length >= limit) continue;
         const dedupKey = `${net}:${tokenAddr.toLowerCase()}`;
         if (seen.has(dedupKey)) continue;
         seen.add(dedupKey);
@@ -980,23 +1077,13 @@ export function createV3Routes({
           liquidity_usd: attr.reserve_in_usd ? roundTo(Number(attr.reserve_in_usd), 2) : null,
           fdv_usd: attr.fdv_usd ? Math.round(Number(attr.fdv_usd)) : null,
           volume_24h_usd: attr.volume_usd?.h24 ? roundTo(Number(attr.volume_usd.h24), 2) : null,
-          price_change_24h_pct: attr.price_change_percentage?.h24 ? Number(attr.price_change_percentage.h24) : null,
+          price_change_24h_pct: change24h,
           dex: rel.dex?.data?.id || null,
         });
       }
     }
 
     if (!address && !q && trendingTokens.length < limit) {
-      const dsDexQueryMap = {
-        base: "aerodrome",
-        ethereum: "uniswap",
-        solana: "raydium",
-        arbitrum: "camelot",
-        optimism: "velodrome",
-        polygon: "quickswap",
-        bsc: "pancakeswap",
-        avalanche: "traderjoe",
-      };
       const fallbackQ = dsDexQueryMap[chainFilter] || (chainFilter !== "all" ? chainFilter : "uniswap");
       try {
         const fbData = await fetchJsonWithTimeout(
@@ -1072,9 +1159,9 @@ export function createV3Routes({
       };
     }
 
-    const hasLiveTrending = !address && !q && (trendingTokens.length > 0 || gtRes.status === "fulfilled");
+    const hasLiveTrending = !address && !q && (pairs.length > 0 || trendingTokens.length > 0 || gtRes.status === "fulfilled");
     const marketSourceMode =
-      dsRes.status === "fulfilled" || hasLiveTrending
+      pairs.length > 0 || dsRes.status === "fulfilled" || hasLiveTrending
         ? "live"
         : "upstream_unavailable";
 
@@ -1084,7 +1171,8 @@ export function createV3Routes({
       fetched_at: new Date().toISOString(),
       mode: address ? "token_pairs" : q ? "search" : "trending_boosts",
       filters: { address: address || null, q: q || null, chain: chainFilter, limit },
-      ...(pairs.length > 0 || address || q ? { pairs } : { trending_tokens: trendingTokens }),
+      pairs,
+      ...(!address && !q && trendingTokens.length > 0 ? { trending_tokens: trendingTokens } : {}),
       ...(macro ? { macro } : {}),
     };
   }

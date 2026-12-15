@@ -431,6 +431,7 @@ function createMockFetch({
               priceChange: { h1: 0.01, h24: 0.02 },
               txns: { h24: { buys: 400, sells: 200 } },
               pairCreatedAt: 1700000000000,
+              url: "https://dexscreener.com/base/0xpair1",
             },
           ],
         }),
@@ -1277,8 +1278,42 @@ test("v3 high-demand endpoints (/v1/token-safety, /v1/dex-screener, /v1/web-mark
   assert.equal(dsRes.status, 200);
   const dsBody = await dsRes.json();
   assert.equal(dsBody.engine, "dex-screener");
+  assert.equal(dsBody.source_mode, "live");
   assert.equal(dsBody.mode, "trending_boosts");
+  assert.ok(Array.isArray(dsBody.pairs) && dsBody.pairs.length > 0);
+  assert.equal(dsBody.pairs[0].chain, "base");
+  assert.equal(dsBody.pairs[0].dex, "aerodrome");
+  assert.equal(dsBody.pairs[0].base_token, "USDC");
+  assert.equal(dsBody.pairs[0].quote_token, "WETH");
+  assert.equal(dsBody.pairs[0].price_usd, 1.0);
+  assert.equal(dsBody.pairs[0].liquidity_usd, 5000000);
+  assert.equal(dsBody.pairs[0].volume_24h_usd, 1500000);
+  assert.equal(dsBody.pairs[0].price_change_24h, 0.02);
+  assert.equal(dsBody.pairs[0].pair_url, "https://dexscreener.com/base/0xpair1");
+  assert.ok(Array.isArray(dsBody.trending_tokens) && dsBody.trending_tokens.length > 0);
   assert.equal(dsBody.macro.fear_and_greed.value, 58);
+
+  // 2b. /v1/dex-screener fallback when token-boosts & primary token endpoint fail
+  const dsFallbackHandler = createHandler({
+    fetchImpl: async (url, init = {}) => {
+      const u = String(url);
+      if (u.includes("token-boosts/top/v1") || u.includes("latest/dex/tokens/")) {
+        return new Response("rate limited", { status: 429 });
+      }
+      return createMockFetch()(url, init);
+    },
+  });
+  const dsFbRes = await dsFallbackHandler(
+    makeRequest("/v1/dex-screener", {
+      headers: { "PAYMENT-SIGNATURE": sig1000 },
+    }),
+    makeEnv()
+  );
+  assert.equal(dsFbRes.status, 200);
+  const dsFbBody = await dsFbRes.json();
+  assert.equal(dsFbBody.source_mode, "live");
+  assert.ok(Array.isArray(dsFbBody.pairs) && dsFbBody.pairs.length > 0);
+  assert.equal(dsFbBody.pairs[0].pair_url, "https://dexscreener.com/base/0xpair1");
 
   // 3. /v1/web-markdown ($0.002) HTML->Markdown + SSRF block before settle
   const mdRes = await handler(
