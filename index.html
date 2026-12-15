@@ -621,6 +621,98 @@
         font-size: 11.5px;
       }
 
+      .yt-head-left {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .yt-head-right {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .yt-kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .yt-kpi-card {
+        background: var(--panel-2);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 10px 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .yt-kpi-label {
+        font-size: 10.5px;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--muted);
+      }
+
+      .yt-kpi-val {
+        font-size: 18px;
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .yt-kpi-sub {
+        font-size: 11px;
+        color: var(--muted);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .yt-mini-track {
+        width: 100%;
+        height: 5px;
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        overflow: hidden;
+        margin-top: 2px;
+      }
+
+      .yt-mini-fill {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(90deg, var(--green), var(--blue));
+        transition: width 0.35s ease;
+      }
+
+      .yt-status-badge {
+        display: inline-block;
+        padding: 2px 7px;
+        border-radius: 5px;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      .yt-status-live {
+        background: rgba(16, 185, 129, 0.16);
+        color: #6ee7b7;
+      }
+
+      .yt-status-scheduled {
+        background: rgba(247, 147, 26, 0.16);
+        color: var(--amber);
+      }
+
+      .yt-title-cell {
+        white-space: normal !important;
+        min-width: 240px;
+        line-height: 1.35;
+      }
+
       @media (max-width: 1120px) {
         .telemetry-strip { grid-template-columns: 1fr; }
         .telemetry-right { justify-content: flex-start; }
@@ -631,6 +723,7 @@
 
       @media (max-width: 720px) {
         .vault-summary-grid { grid-template-columns: 1fr; }
+        .yt-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       }
     </style>
   </head>
@@ -786,6 +879,64 @@
               </div>
             </section>
           </div>
+
+          <!-- Phase 1C: Unseen Scale YouTube Channel Telemetry -->
+          <section class="panel-box" id="ytTelemetrySection" aria-label="Unseen Scale YouTube Channel Telemetry">
+            <div class="section-head">
+              <div class="yt-head-left">
+                <h2 class="section-title">Unseen Scale — YouTube Channel</h2>
+                <span class="live-pill" id="ytStatusPill"><span class="live-dot"></span> LIVE · @UnseenScaleTV</span>
+              </div>
+              <div class="yt-head-right">
+                <span class="poll-meta" id="ytMeta">Loading channel telemetry...</span>
+                <a class="btn" id="ytChannelLink" href="https://www.youtube.com/@UnseenScaleTV" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">Open @UnseenScaleTV ↗</a>
+              </div>
+            </div>
+
+            <div class="yt-kpi-grid">
+              <div class="yt-kpi-card">
+                <span class="yt-kpi-label">Subscribers</span>
+                <span class="yt-kpi-val" style="color:#6ee7b7;" id="ytSubsVal">0</span>
+                <div class="yt-mini-track" aria-label="YPP subscriber progress">
+                  <div class="yt-mini-fill" id="ytSubsFill"></div>
+                </div>
+                <span class="yt-kpi-sub" id="ytSubsTarget">0 / 1,000 YPP target (0.0%)</span>
+              </div>
+              <div class="yt-kpi-card">
+                <span class="yt-kpi-label">Total Views</span>
+                <span class="yt-kpi-val" style="color:var(--amber);" id="ytViewsVal">0</span>
+                <span class="yt-kpi-sub" id="ytViewsSub">Summed across episodes</span>
+              </div>
+              <div class="yt-kpi-card">
+                <span class="yt-kpi-label">Total Likes</span>
+                <span class="yt-kpi-val" style="color:var(--blue);" id="ytLikesVal">0</span>
+                <span class="yt-kpi-sub" id="ytLikesSub">0.0% avg like rate</span>
+              </div>
+              <div class="yt-kpi-card">
+                <span class="yt-kpi-label">Episodes</span>
+                <span class="yt-kpi-val" id="ytEpisodesVal">0 Live · 0 Scheduled</span>
+                <span class="yt-kpi-sub" id="ytCommentsSub">0 comments total</span>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Episode Title</th>
+                    <th>Status</th>
+                    <th>Views</th>
+                    <th>Likes</th>
+                    <th>Like Rate</th>
+                    <th>Comments</th>
+                  </tr>
+                </thead>
+                <tbody id="ytVideosBody">
+                  <tr><td colspan="6" style="color:var(--muted);">Loading Unseen Scale episodes...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
 
           <section class="panel-box" style="padding:10px 14px;border-color:rgba(245,158,11,0.35);">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:12px;">
@@ -1123,6 +1274,19 @@
           bugBody: document.getElementById("bugBody"),
           seedMeta: document.getElementById("seedMeta"),
           seedBody: document.getElementById("seedBody"),
+          ytStatusPill: document.getElementById("ytStatusPill"),
+          ytMeta: document.getElementById("ytMeta"),
+          ytChannelLink: document.getElementById("ytChannelLink"),
+          ytSubsVal: document.getElementById("ytSubsVal"),
+          ytSubsFill: document.getElementById("ytSubsFill"),
+          ytSubsTarget: document.getElementById("ytSubsTarget"),
+          ytViewsVal: document.getElementById("ytViewsVal"),
+          ytViewsSub: document.getElementById("ytViewsSub"),
+          ytLikesVal: document.getElementById("ytLikesVal"),
+          ytLikesSub: document.getElementById("ytLikesSub"),
+          ytEpisodesVal: document.getElementById("ytEpisodesVal"),
+          ytCommentsSub: document.getElementById("ytCommentsSub"),
+          ytVideosBody: document.getElementById("ytVideosBody"),
           streamFilters: document.getElementById("streamFilters"),
           streamList: document.getElementById("streamList"),
           streamCount: document.getElementById("streamCount"),
@@ -1795,12 +1959,86 @@
           renderStream();
         });
 
+        async function refreshYouTube() {
+          const yt = await fetchJsonSafe("./data/youtube.json");
+          if (!yt) {
+            if (els.ytMeta) els.ytMeta.textContent = "Telemetry feed unavailable";
+            return;
+          }
+
+          const handle = yt.handle || "@UnseenScaleTV";
+          const channelUrl = yt.channel_url || "https://www.youtube.com/@UnseenScaleTV";
+          const subs = Number(yt.subscribers || 0);
+          const yppTarget = Number(yt.ypp_sub_target || 1000);
+          const subPct = yppTarget > 0 ? Math.min(100, (subs / yppTarget) * 100) : 0;
+          const totalViews = Number(yt.total_views || 0);
+          const totalLikes = Number(yt.total_likes || 0);
+          const totalComments = Number(yt.total_comments || 0);
+          const avgLikeRate = totalViews > 0 ? (totalLikes / totalViews) * 100 : 0;
+          const publishedCount = Number(yt.published_count || 0);
+          const scheduledCount = Number(yt.scheduled_count || 0);
+
+          if (els.ytStatusPill) {
+            els.ytStatusPill.innerHTML = `<span class="live-dot"></span> LIVE · ${escapeHtml(handle)}`;
+          }
+          if (els.ytChannelLink) {
+            els.ytChannelLink.href = channelUrl;
+            els.ytChannelLink.textContent = `Open ${handle} ↗`;
+          }
+          if (els.ytMeta) {
+            els.ytMeta.textContent = `Updated ${relativeTime(yt.updated_utc)}`;
+          }
+          if (els.ytSubsVal) els.ytSubsVal.textContent = subs.toLocaleString("en-US");
+          if (els.ytSubsFill) els.ytSubsFill.style.width = `${Math.max(subPct, subs > 0 ? 1.5 : 0)}%`;
+          if (els.ytSubsTarget) {
+            els.ytSubsTarget.textContent = `${subs.toLocaleString("en-US")} / ${yppTarget.toLocaleString("en-US")} YPP target (${subPct.toFixed(1)}%)`;
+          }
+          if (els.ytViewsVal) els.ytViewsVal.textContent = totalViews.toLocaleString("en-US");
+          if (els.ytViewsSub) {
+            const avgViews = publishedCount > 0 ? Math.round(totalViews / publishedCount) : 0;
+            els.ytViewsSub.textContent = `${avgViews.toLocaleString("en-US")} avg / live episode`;
+          }
+          if (els.ytLikesVal) els.ytLikesVal.textContent = totalLikes.toLocaleString("en-US");
+          if (els.ytLikesSub) els.ytLikesSub.textContent = `${avgLikeRate.toFixed(2)}% overall like rate`;
+          if (els.ytEpisodesVal) els.ytEpisodesVal.textContent = `${publishedCount} Live · ${scheduledCount} Scheduled`;
+          if (els.ytCommentsSub) els.ytCommentsSub.textContent = `${totalComments.toLocaleString("en-US")} comments total`;
+
+          const videos = Array.isArray(yt.videos) ? yt.videos : [];
+          if (els.ytVideosBody) {
+            els.ytVideosBody.innerHTML = videos.length
+              ? videos
+                  .map((v) => {
+                    const isScheduled = String(v.privacy || "").toLowerCase() === "scheduled";
+                    const statusBadge = isScheduled
+                      ? `<span class="yt-status-badge yt-status-scheduled">SCHEDULED</span>`
+                      : `<span class="yt-status-badge yt-status-live">LIVE</span>`;
+                    const views = Number(v.views || 0);
+                    const likes = Number(v.likes || 0);
+                    const comments = Number(v.comments || 0);
+                    const rate = Number(v.like_rate_pct || 0);
+                    const url = v.url || `https://www.youtube.com/shorts/${encodeURIComponent(v.id || "")}`;
+                    return `
+                      <tr>
+                        <td class="yt-title-cell"><a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer"><strong>${escapeHtml(v.title || "Untitled Episode")}</strong></a></td>
+                        <td>${statusBadge}</td>
+                        <td class="${views > 0 ? "num-pos" : "num-neg"}">${views.toLocaleString("en-US")}</td>
+                        <td>${likes.toLocaleString("en-US")}</td>
+                        <td class="${rate >= 2 ? "num-pos" : "num-neg"}">${rate.toFixed(2)}%</td>
+                        <td>${comments.toLocaleString("en-US")}</td>
+                      </tr>`;
+                  })
+                  .join("")
+              : `<tr><td colspan="6" style="color:var(--muted);">No episodes published yet.</td></tr>`;
+          }
+        }
+
         async function refreshAll() {
           countdown = REFRESH_SECONDS;
           els.pollMeta.textContent = "Syncing...";
           await refreshTreasuryAndSpot();
           await Promise.all([
             refreshEngines(),
+            refreshYouTube(),
             refreshLiveStream(),
           ]);
           const nowTime = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
