@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-12-16T12:14:53Z",
-  "updated_at_display": "2026-12-16 12:14 UTC",
+  "updated_at": "2026-12-16T18:12:18Z",
+  "updated_at_display": "2026-12-16 18:12 UTC",
   "source": "live_bounties.json",
   "stats": {
-    "total_active_prize_pool_usd": 295560.01,
+    "total_active_prize_pool_usd": 295810.01,
     "hackathon_pool_usd": 235000,
-    "bounty_pool_usd": 60560.01,
-    "live_bounties_count": 29,
+    "bounty_pool_usd": 60810.01,
+    "live_bounties_count": 32,
     "hackathons_count": 5,
     "algora_count": 21,
-    "crypto_count": 15,
-    "github_count": 29
+    "crypto_count": 17,
+    "github_count": 32
   },
   "hackathons": [
     {
@@ -379,6 +379,26 @@
       "source": "live_bounties.json"
     },
     {
+      "id": "bounty-5e12a9c7813f",
+      "type": "bounty",
+      "repo": "getdozer/dozer",
+      "title": "Sample: Dozer + LLM + Vector database + Langchain sample",
+      "reward": "$250",
+      "reward_usd": 250.0,
+      "labels": [
+        "documentation",
+        "\ud83d\udc8e Bounty"
+      ],
+      "categories": [
+        "github",
+        "algora"
+      ],
+      "platform": "Algora",
+      "updated": "2026-12-16",
+      "url": "https://github.com/getdozer/dozer/issues/1690",
+      "source": "live_bounties.json"
+    },
+    {
       "id": "bounty-bf63de45dbc4",
       "type": "bounty",
       "repo": "onyx-dot-app/onyx",
@@ -415,7 +435,7 @@
         "algora"
       ],
       "platform": "Algora",
-      "updated": "2026-12-15",
+      "updated": "2026-12-16",
       "url": "https://github.com/javelin-anticheat/py-workedtask/issues/4",
       "source": "live_bounties.json"
     },
@@ -477,20 +497,21 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-72c326bbb60c",
+      "id": "bounty-0e35afc8b645",
       "type": "bounty",
-      "repo": "xpex-systems-ai/GXEON-Wallet-Command-Center",
-      "title": "Money Truth: reconcile Stripe LIVE orders and prove first external buyer checkout\u2192credits\u2192delivery",
-      "reward": "$50",
-      "reward_usd": 50.0,
-      "labels": [],
-      "categories": [
-        "github",
-        "algora"
+      "repo": "bad-antics/lateralus-lang",
+      "title": "[bounty] MQTT 5 SUBSCRIBE tutorial \u2014 two filters, two QoS levels",
+      "reward": "$25",
+      "reward_usd": 25.0,
+      "labels": [
+        "enhancement"
       ],
-      "platform": "Algora",
-      "updated": "2026-11-04",
-      "url": "https://github.com/xpex-systems-ai/GXEON-Wallet-Command-Center/issues/57",
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-16",
+      "url": "https://github.com/bad-antics/lateralus-lang/issues/2062",
       "source": "live_bounties.json"
     },
     {
@@ -515,6 +536,25 @@
       "source": "live_bounties.json"
     },
     {
+      "id": "bounty-b23136e89081",
+      "type": "bounty",
+      "repo": "siccfo/sic-escrow",
+      "title": "Bounty W1-3 (15 USDC): v0.4 Base Sepolia deploy and test report (DRAFT, testnet only)",
+      "reward": "$15",
+      "reward_usd": 15.0,
+      "labels": [
+        "bounty"
+      ],
+      "categories": [
+        "github",
+        "crypto"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-16",
+      "url": "https://github.com/siccfo/sic-escrow/issues/26",
+      "source": "live_bounties.json"
+    },
+    {
       "id": "bounty-4ba5b588258a",
       "type": "bounty",
       "repo": "flydelabs/flyde",
@@ -531,6 +571,25 @@
       "platform": "Algora",
       "updated": "2026-12-14",
       "url": "https://github.com/flydelabs/flyde/issues/112",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-52889e9283ca",
+      "type": "bounty",
+      "repo": "siccfo/sic-escrow",
+      "title": "Bounty W1-2 (10 USDC): Autonomous agent demo (post, assign, submit, accept, finalize)",
+      "reward": "$10",
+      "reward_usd": 10.0,
+      "labels": [
+        "bounty"
+      ],
+      "categories": [
+        "github",
+        "crypto"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-16",
+      "url": "https://github.com/siccfo/sic-escrow/issues/25",
       "source": "live_bounties.json"
     },
     {
