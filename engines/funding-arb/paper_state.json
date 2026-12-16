@@ -1,26 +1,30 @@
 {
   "started_at": "2026-12-05T06:05:02Z",
-  "last_updated": "2026-12-16T04:12:39Z",
+  "last_updated": "2026-12-16T06:18:42Z",
   "initial_capital_usd": 10000.0,
-  "equity_usd": 10167.7615,
-  "realized_funding_usd": 167.7615,
+  "equity_usd": 10172.2029,
+  "realized_funding_usd": 172.2029,
   "positions": [
     {
       "symbol": "USUAL-PERP",
       "asset": "USUAL",
       "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 10167.76,
-      "apy_pct": 120.01,
-      "accrued_usd": 6.2888,
-      "opened_at": "2026-12-16T04:12:39Z"
+      "notional_usd": 5086.1,
+      "apy_pct": 182.13,
+      "accrued_usd": 10.7302,
+      "opened_at": "2026-12-16T06:18:42Z"
+    },
+    {
+      "symbol": "VVV-PERP",
+      "asset": "VVV",
+      "venue": "Hyperliquid (Zero-KYC DEX)",
+      "notional_usd": 5086.1,
+      "apy_pct": 56.53,
+      "accrued_usd": 0.0,
+      "opened_at": "2026-12-16T06:18:42Z"
     }
   ],
   "history": [
-    {
-      "timestamp": "2026-12-12T02:20:12Z",
-      "equity_usd": 10124.5026,
-      "accrued_tick_usd": 15.2052
-    },
     {
       "timestamp": "2026-12-12T04:16:28Z",
       "equity_usd": 10124.7478,
@@ -265,6 +269,11 @@
       "timestamp": "2026-12-16T04:12:39Z",
       "equity_usd": 10167.7615,
       "accrued_tick_usd": 2.736
+    },
+    {
+      "timestamp": "2026-12-16T06:18:42Z",
+      "equity_usd": 10172.2029,
+      "accrued_tick_usd": 4.4414
     }
   ]
 }
