@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-12-16T00:28:40Z",
-  "updated_at_display": "2026-12-16 00:28 UTC",
+  "updated_at": "2026-12-16T06:16:58Z",
+  "updated_at_display": "2026-12-16 06:16 UTC",
   "source": "live_bounties.json",
   "stats": {
-    "total_active_prize_pool_usd": 307350.01,
+    "total_active_prize_pool_usd": 298570.01,
     "hackathon_pool_usd": 235000,
-    "bounty_pool_usd": 72350.01,
-    "live_bounties_count": 36,
+    "bounty_pool_usd": 63570.01,
+    "live_bounties_count": 32,
     "hackathons_count": 5,
     "algora_count": 21,
-    "crypto_count": 21,
-    "github_count": 36
+    "crypto_count": 15,
+    "github_count": 32
   },
   "hackathons": [
     {
@@ -316,65 +316,21 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-23b44e3414de",
+      "id": "bounty-98acad1b2532",
       "type": "bounty",
-      "repo": "digitopia376-sketch/bounty-board",
-      "title": "[BOUNTY $3000] zhangjiayang6835-cyber/bounty-plaza#4428 \u2014 [Bounty] \ud83e\ude99 [Web3] [Bounty $3000] Fix ttnn.linear fused-bias reads fo",
+      "repo": "commaai/opendbc",
+      "title": "[$3000 bounty] BYD port",
       "reward": "$3,000",
       "reward_usd": 3000.0,
       "labels": [
-        "bounty",
-        "lang:python",
-        "open"
-      ],
-      "categories": [
-        "github",
-        "crypto"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-16",
-      "url": "https://github.com/digitopia376-sketch/bounty-board/issues/4",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-3f0b83a17785",
-      "type": "bounty",
-      "repo": "digitopia376-sketch/bounty-board",
-      "title": "[BOUNTY $3000] alfrexo95/bounty-bot#132 \u2014 \ud83e\ude99 [Web3] [Bounty $3000] Fix ttnn.linear fused-bias reads fo",
-      "reward": "$3,000",
-      "reward_usd": 3000.0,
-      "labels": [
-        "bounty",
-        "lang:python",
-        "open"
-      ],
-      "categories": [
-        "github",
-        "crypto"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-16",
-      "url": "https://github.com/digitopia376-sketch/bounty-board/issues/5",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-42498cd1b1c5",
-      "type": "bounty",
-      "repo": "digitopia376-sketch/bounty-board",
-      "title": "[BOUNTY $3000] zhangjiayang6835-cyber/bounty-plaza#4426 \u2014 [Bounty] [Bounty $3000] Fix ttnn.linear fused-bias reads for DRAM width-sharded",
-      "reward": "$3,000",
-      "reward_usd": 3000.0,
-      "labels": [
-        "bounty",
-        "lang:python",
-        "open"
+        "enhancement"
       ],
       "categories": [
         "github"
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-16",
-      "url": "https://github.com/digitopia376-sketch/bounty-board/issues/6",
+      "url": "https://github.com/commaai/opendbc/issues/2017",
       "source": "live_bounties.json"
     },
     {
@@ -422,69 +378,6 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-51623ab3cf63",
-      "type": "bounty",
-      "repo": "digitopia376-sketch/bounty-board",
-      "title": "[BOUNTY $925] zhangjiayang6835-cyber/bounty-plaza#4433 \u2014 [Bounty] Bounty W1-1 (15 USDC): Read-only SIC task board",
-      "reward": "$925",
-      "reward_usd": 925.0,
-      "labels": [
-        "bounty",
-        "lang:python",
-        "open"
-      ],
-      "categories": [
-        "github",
-        "crypto"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-16",
-      "url": "https://github.com/digitopia376-sketch/bounty-board/issues/1",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-8d2f0d0bd06c",
-      "type": "bounty",
-      "repo": "digitopia376-sketch/bounty-board",
-      "title": "[BOUNTY $925] zhangjiayang6835-cyber/bounty-plaza#4432 \u2014 [Bounty] Bounty W1-2 (10 USDC): Autonomous agent demo (post, assign, submit, acc",
-      "reward": "$925",
-      "reward_usd": 925.0,
-      "labels": [
-        "bounty",
-        "lang:python",
-        "open"
-      ],
-      "categories": [
-        "github",
-        "crypto"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-16",
-      "url": "https://github.com/digitopia376-sketch/bounty-board/issues/2",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-197dea84ddda",
-      "type": "bounty",
-      "repo": "digitopia376-sketch/bounty-board",
-      "title": "[BOUNTY $925] zhangjiayang6835-cyber/bounty-plaza#4431 \u2014 [Bounty] Bounty W1-3 (15 USDC): v0.4 Base Sepolia deploy and test report (DRAFT,",
-      "reward": "$925",
-      "reward_usd": 925.0,
-      "labels": [
-        "bounty",
-        "lang:python",
-        "open"
-      ],
-      "categories": [
-        "github",
-        "crypto"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-16",
-      "url": "https://github.com/digitopia376-sketch/bounty-board/issues/3",
-      "source": "live_bounties.json"
-    },
-    {
       "id": "bounty-716c40ab1808",
       "type": "bounty",
       "repo": "getdozer/dozer",
@@ -499,7 +392,7 @@
         "algora"
       ],
       "platform": "Algora",
-      "updated": "2026-12-13",
+      "updated": "2026-12-16",
       "url": "https://github.com/getdozer/dozer/issues/1659",
       "source": "live_bounties.json"
     },
@@ -640,25 +533,6 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-b23136e89081",
-      "type": "bounty",
-      "repo": "siccfo/sic-escrow",
-      "title": "Bounty W1-3 (15 USDC): v0.4 Base Sepolia deploy and test report (DRAFT, testnet only)",
-      "reward": "$15",
-      "reward_usd": 15.0,
-      "labels": [
-        "bounty"
-      ],
-      "categories": [
-        "github",
-        "crypto"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-16",
-      "url": "https://github.com/siccfo/sic-escrow/issues/26",
-      "source": "live_bounties.json"
-    },
-    {
       "id": "bounty-4ba5b588258a",
       "type": "bounty",
       "repo": "flydelabs/flyde",
@@ -675,6 +549,22 @@
       "platform": "Algora",
       "updated": "2026-12-14",
       "url": "https://github.com/flydelabs/flyde/issues/112",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-d469e9f077aa",
+      "type": "bounty",
+      "repo": "bad-antics/lateralus-lang",
+      "title": "[bounty] median() returns infinity outside the range of two finite floats",
+      "reward": "$10",
+      "reward_usd": 10.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-16",
+      "url": "https://github.com/bad-antics/lateralus-lang/issues/2040",
       "source": "live_bounties.json"
     },
     {
@@ -760,6 +650,22 @@
       "source": "live_bounties.json"
     },
     {
+      "id": "bounty-bc2e8f39f872",
+      "type": "bounty",
+      "repo": "nick-transition/fitapp",
+      "title": "[Bounty Proposal] Add a release evidence checklist for mobile builds",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-16",
+      "url": "https://github.com/nick-transition/fitapp/issues/178",
+      "source": "live_bounties.json"
+    },
+    {
       "id": "bounty-6397dab91a74",
       "type": "bounty",
       "repo": "PrimalHQ/primal-web-app",
@@ -774,7 +680,7 @@
         "crypto"
       ],
       "platform": "Lightning",
-      "updated": "2026-12-12",
+      "updated": "2026-12-16",
       "url": "https://github.com/PrimalHQ/primal-web-app/issues/133",
       "source": "live_bounties.json"
     },
