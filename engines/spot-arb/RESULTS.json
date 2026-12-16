@@ -1,6 +1,6 @@
 {
   "engine": "spot-arb",
-  "updated_at": "2026-12-16T18:13:07Z",
+  "updated_at": "2026-12-16T20:12:26Z",
   "fee_assumption_pct": 0.2,
   "venues_status": {
     "Hyperliquid": "OK (6 assets)",
@@ -9,93 +9,93 @@
   },
   "spreads": [
     {
-      "asset": "SOL",
+      "asset": "AVAX",
       "buy_venue": "Kraken",
-      "buy_price": 53.12,
+      "buy_price": 5.589,
       "sell_venue": "Hyperliquid",
-      "sell_price": 53.1845,
-      "gross_spread_pct": 0.1214,
-      "net_spread_pct": -0.0786,
-      "actionable": false,
+      "sell_price": 5.6056,
+      "gross_spread_pct": 0.297,
+      "net_spread_pct": 0.097,
+      "actionable": true,
       "quotes": {
-        "Kraken": 53.12,
-        "Coinbase": 53.155,
-        "Hyperliquid": 53.1845
+        "Kraken": 5.589,
+        "Coinbase": 5.6025,
+        "Hyperliquid": 5.6056
       }
     },
     {
       "asset": "BTC",
-      "buy_venue": "Coinbase",
-      "buy_price": 42649.035,
+      "buy_venue": "Kraken",
+      "buy_price": 43741.3,
       "sell_venue": "Hyperliquid",
-      "sell_price": 42688.5,
-      "gross_spread_pct": 0.0925,
-      "net_spread_pct": -0.1075,
+      "sell_price": 43811.5,
+      "gross_spread_pct": 0.1605,
+      "net_spread_pct": -0.0395,
       "actionable": false,
       "quotes": {
-        "Coinbase": 42649.035,
-        "Kraken": 42661.4,
-        "Hyperliquid": 42688.5
+        "Kraken": 43741.3,
+        "Coinbase": 43754.015,
+        "Hyperliquid": 43811.5
+      }
+    },
+    {
+      "asset": "SOL",
+      "buy_venue": "Kraken",
+      "buy_price": 53.87,
+      "sell_venue": "Hyperliquid",
+      "sell_price": 53.9475,
+      "gross_spread_pct": 0.1439,
+      "net_spread_pct": -0.0561,
+      "actionable": false,
+      "quotes": {
+        "Kraken": 53.87,
+        "Coinbase": 53.885,
+        "Hyperliquid": 53.9475
       }
     },
     {
       "asset": "ETH",
       "buy_venue": "Kraken",
-      "buy_price": 1316.84,
+      "buy_price": 1352.01,
       "sell_venue": "Hyperliquid",
-      "sell_price": 1317.95,
-      "gross_spread_pct": 0.0843,
-      "net_spread_pct": -0.1157,
+      "sell_price": 1353.45,
+      "gross_spread_pct": 0.1065,
+      "net_spread_pct": -0.0935,
       "actionable": false,
       "quotes": {
-        "Kraken": 1316.84,
-        "Coinbase": 1316.985,
-        "Hyperliquid": 1317.95
+        "Kraken": 1352.01,
+        "Coinbase": 1352.025,
+        "Hyperliquid": 1353.45
       }
     },
     {
       "asset": "LINK",
-      "buy_venue": "Kraken",
-      "buy_price": 6.7704,
+      "buy_venue": "Coinbase",
+      "buy_price": 6.884,
       "sell_venue": "Hyperliquid",
-      "sell_price": 6.7755,
-      "gross_spread_pct": 0.0747,
-      "net_spread_pct": -0.1253,
+      "sell_price": 6.8893,
+      "gross_spread_pct": 0.077,
+      "net_spread_pct": -0.123,
       "actionable": false,
       "quotes": {
-        "Kraken": 6.7704,
-        "Coinbase": 6.772,
-        "Hyperliquid": 6.7755
+        "Coinbase": 6.884,
+        "Kraken": 6.8861,
+        "Hyperliquid": 6.8893
       }
     },
     {
       "asset": "DOGE",
-      "buy_venue": "Kraken",
-      "buy_price": 0.0428,
-      "sell_venue": "Coinbase",
-      "sell_price": 0.0429,
-      "gross_spread_pct": 0.0686,
-      "net_spread_pct": -0.1314,
-      "actionable": false,
-      "quotes": {
-        "Kraken": 0.0428,
-        "Hyperliquid": 0.0429,
-        "Coinbase": 0.0429
-      }
-    },
-    {
-      "asset": "AVAX",
-      "buy_venue": "Kraken",
-      "buy_price": 5.491,
+      "buy_venue": "Coinbase",
+      "buy_price": 0.0437,
       "sell_venue": "Hyperliquid",
-      "sell_price": 5.4935,
-      "gross_spread_pct": 0.0455,
-      "net_spread_pct": -0.1545,
+      "sell_price": 0.0437,
+      "gross_spread_pct": 0.0526,
+      "net_spread_pct": -0.1474,
       "actionable": false,
       "quotes": {
-        "Kraken": 5.491,
-        "Coinbase": 5.493,
-        "Hyperliquid": 5.4935
+        "Coinbase": 0.0437,
+        "Kraken": 0.0437,
+        "Hyperliquid": 0.0437
       }
     }
   ]
