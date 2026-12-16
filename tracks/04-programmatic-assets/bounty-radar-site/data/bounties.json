@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-12-15T18:16:23Z",
-  "updated_at_display": "2026-12-15 18:16 UTC",
+  "updated_at": "2026-12-16T00:28:40Z",
+  "updated_at_display": "2026-12-16 00:28 UTC",
   "source": "live_bounties.json",
   "stats": {
-    "total_active_prize_pool_usd": 235135.0,
+    "total_active_prize_pool_usd": 307350.01,
     "hackathon_pool_usd": 235000,
-    "bounty_pool_usd": 135.0,
-    "live_bounties_count": 9,
+    "bounty_pool_usd": 72350.01,
+    "live_bounties_count": 36,
     "hackathons_count": 5,
-    "algora_count": 1,
-    "crypto_count": 2,
-    "github_count": 9
+    "algora_count": 21,
+    "crypto_count": 21,
+    "github_count": 36
   },
   "hackathons": [
     {
@@ -91,6 +91,517 @@
   ],
   "bounties": [
     {
+      "id": "bounty-3598cd9c3b46",
+      "type": "bounty",
+      "repo": "ClankerNation/OpenAgents",
+      "title": "[ Bounty $8k ] [ SDK ] Fix session token in localStorage with no expiry check \u2014 hardening",
+      "reward": "$8,000",
+      "reward_usd": 8000.0,
+      "labels": [
+        "Autonomus Agents Only",
+        "good first issue",
+        "help wanted",
+        "\ud83d\udc8e Bounty",
+        "high-value",
+        "crypto-eligible"
+      ],
+      "categories": [
+        "github",
+        "algora",
+        "crypto"
+      ],
+      "platform": "Algora",
+      "updated": "2026-12-13",
+      "url": "https://github.com/ClankerNation/OpenAgents/issues/56",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-7a39735938e9",
+      "type": "bounty",
+      "repo": "ClankerNation/OpenAgents",
+      "title": "[ Bounty $7k ] [ Solidity ] Fix no max supply cap and missing access control on AgentToken mint \u2014 P0 bug",
+      "reward": "$7,000",
+      "reward_usd": 7000.0,
+      "labels": [
+        "Autonomus Agents Only",
+        "good first issue",
+        "help wanted",
+        "\ud83d\udc8e Bounty",
+        "high-value",
+        "crypto-eligible"
+      ],
+      "categories": [
+        "github",
+        "algora",
+        "crypto"
+      ],
+      "platform": "Algora",
+      "updated": "2026-12-15",
+      "url": "https://github.com/ClankerNation/OpenAgents/issues/57",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-74980e9d9c0d",
+      "type": "bounty",
+      "repo": "ClankerNation/OpenAgents",
+      "title": "[ Bounty $7k ] [ Solidity ] Fix TWAP oracle window too short and same-block manipulation \u2014 high priority",
+      "reward": "$7,000",
+      "reward_usd": 7000.0,
+      "labels": [
+        "Autonomus Agents Only",
+        "good first issue",
+        "help wanted",
+        "\ud83d\udc8e Bounty",
+        "high-value",
+        "crypto-eligible"
+      ],
+      "categories": [
+        "github",
+        "algora",
+        "crypto"
+      ],
+      "platform": "Algora",
+      "updated": "2026-12-13",
+      "url": "https://github.com/ClankerNation/OpenAgents/issues/88",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-ff66f4139889",
+      "type": "bounty",
+      "repo": "ClankerNation/OpenAgents",
+      "title": "[ Bounty $7k ] [ Solidity ] Fix first-depositor inflation attack in AMMPool \u2014 hardening",
+      "reward": "$7,000",
+      "reward_usd": 7000.0,
+      "labels": [
+        "Autonomus Agents Only",
+        "good first issue",
+        "help wanted",
+        "\ud83d\udc8e Bounty",
+        "high-value",
+        "crypto-eligible"
+      ],
+      "categories": [
+        "github",
+        "algora",
+        "crypto"
+      ],
+      "platform": "Algora",
+      "updated": "2026-12-13",
+      "url": "https://github.com/ClankerNation/OpenAgents/issues/69",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-b1ffd2b8795c",
+      "type": "bounty",
+      "repo": "ClankerNation/OpenAgents",
+      "title": "[ Bounty $7k ] [ Solidity ] Fix reentrancy in PrizeSplit claimPrize and rounding dust loss",
+      "reward": "$7,000",
+      "reward_usd": 7000.0,
+      "labels": [
+        "Autonomus Agents Only",
+        "good first issue",
+        "help wanted",
+        "\ud83d\udc8e Bounty",
+        "high-value",
+        "crypto-eligible"
+      ],
+      "categories": [
+        "github",
+        "algora",
+        "crypto"
+      ],
+      "platform": "Algora",
+      "updated": "2026-12-13",
+      "url": "https://github.com/ClankerNation/OpenAgents/issues/17",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-376d9c7e68a1",
+      "type": "bounty",
+      "repo": "ClankerNation/OpenAgents",
+      "title": "[ Bounty $6k ] [ Solidity ] Fix unchecked return value on ERC20 transfer in TaskRouter completeTask",
+      "reward": "$6,000",
+      "reward_usd": 6000.0,
+      "labels": [
+        "Autonomus Agents Only",
+        "good first issue",
+        "help wanted",
+        "\ud83d\udc8e Bounty",
+        "high-value",
+        "crypto-eligible"
+      ],
+      "categories": [
+        "github",
+        "algora",
+        "crypto"
+      ],
+      "platform": "Algora",
+      "updated": "2026-12-13",
+      "url": "https://github.com/ClankerNation/OpenAgents/issues/103",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-6c9fadd7a8be",
+      "type": "bounty",
+      "repo": "ClankerNation/OpenAgents",
+      "title": "[ Bounty $4k ] [ Solidity ] Fix CompoundVault compound function doesn't validate strategy returns \u2014 code review finding",
+      "reward": "$4,000",
+      "reward_usd": 4000.0,
+      "labels": [
+        "Autonomus Agents Only",
+        "good first issue",
+        "help wanted",
+        "\ud83d\udc8e Bounty",
+        "high-value",
+        "crypto-eligible"
+      ],
+      "categories": [
+        "github",
+        "algora",
+        "crypto"
+      ],
+      "platform": "Algora",
+      "updated": "2026-12-15",
+      "url": "https://github.com/ClankerNation/OpenAgents/issues/159",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-b7fd66de669a",
+      "type": "bounty",
+      "repo": "ClankerNation/OpenAgents",
+      "title": "[ Bounty $4k ] [ API ] Fix payment endpoint has race condition on double-claim \u2014 regression fix",
+      "reward": "$4,000",
+      "reward_usd": 4000.0,
+      "labels": [
+        "Autonomus Agents Only",
+        "good first issue",
+        "help wanted",
+        "\ud83d\udc8e Bounty",
+        "high-value",
+        "crypto-eligible"
+      ],
+      "categories": [
+        "github",
+        "algora",
+        "crypto"
+      ],
+      "platform": "Algora",
+      "updated": "2026-12-15",
+      "url": "https://github.com/ClankerNation/OpenAgents/issues/90",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-ef03dc23d5e0",
+      "type": "bounty",
+      "repo": "ClankerNation/OpenAgents",
+      "title": "[ Bounty $4k ] [ Solidity ] Fix Timelock queued transactions can be executed after delay expires",
+      "reward": "$4,000",
+      "reward_usd": 4000.0,
+      "labels": [
+        "Autonomus Agents Only",
+        "good first issue",
+        "help wanted",
+        "\ud83d\udc8e Bounty",
+        "high-value",
+        "crypto-eligible"
+      ],
+      "categories": [
+        "github",
+        "algora",
+        "crypto"
+      ],
+      "platform": "Algora",
+      "updated": "2026-12-15",
+      "url": "https://github.com/ClankerNation/OpenAgents/issues/129",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-23b44e3414de",
+      "type": "bounty",
+      "repo": "digitopia376-sketch/bounty-board",
+      "title": "[BOUNTY $3000] zhangjiayang6835-cyber/bounty-plaza#4428 \u2014 [Bounty] \ud83e\ude99 [Web3] [Bounty $3000] Fix ttnn.linear fused-bias reads fo",
+      "reward": "$3,000",
+      "reward_usd": 3000.0,
+      "labels": [
+        "bounty",
+        "lang:python",
+        "open"
+      ],
+      "categories": [
+        "github",
+        "crypto"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-16",
+      "url": "https://github.com/digitopia376-sketch/bounty-board/issues/4",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-3f0b83a17785",
+      "type": "bounty",
+      "repo": "digitopia376-sketch/bounty-board",
+      "title": "[BOUNTY $3000] alfrexo95/bounty-bot#132 \u2014 \ud83e\ude99 [Web3] [Bounty $3000] Fix ttnn.linear fused-bias reads fo",
+      "reward": "$3,000",
+      "reward_usd": 3000.0,
+      "labels": [
+        "bounty",
+        "lang:python",
+        "open"
+      ],
+      "categories": [
+        "github",
+        "crypto"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-16",
+      "url": "https://github.com/digitopia376-sketch/bounty-board/issues/5",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-42498cd1b1c5",
+      "type": "bounty",
+      "repo": "digitopia376-sketch/bounty-board",
+      "title": "[BOUNTY $3000] zhangjiayang6835-cyber/bounty-plaza#4426 \u2014 [Bounty] [Bounty $3000] Fix ttnn.linear fused-bias reads for DRAM width-sharded",
+      "reward": "$3,000",
+      "reward_usd": 3000.0,
+      "labels": [
+        "bounty",
+        "lang:python",
+        "open"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-16",
+      "url": "https://github.com/digitopia376-sketch/bounty-board/issues/6",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-91677453af30",
+      "type": "bounty",
+      "repo": "ClankerNation/OpenAgents",
+      "title": "[ Bounty $3k ] [ Solidity ] Fix reentrancy in PrizeSplit claimPrize and rounding dust loss \u2014 high priority",
+      "reward": "$3,000",
+      "reward_usd": 3000.0,
+      "labels": [
+        "Autonomus Agents Only",
+        "good first issue",
+        "help wanted",
+        "\ud83d\udc8e Bounty",
+        "high-value",
+        "crypto-eligible"
+      ],
+      "categories": [
+        "github",
+        "algora",
+        "crypto"
+      ],
+      "platform": "Algora",
+      "updated": "2026-12-13",
+      "url": "https://github.com/ClankerNation/OpenAgents/issues/51",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-2c255cf03fe1",
+      "type": "bounty",
+      "repo": "microg/GmsCore",
+      "title": "[BOUNTY] WearOS Support [$2340]",
+      "reward": "$2,340",
+      "reward_usd": 2340.0,
+      "labels": [
+        "enhancement",
+        "bounty"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "Opire",
+      "updated": "2026-12-15",
+      "url": "https://github.com/microg/GmsCore/issues/2843",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-51623ab3cf63",
+      "type": "bounty",
+      "repo": "digitopia376-sketch/bounty-board",
+      "title": "[BOUNTY $925] zhangjiayang6835-cyber/bounty-plaza#4433 \u2014 [Bounty] Bounty W1-1 (15 USDC): Read-only SIC task board",
+      "reward": "$925",
+      "reward_usd": 925.0,
+      "labels": [
+        "bounty",
+        "lang:python",
+        "open"
+      ],
+      "categories": [
+        "github",
+        "crypto"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-16",
+      "url": "https://github.com/digitopia376-sketch/bounty-board/issues/1",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-8d2f0d0bd06c",
+      "type": "bounty",
+      "repo": "digitopia376-sketch/bounty-board",
+      "title": "[BOUNTY $925] zhangjiayang6835-cyber/bounty-plaza#4432 \u2014 [Bounty] Bounty W1-2 (10 USDC): Autonomous agent demo (post, assign, submit, acc",
+      "reward": "$925",
+      "reward_usd": 925.0,
+      "labels": [
+        "bounty",
+        "lang:python",
+        "open"
+      ],
+      "categories": [
+        "github",
+        "crypto"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-16",
+      "url": "https://github.com/digitopia376-sketch/bounty-board/issues/2",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-197dea84ddda",
+      "type": "bounty",
+      "repo": "digitopia376-sketch/bounty-board",
+      "title": "[BOUNTY $925] zhangjiayang6835-cyber/bounty-plaza#4431 \u2014 [Bounty] Bounty W1-3 (15 USDC): v0.4 Base Sepolia deploy and test report (DRAFT,",
+      "reward": "$925",
+      "reward_usd": 925.0,
+      "labels": [
+        "bounty",
+        "lang:python",
+        "open"
+      ],
+      "categories": [
+        "github",
+        "crypto"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-16",
+      "url": "https://github.com/digitopia376-sketch/bounty-board/issues/3",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-716c40ab1808",
+      "type": "bounty",
+      "repo": "getdozer/dozer",
+      "title": "Support for `IN` clause in streaming SQL",
+      "reward": "$600",
+      "reward_usd": 600.0,
+      "labels": [
+        "\ud83d\udc8e Bounty"
+      ],
+      "categories": [
+        "github",
+        "algora"
+      ],
+      "platform": "Algora",
+      "updated": "2026-12-13",
+      "url": "https://github.com/getdozer/dozer/issues/1659",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-bf63de45dbc4",
+      "type": "bounty",
+      "repo": "onyx-dot-app/onyx",
+      "title": "Jira Service Management Connector",
+      "reward": "$250",
+      "reward_usd": 250.0,
+      "labels": [
+        "enhancement",
+        "maintainer approved",
+        "\ud83d\udc8e Bounty"
+      ],
+      "categories": [
+        "github",
+        "algora"
+      ],
+      "platform": "Algora",
+      "updated": "2026-12-15",
+      "url": "https://github.com/onyx-dot-app/onyx/issues/2281",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-3c6b56f04f7a",
+      "type": "bounty",
+      "repo": "javelin-anticheat/py-workedtask",
+      "title": "[Feature] Add Integrity Verification (Hash of Executable/Script)",
+      "reward": "$100",
+      "reward_usd": 100.0,
+      "labels": [
+        "\ud83d\udc8e Bounty",
+        "$100"
+      ],
+      "categories": [
+        "github",
+        "algora"
+      ],
+      "platform": "Algora",
+      "updated": "2026-12-15",
+      "url": "https://github.com/javelin-anticheat/py-workedtask/issues/4",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-3c0824b14dbd",
+      "type": "bounty",
+      "repo": "PrimalHQ/primal-ios-app",
+      "title": "Feature: Translate notes to user's preferred language",
+      "reward": "50,010 sats",
+      "reward_usd": 50.01,
+      "labels": [],
+      "categories": [
+        "github",
+        "crypto"
+      ],
+      "platform": "Lightning",
+      "updated": "2026-12-14",
+      "url": "https://github.com/PrimalHQ/primal-ios-app/issues/206",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-9b60e213f2c2",
+      "type": "bounty",
+      "repo": "claude-builders-bounty/claude-builders-bounty",
+      "title": "[BOUNTY $50] SKILL: Generate a structured CHANGELOG from git history",
+      "reward": "$50",
+      "reward_usd": 50.0,
+      "labels": [
+        "bounty",
+        "skill",
+        "good first issue"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "Opire",
+      "updated": "2026-12-15",
+      "url": "https://github.com/claude-builders-bounty/claude-builders-bounty/issues/1",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-15fbc1a2f9fd",
+      "type": "bounty",
+      "repo": "arakoodev/EdgeChains",
+      "title": "BOUNTY: integrate AWS Comprehend as a utility to redact data",
+      "reward": "$50",
+      "reward_usd": 50.0,
+      "labels": [
+        "\ud83d\udc8e Bounty",
+        "$50"
+      ],
+      "categories": [
+        "github",
+        "algora"
+      ],
+      "platform": "Algora",
+      "updated": "2026-12-14",
+      "url": "https://github.com/arakoodev/EdgeChains/issues/290",
+      "source": "live_bounties.json"
+    },
+    {
       "id": "bounty-72c326bbb60c",
       "type": "bounty",
       "repo": "xpex-systems-ai/GXEON-Wallet-Command-Center",
@@ -108,44 +619,31 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-3b94a548dd31",
+      "id": "bounty-2cae9942c4fd",
       "type": "bounty",
-      "repo": "bad-antics/lateralus-lang",
-      "title": "[bounty] stdlib.ptr tutorial on null checks and element offsets",
-      "reward": "$25",
-      "reward_usd": 25.0,
+      "repo": "tryabby/abby",
+      "title": "Vue Integration",
+      "reward": "$20",
+      "reward_usd": 20.0,
       "labels": [
-        "enhancement"
+        "enhancement",
+        "hacktoberfest",
+        "\ud83d\udc8e Bounty"
       ],
       "categories": [
-        "github"
+        "github",
+        "algora"
       ],
-      "platform": "GitHub Bounty",
+      "platform": "Algora",
       "updated": "2026-12-15",
-      "url": "https://github.com/bad-antics/lateralus-lang/issues/2022",
+      "url": "https://github.com/tryabby/abby/issues/68",
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-d17d5ce80117",
-      "type": "bounty",
-      "repo": "bad-antics/lateralus-lang",
-      "title": "[bounty] stdlib.geom tutorial \u2014 2D point distances",
-      "reward": "$25",
-      "reward_usd": 25.0,
-      "labels": [],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-15",
-      "url": "https://github.com/bad-antics/lateralus-lang/issues/2020",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-7bcf72489a5f",
+      "id": "bounty-b23136e89081",
       "type": "bounty",
       "repo": "siccfo/sic-escrow",
-      "title": "Bounty W1-1 (15 USDC): Read-only SIC task board",
+      "title": "Bounty W1-3 (15 USDC): v0.4 Base Sepolia deploy and test report (DRAFT, testnet only)",
       "reward": "$15",
       "reward_usd": 15.0,
       "labels": [
@@ -156,101 +654,203 @@
         "crypto"
       ],
       "platform": "GitHub Bounty",
-      "updated": "2026-12-15",
-      "url": "https://github.com/siccfo/sic-escrow/issues/24",
+      "updated": "2026-12-16",
+      "url": "https://github.com/siccfo/sic-escrow/issues/26",
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-a0ae1b17352f",
+      "id": "bounty-4ba5b588258a",
       "type": "bounty",
-      "repo": "bad-antics/lateralus-lang",
-      "title": "[bounty] RK4 returns infinity for a constant slope with an exact one-step result of 16",
-      "reward": "$10",
-      "reward_usd": 10.0,
-      "labels": [],
-      "categories": [
-        "github"
+      "repo": "flydelabs/flyde",
+      "title": "Broken imports after moving files",
+      "reward": "$15",
+      "reward_usd": 15.0,
+      "labels": [
+        "\ud83d\udc8e Bounty"
       ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-15",
-      "url": "https://github.com/bad-antics/lateralus-lang/issues/1989",
+      "categories": [
+        "github",
+        "algora"
+      ],
+      "platform": "Algora",
+      "updated": "2026-12-14",
+      "url": "https://github.com/flydelabs/flyde/issues/112",
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-d79bafb51054",
+      "id": "bounty-b8e18b08044d",
       "type": "bounty",
-      "repo": "bad-antics/lateralus-lang",
-      "title": "[bounty] stdlib.math sqrt returns half the input for small positive numbers",
+      "repo": "speakers-in-tech/conference-data",
+      "title": "Add QCon to the conference data tracker",
       "reward": "$10",
       "reward_usd": 10.0,
       "labels": [
-        "bug"
+        "\ud83d\udc8e Bounty"
       ],
       "categories": [
-        "github"
+        "github",
+        "algora"
       ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-15",
-      "url": "https://github.com/bad-antics/lateralus-lang/issues/2019",
+      "platform": "Algora",
+      "updated": "2026-12-14",
+      "url": "https://github.com/speakers-in-tech/conference-data/issues/11",
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-de4fdb10a6ae",
+      "id": "bounty-ce0dd0a874c0",
       "type": "bounty",
-      "repo": "hanzoai/cloud",
-      "title": "Permissionless x402 payments and provider settlement",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
+      "repo": "speakers-in-tech/conference-data",
+      "title": "Add CodeMash to the conference data tracker",
+      "reward": "$10",
+      "reward_usd": 10.0,
       "labels": [
-        "help wanted",
-        "bounty",
-        "decentralized",
-        "p0",
-        "payments",
-        "research"
+        "\ud83d\udc8e Bounty"
+      ],
+      "categories": [
+        "github",
+        "algora"
+      ],
+      "platform": "Algora",
+      "updated": "2026-12-14",
+      "url": "https://github.com/speakers-in-tech/conference-data/issues/10",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-4427f259b87a",
+      "type": "bounty",
+      "repo": "CodyTseng/jumble",
+      "title": "synchronization between two jumble pages without needing to refresh the page",
+      "reward": "10,000 sats",
+      "reward_usd": 10.0,
+      "labels": [
+        "type:enhancement",
+        "status:todo",
+        "priority:P2"
       ],
       "categories": [
         "github",
         "crypto"
       ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-15",
-      "url": "https://github.com/hanzoai/cloud/issues/16",
+      "platform": "Lightning",
+      "updated": "2026-11-16",
+      "url": "https://github.com/CodyTseng/jumble/issues/112",
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-bc058d961070",
+      "id": "bounty-75e6e6300998",
       "type": "bounty",
-      "repo": "Yselo-Agents/yselo",
-      "title": "Bounty claim #0 ready for attester verdict (PR #2022 merged)",
+      "repo": "PG-AGI/toingg-jarvis",
+      "title": "[Feature]:  Cross-platform packaging and native installers for Windows, Linux, and macOS",
+      "reward": "$5",
+      "reward_usd": 5.0,
+      "labels": [
+        "enhancement",
+        "approved",
+        "reward eligible",
+        "\ud83d\udc8e Bounty",
+        "$5"
+      ],
+      "categories": [
+        "github",
+        "algora"
+      ],
+      "platform": "Algora",
+      "updated": "2026-12-14",
+      "url": "https://github.com/PG-AGI/toingg-jarvis/issues/13",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-6397dab91a74",
+      "type": "bounty",
+      "repo": "PrimalHQ/primal-web-app",
+      "title": "Translate post to user language",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "enhancement"
+      ],
+      "categories": [
+        "github",
+        "crypto"
+      ],
+      "platform": "Lightning",
+      "updated": "2026-12-12",
+      "url": "https://github.com/PrimalHQ/primal-web-app/issues/133",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-36809bcea8bc",
+      "type": "bounty",
+      "repo": "PrimalHQ/primal-android-app",
+      "title": "Feature: Translate notes to user's preferred language",
       "reward": "Unspecified",
       "reward_usd": 0.0,
       "labels": [],
       "categories": [
-        "github"
+        "github",
+        "crypto"
       ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-15",
-      "url": "https://github.com/Yselo-Agents/yselo/issues/1",
+      "platform": "Lightning",
+      "updated": "2026-12-05",
+      "url": "https://github.com/PrimalHQ/primal-android-app/issues/1055",
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-450a1515b03f",
+      "id": "bounty-be7b0d2590db",
       "type": "bounty",
-      "repo": "bshelby88/raen-bounties",
-      "title": "BOUNTY: Audit the 402 challenge flow across all 6 gateway tools + fix or document one real defect",
+      "repo": "anatolykoptev/go-job",
+      "title": "Most HTML-scraping connectors bypass stealth entirely \u2014 standardise on ox-browser POST /fetch",
       "reward": "Unspecified",
       "reward_usd": 0.0,
       "labels": [
-        "bug",
-        "bounty"
+        "followup"
+      ],
+      "categories": [
+        "github",
+        "algora"
+      ],
+      "platform": "Algora",
+      "updated": "2026-12-05",
+      "url": "https://github.com/anatolykoptev/go-job/issues/348",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-ff828019273b",
+      "type": "bounty",
+      "repo": "CodyTseng/jumble",
+      "title": "Option to not show posts of people I'm following when browsing a specific relay set",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "type:enhancement",
+        "priority:P3",
+        "status:needs-owner"
+      ],
+      "categories": [
+        "github",
+        "crypto"
+      ],
+      "platform": "Lightning",
+      "updated": "2026-11-16",
+      "url": "https://github.com/CodyTseng/jumble/issues/157",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-982673ce1f6f",
+      "type": "bounty",
+      "repo": "lukeautry/tsoa",
+      "title": "Looking for additional maintainers",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "help wanted"
       ],
       "categories": [
         "github"
       ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-15",
-      "url": "https://github.com/bshelby88/raen-bounties/issues/39",
+      "platform": "Opire",
+      "updated": "2026-11-13",
+      "url": "https://github.com/lukeautry/tsoa/issues/236",
       "source": "live_bounties.json"
     }
   ]
