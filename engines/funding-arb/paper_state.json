@@ -1,35 +1,39 @@
 {
   "started_at": "2026-12-05T06:05:02Z",
-  "last_updated": "2026-12-16T06:18:42Z",
+  "last_updated": "2026-12-16T08:17:32Z",
   "initial_capital_usd": 10000.0,
-  "equity_usd": 10172.2029,
-  "realized_funding_usd": 172.2029,
+  "equity_usd": 10174.012,
+  "realized_funding_usd": 174.012,
   "positions": [
     {
       "symbol": "USUAL-PERP",
       "asset": "USUAL",
       "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 5086.1,
-      "apy_pct": 182.13,
-      "accrued_usd": 10.7302,
-      "opened_at": "2026-12-16T06:18:42Z"
+      "notional_usd": 3391.34,
+      "apy_pct": 146.37,
+      "accrued_usd": 12.4133,
+      "opened_at": "2026-12-16T08:17:32Z"
     },
     {
-      "symbol": "VVV-PERP",
-      "asset": "VVV",
+      "symbol": "PURR-PERP",
+      "asset": "PURR",
       "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 5086.1,
-      "apy_pct": 56.53,
+      "notional_usd": 3391.34,
+      "apy_pct": 48.81,
       "accrued_usd": 0.0,
-      "opened_at": "2026-12-16T06:18:42Z"
+      "opened_at": "2026-12-16T08:17:32Z"
+    },
+    {
+      "symbol": "FARTCOIN-PERP",
+      "asset": "FARTCOIN",
+      "venue": "Hyperliquid (Zero-KYC DEX)",
+      "notional_usd": 3391.34,
+      "apy_pct": 20.29,
+      "accrued_usd": 0.0,
+      "opened_at": "2026-12-16T08:17:32Z"
     }
   ],
   "history": [
-    {
-      "timestamp": "2026-12-12T04:16:28Z",
-      "equity_usd": 10124.7478,
-      "accrued_tick_usd": 0.2452
-    },
     {
       "timestamp": "2026-12-12T06:23:26Z",
       "equity_usd": 10125.6594,
@@ -274,6 +278,11 @@
       "timestamp": "2026-12-16T06:18:42Z",
       "equity_usd": 10172.2029,
       "accrued_tick_usd": 4.4414
+    },
+    {
+      "timestamp": "2026-12-16T08:17:32Z",
+      "equity_usd": 10174.012,
+      "accrued_tick_usd": 1.8091
     }
   ]
 }
