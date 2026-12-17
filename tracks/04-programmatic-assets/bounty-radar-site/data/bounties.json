@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-12-17T06:17:38Z",
-  "updated_at_display": "2026-12-17 06:17 UTC",
+  "updated_at": "2026-12-17T12:13:43Z",
+  "updated_at_display": "2026-12-17 12:13 UTC",
   "source": "live_bounties.json",
   "stats": {
-    "total_active_prize_pool_usd": 295960.01,
+    "total_active_prize_pool_usd": 296215.01,
     "hackathon_pool_usd": 235000,
-    "bounty_pool_usd": 60960.01,
-    "live_bounties_count": 35,
+    "bounty_pool_usd": 61215.01,
+    "live_bounties_count": 42,
     "hackathons_count": 5,
-    "algora_count": 21,
-    "crypto_count": 15,
-    "github_count": 35
+    "algora_count": 22,
+    "crypto_count": 17,
+    "github_count": 42
   },
   "hackathons": [
     {
@@ -374,8 +374,29 @@
         "algora"
       ],
       "platform": "Algora",
-      "updated": "2026-12-16",
+      "updated": "2026-12-17",
       "url": "https://github.com/getdozer/dozer/issues/1659",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-bf63de45dbc4",
+      "type": "bounty",
+      "repo": "onyx-dot-app/onyx",
+      "title": "Jira Service Management Connector",
+      "reward": "$250",
+      "reward_usd": 250.0,
+      "labels": [
+        "enhancement",
+        "maintainer approved",
+        "\ud83d\udc8e Bounty"
+      ],
+      "categories": [
+        "github",
+        "algora"
+      ],
+      "platform": "Algora",
+      "updated": "2026-12-17",
+      "url": "https://github.com/onyx-dot-app/onyx/issues/2281",
       "source": "live_bounties.json"
     },
     {
@@ -399,43 +420,57 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-bf63de45dbc4",
+      "id": "bounty-0dacd4e82c6e",
       "type": "bounty",
-      "repo": "onyx-dot-app/onyx",
-      "title": "Jira Service Management Connector",
-      "reward": "$250",
-      "reward_usd": 250.0,
-      "labels": [
-        "enhancement",
-        "maintainer approved",
-        "\ud83d\udc8e Bounty"
-      ],
-      "categories": [
-        "github",
-        "algora"
-      ],
-      "platform": "Algora",
-      "updated": "2026-12-15",
-      "url": "https://github.com/onyx-dot-app/onyx/issues/2281",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-bafa6d6fc453",
-      "type": "bounty",
-      "repo": "capofficial/client",
-      "title": "Export trading history",
+      "repo": "nick-transition/fitapp",
+      "title": "[Bounty Proposal] Keep exercises reachable below long session notes in coach and athlete views",
       "reward": "$150",
       "reward_usd": 150.0,
-      "labels": [
-        "enhancement",
-        "bounty"
-      ],
+      "labels": [],
       "categories": [
         "github"
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-17",
-      "url": "https://github.com/capofficial/client/issues/14",
+      "url": "https://github.com/nick-transition/fitapp/issues/198",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-6ddaef291001",
+      "type": "bounty",
+      "repo": "iii123iii/Crystal-PDF",
+      "title": "Bug bounty 100 usd to whoever makes my landing page responsive for mobile",
+      "reward": "$100",
+      "reward_usd": 100.0,
+      "labels": [
+        "bug",
+        "bounty",
+        "opire",
+        "100$",
+        "money"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "Opire",
+      "updated": "2026-12-17",
+      "url": "https://github.com/iii123iii/Crystal-PDF/issues/3",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-cb4f61061b87",
+      "type": "bounty",
+      "repo": "nick-transition/fitapp",
+      "title": "[Bounty Proposal] Build a debug Android APK on pull requests",
+      "reward": "$100",
+      "reward_usd": 100.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-17",
+      "url": "https://github.com/nick-transition/fitapp/issues/117",
       "source": "live_bounties.json"
     },
     {
@@ -516,37 +551,20 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-43d9dcf2a12c",
+      "id": "bounty-72c326bbb60c",
       "type": "bounty",
-      "repo": "bad-antics/lateralus-lang",
-      "title": "[bounty] Python port \u2014 Korselt criterion Carmichael number scanner (OEIS A002997)",
-      "reward": "$25",
-      "reward_usd": 25.0,
+      "repo": "xpex-systems-ai/GXEON-Wallet-Command-Center",
+      "title": "Money Truth: reconcile Stripe LIVE orders and prove first external buyer checkout\u2192credits\u2192delivery",
+      "reward": "$50",
+      "reward_usd": 50.0,
       "labels": [],
       "categories": [
-        "github"
+        "github",
+        "algora"
       ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-17",
-      "url": "https://github.com/bad-antics/lateralus-lang/issues/2131",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-af646486ec4a",
-      "type": "bounty",
-      "repo": "bad-antics/lateralus-lang",
-      "title": "[bounty] Python port of the Pettitt change-point statistic",
-      "reward": "$25",
-      "reward_usd": 25.0,
-      "labels": [
-        "enhancement"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-17",
-      "url": "https://github.com/bad-antics/lateralus-lang/issues/2140",
+      "platform": "Algora",
+      "updated": "2026-11-04",
+      "url": "https://github.com/xpex-systems-ai/GXEON-Wallet-Command-Center/issues/57",
       "source": "live_bounties.json"
     },
     {
@@ -571,6 +589,25 @@
       "source": "live_bounties.json"
     },
     {
+      "id": "bounty-b23136e89081",
+      "type": "bounty",
+      "repo": "siccfo/sic-escrow",
+      "title": "Bounty W1-3 (15 USDC): v0.4 Base Sepolia deploy and test report (DRAFT, testnet only)",
+      "reward": "$15",
+      "reward_usd": 15.0,
+      "labels": [
+        "bounty"
+      ],
+      "categories": [
+        "github",
+        "crypto"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-17",
+      "url": "https://github.com/siccfo/sic-escrow/issues/26",
+      "source": "live_bounties.json"
+    },
+    {
       "id": "bounty-4ba5b588258a",
       "type": "bounty",
       "repo": "flydelabs/flyde",
@@ -587,6 +624,70 @@
       "platform": "Algora",
       "updated": "2026-12-14",
       "url": "https://github.com/flydelabs/flyde/issues/112",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-5b8b9cdceef6",
+      "type": "bounty",
+      "repo": "bad-antics/lateralus-lang",
+      "title": "[bounty] RateLimiter.acquire and select treat timeout=0 as infinite wait",
+      "reward": "$10",
+      "reward_usd": 10.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-17",
+      "url": "https://github.com/bad-antics/lateralus-lang/issues/2177",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-f67362628822",
+      "type": "bounty",
+      "repo": "bad-antics/lateralus-lang",
+      "title": "[bounty] Observable.from_signal subscription cannot be cancelled \u2014 unsubscribe leaks callback",
+      "reward": "$10",
+      "reward_usd": 10.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-17",
+      "url": "https://github.com/bad-antics/lateralus-lang/issues/2176",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-a9af3dde1bca",
+      "type": "bounty",
+      "repo": "bad-antics/lateralus-lang",
+      "title": "[bounty] select() drops legitimate None values sent through a Channel",
+      "reward": "$10",
+      "reward_usd": 10.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-17",
+      "url": "https://github.com/bad-antics/lateralus-lang/issues/2175",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-4989d88ef082",
+      "type": "bounty",
+      "repo": "bad-antics/lateralus-lang",
+      "title": "[bounty] run_with_timeout swallows user-raised TimeoutError and misreports it as cancellation",
+      "reward": "$10",
+      "reward_usd": 10.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-17",
+      "url": "https://github.com/bad-antics/lateralus-lang/issues/2174",
       "source": "live_bounties.json"
     },
     {
@@ -667,53 +768,32 @@
         "algora"
       ],
       "platform": "Algora",
-      "updated": "2026-12-14",
+      "updated": "2026-12-17",
       "url": "https://github.com/PG-AGI/toingg-jarvis/issues/13",
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-d5c69dbae1f3",
+      "id": "bounty-b6b7d97189c3",
       "type": "bounty",
-      "repo": "hanoi96international-gif/Test",
-      "title": "\ud83c\udfaf Bounty-Radar",
+      "repo": "blake-guthrie/GLASS",
+      "title": "[Bounty proposal] Label the Raydium AMM Routing mainnet program in routeLabel",
       "reward": "Unspecified",
       "reward_usd": 0.0,
-      "labels": [
-        "bounty-radar"
-      ],
+      "labels": [],
       "categories": [
-        "github"
+        "github",
+        "crypto"
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-17",
-      "url": "https://github.com/hanoi96international-gif/Test/issues/1",
+      "url": "https://github.com/blake-guthrie/GLASS/issues/72",
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-60f98acd0287",
-      "type": "bounty",
-      "repo": "janzeerOrg/janzeer-docs",
-      "title": "[50 JNZ] Translate the user guide into your language",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [
-        "documentation",
-        "help wanted",
-        "bounty"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-17",
-      "url": "https://github.com/janzeerOrg/janzeer-docs/issues/1",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-aba6ae8d2509",
+      "id": "bounty-bfeea2dcca2a",
       "type": "bounty",
       "repo": "nick-transition/fitapp",
-      "title": "[Bounty Proposal] Reject blank plan names before create_workout_plan writes to Firestore",
+      "title": "[Bounty Proposal] Only confirm a coach invite copy after the clipboard write succeeds",
       "reward": "Unspecified",
       "reward_usd": 0.0,
       "labels": [
@@ -724,7 +804,43 @@
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-17",
-      "url": "https://github.com/nick-transition/fitapp/issues/195",
+      "url": "https://github.com/nick-transition/fitapp/issues/201",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-00d2450c6ddf",
+      "type": "bounty",
+      "repo": "bad-antics/lateralus-lang",
+      "title": "[bounty] Query.aggregate counts None with a callable selector and raises for sum and avg",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "bug"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-17",
+      "url": "https://github.com/bad-antics/lateralus-lang/issues/2233",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-d75c4ecea126",
+      "type": "bounty",
+      "repo": "nick-transition/fitapp",
+      "title": "[Bounty Proposal] Stop Playwright setup before clearing Firestore when the Auth probe returns an HTTP error",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "bounty-proposal"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-17",
+      "url": "https://github.com/nick-transition/fitapp/issues/200",
       "source": "live_bounties.json"
     },
     {
