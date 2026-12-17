@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-12-16T18:12:18Z",
-  "updated_at_display": "2026-12-16 18:12 UTC",
+  "updated_at": "2026-12-17T00:25:07Z",
+  "updated_at_display": "2026-12-17 00:25 UTC",
   "source": "live_bounties.json",
   "stats": {
-    "total_active_prize_pool_usd": 295810.01,
+    "total_active_prize_pool_usd": 304985.01,
     "hackathon_pool_usd": 235000,
-    "bounty_pool_usd": 60810.01,
-    "live_bounties_count": 32,
+    "bounty_pool_usd": 69985.01,
+    "live_bounties_count": 50,
     "hackathons_count": 5,
-    "algora_count": 21,
+    "algora_count": 23,
     "crypto_count": 17,
-    "github_count": 32
+    "github_count": 50
   },
   "hackathons": [
     {
@@ -241,6 +241,26 @@
       "source": "live_bounties.json"
     },
     {
+      "id": "bounty-5d351492fbe3",
+      "type": "bounty",
+      "repo": "saidanihocine063-lab/floky-board",
+      "title": "[BOUNTY $5000] zhangjiayang6835-cyber/bounty-plaza#4482 \u2014 [Bounty] [BOUNTY $5000] tenstorrent/tt-metal#69121 \u2014 [Bounty $5k] Multicore FP32",
+      "reward": "$5,000",
+      "reward_usd": 5000.0,
+      "labels": [
+        "bounty",
+        "lang:python",
+        "open"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-17",
+      "url": "https://github.com/saidanihocine063-lab/floky-board/issues/38",
+      "source": "live_bounties.json"
+    },
+    {
       "id": "bounty-6c9fadd7a8be",
       "type": "bounty",
       "repo": "ClankerNation/OpenAgents",
@@ -360,6 +380,47 @@
       "source": "live_bounties.json"
     },
     {
+      "id": "bounty-ea34e622c9cb",
+      "type": "bounty",
+      "repo": "saidanihocine063-lab/floky-board",
+      "title": "[BOUNTY $2000] zhangjiayang6835-cyber/bounty-plaza#4480 \u2014 [Bounty] [BOUNTY $2000] tenstorrent/tt-metal#65437 \u2014 [Bounty $2,000] Restore Ope",
+      "reward": "$2,000",
+      "reward_usd": 2000.0,
+      "labels": [
+        "bounty",
+        "lang:python",
+        "open"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-17",
+      "url": "https://github.com/saidanihocine063-lab/floky-board/issues/39",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-40196f51a2cd",
+      "type": "bounty",
+      "repo": "saidanihocine063-lab/floky-board",
+      "title": "[BOUNTY $925] zhangjiayang6835-cyber/bounty-plaza#4432 \u2014 [Bounty] Bounty W1-2 (10 USDC): Autonomous agent demo (post, assign, submit, acc",
+      "reward": "$925",
+      "reward_usd": 925.0,
+      "labels": [
+        "bounty",
+        "lang:python",
+        "open"
+      ],
+      "categories": [
+        "github",
+        "crypto"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-17",
+      "url": "https://github.com/saidanihocine063-lab/floky-board/issues/27",
+      "source": "live_bounties.json"
+    },
+    {
       "id": "bounty-716c40ab1808",
       "type": "bounty",
       "repo": "getdozer/dozer",
@@ -376,6 +437,46 @@
       "platform": "Algora",
       "updated": "2026-12-16",
       "url": "https://github.com/getdozer/dozer/issues/1659",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-0c23b5e15fd8",
+      "type": "bounty",
+      "repo": "parse-community/parse-server",
+      "title": "Allow to run queries through LiveQueryClient",
+      "reward": "$500",
+      "reward_usd": 500.0,
+      "labels": [
+        "type:feature",
+        "bounty:$500",
+        "bounty:sponsored"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-17",
+      "url": "https://github.com/parse-community/parse-server/issues/9086",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-a2a84945cdc1",
+      "type": "bounty",
+      "repo": "saidanihocine063-lab/floky-board",
+      "title": "[BOUNTY $300] digitopia376-sketch/bounty-board#63 \u2014 [BOUNTY $300] bad-antics/lateralus-lang#2075 \u2014 [bounty] lsp-hover-signatures",
+      "reward": "$300",
+      "reward_usd": 300.0,
+      "labels": [
+        "bounty",
+        "lang:python",
+        "open"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-17",
+      "url": "https://github.com/saidanihocine063-lab/floky-board/issues/46",
       "source": "live_bounties.json"
     },
     {
@@ -420,6 +521,22 @@
       "source": "live_bounties.json"
     },
     {
+      "id": "bounty-32a4520934f9",
+      "type": "bounty",
+      "repo": "nick-transition/fitapp",
+      "title": "[Bounty Proposal] Remove exercise entries with their workout in delete_workout_session",
+      "reward": "$100",
+      "reward_usd": 100.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-17",
+      "url": "https://github.com/nick-transition/fitapp/issues/191",
+      "source": "live_bounties.json"
+    },
+    {
       "id": "bounty-3c6b56f04f7a",
       "type": "bounty",
       "repo": "javelin-anticheat/py-workedtask",
@@ -454,6 +571,27 @@
       "platform": "Lightning",
       "updated": "2026-12-14",
       "url": "https://github.com/PrimalHQ/primal-ios-app/issues/206",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-ed275228db8a",
+      "type": "bounty",
+      "repo": "saidanihocine063-lab/floky-board",
+      "title": "[BOUNTY $50] zhangjiayang6835-cyber/bounty-plaza#4481 \u2014 [Bounty] [BOUNTY $50] madin-ll/bounty-pipeline-e2e-verify#1 \u2014 \ud83d\udc8e Bounty $50: pars",
+      "reward": "$50",
+      "reward_usd": 50.0,
+      "labels": [
+        "bounty",
+        "lang:python",
+        "open"
+      ],
+      "categories": [
+        "github",
+        "algora"
+      ],
+      "platform": "Algora",
+      "updated": "2026-12-17",
+      "url": "https://github.com/saidanihocine063-lab/floky-board/issues/40",
       "source": "live_bounties.json"
     },
     {
@@ -497,21 +635,196 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-0e35afc8b645",
+      "id": "bounty-72c326bbb60c",
+      "type": "bounty",
+      "repo": "xpex-systems-ai/GXEON-Wallet-Command-Center",
+      "title": "Money Truth: reconcile Stripe LIVE orders and prove first external buyer checkout\u2192credits\u2192delivery",
+      "reward": "$50",
+      "reward_usd": 50.0,
+      "labels": [],
+      "categories": [
+        "github",
+        "algora"
+      ],
+      "platform": "Algora",
+      "updated": "2026-11-04",
+      "url": "https://github.com/xpex-systems-ai/GXEON-Wallet-Command-Center/issues/57",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-ee83cb27b1cf",
       "type": "bounty",
       "repo": "bad-antics/lateralus-lang",
-      "title": "[bounty] MQTT 5 SUBSCRIBE tutorial \u2014 two filters, two QoS levels",
+      "title": "[bounty] stdlib.deque tutorial",
       "reward": "$25",
       "reward_usd": 25.0,
-      "labels": [
-        "enhancement"
-      ],
+      "labels": [],
       "categories": [
         "github"
       ],
       "platform": "GitHub Bounty",
-      "updated": "2026-12-16",
-      "url": "https://github.com/bad-antics/lateralus-lang/issues/2062",
+      "updated": "2026-12-17",
+      "url": "https://github.com/bad-antics/lateralus-lang/issues/1552",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-9b5b752a9bce",
+      "type": "bounty",
+      "repo": "bad-antics/lateralus-lang",
+      "title": "[bounty] stdlib.run_length tutorial",
+      "reward": "$25",
+      "reward_usd": 25.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-17",
+      "url": "https://github.com/bad-antics/lateralus-lang/issues/1577",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-196640a9ea7c",
+      "type": "bounty",
+      "repo": "bad-antics/lateralus-lang",
+      "title": "[bounty] stdlib.radix_sort tutorial",
+      "reward": "$25",
+      "reward_usd": 25.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-17",
+      "url": "https://github.com/bad-antics/lateralus-lang/issues/1569",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-d6f859bda9fe",
+      "type": "bounty",
+      "repo": "bad-antics/lateralus-lang",
+      "title": "[bounty] stdlib.trie tutorial",
+      "reward": "$25",
+      "reward_usd": 25.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-17",
+      "url": "https://github.com/bad-antics/lateralus-lang/issues/1567",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-1d730f54f56c",
+      "type": "bounty",
+      "repo": "bad-antics/lateralus-lang",
+      "title": "[bounty] stdlib.heap tutorial",
+      "reward": "$25",
+      "reward_usd": 25.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-17",
+      "url": "https://github.com/bad-antics/lateralus-lang/issues/1558",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-d17d5ce80117",
+      "type": "bounty",
+      "repo": "bad-antics/lateralus-lang",
+      "title": "[bounty] stdlib.geom tutorial \u2014 2D point distances",
+      "reward": "$25",
+      "reward_usd": 25.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-17",
+      "url": "https://github.com/bad-antics/lateralus-lang/issues/2020",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-b62010fd2cf0",
+      "type": "bounty",
+      "repo": "bad-antics/lateralus-lang",
+      "title": "[bounty] stdlib.oidc tutorial",
+      "reward": "$25",
+      "reward_usd": 25.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-17",
+      "url": "https://github.com/bad-antics/lateralus-lang/issues/1641",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-39a59e6f2835",
+      "type": "bounty",
+      "repo": "bad-antics/lateralus-lang",
+      "title": "[bounty] stdlib.oauth2 tutorial",
+      "reward": "$25",
+      "reward_usd": 25.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-17",
+      "url": "https://github.com/bad-antics/lateralus-lang/issues/1639",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-28e7f5841046",
+      "type": "bounty",
+      "repo": "bad-antics/lateralus-lang",
+      "title": "[bounty] stdlib.quic tutorial",
+      "reward": "$25",
+      "reward_usd": 25.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-17",
+      "url": "https://github.com/bad-antics/lateralus-lang/issues/1647",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-f70fe19d57f4",
+      "type": "bounty",
+      "repo": "bad-antics/lateralus-lang",
+      "title": "[bounty] stdlib.saml tutorial",
+      "reward": "$25",
+      "reward_usd": 25.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-17",
+      "url": "https://github.com/bad-antics/lateralus-lang/issues/1643",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-ad6222504d80",
+      "type": "bounty",
+      "repo": "bad-antics/lateralus-lang",
+      "title": "[bounty] stdlib.ldap tutorial",
+      "reward": "$25",
+      "reward_usd": 25.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-17",
+      "url": "https://github.com/bad-antics/lateralus-lang/issues/1651",
       "source": "live_bounties.json"
     },
     {
@@ -536,10 +849,10 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-b23136e89081",
+      "id": "bounty-7bcf72489a5f",
       "type": "bounty",
       "repo": "siccfo/sic-escrow",
-      "title": "Bounty W1-3 (15 USDC): v0.4 Base Sepolia deploy and test report (DRAFT, testnet only)",
+      "title": "Bounty W1-1 (15 USDC): Read-only SIC task board",
       "reward": "$15",
       "reward_usd": 15.0,
       "labels": [
@@ -550,8 +863,8 @@
         "crypto"
       ],
       "platform": "GitHub Bounty",
-      "updated": "2026-12-16",
-      "url": "https://github.com/siccfo/sic-escrow/issues/26",
+      "updated": "2026-12-17",
+      "url": "https://github.com/siccfo/sic-escrow/issues/24",
       "source": "live_bounties.json"
     },
     {
@@ -574,22 +887,19 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-52889e9283ca",
+      "id": "bounty-909e9e916c4a",
       "type": "bounty",
-      "repo": "siccfo/sic-escrow",
-      "title": "Bounty W1-2 (10 USDC): Autonomous agent demo (post, assign, submit, accept, finalize)",
+      "repo": "bad-antics/lateralus-lang",
+      "title": "[bounty] bug-report: `import statistics` silently binds Python's stdlib \u2014 wrong variance (sample vs population), exit0",
       "reward": "$10",
       "reward_usd": 10.0,
-      "labels": [
-        "bounty"
-      ],
+      "labels": [],
       "categories": [
-        "github",
-        "crypto"
+        "github"
       ],
       "platform": "GitHub Bounty",
-      "updated": "2026-12-16",
-      "url": "https://github.com/siccfo/sic-escrow/issues/25",
+      "updated": "2026-12-17",
+      "url": "https://github.com/bad-antics/lateralus-lang/issues/2121",
       "source": "live_bounties.json"
     },
     {
