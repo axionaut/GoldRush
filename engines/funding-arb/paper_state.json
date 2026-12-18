@@ -1,44 +1,39 @@
 {
   "started_at": "2026-12-05T06:05:02Z",
-  "last_updated": "2026-12-18T08:14:22Z",
+  "last_updated": "2026-12-18T10:10:42Z",
   "initial_capital_usd": 10000.0,
-  "equity_usd": 10202.1219,
-  "realized_funding_usd": 202.1219,
+  "equity_usd": 10203.4656,
+  "realized_funding_usd": 203.4656,
   "positions": [
     {
       "symbol": "XTEN-PERP",
       "asset": "XTEN",
       "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 3400.71,
-      "apy_pct": 218.47,
-      "accrued_usd": 0.0,
-      "opened_at": "2026-12-18T08:14:22Z"
-    },
-    {
-      "symbol": "kFLOKI-PERP",
-      "asset": "kFLOKI",
-      "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 3400.71,
-      "apy_pct": 35.38,
-      "accrued_usd": 0.0,
-      "opened_at": "2026-12-18T08:14:22Z"
+      "notional_usd": 3401.16,
+      "apy_pct": 82.99,
+      "accrued_usd": 0.6247,
+      "opened_at": "2026-12-18T10:10:42Z"
     },
     {
       "symbol": "SYRUP-PERP",
       "asset": "SYRUP",
       "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 3400.71,
-      "apy_pct": 15.4,
-      "accrued_usd": 0.1151,
-      "opened_at": "2026-12-18T08:14:22Z"
+      "notional_usd": 3401.16,
+      "apy_pct": 60.13,
+      "accrued_usd": 0.5677,
+      "opened_at": "2026-12-18T10:10:42Z"
+    },
+    {
+      "symbol": "CASHCAT-PERP",
+      "asset": "CASHCAT",
+      "venue": "Hyperliquid (Zero-KYC DEX)",
+      "notional_usd": 3401.16,
+      "apy_pct": 41.3,
+      "accrued_usd": 0.0,
+      "opened_at": "2026-12-18T10:10:42Z"
     }
   ],
   "history": [
-    {
-      "timestamp": "2026-12-14T06:35:05Z",
-      "equity_usd": 10145.4438,
-      "accrued_tick_usd": 0.9698
-    },
     {
       "timestamp": "2026-12-14T08:22:00Z",
       "equity_usd": 10145.6698,
@@ -283,6 +278,11 @@
       "timestamp": "2026-12-18T08:14:22Z",
       "equity_usd": 10202.1219,
       "accrued_tick_usd": 0.2788
+    },
+    {
+      "timestamp": "2026-12-18T10:10:42Z",
+      "equity_usd": 10203.4656,
+      "accrued_tick_usd": 1.3437
     }
   ]
 }
