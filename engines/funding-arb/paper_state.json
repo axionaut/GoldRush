@@ -1,44 +1,30 @@
 {
   "started_at": "2026-12-05T06:05:02Z",
-  "last_updated": "2026-12-18T12:16:00Z",
+  "last_updated": "2026-12-18T14:11:12Z",
   "initial_capital_usd": 10000.0,
-  "equity_usd": 10206.1347,
-  "realized_funding_usd": 206.1347,
+  "equity_usd": 10206.6141,
+  "realized_funding_usd": 206.6141,
   "positions": [
-    {
-      "symbol": "XTEN-PERP",
-      "asset": "XTEN",
-      "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 3402.04,
-      "apy_pct": 236.61,
-      "accrued_usd": 2.5434,
-      "opened_at": "2026-12-18T12:16:00Z"
-    },
     {
       "symbol": "CASHCAT-PERP",
       "asset": "CASHCAT",
       "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 3402.04,
-      "apy_pct": 61.3,
-      "accrued_usd": 0.4971,
-      "opened_at": "2026-12-18T12:16:00Z"
+      "notional_usd": 5103.31,
+      "apy_pct": 42.38,
+      "accrued_usd": 0.8131,
+      "opened_at": "2026-12-18T14:11:12Z"
     },
     {
-      "symbol": "SYRUP-PERP",
-      "asset": "SYRUP",
+      "symbol": "BIO-PERP",
+      "asset": "BIO",
       "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 3402.04,
-      "apy_pct": 31.24,
-      "accrued_usd": 0.821,
-      "opened_at": "2026-12-18T12:16:00Z"
+      "notional_usd": 5103.31,
+      "apy_pct": 31.64,
+      "accrued_usd": 0.0,
+      "opened_at": "2026-12-18T14:11:12Z"
     }
   ],
   "history": [
-    {
-      "timestamp": "2026-12-14T10:15:29Z",
-      "equity_usd": 10145.9724,
-      "accrued_tick_usd": 0.3026
-    },
     {
       "timestamp": "2026-12-14T12:22:08Z",
       "equity_usd": 10146.2401,
@@ -283,6 +269,11 @@
       "timestamp": "2026-12-18T12:16:00Z",
       "equity_usd": 10206.1347,
       "accrued_tick_usd": 2.6691
+    },
+    {
+      "timestamp": "2026-12-18T14:11:12Z",
+      "equity_usd": 10206.6141,
+      "accrued_tick_usd": 0.4794
     }
   ]
 }
