@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-12-18T06:17:04Z",
-  "updated_at_display": "2026-12-18 06:17 UTC",
+  "updated_at": "2026-12-18T12:15:09Z",
+  "updated_at_display": "2026-12-18 12:15 UTC",
   "source": "live_bounties.json",
   "stats": {
-    "total_active_prize_pool_usd": 296800.01,
+    "total_active_prize_pool_usd": 296815.01,
     "hackathon_pool_usd": 235000,
-    "bounty_pool_usd": 61800.01,
-    "live_bounties_count": 35,
+    "bounty_pool_usd": 61815.01,
+    "live_bounties_count": 37,
     "hackathons_count": 5,
-    "algora_count": 23,
-    "crypto_count": 15,
-    "github_count": 35
+    "algora_count": 22,
+    "crypto_count": 19,
+    "github_count": 37
   },
   "hackathons": [
     {
@@ -360,20 +360,20 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-102ec2aa7a5f",
+      "id": "bounty-7ad70004cd47",
       "type": "bounty",
-      "repo": "ilhamraduanbis-source/toyol-digital",
-      "title": "\ud83e\udddf Toyol Radar \u2014 calon ganjaran untuk disahkan",
+      "repo": "tdpeta754-design/ai-micropayment-network",
+      "title": "[Bug Bounty][Critical] PaymentRouter: anyone can drain any approver's USDC - no payer authorization (private routes unreachable)",
       "reward": "$1,000",
       "reward_usd": 1000.0,
       "labels": [],
       "categories": [
         "github",
-        "algora"
+        "crypto"
       ],
-      "platform": "Algora",
+      "platform": "GitHub Bounty",
       "updated": "2026-12-18",
-      "url": "https://github.com/ilhamraduanbis-source/toyol-digital/issues/1",
+      "url": "https://github.com/tdpeta754-design/ai-micropayment-network/issues/6",
       "source": "live_bounties.json"
     },
     {
@@ -396,6 +396,26 @@
       "source": "live_bounties.json"
     },
     {
+      "id": "bounty-5e12a9c7813f",
+      "type": "bounty",
+      "repo": "getdozer/dozer",
+      "title": "Sample: Dozer + LLM + Vector database + Langchain sample",
+      "reward": "$250",
+      "reward_usd": 250.0,
+      "labels": [
+        "documentation",
+        "\ud83d\udc8e Bounty"
+      ],
+      "categories": [
+        "github",
+        "algora"
+      ],
+      "platform": "Algora",
+      "updated": "2026-12-18",
+      "url": "https://github.com/getdozer/dozer/issues/1690",
+      "source": "live_bounties.json"
+    },
+    {
       "id": "bounty-bf63de45dbc4",
       "type": "bounty",
       "repo": "onyx-dot-app/onyx",
@@ -412,28 +432,8 @@
         "algora"
       ],
       "platform": "Algora",
-      "updated": "2026-12-17",
+      "updated": "2026-12-18",
       "url": "https://github.com/onyx-dot-app/onyx/issues/2281",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-5e12a9c7813f",
-      "type": "bounty",
-      "repo": "getdozer/dozer",
-      "title": "Sample: Dozer + LLM + Vector database + Langchain sample",
-      "reward": "$250",
-      "reward_usd": 250.0,
-      "labels": [
-        "documentation",
-        "\ud83d\udc8e Bounty"
-      ],
-      "categories": [
-        "github",
-        "algora"
-      ],
-      "platform": "Algora",
-      "updated": "2026-12-16",
-      "url": "https://github.com/getdozer/dozer/issues/1690",
       "source": "live_bounties.json"
     },
     {
@@ -489,7 +489,7 @@
         "github"
       ],
       "platform": "Opire",
-      "updated": "2026-12-17",
+      "updated": "2026-12-18",
       "url": "https://github.com/claude-builders-bounty/claude-builders-bounty/issues/1",
       "source": "live_bounties.json"
     },
@@ -554,6 +554,25 @@
       "source": "live_bounties.json"
     },
     {
+      "id": "bounty-b23136e89081",
+      "type": "bounty",
+      "repo": "siccfo/sic-escrow",
+      "title": "Bounty W1-3 (15 USDC): v0.4 Base Sepolia deploy and test report (DRAFT, testnet only)",
+      "reward": "$15",
+      "reward_usd": 15.0,
+      "labels": [
+        "bounty"
+      ],
+      "categories": [
+        "github",
+        "crypto"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-18",
+      "url": "https://github.com/siccfo/sic-escrow/issues/26",
+      "source": "live_bounties.json"
+    },
+    {
       "id": "bounty-4ba5b588258a",
       "type": "bounty",
       "repo": "flydelabs/flyde",
@@ -573,39 +592,38 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-a0173cb1c8d6",
+      "id": "bounty-52889e9283ca",
       "type": "bounty",
-      "repo": "bad-antics/lateralus-lang",
-      "title": "[bounty] PatternParser truncates keyword-prefixed type and struct names",
+      "repo": "siccfo/sic-escrow",
+      "title": "Bounty W1-2 (10 USDC): Autonomous agent demo (post, assign, submit, accept, finalize)",
       "reward": "$10",
       "reward_usd": 10.0,
       "labels": [
-        "bug"
+        "bounty"
       ],
       "categories": [
-        "github"
+        "github",
+        "crypto"
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-18",
-      "url": "https://github.com/bad-antics/lateralus-lang/issues/2316",
+      "url": "https://github.com/siccfo/sic-escrow/issues/25",
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-0a7f970e54d5",
+      "id": "bounty-477600107abf",
       "type": "bounty",
       "repo": "bad-antics/lateralus-lang",
-      "title": "[bounty] gradient raises AttributeError on the flat branch of max(0.0, x + y)",
+      "title": "[bounty] INI parser loses quoted string types through unconditional coercion",
       "reward": "$10",
       "reward_usd": 10.0,
-      "labels": [
-        "bug"
-      ],
+      "labels": [],
       "categories": [
         "github"
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-18",
-      "url": "https://github.com/bad-antics/lateralus-lang/issues/2313",
+      "url": "https://github.com/bad-antics/lateralus-lang/issues/2342",
       "source": "live_bounties.json"
     },
     {
@@ -691,32 +709,31 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-a79a03c04d72",
+      "id": "bounty-1604fa05dded",
       "type": "bounty",
-      "repo": "freedom-winds/BountyScout",
-      "title": "\ud83c\udfaf Bounty Alert: 14 New Opportunityies found",
+      "repo": "nick-transition/fitapp",
+      "title": "[Bounty Proposal] Start a rest timer without leaving Log Session",
       "reward": "Unspecified",
       "reward_usd": 0.0,
-      "labels": [
-        "bounty-alert"
-      ],
+      "labels": [],
       "categories": [
         "github"
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-18",
-      "url": "https://github.com/freedom-winds/BountyScout/issues/1505",
+      "url": "https://github.com/nick-transition/fitapp/issues/213",
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-1eba9495b26a",
+      "id": "bounty-c814b6d3fcc0",
       "type": "bounty",
-      "repo": "dionyziz/minireddit",
-      "title": "Mobile support",
+      "repo": "janzeerOrg/janzeer-sdk-python",
+      "title": "[50 JNZ] Telegram bot example",
       "reward": "Unspecified",
       "reward_usd": 0.0,
       "labels": [
         "enhancement",
+        "help wanted",
         "bounty"
       ],
       "categories": [
@@ -724,7 +741,28 @@
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-18",
-      "url": "https://github.com/dionyziz/minireddit/issues/16",
+      "url": "https://github.com/janzeerOrg/janzeer-sdk-python/issues/16",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-9f84f1e3ffec",
+      "type": "bounty",
+      "repo": "janzeerOrg/janzeer-node",
+      "title": "[50 JNZ] Docker Compose: node, Prometheus and the Grafana dashboard",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "enhancement",
+        "help wanted",
+        "bounty"
+      ],
+      "categories": [
+        "github",
+        "crypto"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-18",
+      "url": "https://github.com/janzeerOrg/janzeer-node/issues/11",
       "source": "live_bounties.json"
     },
     {
