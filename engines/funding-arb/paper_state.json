@@ -1,44 +1,39 @@
 {
   "started_at": "2026-12-05T06:05:02Z",
-  "last_updated": "2026-12-18T04:12:59Z",
+  "last_updated": "2026-12-18T06:18:51Z",
   "initial_capital_usd": 10000.0,
-  "equity_usd": 10200.9699,
-  "realized_funding_usd": 200.9699,
+  "equity_usd": 10201.8431,
+  "realized_funding_usd": 201.8431,
   "positions": [
+    {
+      "symbol": "RUNE-PERP",
+      "asset": "RUNE",
+      "venue": "Hyperliquid (Zero-KYC DEX)",
+      "notional_usd": 3400.61,
+      "apy_pct": 242.95,
+      "accrued_usd": 0.0,
+      "opened_at": "2026-12-18T06:18:51Z"
+    },
     {
       "symbol": "CASHCAT-PERP",
       "asset": "CASHCAT",
       "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 3400.32,
-      "apy_pct": 181.19,
-      "accrued_usd": 3.3275,
-      "opened_at": "2026-12-18T04:12:59Z"
+      "notional_usd": 3400.61,
+      "apy_pct": 85.33,
+      "accrued_usd": 4.0224,
+      "opened_at": "2026-12-18T06:18:51Z"
     },
     {
-      "symbol": "PURR-PERP",
-      "asset": "PURR",
+      "symbol": "SYRUP-PERP",
+      "asset": "SYRUP",
       "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 3400.32,
-      "apy_pct": 30.03,
-      "accrued_usd": 0.3037,
-      "opened_at": "2026-12-18T04:12:59Z"
-    },
-    {
-      "symbol": "FET-PERP",
-      "asset": "FET",
-      "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 3400.32,
-      "apy_pct": 26.91,
-      "accrued_usd": 1.0683,
-      "opened_at": "2026-12-18T04:12:59Z"
+      "notional_usd": 3400.61,
+      "apy_pct": 36.57,
+      "accrued_usd": 0.0,
+      "opened_at": "2026-12-18T06:18:51Z"
     }
   ],
   "history": [
-    {
-      "timestamp": "2026-12-14T02:21:59Z",
-      "equity_usd": 10143.1202,
-      "accrued_tick_usd": 0.6571
-    },
     {
       "timestamp": "2026-12-14T04:19:35Z",
       "equity_usd": 10144.474,
@@ -283,6 +278,11 @@
       "timestamp": "2026-12-18T04:12:59Z",
       "equity_usd": 10200.9699,
       "accrued_tick_usd": 1.8089
+    },
+    {
+      "timestamp": "2026-12-18T06:18:51Z",
+      "equity_usd": 10201.8431,
+      "accrued_tick_usd": 0.8732
     }
   ]
 }
