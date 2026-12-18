@@ -1,44 +1,39 @@
 {
   "started_at": "2026-12-05T06:05:02Z",
-  "last_updated": "2026-12-18T10:10:42Z",
+  "last_updated": "2026-12-18T12:16:00Z",
   "initial_capital_usd": 10000.0,
-  "equity_usd": 10203.4656,
-  "realized_funding_usd": 203.4656,
+  "equity_usd": 10206.1347,
+  "realized_funding_usd": 206.1347,
   "positions": [
     {
       "symbol": "XTEN-PERP",
       "asset": "XTEN",
       "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 3401.16,
-      "apy_pct": 82.99,
-      "accrued_usd": 0.6247,
-      "opened_at": "2026-12-18T10:10:42Z"
-    },
-    {
-      "symbol": "SYRUP-PERP",
-      "asset": "SYRUP",
-      "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 3401.16,
-      "apy_pct": 60.13,
-      "accrued_usd": 0.5677,
-      "opened_at": "2026-12-18T10:10:42Z"
+      "notional_usd": 3402.04,
+      "apy_pct": 236.61,
+      "accrued_usd": 2.5434,
+      "opened_at": "2026-12-18T12:16:00Z"
     },
     {
       "symbol": "CASHCAT-PERP",
       "asset": "CASHCAT",
       "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 3401.16,
-      "apy_pct": 41.3,
-      "accrued_usd": 0.0,
-      "opened_at": "2026-12-18T10:10:42Z"
+      "notional_usd": 3402.04,
+      "apy_pct": 61.3,
+      "accrued_usd": 0.4971,
+      "opened_at": "2026-12-18T12:16:00Z"
+    },
+    {
+      "symbol": "SYRUP-PERP",
+      "asset": "SYRUP",
+      "venue": "Hyperliquid (Zero-KYC DEX)",
+      "notional_usd": 3402.04,
+      "apy_pct": 31.24,
+      "accrued_usd": 0.821,
+      "opened_at": "2026-12-18T12:16:00Z"
     }
   ],
   "history": [
-    {
-      "timestamp": "2026-12-14T08:22:00Z",
-      "equity_usd": 10145.6698,
-      "accrued_tick_usd": 0.226
-    },
     {
       "timestamp": "2026-12-14T10:15:29Z",
       "equity_usd": 10145.9724,
@@ -283,6 +278,11 @@
       "timestamp": "2026-12-18T10:10:42Z",
       "equity_usd": 10203.4656,
       "accrued_tick_usd": 1.3437
+    },
+    {
+      "timestamp": "2026-12-18T12:16:00Z",
+      "equity_usd": 10206.1347,
+      "accrued_tick_usd": 2.6691
     }
   ]
 }
