@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-12-18T00:25:43Z",
-  "updated_at_display": "2026-12-18 00:25 UTC",
+  "updated_at": "2026-12-18T06:17:04Z",
+  "updated_at_display": "2026-12-18 06:17 UTC",
   "source": "live_bounties.json",
   "stats": {
-    "total_active_prize_pool_usd": 296755.01,
+    "total_active_prize_pool_usd": 296800.01,
     "hackathon_pool_usd": 235000,
-    "bounty_pool_usd": 61755.01,
+    "bounty_pool_usd": 61800.01,
     "live_bounties_count": 35,
     "hackathons_count": 5,
-    "algora_count": 22,
-    "crypto_count": 16,
+    "algora_count": 23,
+    "crypto_count": 15,
     "github_count": 35
   },
   "hackathons": [
@@ -360,24 +360,20 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-7127342624aa",
+      "id": "bounty-102ec2aa7a5f",
       "type": "bounty",
-      "repo": "Flame119052/tess",
-      "title": "Build a bug-bounty harness: OpenCode + Burp MCP + browser MCP + endpoint checklist",
-      "reward": "$750",
-      "reward_usd": 750.0,
-      "labels": [
-        "area:bounty",
-        "kind:idea",
-        "status:inbox",
-        "priority:high"
-      ],
+      "repo": "ilhamraduanbis-source/toyol-digital",
+      "title": "\ud83e\udddf Toyol Radar \u2014 calon ganjaran untuk disahkan",
+      "reward": "$1,000",
+      "reward_usd": 1000.0,
+      "labels": [],
       "categories": [
-        "github"
+        "github",
+        "algora"
       ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-17",
-      "url": "https://github.com/Flame119052/tess/issues/51",
+      "platform": "Algora",
+      "updated": "2026-12-18",
+      "url": "https://github.com/ilhamraduanbis-source/toyol-digital/issues/1",
       "source": "live_bounties.json"
     },
     {
@@ -441,22 +437,6 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-17b7641dae93",
-      "type": "bounty",
-      "repo": "bad-antics/lateralus-lang",
-      "title": "[bounty] playground-gallery",
-      "reward": "$200",
-      "reward_usd": 200.0,
-      "labels": [],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-17",
-      "url": "https://github.com/bad-antics/lateralus-lang/issues/2290",
-      "source": "live_bounties.json"
-    },
-    {
       "id": "bounty-3c6b56f04f7a",
       "type": "bounty",
       "repo": "javelin-anticheat/py-workedtask",
@@ -472,7 +452,7 @@
         "algora"
       ],
       "platform": "Algora",
-      "updated": "2026-12-16",
+      "updated": "2026-12-18",
       "url": "https://github.com/javelin-anticheat/py-workedtask/issues/4",
       "source": "live_bounties.json"
     },
@@ -574,43 +554,6 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-5156ad9497b4",
-      "type": "bounty",
-      "repo": "flowese/UdioWrapper",
-      "title": "500 Server Error - Auto Solve hcapcha",
-      "reward": "$20",
-      "reward_usd": 20.0,
-      "labels": [
-        "\ud83d\udcb0 Reward"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "Opire",
-      "updated": "2026-12-17",
-      "url": "https://github.com/flowese/UdioWrapper/issues/7",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-7bcf72489a5f",
-      "type": "bounty",
-      "repo": "siccfo/sic-escrow",
-      "title": "Bounty W1-1 (15 USDC): Read-only SIC task board",
-      "reward": "$15",
-      "reward_usd": 15.0,
-      "labels": [
-        "bounty"
-      ],
-      "categories": [
-        "github",
-        "crypto"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-18",
-      "url": "https://github.com/siccfo/sic-escrow/issues/24",
-      "source": "live_bounties.json"
-    },
-    {
       "id": "bounty-4ba5b588258a",
       "type": "bounty",
       "repo": "flydelabs/flyde",
@@ -627,6 +570,42 @@
       "platform": "Algora",
       "updated": "2026-12-14",
       "url": "https://github.com/flydelabs/flyde/issues/112",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-a0173cb1c8d6",
+      "type": "bounty",
+      "repo": "bad-antics/lateralus-lang",
+      "title": "[bounty] PatternParser truncates keyword-prefixed type and struct names",
+      "reward": "$10",
+      "reward_usd": 10.0,
+      "labels": [
+        "bug"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-18",
+      "url": "https://github.com/bad-antics/lateralus-lang/issues/2316",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-0a7f970e54d5",
+      "type": "bounty",
+      "repo": "bad-antics/lateralus-lang",
+      "title": "[bounty] gradient raises AttributeError on the flat branch of max(0.0, x + y)",
+      "reward": "$10",
+      "reward_usd": 10.0,
+      "labels": [
+        "bug"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-18",
+      "url": "https://github.com/bad-antics/lateralus-lang/issues/2313",
       "source": "live_bounties.json"
     },
     {
@@ -668,6 +647,27 @@
       "source": "live_bounties.json"
     },
     {
+      "id": "bounty-4427f259b87a",
+      "type": "bounty",
+      "repo": "CodyTseng/jumble",
+      "title": "synchronization between two jumble pages without needing to refresh the page",
+      "reward": "10,000 sats",
+      "reward_usd": 10.0,
+      "labels": [
+        "type:enhancement",
+        "status:todo",
+        "priority:P2"
+      ],
+      "categories": [
+        "github",
+        "crypto"
+      ],
+      "platform": "Lightning",
+      "updated": "2026-11-16",
+      "url": "https://github.com/CodyTseng/jumble/issues/112",
+      "source": "live_bounties.json"
+    },
+    {
       "id": "bounty-75e6e6300998",
       "type": "bounty",
       "repo": "PG-AGI/toingg-jarvis",
@@ -691,10 +691,10 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-6ed3bb45467a",
+      "id": "bounty-a79a03c04d72",
       "type": "bounty",
       "repo": "freedom-winds/BountyScout",
-      "title": "\ud83c\udfaf Bounty Alert: 8 New Opportunityies found",
+      "title": "\ud83c\udfaf Bounty Alert: 14 New Opportunityies found",
       "reward": "Unspecified",
       "reward_usd": 0.0,
       "labels": [
@@ -705,7 +705,26 @@
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-18",
-      "url": "https://github.com/freedom-winds/BountyScout/issues/1504",
+      "url": "https://github.com/freedom-winds/BountyScout/issues/1505",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-1eba9495b26a",
+      "type": "bounty",
+      "repo": "dionyziz/minireddit",
+      "title": "Mobile support",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "enhancement",
+        "bounty"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-18",
+      "url": "https://github.com/dionyziz/minireddit/issues/16",
       "source": "live_bounties.json"
     },
     {
@@ -761,27 +780,6 @@
       "platform": "Algora",
       "updated": "2026-12-05",
       "url": "https://github.com/anatolykoptev/go-job/issues/348",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-4427f259b87a",
-      "type": "bounty",
-      "repo": "CodyTseng/jumble",
-      "title": "synchronization between two jumble pages without needing to refresh the page",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [
-        "type:enhancement",
-        "status:todo",
-        "priority:P2"
-      ],
-      "categories": [
-        "github",
-        "crypto"
-      ],
-      "platform": "Lightning",
-      "updated": "2026-11-16",
-      "url": "https://github.com/CodyTseng/jumble/issues/112",
       "source": "live_bounties.json"
     },
     {
