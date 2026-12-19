@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-12-19T00:24:36Z",
-  "updated_at_display": "2026-12-19 00:24 UTC",
+  "updated_at": "2026-12-19T06:15:52Z",
+  "updated_at_display": "2026-12-19 06:15 UTC",
   "source": "live_bounties.json",
   "stats": {
-    "total_active_prize_pool_usd": 296107.01,
+    "total_active_prize_pool_usd": 295890.01,
     "hackathon_pool_usd": 235000,
-    "bounty_pool_usd": 61107.01,
-    "live_bounties_count": 37,
+    "bounty_pool_usd": 60890.01,
+    "live_bounties_count": 34,
     "hackathons_count": 5,
     "algora_count": 23,
-    "crypto_count": 16,
-    "github_count": 37
+    "crypto_count": 15,
+    "github_count": 34
   },
   "hackathons": [
     {
@@ -379,6 +379,27 @@
       "source": "live_bounties.json"
     },
     {
+      "id": "bounty-bf63de45dbc4",
+      "type": "bounty",
+      "repo": "onyx-dot-app/onyx",
+      "title": "Jira Service Management Connector",
+      "reward": "$250",
+      "reward_usd": 250.0,
+      "labels": [
+        "enhancement",
+        "maintainer approved",
+        "\ud83d\udc8e Bounty"
+      ],
+      "categories": [
+        "github",
+        "algora"
+      ],
+      "platform": "Algora",
+      "updated": "2026-12-19",
+      "url": "https://github.com/onyx-dot-app/onyx/issues/2281",
+      "source": "live_bounties.json"
+    },
+    {
       "id": "bounty-5e12a9c7813f",
       "type": "bounty",
       "repo": "getdozer/dozer",
@@ -396,65 +417,6 @@
       "platform": "Algora",
       "updated": "2026-12-18",
       "url": "https://github.com/getdozer/dozer/issues/1690",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-bf63de45dbc4",
-      "type": "bounty",
-      "repo": "onyx-dot-app/onyx",
-      "title": "Jira Service Management Connector",
-      "reward": "$250",
-      "reward_usd": 250.0,
-      "labels": [
-        "enhancement",
-        "maintainer approved",
-        "\ud83d\udc8e Bounty"
-      ],
-      "categories": [
-        "github",
-        "algora"
-      ],
-      "platform": "Algora",
-      "updated": "2026-12-18",
-      "url": "https://github.com/onyx-dot-app/onyx/issues/2281",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-6ddaef291001",
-      "type": "bounty",
-      "repo": "iii123iii/Crystal-PDF",
-      "title": "Bug bounty 100 usd to whoever makes my landing page responsive for mobile",
-      "reward": "$100",
-      "reward_usd": 100.0,
-      "labels": [
-        "bug",
-        "bounty",
-        "opire",
-        "100$",
-        "money"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "Opire",
-      "updated": "2026-12-19",
-      "url": "https://github.com/iii123iii/Crystal-PDF/issues/3",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-1ee7070f1f2b",
-      "type": "bounty",
-      "repo": "nick-transition/fitapp",
-      "title": "[Bounty Proposal] Let athletes save a weekly plan without guessing calendar dates",
-      "reward": "$100",
-      "reward_usd": 100.0,
-      "labels": [],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-19",
-      "url": "https://github.com/nick-transition/fitapp/issues/221",
       "source": "live_bounties.json"
     },
     {
@@ -478,22 +440,6 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-526b97c6a6cb",
-      "type": "bounty",
-      "repo": "sampled-labs/sampled",
-      "title": "[Bounty: $75] Filter `MarketPlace` results by the `:id` route param",
-      "reward": "$75",
-      "reward_usd": 75.0,
-      "labels": [],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-19",
-      "url": "https://github.com/sampled-labs/sampled/issues/67",
-      "source": "live_bounties.json"
-    },
-    {
       "id": "bounty-3c0824b14dbd",
       "type": "bounty",
       "repo": "PrimalHQ/primal-ios-app",
@@ -508,6 +454,22 @@
       "platform": "Lightning",
       "updated": "2026-12-14",
       "url": "https://github.com/PrimalHQ/primal-ios-app/issues/206",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-2670b0627387",
+      "type": "bounty",
+      "repo": "NoFxAiOS/nofx",
+      "title": "[BOUNTY CLAIM] Docs proposal: API setup guides for Bitget, Gate.io, and KuCoin",
+      "reward": "$50",
+      "reward_usd": 50.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-19",
+      "url": "https://github.com/NoFxAiOS/nofx/issues/1594",
       "source": "live_bounties.json"
     },
     {
@@ -627,6 +589,24 @@
       "source": "live_bounties.json"
     },
     {
+      "id": "bounty-181063b8591d",
+      "type": "bounty",
+      "repo": "bad-antics/lateralus-lang",
+      "title": "[bounty] Vector.cross loses the sign of a unit area with exactly representable coordinates",
+      "reward": "$10",
+      "reward_usd": 10.0,
+      "labels": [
+        "bug"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-19",
+      "url": "https://github.com/bad-antics/lateralus-lang/issues/2417",
+      "source": "live_bounties.json"
+    },
+    {
       "id": "bounty-b8e18b08044d",
       "type": "bounty",
       "repo": "speakers-in-tech/conference-data",
@@ -709,29 +689,10 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-cf5aae76ed2f",
-      "type": "bounty",
-      "repo": "promptpolish-ai/git-context",
-      "title": "Add --json output mode (Bounty: $2 crypto)",
-      "reward": "$2",
-      "reward_usd": 2.0,
-      "labels": [
-        "bounty"
-      ],
-      "categories": [
-        "github",
-        "crypto"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-19",
-      "url": "https://github.com/promptpolish-ai/git-context/issues/2",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-65a23977b9e7",
+      "id": "bounty-1307fa891b59",
       "type": "bounty",
       "repo": "dev-kp-eloper/BountyScout",
-      "title": "\ud83c\udfaf Bounty Alert: 13 New Opportunityies found",
+      "title": "\ud83c\udfaf Bounty Alert: 14 New Opportunityies found",
       "reward": "Unspecified",
       "reward_usd": 0.0,
       "labels": [
@@ -742,23 +703,7 @@
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-19",
-      "url": "https://github.com/dev-kp-eloper/BountyScout/issues/1861",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-0d4a853e23c1",
-      "type": "bounty",
-      "repo": "paraspell/xcm-tools",
-      "title": "[Bug bounty] deepEqual incorrectly matches case-colliding object keys",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-18",
-      "url": "https://github.com/paraspell/xcm-tools/issues/2848",
+      "url": "https://github.com/dev-kp-eloper/BountyScout/issues/1862",
       "source": "live_bounties.json"
     },
     {
