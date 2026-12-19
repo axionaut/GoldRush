@@ -1,44 +1,39 @@
 {
   "started_at": "2026-12-05T06:05:02Z",
-  "last_updated": "2026-12-19T08:12:34Z",
+  "last_updated": "2026-12-19T10:09:49Z",
   "initial_capital_usd": 10000.0,
-  "equity_usd": 10220.7062,
-  "realized_funding_usd": 220.7062,
+  "equity_usd": 10228.1489,
+  "realized_funding_usd": 228.1489,
   "positions": [
-    {
-      "symbol": "RUNE-PERP",
-      "asset": "RUNE",
-      "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 3406.9,
-      "apy_pct": 233.62,
-      "accrued_usd": 1.7471,
-      "opened_at": "2026-12-19T08:12:34Z"
-    },
     {
       "symbol": "PURR-PERP",
       "asset": "PURR",
       "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 3406.9,
-      "apy_pct": 198.98,
-      "accrued_usd": 1.4881,
-      "opened_at": "2026-12-19T08:12:34Z"
+      "notional_usd": 3409.38,
+      "apy_pct": 824.21,
+      "accrued_usd": 7.7524,
+      "opened_at": "2026-12-19T10:09:49Z"
     },
     {
       "symbol": "CASHCAT-PERP",
       "asset": "CASHCAT",
       "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 3406.9,
-      "apy_pct": 164.66,
-      "accrued_usd": 6.4413,
-      "opened_at": "2026-12-19T08:12:34Z"
+      "notional_usd": 3409.38,
+      "apy_pct": 144.1,
+      "accrued_usd": 7.5365,
+      "opened_at": "2026-12-19T10:09:49Z"
+    },
+    {
+      "symbol": "ZRO-PERP",
+      "asset": "ZRO",
+      "venue": "Hyperliquid (Zero-KYC DEX)",
+      "notional_usd": 3409.38,
+      "apy_pct": 59.77,
+      "accrued_usd": 0.0,
+      "opened_at": "2026-12-19T10:09:49Z"
     }
   ],
   "history": [
-    {
-      "timestamp": "2026-12-15T06:26:27Z",
-      "equity_usd": 10150.1473,
-      "accrued_tick_usd": 0.2724
-    },
     {
       "timestamp": "2026-12-15T08:19:53Z",
       "equity_usd": 10150.3871,
@@ -283,6 +278,11 @@
       "timestamp": "2026-12-19T08:12:34Z",
       "equity_usd": 10220.7062,
       "accrued_tick_usd": 4.4666
+    },
+    {
+      "timestamp": "2026-12-19T10:09:49Z",
+      "equity_usd": 10228.1489,
+      "accrued_tick_usd": 7.4427
     }
   ]
 }
