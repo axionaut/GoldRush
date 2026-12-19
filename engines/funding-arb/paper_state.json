@@ -1,44 +1,39 @@
 {
   "started_at": "2026-12-05T06:05:02Z",
-  "last_updated": "2026-12-19T12:14:16Z",
+  "last_updated": "2026-12-19T14:10:04Z",
   "initial_capital_usd": 10000.0,
-  "equity_usd": 10230.7226,
-  "realized_funding_usd": 230.7226,
+  "equity_usd": 10234.3984,
+  "realized_funding_usd": 234.3984,
   "positions": [
     {
       "symbol": "PURR-PERP",
       "asset": "PURR",
       "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 3410.24,
-      "apy_pct": 239.49,
-      "accrued_usd": 9.6859,
-      "opened_at": "2026-12-19T12:14:16Z"
+      "notional_usd": 3411.47,
+      "apy_pct": 431.27,
+      "accrued_usd": 12.9263,
+      "opened_at": "2026-12-19T14:10:04Z"
+    },
+    {
+      "symbol": "MEGA-PERP",
+      "asset": "MEGA",
+      "venue": "Hyperliquid (Zero-KYC DEX)",
+      "notional_usd": 3411.47,
+      "apy_pct": 48.93,
+      "accrued_usd": 0.0,
+      "opened_at": "2026-12-19T14:10:04Z"
     },
     {
       "symbol": "CASHCAT-PERP",
       "asset": "CASHCAT",
       "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 3410.24,
-      "apy_pct": 68.34,
-      "accrued_usd": 8.0883,
-      "opened_at": "2026-12-19T12:14:16Z"
-    },
-    {
-      "symbol": "BIO-PERP",
-      "asset": "BIO",
-      "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 3410.24,
-      "apy_pct": 49.94,
-      "accrued_usd": 0.0,
-      "opened_at": "2026-12-19T12:14:16Z"
+      "notional_usd": 3411.47,
+      "apy_pct": 46.99,
+      "accrued_usd": 8.4414,
+      "opened_at": "2026-12-19T14:10:04Z"
     }
   ],
   "history": [
-    {
-      "timestamp": "2026-12-15T10:15:17Z",
-      "equity_usd": 10154.2509,
-      "accrued_tick_usd": 3.8638
-    },
     {
       "timestamp": "2026-12-15T12:21:53Z",
       "equity_usd": 10154.5187,
@@ -283,6 +278,11 @@
       "timestamp": "2026-12-19T12:14:16Z",
       "equity_usd": 10230.7226,
       "accrued_tick_usd": 2.5737
+    },
+    {
+      "timestamp": "2026-12-19T14:10:04Z",
+      "equity_usd": 10234.3984,
+      "accrued_tick_usd": 3.6758
     }
   ]
 }
