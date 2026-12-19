@@ -1,44 +1,39 @@
 {
   "started_at": "2026-12-05T06:05:02Z",
-  "last_updated": "2026-12-19T06:17:09Z",
+  "last_updated": "2026-12-19T08:12:34Z",
   "initial_capital_usd": 10000.0,
-  "equity_usd": 10216.2396,
-  "realized_funding_usd": 216.2396,
+  "equity_usd": 10220.7062,
+  "realized_funding_usd": 220.7062,
   "positions": [
     {
       "symbol": "RUNE-PERP",
       "asset": "RUNE",
       "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 3405.41,
-      "apy_pct": 398.19,
-      "accrued_usd": 0.0,
-      "opened_at": "2026-12-19T06:17:09Z"
-    },
-    {
-      "symbol": "CASHCAT-PERP",
-      "asset": "CASHCAT",
-      "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 3405.41,
-      "apy_pct": 110.13,
-      "accrued_usd": 5.2099,
-      "opened_at": "2026-12-19T06:17:09Z"
+      "notional_usd": 3406.9,
+      "apy_pct": 233.62,
+      "accrued_usd": 1.7471,
+      "opened_at": "2026-12-19T08:12:34Z"
     },
     {
       "symbol": "PURR-PERP",
       "asset": "PURR",
       "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 3405.41,
-      "apy_pct": 81.97,
-      "accrued_usd": 0.0,
-      "opened_at": "2026-12-19T06:17:09Z"
+      "notional_usd": 3406.9,
+      "apy_pct": 198.98,
+      "accrued_usd": 1.4881,
+      "opened_at": "2026-12-19T08:12:34Z"
+    },
+    {
+      "symbol": "CASHCAT-PERP",
+      "asset": "CASHCAT",
+      "venue": "Hyperliquid (Zero-KYC DEX)",
+      "notional_usd": 3406.9,
+      "apy_pct": 164.66,
+      "accrued_usd": 6.4413,
+      "opened_at": "2026-12-19T08:12:34Z"
     }
   ],
   "history": [
-    {
-      "timestamp": "2026-12-15T04:17:37Z",
-      "equity_usd": 10149.8749,
-      "accrued_tick_usd": 0.2461
-    },
     {
       "timestamp": "2026-12-15T06:26:27Z",
       "equity_usd": 10150.1473,
@@ -283,6 +278,11 @@
       "timestamp": "2026-12-19T06:17:09Z",
       "equity_usd": 10216.2396,
       "accrued_tick_usd": 1.4665
+    },
+    {
+      "timestamp": "2026-12-19T08:12:34Z",
+      "equity_usd": 10220.7062,
+      "accrued_tick_usd": 4.4666
     }
   ]
 }
