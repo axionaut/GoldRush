@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-12-19T06:15:52Z",
-  "updated_at_display": "2026-12-19 06:15 UTC",
+  "updated_at": "2026-12-19T12:13:16Z",
+  "updated_at_display": "2026-12-19 12:13 UTC",
   "source": "live_bounties.json",
   "stats": {
-    "total_active_prize_pool_usd": 295890.01,
+    "total_active_prize_pool_usd": 295817.11,
     "hackathon_pool_usd": 235000,
-    "bounty_pool_usd": 60890.01,
-    "live_bounties_count": 34,
+    "bounty_pool_usd": 60817.11,
+    "live_bounties_count": 38,
     "hackathons_count": 5,
-    "algora_count": 23,
-    "crypto_count": 15,
-    "github_count": 34
+    "algora_count": 22,
+    "crypto_count": 16,
+    "github_count": 38
   },
   "hackathons": [
     {
@@ -457,22 +457,6 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-2670b0627387",
-      "type": "bounty",
-      "repo": "NoFxAiOS/nofx",
-      "title": "[BOUNTY CLAIM] Docs proposal: API setup guides for Bitget, Gate.io, and KuCoin",
-      "reward": "$50",
-      "reward_usd": 50.0,
-      "labels": [],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-19",
-      "url": "https://github.com/NoFxAiOS/nofx/issues/1594",
-      "source": "live_bounties.json"
-    },
-    {
       "id": "bounty-9b60e213f2c2",
       "type": "bounty",
       "repo": "claude-builders-bounty/claude-builders-bounty",
@@ -488,7 +472,7 @@
         "github"
       ],
       "platform": "Opire",
-      "updated": "2026-12-18",
+      "updated": "2026-12-19",
       "url": "https://github.com/claude-builders-bounty/claude-builders-bounty/issues/1",
       "source": "live_bounties.json"
     },
@@ -513,20 +497,19 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-72c326bbb60c",
+      "id": "bounty-479650e833da",
       "type": "bounty",
-      "repo": "xpex-systems-ai/GXEON-Wallet-Command-Center",
-      "title": "Money Truth: reconcile Stripe LIVE orders and prove first external buyer checkout\u2192credits\u2192delivery",
-      "reward": "$50",
-      "reward_usd": 50.0,
+      "repo": "bad-antics/lateralus-lang",
+      "title": "[bounty] Python port: largest all-ones square in a binary grid",
+      "reward": "$25",
+      "reward_usd": 25.0,
       "labels": [],
       "categories": [
-        "github",
-        "algora"
+        "github"
       ],
-      "platform": "Algora",
-      "updated": "2026-11-04",
-      "url": "https://github.com/xpex-systems-ai/GXEON-Wallet-Command-Center/issues/57",
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-19",
+      "url": "https://github.com/bad-antics/lateralus-lang/issues/2434",
       "source": "live_bounties.json"
     },
     {
@@ -589,10 +572,10 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-181063b8591d",
+      "id": "bounty-634f365a8948",
       "type": "bounty",
       "repo": "bad-antics/lateralus-lang",
-      "title": "[bounty] Vector.cross loses the sign of a unit area with exactly representable coordinates",
+      "title": "[bounty] stats.min_max_normalize rejects distinct values when the range is below 1e-12",
       "reward": "$10",
       "reward_usd": 10.0,
       "labels": [
@@ -603,7 +586,7 @@
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-19",
-      "url": "https://github.com/bad-antics/lateralus-lang/issues/2417",
+      "url": "https://github.com/bad-antics/lateralus-lang/issues/2433",
       "source": "live_bounties.json"
     },
     {
@@ -689,10 +672,73 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-1307fa891b59",
+      "id": "bounty-cfa51fe698e2",
+      "type": "bounty",
+      "repo": "relayhop/sn-monetization-runtime",
+      "title": "[radar] SN open bounty 2026-12-19T11:53",
+      "reward": "2,100 sats",
+      "reward_usd": 2.1,
+      "labels": [
+        "radar",
+        "sn",
+        "bounty"
+      ],
+      "categories": [
+        "github",
+        "crypto"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-19",
+      "url": "https://github.com/relayhop/sn-monetization-runtime/issues/1479",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-c2e2c67605dd",
+      "type": "bounty",
+      "repo": "hanzoai/research",
+      "title": "Community bounty: Persistent local belief graphs and multimodal event evaluation",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "help wanted",
+        "bounty"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-19",
+      "url": "https://github.com/hanzoai/research/issues/6",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-b48659e52686",
+      "type": "bounty",
+      "repo": "hanzoai/engine",
+      "title": "Continuous batching, chunked prefill and latency-aware scheduling",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "help wanted",
+        "bounty",
+        "p1",
+        "perf",
+        "research",
+        "hip-1346"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-19",
+      "url": "https://github.com/hanzoai/engine/issues/56",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-9fa6118d0ddc",
       "type": "bounty",
       "repo": "dev-kp-eloper/BountyScout",
-      "title": "\ud83c\udfaf Bounty Alert: 14 New Opportunityies found",
+      "title": "\ud83c\udfaf Bounty Alert: 15 New Opportunityies found",
       "reward": "Unspecified",
       "reward_usd": 0.0,
       "labels": [
@@ -703,7 +749,44 @@
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-19",
-      "url": "https://github.com/dev-kp-eloper/BountyScout/issues/1862",
+      "url": "https://github.com/dev-kp-eloper/BountyScout/issues/1863",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-cfa2d14cfb0a",
+      "type": "bounty",
+      "repo": "yosemite01/stellar-creator-portfolio",
+      "title": "Bounty detail: optimistic application with rollback",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "Stellar Wave",
+        "frontend",
+        "UI/UX",
+        "difficulty: medium"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-19",
+      "url": "https://github.com/yosemite01/stellar-creator-portfolio/issues/1987",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-a145fab9b213",
+      "type": "bounty",
+      "repo": "NoFxAiOS/nofx",
+      "title": "[BOUNTY CLAIM] Show a compact Go package coverage table on fork and same-repo PRs",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-19",
+      "url": "https://github.com/NoFxAiOS/nofx/issues/1597",
       "source": "live_bounties.json"
     },
     {
