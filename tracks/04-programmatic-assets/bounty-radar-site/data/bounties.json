@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-12-19T12:13:16Z",
-  "updated_at_display": "2026-12-19 12:13 UTC",
+  "updated_at": "2026-12-19T18:10:50Z",
+  "updated_at_display": "2026-12-19 18:10 UTC",
   "source": "live_bounties.json",
   "stats": {
-    "total_active_prize_pool_usd": 295817.11,
+    "total_active_prize_pool_usd": 295890.01,
     "hackathon_pool_usd": 235000,
-    "bounty_pool_usd": 60817.11,
-    "live_bounties_count": 38,
+    "bounty_pool_usd": 60890.01,
+    "live_bounties_count": 39,
     "hackathons_count": 5,
-    "algora_count": 22,
-    "crypto_count": 16,
-    "github_count": 38
+    "algora_count": 23,
+    "crypto_count": 15,
+    "github_count": 39
   },
   "hackathons": [
     {
@@ -457,6 +457,22 @@
       "source": "live_bounties.json"
     },
     {
+      "id": "bounty-2224465ba3c9",
+      "type": "bounty",
+      "repo": "NoFxAiOS/nofx",
+      "title": "[BOUNTY][Docs] English video guide + written companion: Getting started with NOFX",
+      "reward": "$50",
+      "reward_usd": 50.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-19",
+      "url": "https://github.com/NoFxAiOS/nofx/issues/1605",
+      "source": "live_bounties.json"
+    },
+    {
       "id": "bounty-9b60e213f2c2",
       "type": "bounty",
       "repo": "claude-builders-bounty/claude-builders-bounty",
@@ -497,19 +513,39 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-479650e833da",
+      "id": "bounty-8f47f347e768",
       "type": "bounty",
       "repo": "bad-antics/lateralus-lang",
-      "title": "[bounty] Python port: largest all-ones square in a binary grid",
+      "title": "[bounty] micro-algorithm-xor-basis",
       "reward": "$25",
       "reward_usd": 25.0,
-      "labels": [],
+      "labels": [
+        "enhancement"
+      ],
       "categories": [
         "github"
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-19",
-      "url": "https://github.com/bad-antics/lateralus-lang/issues/2434",
+      "url": "https://github.com/bad-antics/lateralus-lang/issues/2474",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-b632b7b195b2",
+      "type": "bounty",
+      "repo": "bad-antics/lateralus-lang",
+      "title": "[bounty] stdlib.levenshtein tutorial",
+      "reward": "$25",
+      "reward_usd": 25.0,
+      "labels": [
+        "enhancement"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-19",
+      "url": "https://github.com/bad-antics/lateralus-lang/issues/2473",
       "source": "live_bounties.json"
     },
     {
@@ -572,10 +608,10 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-634f365a8948",
+      "id": "bounty-3b4bf0de430f",
       "type": "bounty",
       "repo": "bad-antics/lateralus-lang",
-      "title": "[bounty] stats.min_max_normalize rejects distinct values when the range is below 1e-12",
+      "title": "[bounty] Observable.concat emits the footer and completes before the first stream sends a row",
       "reward": "$10",
       "reward_usd": 10.0,
       "labels": [
@@ -586,7 +622,7 @@
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-19",
-      "url": "https://github.com/bad-antics/lateralus-lang/issues/2433",
+      "url": "https://github.com/bad-antics/lateralus-lang/issues/2479",
       "source": "live_bounties.json"
     },
     {
@@ -672,73 +708,29 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-cfa51fe698e2",
+      "id": "bounty-e3b75c86a472",
       "type": "bounty",
-      "repo": "relayhop/sn-monetization-runtime",
-      "title": "[radar] SN open bounty 2026-12-19T11:53",
-      "reward": "2,100 sats",
-      "reward_usd": 2.1,
+      "repo": "getdozer/dozer",
+      "title": "Create an Introductory Video for Dozer",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
       "labels": [
-        "radar",
-        "sn",
-        "bounty"
+        "\ud83d\udc8e Bounty"
       ],
       "categories": [
         "github",
-        "crypto"
+        "algora"
       ],
-      "platform": "GitHub Bounty",
+      "platform": "Algora",
       "updated": "2026-12-19",
-      "url": "https://github.com/relayhop/sn-monetization-runtime/issues/1479",
+      "url": "https://github.com/getdozer/dozer/issues/1631",
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-c2e2c67605dd",
+      "id": "bounty-15f4b63c371a",
       "type": "bounty",
-      "repo": "hanzoai/research",
-      "title": "Community bounty: Persistent local belief graphs and multimodal event evaluation",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [
-        "help wanted",
-        "bounty"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-19",
-      "url": "https://github.com/hanzoai/research/issues/6",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-b48659e52686",
-      "type": "bounty",
-      "repo": "hanzoai/engine",
-      "title": "Continuous batching, chunked prefill and latency-aware scheduling",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [
-        "help wanted",
-        "bounty",
-        "p1",
-        "perf",
-        "research",
-        "hip-1346"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-19",
-      "url": "https://github.com/hanzoai/engine/issues/56",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-9fa6118d0ddc",
-      "type": "bounty",
-      "repo": "dev-kp-eloper/BountyScout",
-      "title": "\ud83c\udfaf Bounty Alert: 15 New Opportunityies found",
+      "repo": "freedom-winds/BountyScout",
+      "title": "\ud83c\udfaf Bounty Alert: 9 New Opportunityies found",
       "reward": "Unspecified",
       "reward_usd": 0.0,
       "labels": [
@@ -749,35 +741,14 @@
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-19",
-      "url": "https://github.com/dev-kp-eloper/BountyScout/issues/1863",
+      "url": "https://github.com/freedom-winds/BountyScout/issues/1512",
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-cfa2d14cfb0a",
+      "id": "bounty-4c675b4bd4d2",
       "type": "bounty",
-      "repo": "yosemite01/stellar-creator-portfolio",
-      "title": "Bounty detail: optimistic application with rollback",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [
-        "Stellar Wave",
-        "frontend",
-        "UI/UX",
-        "difficulty: medium"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-19",
-      "url": "https://github.com/yosemite01/stellar-creator-portfolio/issues/1987",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-a145fab9b213",
-      "type": "bounty",
-      "repo": "NoFxAiOS/nofx",
-      "title": "[BOUNTY CLAIM] Show a compact Go package coverage table on fork and same-repo PRs",
+      "repo": "nick-transition/fitapp",
+      "title": "[Bounty Proposal] Share exercise search test cases between the plan picker and MCP",
       "reward": "Unspecified",
       "reward_usd": 0.0,
       "labels": [],
@@ -786,7 +757,41 @@
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-19",
-      "url": "https://github.com/NoFxAiOS/nofx/issues/1597",
+      "url": "https://github.com/nick-transition/fitapp/issues/227",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-2ac61d13abd9",
+      "type": "bounty",
+      "repo": "kyegomez/swarms",
+      "title": "[DOCS][BaseTool][Review a tested replay-safe local tool guide for the bounty program]",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-19",
+      "url": "https://github.com/kyegomez/swarms/issues/4486",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-50107b00ec98",
+      "type": "bounty",
+      "repo": "nick-transition/fitapp",
+      "title": "[Bounty Proposal] Use existing exercise entry IDs to edit a repeated session block precisely",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "bounty-proposal"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-19",
+      "url": "https://github.com/nick-transition/fitapp/issues/226",
       "source": "live_bounties.json"
     },
     {
@@ -804,7 +809,7 @@
         "crypto"
       ],
       "platform": "Lightning",
-      "updated": "2026-12-17",
+      "updated": "2026-12-19",
       "url": "https://github.com/PrimalHQ/primal-web-app/issues/133",
       "source": "live_bounties.json"
     },
