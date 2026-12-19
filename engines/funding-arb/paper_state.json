@@ -1,44 +1,39 @@
 {
   "started_at": "2026-12-05T06:05:02Z",
-  "last_updated": "2026-12-19T10:09:49Z",
+  "last_updated": "2026-12-19T12:14:16Z",
   "initial_capital_usd": 10000.0,
-  "equity_usd": 10228.1489,
-  "realized_funding_usd": 228.1489,
+  "equity_usd": 10230.7226,
+  "realized_funding_usd": 230.7226,
   "positions": [
     {
       "symbol": "PURR-PERP",
       "asset": "PURR",
       "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 3409.38,
-      "apy_pct": 824.21,
-      "accrued_usd": 7.7524,
-      "opened_at": "2026-12-19T10:09:49Z"
+      "notional_usd": 3410.24,
+      "apy_pct": 239.49,
+      "accrued_usd": 9.6859,
+      "opened_at": "2026-12-19T12:14:16Z"
     },
     {
       "symbol": "CASHCAT-PERP",
       "asset": "CASHCAT",
       "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 3409.38,
-      "apy_pct": 144.1,
-      "accrued_usd": 7.5365,
-      "opened_at": "2026-12-19T10:09:49Z"
+      "notional_usd": 3410.24,
+      "apy_pct": 68.34,
+      "accrued_usd": 8.0883,
+      "opened_at": "2026-12-19T12:14:16Z"
     },
     {
-      "symbol": "ZRO-PERP",
-      "asset": "ZRO",
+      "symbol": "BIO-PERP",
+      "asset": "BIO",
       "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 3409.38,
-      "apy_pct": 59.77,
+      "notional_usd": 3410.24,
+      "apy_pct": 49.94,
       "accrued_usd": 0.0,
-      "opened_at": "2026-12-19T10:09:49Z"
+      "opened_at": "2026-12-19T12:14:16Z"
     }
   ],
   "history": [
-    {
-      "timestamp": "2026-12-15T08:19:53Z",
-      "equity_usd": 10150.3871,
-      "accrued_tick_usd": 0.2398
-    },
     {
       "timestamp": "2026-12-15T10:15:17Z",
       "equity_usd": 10154.2509,
@@ -283,6 +278,11 @@
       "timestamp": "2026-12-19T10:09:49Z",
       "equity_usd": 10228.1489,
       "accrued_tick_usd": 7.4427
+    },
+    {
+      "timestamp": "2026-12-19T12:14:16Z",
+      "equity_usd": 10230.7226,
+      "accrued_tick_usd": 2.5737
     }
   ]
 }
