@@ -1,44 +1,39 @@
 {
   "started_at": "2026-12-05T06:05:02Z",
-  "last_updated": "2026-12-20T06:17:14Z",
+  "last_updated": "2026-12-20T08:13:50Z",
   "initial_capital_usd": 10000.0,
-  "equity_usd": 10258.2057,
-  "realized_funding_usd": 258.2057,
+  "equity_usd": 10258.4662,
+  "realized_funding_usd": 258.4662,
   "positions": [
     {
-      "symbol": "CASHCAT-PERP",
-      "asset": "CASHCAT",
+      "symbol": "PURR-PERP",
+      "asset": "PURR",
       "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 3419.4,
-      "apy_pct": 256.44,
+      "notional_usd": 3419.49,
+      "apy_pct": 275.24,
       "accrued_usd": 0.0,
-      "opened_at": "2026-12-20T06:17:14Z"
+      "opened_at": "2026-12-20T08:13:50Z"
     },
     {
-      "symbol": "XTEN-PERP",
-      "asset": "XTEN",
+      "symbol": "RUNE-PERP",
+      "asset": "RUNE",
       "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 3419.4,
-      "apy_pct": 83.28,
+      "notional_usd": 3419.49,
+      "apy_pct": 46.68,
       "accrued_usd": 0.0,
-      "opened_at": "2026-12-20T06:17:14Z"
+      "opened_at": "2026-12-20T08:13:50Z"
     },
     {
-      "symbol": "MEGA-PERP",
-      "asset": "MEGA",
+      "symbol": "STBL-PERP",
+      "asset": "STBL",
       "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 3419.4,
-      "apy_pct": 35.74,
+      "notional_usd": 3419.49,
+      "apy_pct": 31.09,
       "accrued_usd": 0.0,
-      "opened_at": "2026-12-20T06:17:14Z"
+      "opened_at": "2026-12-20T08:13:50Z"
     }
   ],
   "history": [
-    {
-      "timestamp": "2026-12-16T04:12:39Z",
-      "equity_usd": 10167.7615,
-      "accrued_tick_usd": 2.736
-    },
     {
       "timestamp": "2026-12-16T06:18:42Z",
       "equity_usd": 10172.2029,
@@ -283,6 +278,11 @@
       "timestamp": "2026-12-20T06:17:14Z",
       "equity_usd": 10258.2057,
       "accrued_tick_usd": 0.5828
+    },
+    {
+      "timestamp": "2026-12-20T08:13:50Z",
+      "equity_usd": 10258.4662,
+      "accrued_tick_usd": 0.2605
     }
   ]
 }
