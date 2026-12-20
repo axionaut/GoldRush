@@ -1,44 +1,39 @@
 {
   "started_at": "2026-12-05T06:05:02Z",
-  "last_updated": "2026-12-20T00:28:57Z",
+  "last_updated": "2026-12-20T02:14:42Z",
   "initial_capital_usd": 10000.0,
-  "equity_usd": 10254.5702,
-  "realized_funding_usd": 254.5702,
+  "equity_usd": 10256.5528,
+  "realized_funding_usd": 256.5528,
   "positions": [
-    {
-      "symbol": "PURR-PERP",
-      "asset": "PURR",
-      "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 3418.19,
-      "apy_pct": 482.07,
-      "accrued_usd": 9.48,
-      "opened_at": "2026-12-20T00:28:57Z"
-    },
     {
       "symbol": "CASHCAT-PERP",
       "asset": "CASHCAT",
       "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 3418.19,
-      "apy_pct": 258.06,
-      "accrued_usd": 0.0,
-      "opened_at": "2026-12-20T00:28:57Z"
+      "notional_usd": 3418.85,
+      "apy_pct": 134.19,
+      "accrued_usd": 0.923,
+      "opened_at": "2026-12-20T02:14:42Z"
+    },
+    {
+      "symbol": "PURR-PERP",
+      "asset": "PURR",
+      "venue": "Hyperliquid (Zero-KYC DEX)",
+      "notional_usd": 3418.85,
+      "apy_pct": 92.18,
+      "accrued_usd": 10.114,
+      "opened_at": "2026-12-20T02:14:42Z"
     },
     {
       "symbol": "BIO-PERP",
       "asset": "BIO",
       "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 3418.19,
-      "apy_pct": 108.58,
-      "accrued_usd": 0.0,
-      "opened_at": "2026-12-20T00:28:57Z"
+      "notional_usd": 3418.85,
+      "apy_pct": 61.88,
+      "accrued_usd": 0.4256,
+      "opened_at": "2026-12-20T02:14:42Z"
     }
   ],
   "history": [
-    {
-      "timestamp": "2026-12-15T22:14:08Z",
-      "equity_usd": 10164.5159,
-      "accrued_tick_usd": 2.7544
-    },
     {
       "timestamp": "2026-12-16T00:31:17Z",
       "equity_usd": 10164.8063,
@@ -283,6 +278,11 @@
       "timestamp": "2026-12-20T00:28:57Z",
       "equity_usd": 10254.5702,
       "accrued_tick_usd": 8.4698
+    },
+    {
+      "timestamp": "2026-12-20T02:14:42Z",
+      "equity_usd": 10256.5528,
+      "accrued_tick_usd": 1.9826
     }
   ]
 }
