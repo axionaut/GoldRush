@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-12-20T00:26:19Z",
-  "updated_at_display": "2026-12-20 00:26 UTC",
+  "updated_at": "2026-12-20T06:15:51Z",
+  "updated_at_display": "2026-12-20 06:15 UTC",
   "source": "live_bounties.json",
   "stats": {
-    "total_active_prize_pool_usd": 295850.01,
+    "total_active_prize_pool_usd": 296130.01,
     "hackathon_pool_usd": 235000,
-    "bounty_pool_usd": 60850.01,
-    "live_bounties_count": 34,
+    "bounty_pool_usd": 61130.01,
+    "live_bounties_count": 42,
     "hackathons_count": 5,
     "algora_count": 24,
     "crypto_count": 15,
-    "github_count": 34
+    "github_count": 42
   },
   "hackathons": [
     {
@@ -355,7 +355,7 @@
         "github"
       ],
       "platform": "Opire",
-      "updated": "2026-12-19",
+      "updated": "2026-12-20",
       "url": "https://github.com/microg/GmsCore/issues/2843",
       "source": "live_bounties.json"
     },
@@ -457,6 +457,90 @@
       "source": "live_bounties.json"
     },
     {
+      "id": "bounty-d1b323c87cac",
+      "type": "bounty",
+      "repo": "NoFxAiOS/nofx",
+      "title": "[BOUNTY][Docs] English version of the community bounty guide (bounty-guide.en.md)",
+      "reward": "$50",
+      "reward_usd": 50.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-20",
+      "url": "https://github.com/NoFxAiOS/nofx/issues/1611",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-77d2b744c79e",
+      "type": "bounty",
+      "repo": "freedom-winds/BountyScout",
+      "title": "\ud83c\udfaf Bounty Alert: 18 New Opportunityies found",
+      "reward": "$50",
+      "reward_usd": 50.0,
+      "labels": [
+        "bounty-alert"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-20",
+      "url": "https://github.com/freedom-winds/BountyScout/issues/1515",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-c9690d0a7804",
+      "type": "bounty",
+      "repo": "NoFxAiOS/nofx",
+      "title": "[BOUNTY CLAIM] Normalize trailing-slash routes and trailing-dot loopback hosts in web URL helpers",
+      "reward": "$50",
+      "reward_usd": 50.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-20",
+      "url": "https://github.com/NoFxAiOS/nofx/issues/1614",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-3f80e14de31d",
+      "type": "bounty",
+      "repo": "Rohank143/BountyScout",
+      "title": "\ud83c\udfaf Bounty Alert: 19 New Opportunityies found",
+      "reward": "$50",
+      "reward_usd": 50.0,
+      "labels": [
+        "bounty-alert"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-20",
+      "url": "https://github.com/Rohank143/BountyScout/issues/209",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-1e5eea2ca229",
+      "type": "bounty",
+      "repo": "NoFxAiOS/nofx",
+      "title": "[BOUNTY CLAIM] Fix stripLeadingIcons: astral-plane range without braces swallows ordinary titles and never matches real emoji",
+      "reward": "$50",
+      "reward_usd": 50.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-20",
+      "url": "https://github.com/NoFxAiOS/nofx/issues/1620",
+      "source": "live_bounties.json"
+    },
+    {
       "id": "bounty-9b60e213f2c2",
       "type": "bounty",
       "repo": "claude-builders-bounty/claude-builders-bounty",
@@ -514,21 +598,37 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-d9372e441183",
+      "id": "bounty-664b46c753cf",
       "type": "bounty",
-      "repo": "dev-kp-eloper/BountyScout",
-      "title": "\ud83c\udfaf Bounty Alert: 16 New Opportunityies found",
-      "reward": "$20",
-      "reward_usd": 20.0,
+      "repo": "bad-antics/lateralus-lang",
+      "title": "[bounty] Python port - batik fabric cutting with motif alignment",
+      "reward": "$25",
+      "reward_usd": 25.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-20",
+      "url": "https://github.com/bad-antics/lateralus-lang/issues/2532",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-79c175d6d6a3",
+      "type": "bounty",
+      "repo": "bad-antics/lateralus-lang",
+      "title": "[bounty] Python port \u2014 detect offsetting packing errors and overweight cartons",
+      "reward": "$25",
+      "reward_usd": 25.0,
       "labels": [
-        "bounty-alert"
+        "enhancement"
       ],
       "categories": [
         "github"
       ],
       "platform": "GitHub Bounty",
-      "updated": "2026-12-19",
-      "url": "https://github.com/dev-kp-eloper/BountyScout/issues/1866",
+      "updated": "2026-12-20",
+      "url": "https://github.com/bad-antics/lateralus-lang/issues/2431",
       "source": "live_bounties.json"
     },
     {
@@ -673,6 +773,25 @@
       "source": "live_bounties.json"
     },
     {
+      "id": "bounty-b1353e7e0442",
+      "type": "bounty",
+      "repo": "EquinoxCore-Foundation/equinox-core",
+      "title": "[BOUNTY: 3,000 EQX] Implement Air-Gapped Offline QR Transaction Signing in Flutter Mobile Wallet",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "enhancement",
+        "help wanted"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-20",
+      "url": "https://github.com/EquinoxCore-Foundation/equinox-core/issues/4",
+      "source": "live_bounties.json"
+    },
+    {
       "id": "bounty-fcbb41aa534b",
       "type": "bounty",
       "repo": "sunlabuiuc/PyHealth",
@@ -686,6 +805,27 @@
       "platform": "GitHub Bounty",
       "updated": "2026-12-20",
       "url": "https://github.com/sunlabuiuc/PyHealth/issues/1489",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-4618d423c46a",
+      "type": "bounty",
+      "repo": "LBD-Literature-Based-Discovery/conjecture-lab",
+      "title": "[Bounty \u00b7 10-Min First Claim] Literature & novelty audit for #4: Candidate 23rd genetically encoded amino acid (T1, CPU)",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "help wanted",
+        "good first issue",
+        "bounty",
+        "cpu-only"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-20",
+      "url": "https://github.com/LBD-Literature-Based-Discovery/conjecture-lab/issues/8",
       "source": "live_bounties.json"
     },
     {
