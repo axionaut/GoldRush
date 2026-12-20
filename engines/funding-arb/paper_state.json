@@ -1,44 +1,39 @@
 {
   "started_at": "2026-12-05T06:05:02Z",
-  "last_updated": "2026-12-20T12:14:03Z",
+  "last_updated": "2026-12-20T14:15:21Z",
   "initial_capital_usd": 10000.0,
-  "equity_usd": 10261.024,
-  "realized_funding_usd": 261.024,
+  "equity_usd": 10262.503,
+  "realized_funding_usd": 262.503,
   "positions": [
-    {
-      "symbol": "CASHCAT-PERP",
-      "asset": "CASHCAT",
-      "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 3420.34,
-      "apy_pct": 95.3,
-      "accrued_usd": 2.3098,
-      "opened_at": "2026-12-20T12:14:03Z"
-    },
     {
       "symbol": "PURR-PERP",
       "asset": "PURR",
       "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 3420.34,
-      "apy_pct": 46.35,
-      "accrued_usd": 0.0,
-      "opened_at": "2026-12-20T12:14:03Z"
+      "notional_usd": 3420.83,
+      "apy_pct": 76.75,
+      "accrued_usd": 0.6059,
+      "opened_at": "2026-12-20T14:15:21Z"
     },
     {
       "symbol": "STBL-PERP",
       "asset": "STBL",
       "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 3420.34,
-      "apy_pct": 38.14,
-      "accrued_usd": 0.0,
-      "opened_at": "2026-12-20T12:14:03Z"
+      "notional_usd": 3420.83,
+      "apy_pct": 72.15,
+      "accrued_usd": 0.5696,
+      "opened_at": "2026-12-20T14:15:21Z"
+    },
+    {
+      "symbol": "CASHCAT-PERP",
+      "asset": "CASHCAT",
+      "venue": "Hyperliquid (Zero-KYC DEX)",
+      "notional_usd": 3420.83,
+      "apy_pct": 38.45,
+      "accrued_usd": 2.6133,
+      "opened_at": "2026-12-20T14:15:21Z"
     }
   ],
   "history": [
-    {
-      "timestamp": "2026-12-16T10:11:33Z",
-      "equity_usd": 10174.696,
-      "accrued_tick_usd": 0.684
-    },
     {
       "timestamp": "2026-12-16T12:15:49Z",
       "equity_usd": 10174.9594,
@@ -283,6 +278,11 @@
       "timestamp": "2026-12-20T12:14:03Z",
       "equity_usd": 10261.024,
       "accrued_tick_usd": 2.3098
+    },
+    {
+      "timestamp": "2026-12-20T14:15:21Z",
+      "equity_usd": 10262.503,
+      "accrued_tick_usd": 1.479
     }
   ]
 }
