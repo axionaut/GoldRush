@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-12-20T12:12:59Z",
-  "updated_at_display": "2026-12-20 12:12 UTC",
+  "updated_at": "2026-12-20T18:12:21Z",
+  "updated_at_display": "2026-12-20 18:12 UTC",
   "source": "live_bounties.json",
   "stats": {
-    "total_active_prize_pool_usd": 295970.01,
+    "total_active_prize_pool_usd": 295805.01,
     "hackathon_pool_usd": 235000,
-    "bounty_pool_usd": 60970.01,
-    "live_bounties_count": 41,
+    "bounty_pool_usd": 60805.01,
+    "live_bounties_count": 35,
     "hackathons_count": 5,
-    "algora_count": 24,
+    "algora_count": 23,
     "crypto_count": 16,
-    "github_count": 41
+    "github_count": 35
   },
   "hackathons": [
     {
@@ -395,7 +395,7 @@
         "algora"
       ],
       "platform": "Algora",
-      "updated": "2026-12-19",
+      "updated": "2026-12-20",
       "url": "https://github.com/onyx-dot-app/onyx/issues/2281",
       "source": "live_bounties.json"
     },
@@ -457,22 +457,6 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-d901357f1f39",
-      "type": "bounty",
-      "repo": "NoFxAiOS/nofx",
-      "title": "[BOUNTY CLAIM] Give contributors working API and database entry points in the community guide",
-      "reward": "$50",
-      "reward_usd": 50.0,
-      "labels": [],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-20",
-      "url": "https://github.com/NoFxAiOS/nofx/issues/1625",
-      "source": "live_bounties.json"
-    },
-    {
       "id": "bounty-9b60e213f2c2",
       "type": "bounty",
       "repo": "claude-builders-bounty/claude-builders-bounty",
@@ -488,7 +472,7 @@
         "github"
       ],
       "platform": "Opire",
-      "updated": "2026-12-19",
+      "updated": "2026-12-20",
       "url": "https://github.com/claude-builders-bounty/claude-builders-bounty/issues/1",
       "source": "live_bounties.json"
     },
@@ -513,64 +497,13 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-72c326bbb60c",
+      "id": "bounty-c8d501c9f2a1",
       "type": "bounty",
-      "repo": "xpex-systems-ai/GXEON-Wallet-Command-Center",
-      "title": "Money Truth: reconcile Stripe LIVE orders and prove first external buyer checkout\u2192credits\u2192delivery",
-      "reward": "$50",
-      "reward_usd": 50.0,
-      "labels": [],
-      "categories": [
-        "github",
-        "algora"
-      ],
-      "platform": "Algora",
-      "updated": "2026-11-04",
-      "url": "https://github.com/xpex-systems-ai/GXEON-Wallet-Command-Center/issues/57",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-e911deb4cf64",
-      "type": "bounty",
-      "repo": "bad-antics/lateralus-lang",
-      "title": "[bounty] Python port \u2014 Mandelbrot escape-time checksum",
+      "repo": "siccfo/sic-escrow",
+      "title": "Bounty P1 (25 USDC): Public integration of sic-escrow-mcp with a popular agent framework",
       "reward": "$25",
       "reward_usd": 25.0,
-      "labels": [],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-20",
-      "url": "https://github.com/bad-antics/lateralus-lang/issues/2575",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-eb2795cc47eb",
-      "type": "bounty",
-      "repo": "bad-antics/lateralus-lang",
-      "title": "[bounty] Python port of a fixed-gear bicycle skid patch calculator",
-      "reward": "$25",
-      "reward_usd": 25.0,
-      "labels": [],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-20",
-      "url": "https://github.com/bad-antics/lateralus-lang/issues/2579",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-b60d522ae8cc",
-      "type": "bounty",
-      "repo": "relayhop/sn-monetization-runtime",
-      "title": "[radar] SN open bounty 2026-12-20T11:58",
-      "reward": "20,000 sats",
-      "reward_usd": 20.0,
       "labels": [
-        "radar",
-        "sn",
         "bounty"
       ],
       "categories": [
@@ -579,7 +512,7 @@
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-20",
-      "url": "https://github.com/relayhop/sn-monetization-runtime/issues/1480",
+      "url": "https://github.com/siccfo/sic-escrow/issues/111",
       "source": "live_bounties.json"
     },
     {
@@ -642,26 +575,10 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-f63b0d9d11cf",
+      "id": "bounty-77132d68c4aa",
       "type": "bounty",
       "repo": "bad-antics/lateralus-lang",
-      "title": "[bounty] Python lexer consumes the next line after a doubled opening brace in a string",
-      "reward": "$10",
-      "reward_usd": 10.0,
-      "labels": [],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-20",
-      "url": "https://github.com/bad-antics/lateralus-lang/issues/2573",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-a6c488ef9082",
-      "type": "bounty",
-      "repo": "bad-antics/lateralus-lang",
-      "title": "[Bug]: [bounty] normal_cdf reports zero probability within one standard deviation for large finite scales",
+      "title": "[bounty] Linter flags empty dictionary assignments as empty blocks",
       "reward": "$10",
       "reward_usd": 10.0,
       "labels": [
@@ -672,7 +589,7 @@
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-20",
-      "url": "https://github.com/bad-antics/lateralus-lang/issues/2564",
+      "url": "https://github.com/bad-antics/lateralus-lang/issues/2611",
       "source": "live_bounties.json"
     },
     {
@@ -714,27 +631,6 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-4427f259b87a",
-      "type": "bounty",
-      "repo": "CodyTseng/jumble",
-      "title": "synchronization between two jumble pages without needing to refresh the page",
-      "reward": "10,000 sats",
-      "reward_usd": 10.0,
-      "labels": [
-        "type:enhancement",
-        "status:todo",
-        "priority:P2"
-      ],
-      "categories": [
-        "github",
-        "crypto"
-      ],
-      "platform": "Lightning",
-      "updated": "2026-11-16",
-      "url": "https://github.com/CodyTseng/jumble/issues/112",
-      "source": "live_bounties.json"
-    },
-    {
       "id": "bounty-75e6e6300998",
       "type": "bounty",
       "repo": "PG-AGI/toingg-jarvis",
@@ -758,28 +654,10 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-02a4e226f58a",
+      "id": "bounty-d143585d4e2e",
       "type": "bounty",
-      "repo": "Rohank143/BountyScout",
-      "title": "\ud83c\udfaf Bounty Alert: 17 New Opportunityies found",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [
-        "bounty-alert"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-20",
-      "url": "https://github.com/Rohank143/BountyScout/issues/210",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-b3245c1440a8",
-      "type": "bounty",
-      "repo": "tradermarketcap/tradermarketcap-open",
-      "title": "Trade on the Slipway practice exchange (first 30 bots, up to 10 RESET each)",
+      "repo": "SPLURT-Station/S.P.L.U.R.T-tg",
+      "title": "[BOUNTY] Suggestion #1390",
       "reward": "Unspecified",
       "reward_usd": 0.0,
       "labels": [
@@ -790,25 +668,25 @@
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-20",
-      "url": "https://github.com/tradermarketcap/tradermarketcap-open/issues/159",
+      "url": "https://github.com/SPLURT-Station/S.P.L.U.R.T-tg/issues/1480",
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-bb78eebb6cd0",
+      "id": "bounty-977bf27bfb58",
       "type": "bounty",
-      "repo": "freedom-winds/BountyScout",
-      "title": "\ud83c\udfaf Bounty Alert: 22 New Opportunityies found",
+      "repo": "bad-antics/lateralus-lang",
+      "title": "[bounty] Python codegen reuses a list default across calls, carrying the previous subtotal into the next invoice",
       "reward": "Unspecified",
       "reward_usd": 0.0,
       "labels": [
-        "bounty-alert"
+        "bug"
       ],
       "categories": [
         "github"
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-20",
-      "url": "https://github.com/freedom-winds/BountyScout/issues/1516",
+      "url": "https://github.com/bad-antics/lateralus-lang/issues/2613",
       "source": "live_bounties.json"
     },
     {
@@ -904,6 +782,27 @@
       "platform": "Algora",
       "updated": "2026-12-05",
       "url": "https://github.com/anatolykoptev/go-job/issues/348",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-4427f259b87a",
+      "type": "bounty",
+      "repo": "CodyTseng/jumble",
+      "title": "synchronization between two jumble pages without needing to refresh the page",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "type:enhancement",
+        "status:todo",
+        "priority:P2"
+      ],
+      "categories": [
+        "github",
+        "crypto"
+      ],
+      "platform": "Lightning",
+      "updated": "2026-11-16",
+      "url": "https://github.com/CodyTseng/jumble/issues/112",
       "source": "live_bounties.json"
     },
     {
