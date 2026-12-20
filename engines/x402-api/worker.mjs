@@ -20,6 +20,12 @@ import {
   WALLET_APPROVALS_PRICE_USDC_UNITS,
   createTxGuardRoutes,
 } from "./tx_guard.mjs";
+import {
+  REDACT_BATCH_PRICE_USDC_UNITS,
+  REPO_AUDIT_DEEP_PRICE_USDC_UNITS,
+  TOKEN_RUG_DOSSIER_PRICE_USDC_UNITS,
+  createV5HighTicketRoutes,
+} from "./v5_high_ticket.mjs";
 
 export const DEFAULT_FACILITATOR_URL = "https://facilitator.payai.network";
 export const CDP_FACILITATOR_URL = "https://api.cdp.coinbase.com/platform/v2/x402";
@@ -35,7 +41,13 @@ export const MICRO_PRICE_USDC_UNITS = "1000"; // $0.001 USDC (6 decimals)
 export const BATCH_PRICE_USDC_UNITS = "100000"; // $0.10 USDC
 export const REPO_BUNDLE_PRICE_USDC_UNITS = "250000"; // $0.25 USDC
 export const DOSSIER_PRICE_USDC_UNITS = "500000"; // $0.50 USDC
-export { TX_GUARD_PRICE_USDC_UNITS, WALLET_APPROVALS_PRICE_USDC_UNITS };
+export {
+  TX_GUARD_PRICE_USDC_UNITS,
+  WALLET_APPROVALS_PRICE_USDC_UNITS,
+  REDACT_BATCH_PRICE_USDC_UNITS,
+  REPO_AUDIT_DEEP_PRICE_USDC_UNITS,
+  TOKEN_RUG_DOSSIER_PRICE_USDC_UNITS,
+};
 export const MCP_REGISTRY_AUTH_PATH = "/.well-known/mcp-registry-auth";
 export const MCP_REGISTRY_AUTH_LINE =
   "v=MCPv1; k=ed25519; p=oqocD0zgsxap6N1YQg9Z0clkHgjbee7sP6USU7sS9Gw=";
@@ -1617,11 +1629,18 @@ const {
   WALLET_APPROVALS_PRICE_USDC_UNITS,
 });
 
+const { V5_HIGH_TICKET_ROUTES } = createV5HighTicketRoutes({
+  fetchJsonWithTimeout,
+  roundTo,
+  EVM_ADDRESS_RE,
+});
+
 export const PAID_ROUTES = {
   ...CORE_PAID_ROUTES,
   ...V3_PAID_ROUTES,
   ...V4_PAID_ROUTES,
   ...TX_GUARD_PAID_ROUTES,
+  ...V5_HIGH_TICKET_ROUTES,
 };
 
 export function buildBazaarExtension(routeSpec) {
@@ -1889,7 +1908,7 @@ export function buildOpenApiDocument(requestUrl, config) {
       description:
         "Machine-to-machine paid token/batch honeypot audits, full GitHub repo supply-chain & OSV CVE bundles, contract trust dossiers, DEX liquidity screener, URL-to-Markdown + injection firewall, DNS/RDAP domain intel, Skill Shield MCP, and live DeFi/perp telemetry over HTTP 402 (x402 v2).",
       "x-guidance":
-        "Paid /v1/* and /mcp tools/call endpoints accept x402 v2 Base USDC (eip155:8453): $0.001 USDC (/v1/price, /v1/wallet-balance, /v1/dex-screener, /v1/domain-intel, /v1/redact), $0.002 USDC (/v1/token-safety, /v1/web-markdown, /v1/scan/*, /mcp), $0.005 USDC (/v1/funding-arb, /v1/defi-yield, /v1/l2-gas, /v1/spot-arb, /v1/bounties, /v1/snapshot), and high-ticket composite bundles $0.10-$0.50 USDC (/v1/batch-token-shield, /v1/repo-security-bundle, /v1/contract-trust-dossier).",
+        "Paid /v1/* and /mcp tools/call endpoints accept x402 v2 Base USDC (eip155:8453): $0.001 USDC (/v1/price, /v1/wallet-balance, /v1/dex-screener, /v1/domain-intel, /v1/redact), $0.002 USDC (/v1/token-safety, /v1/web-markdown, /v1/scan/*, /mcp), $0.005 USDC (/v1/funding-arb, /v1/defi-yield, /v1/l2-gas, /v1/spot-arb, /v1/bounties, /v1/snapshot), $0.02-$0.05 USDC pro security/compliance audits (/v1/redact-batch, /v1/tx-sign-guard, /v1/repo-audit-deep, /v1/token-rug-dossier), and high-ticket composite bundles $0.10-$0.50 USDC (/v1/batch-token-shield, /v1/repo-security-bundle, /v1/contract-trust-dossier).",
     },
     ...(config.ownershipProof
       ? { "x-discovery": { ownershipProofs: [config.ownershipProof] } }
@@ -2811,6 +2830,7 @@ export function createHandler({ fetchImpl } = {}) {
     if (
       request.method === "GET" &&
       (url.pathname === "/" ||
+        url.pathname === "/v1/catalog" ||
         url.pathname === "/.well-known/x402" ||
         url.pathname === "/.well-known/x402.json")
     ) {
@@ -2896,6 +2916,17 @@ export function createHandler({ fetchImpl } = {}) {
                 .filter((r) => getRoutePriceUnits(r, config) === config.amount)
                 .map((r) => r.path),
             },
+            pro: {
+              priceUsd: "0.020000-0.050000",
+              minAmount: REDACT_BATCH_PRICE_USDC_UNITS,
+              maxAmount: TOKEN_RUG_DOSSIER_PRICE_USDC_UNITS,
+              routes: Object.values(PAID_ROUTES)
+                .filter((r) => {
+                  const amt = Number(getRoutePriceUnits(r, config));
+                  return amt >= Number(REDACT_BATCH_PRICE_USDC_UNITS) && amt <= Number(TOKEN_RUG_DOSSIER_PRICE_USDC_UNITS);
+                })
+                .map((r) => r.path),
+            },
             highTicket: {
               priceUsd: "0.100000-0.500000",
               minAmount: BATCH_PRICE_USDC_UNITS,
@@ -2927,7 +2958,7 @@ export function createHandler({ fetchImpl } = {}) {
         `> Paid Base USDC (x402 v2) API & MCP server for AI agents: batch token safety audits ($0.10), GitHub repo security & CVE bundles ($0.25), contract trust dossiers ($0.50), EVM honeypot audits, DEX liquidity/sentiment, URL-to-Markdown + prompt-injection checks, DNS/RDAP domain trust, Skill Shield firewall, and live DeFi/perp telemetry.`,
         "",
         `- Protocol: x402 v2 (exact, EIP-3009 USDC on Base ${config.network})`,
-        `- Tiers: $0.001 USDC (${MICRO_PRICE_USDC_UNITS} units), $0.002 USDC (${SAFETY_PRICE_USDC_UNITS} units), $0.005 USDC (${config.amount} units), $0.10-$0.50 high-ticket composites (${BATCH_PRICE_USDC_UNITS}-${DOSSIER_PRICE_USDC_UNITS} units) on ${config.asset}`,
+        `- Tiers: $0.001 USDC (${MICRO_PRICE_USDC_UNITS} units), $0.002 USDC (${SAFETY_PRICE_USDC_UNITS} units), $0.005 USDC (${config.amount} units), $0.02-$0.05 pro audits (${REDACT_BATCH_PRICE_USDC_UNITS}-${TOKEN_RUG_DOSSIER_PRICE_USDC_UNITS} units), $0.10-$0.50 high-ticket composites (${BATCH_PRICE_USDC_UNITS}-${DOSSIER_PRICE_USDC_UNITS} units) on ${config.asset}`,
         `- Gasless Facilitator: ${config.facilitatorUrl} (auto-fallback: ${config.fallbackFacilitatorUrl || "none"})`,
         `- PayTo: ${config.payTo.address}`,
         `- Machine Discovery JSON: ${url.origin}/.well-known/x402`,

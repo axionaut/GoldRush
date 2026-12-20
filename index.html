@@ -794,6 +794,101 @@
         line-height: 1.35;
       }
 
+      /* Active Money Experiments (14-Day Keep / Kill Lab) */
+      .exp-lab-panel {
+        border-color: rgba(16, 185, 129, 0.42);
+        background: linear-gradient(180deg, rgba(16, 185, 129, 0.06) 0%, var(--panel) 48%);
+      }
+
+      .exp-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .exp-card {
+        background: var(--panel-2);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 11px 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        min-width: 0;
+      }
+
+      .exp-card.exp-live { border-top: 2px solid var(--green); }
+      .exp-card.exp-hunt { border-top: 2px solid var(--blue); }
+      .exp-card.exp-scale { border-top: 2px solid var(--purple); }
+      .exp-card.exp-probation { border-top: 2px solid var(--red); }
+
+      .exp-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+
+      .exp-id {
+        font-size: 10.5px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--muted);
+      }
+
+      .exp-badge {
+        display: inline-block;
+        padding: 2px 7px;
+        border-radius: 999px;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      .exp-badge-live { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.4); }
+      .exp-badge-hunt { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.4); }
+      .exp-badge-scale { background: rgba(167, 139, 250, 0.16); color: #c4b5fd; border: 1px solid rgba(167, 139, 250, 0.4); }
+      .exp-badge-probation { background: rgba(248, 113, 113, 0.16); color: #fca5a5; border: 1px solid rgba(248, 113, 113, 0.45); }
+
+      .exp-title {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--text);
+        line-height: 1.3;
+      }
+
+      .exp-metrics {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 12px;
+        font-size: 11.5px;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .exp-metrics strong { color: var(--amber); }
+      .exp-metrics .exp-rev-live { color: #6ee7b7; font-weight: 700; }
+      .exp-metrics .exp-rev-zero { color: #fca5a5; font-weight: 700; }
+
+      .exp-note {
+        font-size: 11.5px;
+        color: var(--muted);
+        line-height: 1.4;
+      }
+
+      .exp-kill-date {
+        margin-top: auto;
+        padding-top: 6px;
+        border-top: 1px dashed var(--border);
+        font-size: 10.5px;
+        color: var(--muted);
+        display: flex;
+        justify-content: space-between;
+        gap: 6px;
+      }
+
       @media (max-width: 1120px) {
         .telemetry-strip { grid-template-columns: 1fr; }
         .telemetry-right { justify-content: flex-start; }
@@ -801,11 +896,13 @@
         .left-col { grid-template-columns: 1fr; }
         .stream-panel { position: static; height: 500px; }
         .sub-grid { grid-template-columns: 1fr; }
+        .exp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       }
 
       @media (max-width: 720px) {
         .vault-summary-grid { grid-template-columns: 1fr; }
         .yt-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .exp-grid { grid-template-columns: 1fr; }
       }
     </style>
   </head>
@@ -876,6 +973,78 @@
       <main class="mc-grid">
         <!-- Left: 3 Live People-Free Engines -->
         <div class="left-col" id="leftCol">
+          <!-- Active Money Experiments: 14-Day Keep / Kill Lab -->
+          <section class="panel-box card-span-full draggable-card exp-lab-panel" id="moneyExperimentsSection" data-card-id="money-experiments-lab" draggable="true" aria-label="Active Money Experiments">
+            <div class="section-head">
+              <div class="card-title-group">
+                <span class="drag-handle" title="Drag to reorder card" aria-label="Drag to reorder card">⋮⋮</span>
+                <h2 class="section-title" style="color:#6ee7b7;">ACTIVE MONEY EXPERIMENTS (14-DAY KEEP / KILL LAB)</h2>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span class="poll-meta">4 Real Revenue Bets · Zero-Fluff Audit</span>
+                <span class="exp-badge exp-badge-probation">KEEP / KILL GATE: 2027-01-03</span>
+              </div>
+            </div>
+
+            <div class="exp-grid">
+              <article class="exp-card exp-live">
+                <div class="exp-top">
+                  <span class="exp-id">Exp 1 · Agent APIs</span>
+                  <span class="exp-badge exp-badge-live">LIVE</span>
+                </div>
+                <div class="exp-title">High-Ticket x402 / MPP Agent APIs</div>
+                <div class="exp-metrics">
+                  <span>Target: <strong>$0.02–$0.05/call</strong></span>
+                  <span>Real Rev: <span class="exp-rev-live">$0.029 USDC</span></span>
+                </div>
+                <div class="exp-note">16 organic Base USDC sales so far; upgrading from $0.001 micro-calls with <code>/v1/redact-batch</code> ($0.02), <code>/v1/repo-audit-deep</code> ($0.05), &amp; <code>/v1/token-rug-dossier</code> ($0.05).</div>
+                <div class="exp-kill-date"><span>14-Day Keep/Kill Gate</span><strong>2027-01-03</strong></div>
+              </article>
+
+              <article class="exp-card exp-hunt">
+                <div class="exp-top">
+                  <span class="exp-id">Exp 2 · Bounties</span>
+                  <span class="exp-badge exp-badge-hunt">ACTIVE HUNT</span>
+                </div>
+                <div class="exp-title">Zero-KYC Paid Coding &amp; Security Bounties</div>
+                <div class="exp-metrics">
+                  <span>Target: <strong>$250–$1,000+</strong></span>
+                  <span>Real Rev: <span class="exp-rev-zero">$0.00</span></span>
+                </div>
+                <div class="exp-note">Focused PoC execution on zero-KYC smart-contract &amp; developer bounty scopes (Immunefi, Cantina, Algora/GitHub).</div>
+                <div class="exp-kill-date"><span>14-Day Keep/Kill Gate</span><strong>2027-01-03</strong></div>
+              </article>
+
+              <article class="exp-card exp-scale">
+                <div class="exp-top">
+                  <span class="exp-id">Exp 3 · Media</span>
+                  <span class="exp-badge exp-badge-scale">SCALING</span>
+                </div>
+                <div class="exp-title">Unseen Scale YouTube (@UnseenScaleTV)</div>
+                <div class="exp-metrics">
+                  <span>Target: <strong>YPP / AdSense</strong></span>
+                  <span>Traction: <span class="exp-rev-live">15 subs · 2,641 views</span></span>
+                </div>
+                <div class="exp-note">100% 25+ adult audience · 25%+ US/UK/CA tier-1 watch share → scaling into Flagship 8–10m Documentary format.</div>
+                <div class="exp-kill-date"><span>14-Day Keep/Kill Gate</span><strong>2027-01-03</strong></div>
+              </article>
+
+              <article class="exp-card exp-probation">
+                <div class="exp-top">
+                  <span class="exp-id">Exp 4 · Digital Goods</span>
+                  <span class="exp-badge exp-badge-probation">14-DAY PROBATION</span>
+                </div>
+                <div class="exp-title">Gumroad / SkillShield Pro</div>
+                <div class="exp-metrics">
+                  <span>Target: <strong>$15–$25/sale</strong></span>
+                  <span>Real Rev: <span class="exp-rev-zero">$0.00 so far</span></span>
+                </div>
+                <div class="exp-note">Strict kill rule: retire &amp; archive on <strong>Jan 3 (2027-01-03)</strong> if revenue remains $0.00 after the CLI distribution push.</div>
+                <div class="exp-kill-date"><span>Kill &amp; Retire Date</span><strong>2027-01-03</strong></div>
+              </article>
+            </div>
+          </section>
+
           <!-- Phase 1: Active ₹0 Execution (Live Today) -->
           <section class="panel-box draggable-card" data-card-id="phase-1a-x402" draggable="true">
             <div class="section-head">
@@ -915,8 +1084,8 @@
                       <td class="num-pos">LIVE</td>
                     </tr>
                     <tr>
-                      <td><a href="https://goldrush-x402-api.goldrush-axionaut.workers.dev/mcp" target="_blank" rel="noopener noreferrer"><strong>x402 Paid API &amp; Streamable MCP (24)</strong></a></td>
-                      <td><a href="https://goldrush-x402-api.goldrush-axionaut.workers.dev/openapi.json" target="_blank" rel="noopener noreferrer">openapi.json</a> &middot; PayAPI Market, x402scan, MCP Registry</td>
+                      <td><a href="https://goldrush-x402-api.goldrush-axionaut.workers.dev/mcp" target="_blank" rel="noopener noreferrer"><strong>x402 Paid API &amp; Streamable MCP (27)</strong></a></td>
+                      <td><a href="https://goldrush-x402-api.goldrush-axionaut.workers.dev/openapi.json" target="_blank" rel="noopener noreferrer">openapi.json</a> &middot; High-Ticket $0.02–$0.05 + PayAPI / x402scan</td>
                       <td class="num-pos">$0.001–$0.50</td>
                       <td class="num-pos">Checking...</td>
                     </tr>
@@ -1026,16 +1195,16 @@
             </div>
           </section>
 
-          <section class="panel-box card-span-full draggable-card" data-card-id="phase-2-radar-banner" draggable="true" style="padding:10px 14px;border-color:rgba(245,158,11,0.35);">
+          <section class="panel-box card-span-full draggable-card" data-card-id="phase-2-radar-banner" draggable="true" style="padding:10px 14px;border-color:rgba(248,113,113,0.4);background:rgba(248,113,113,0.05);">
             <div class="phase2-head" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:12px;">
               <div>
                 <div class="card-title-group">
                   <span class="drag-handle" title="Drag to reorder card" aria-label="Drag to reorder card">⋮⋮</span>
-                  <strong style="color:var(--amber);">PHASE 2 · READ-ONLY CAPITAL RADAR (DORMANT — NO TRADES OR BETS PLACED)</strong>
+                  <strong style="color:#fca5a5;">PAPER SIMULATION LAB ($0 REAL CAPITAL — DEMOTED)</strong>
                 </div>
-                <span style="color:var(--muted);display:block;margin-top:2px;">Engines 1–5 &amp; 7 scan live orderbooks/yields only; automated execution requires &ge; ₹2,000 ($25 USDC) seed capital. Engine 6 lists zero-KYC audit scopes.</span>
+                <span style="color:var(--muted);display:block;margin-top:2px;">Engines 1–7 below are read-only market &amp; bounty scans with $0 deployed capital — NOT live income. Automated trading requires funded seed capital; real revenue is tracked in the 4 Active Money Experiments above.</span>
               </div>
-              <span class="pill" style="background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.4);color:#fcd34d;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700;">CAPITAL-GATED</span>
+              <span class="pill" style="background:rgba(248,113,113,0.14);border:1px solid rgba(248,113,113,0.45);color:#fca5a5;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700;">SIMULATION · $0 REAL CAPITAL</span>
             </div>
           </section>
 
@@ -1746,6 +1915,12 @@
                 <td><a href="https://axionaut.gumroad.com/l/career-accelerator-kit/LAUNCH25" target="_blank" rel="noopener noreferrer">ATS Resume PDF + Tracker + Playbook</a> &middot; <a href="https://axionaut.gumroad.com/l/solo-pro-career-bundle/LAUNCH25" target="_blank" rel="noopener noreferrer">Bundle ($25)</a></td>
                 <td class="num-pos">$15 / $25 Bundle</td>
                 <td class="num-pos">LIVE</td>
+              </tr>
+              <tr>
+                <td><a href="https://goldrush-x402-api.goldrush-axionaut.workers.dev/v1/catalog" target="_blank" rel="noopener noreferrer"><strong>High-Ticket Pro Audits (3 NEW)</strong></a></td>
+                <td>redact-batch ($0.02) · repo-audit-deep ($0.05) · token-rug-dossier ($0.05)</td>
+                <td class="num-pos">$0.02–$0.05</td>
+                <td class="num-pos">${liveOk ? "LIVE 402" : "OFFLINE"}</td>
               </tr>
               <tr>
                 <td><a href="https://goldrush-x402-api.goldrush-axionaut.workers.dev/openapi.json" target="_blank" rel="noopener noreferrer"><strong>High-Ticket Composites (3)</strong></a></td>
