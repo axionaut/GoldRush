@@ -1,6 +1,6 @@
 {
   "engine": "spot-arb",
-  "updated_at": "2026-12-19T22:09:37Z",
+  "updated_at": "2026-12-20T00:28:57Z",
   "fee_assumption_pct": 0.2,
   "venues_status": {
     "Hyperliquid": "OK (6 assets)",
@@ -9,18 +9,18 @@
   },
   "spreads": [
     {
-      "asset": "AVAX",
+      "asset": "LINK",
       "buy_venue": "Kraken",
-      "buy_price": 6.123,
-      "sell_venue": "Coinbase",
-      "sell_price": 6.129,
-      "gross_spread_pct": 0.098,
-      "net_spread_pct": -0.102,
+      "buy_price": 7.8801,
+      "sell_venue": "Hyperliquid",
+      "sell_price": 7.8878,
+      "gross_spread_pct": 0.0977,
+      "net_spread_pct": -0.1023,
       "actionable": false,
       "quotes": {
-        "Kraken": 6.123,
-        "Hyperliquid": 6.126,
-        "Coinbase": 6.129
+        "Kraken": 7.8801,
+        "Coinbase": 7.881,
+        "Hyperliquid": 7.8878
       }
     },
     {
@@ -28,74 +28,74 @@
       "buy_venue": "Kraken",
       "buy_price": 0.0499,
       "sell_venue": "Hyperliquid",
-      "sell_price": 0.0499,
-      "gross_spread_pct": 0.087,
-      "net_spread_pct": -0.113,
+      "sell_price": 0.05,
+      "gross_spread_pct": 0.0761,
+      "net_spread_pct": -0.1239,
       "actionable": false,
       "quotes": {
         "Kraken": 0.0499,
-        "Coinbase": 0.0499,
-        "Hyperliquid": 0.0499
-      }
-    },
-    {
-      "asset": "LINK",
-      "buy_venue": "Kraken",
-      "buy_price": 7.8807,
-      "sell_venue": "Hyperliquid",
-      "sell_price": 7.8871,
-      "gross_spread_pct": 0.0811,
-      "net_spread_pct": -0.1189,
-      "actionable": false,
-      "quotes": {
-        "Kraken": 7.8807,
-        "Coinbase": 7.883,
-        "Hyperliquid": 7.8871
+        "Coinbase": 0.05,
+        "Hyperliquid": 0.05
       }
     },
     {
       "asset": "BTC",
-      "buy_venue": "Kraken",
-      "buy_price": 47018.4,
+      "buy_venue": "Coinbase",
+      "buy_price": 46841.88,
       "sell_venue": "Hyperliquid",
-      "sell_price": 47039.5,
-      "gross_spread_pct": 0.0449,
-      "net_spread_pct": -0.1551,
+      "sell_price": 46875.5,
+      "gross_spread_pct": 0.0718,
+      "net_spread_pct": -0.1282,
       "actionable": false,
       "quotes": {
-        "Kraken": 47018.4,
-        "Coinbase": 47019.92,
-        "Hyperliquid": 47039.5
+        "Coinbase": 46841.88,
+        "Kraken": 46851.3,
+        "Hyperliquid": 46875.5
+      }
+    },
+    {
+      "asset": "AVAX",
+      "buy_venue": "Kraken",
+      "buy_price": 6.123,
+      "sell_venue": "Hyperliquid",
+      "sell_price": 6.1272,
+      "gross_spread_pct": 0.0686,
+      "net_spread_pct": -0.1314,
+      "actionable": false,
+      "quotes": {
+        "Kraken": 6.123,
+        "Coinbase": 6.127,
+        "Hyperliquid": 6.1272
+      }
+    },
+    {
+      "asset": "ETH",
+      "buy_venue": "Coinbase",
+      "buy_price": 1558.57,
+      "sell_venue": "Hyperliquid",
+      "sell_price": 1559.55,
+      "gross_spread_pct": 0.0629,
+      "net_spread_pct": -0.1371,
+      "actionable": false,
+      "quotes": {
+        "Coinbase": 1558.57,
+        "Kraken": 1558.87,
+        "Hyperliquid": 1559.55
       }
     },
     {
       "asset": "SOL",
       "buy_venue": "Kraken",
-      "buy_price": 60.12,
+      "buy_price": 60.06,
       "sell_venue": "Hyperliquid",
-      "sell_price": 60.1455,
-      "gross_spread_pct": 0.0424,
-      "net_spread_pct": -0.1576,
+      "sell_price": 60.0745,
+      "gross_spread_pct": 0.0241,
+      "net_spread_pct": -0.1759,
       "actionable": false,
       "quotes": {
-        "Kraken": 60.12,
-        "Coinbase": 60.14,
-        "Hyperliquid": 60.1455
-      }
-    },
-    {
-      "asset": "ETH",
-      "buy_venue": "Kraken",
-      "buy_price": 1554.86,
-      "sell_venue": "Hyperliquid",
-      "sell_price": 1555.15,
-      "gross_spread_pct": 0.0187,
-      "net_spread_pct": -0.1813,
-      "actionable": false,
-      "quotes": {
-        "Kraken": 1554.86,
-        "Coinbase": 1554.99,
-        "Hyperliquid": 1555.15
+        "Kraken": 60.06,
+        "Coinbase": 60.06,
+        "Hyperliquid": 60.0745
       }
     }
   ]
