@@ -1,35 +1,21 @@
 {
   "started_at": "2026-12-05T06:05:02Z",
-  "last_updated": "2026-12-21T18:13:27Z",
+  "last_updated": "2026-12-21T20:11:40Z",
   "initial_capital_usd": 10000.0,
-  "equity_usd": 10280.0441,
-  "realized_funding_usd": 280.0441,
+  "equity_usd": 10281.2761,
+  "realized_funding_usd": 281.2761,
   "positions": [
     {
       "symbol": "USELESS-PERP",
       "asset": "USELESS",
       "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 5139.89,
-      "apy_pct": 10.95,
-      "accrued_usd": 4.9835,
-      "opened_at": "2026-12-21T16:12:44Z"
-    },
-    {
-      "symbol": "PURR-PERP",
-      "asset": "PURR",
-      "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 5139.89,
-      "apy_pct": 10.95,
-      "accrued_usd": 1.314,
-      "opened_at": "2026-12-21T16:12:44Z"
+      "notional_usd": 10281.28,
+      "apy_pct": 95.61,
+      "accrued_usd": 6.0889,
+      "opened_at": "2026-12-21T20:11:40Z"
     }
   ],
   "history": [
-    {
-      "timestamp": "2026-12-17T16:12:31Z",
-      "equity_usd": 10187.8927,
-      "accrued_tick_usd": 0.2579
-    },
     {
       "timestamp": "2026-12-17T18:11:59Z",
       "equity_usd": 10195.5841,
@@ -274,6 +260,11 @@
       "timestamp": "2026-12-21T18:13:27Z",
       "equity_usd": 10280.0441,
       "accrued_tick_usd": 0.2585
+    },
+    {
+      "timestamp": "2026-12-21T20:11:40Z",
+      "equity_usd": 10281.2761,
+      "accrued_tick_usd": 1.232
     }
   ]
 }
