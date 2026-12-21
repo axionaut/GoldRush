@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-12-21T12:15:04Z",
-  "updated_at_display": "2026-12-21 12:15 UTC",
+  "updated_at": "2026-12-21T18:12:29Z",
+  "updated_at_display": "2026-12-21 18:12 UTC",
   "source": "live_bounties.json",
   "stats": {
-    "total_active_prize_pool_usd": 295842.0,
+    "total_active_prize_pool_usd": 295915.01,
     "hackathon_pool_usd": 235000,
-    "bounty_pool_usd": 60842.0,
-    "live_bounties_count": 37,
+    "bounty_pool_usd": 60915.01,
+    "live_bounties_count": 41,
     "hackathons_count": 5,
-    "algora_count": 23,
+    "algora_count": 24,
     "crypto_count": 16,
-    "github_count": 37
+    "github_count": 41
   },
   "hackathons": [
     {
@@ -440,6 +440,59 @@
       "source": "live_bounties.json"
     },
     {
+      "id": "bounty-3c0824b14dbd",
+      "type": "bounty",
+      "repo": "PrimalHQ/primal-ios-app",
+      "title": "Feature: Translate notes to user's preferred language",
+      "reward": "50,010 sats",
+      "reward_usd": 50.01,
+      "labels": [],
+      "categories": [
+        "github",
+        "crypto"
+      ],
+      "platform": "Lightning",
+      "updated": "2026-12-14",
+      "url": "https://github.com/PrimalHQ/primal-ios-app/issues/206",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-8de20d4d41f0",
+      "type": "bounty",
+      "repo": "Bu1ldTh3Futur3/bounty-hunter-test",
+      "title": "Fix formatCurrency and parseCurrency bugs",
+      "reward": "$50",
+      "reward_usd": 50.0,
+      "labels": [
+        "\ud83d\udc8e Bounty",
+        "$50"
+      ],
+      "categories": [
+        "github",
+        "algora"
+      ],
+      "platform": "Algora",
+      "updated": "2026-12-21",
+      "url": "https://github.com/Bu1ldTh3Futur3/bounty-hunter-test/issues/1",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-5178032366e0",
+      "type": "bounty",
+      "repo": "NoFxAiOS/nofx",
+      "title": "BOUNTY CLAIM] Fix leap-year candle timestamp crash, UTF-8 CSV encoding, and unclosed SQLite handle in scripts/optimize/extract.py ($50)",
+      "reward": "$50",
+      "reward_usd": 50.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-21",
+      "url": "https://github.com/NoFxAiOS/nofx/issues/1653",
+      "source": "live_bounties.json"
+    },
+    {
       "id": "bounty-9b60e213f2c2",
       "type": "bounty",
       "repo": "claude-builders-bounty/claude-builders-bounty",
@@ -480,40 +533,6 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-968b2f49be1f",
-      "type": "bounty",
-      "repo": "lb790129-600/metaculus-forecast-bot",
-      "title": "\ud83c\udfaf [Bounty Alert] $42 \u2014 radumarias/rencfs#3 (0 PR)",
-      "reward": "$42",
-      "reward_usd": 42.0,
-      "labels": [],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-21",
-      "url": "https://github.com/lb790129-600/metaculus-forecast-bot/issues/1",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-260d78c51829",
-      "type": "bounty",
-      "repo": "bad-antics/lateralus-lang",
-      "title": "[bounty] Python port \u2014 Trading Volume Imbalance Calculator",
-      "reward": "$25",
-      "reward_usd": 25.0,
-      "labels": [
-        "enhancement"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-21",
-      "url": "https://github.com/bad-antics/lateralus-lang/issues/2641",
-      "source": "live_bounties.json"
-    },
-    {
       "id": "bounty-c8d501c9f2a1",
       "type": "bounty",
       "repo": "siccfo/sic-escrow",
@@ -530,24 +549,6 @@
       "platform": "GitHub Bounty",
       "updated": "2026-12-21",
       "url": "https://github.com/siccfo/sic-escrow/issues/111",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-5156ad9497b4",
-      "type": "bounty",
-      "repo": "flowese/UdioWrapper",
-      "title": "500 Server Error - Auto Solve hcapcha",
-      "reward": "$20",
-      "reward_usd": 20.0,
-      "labels": [
-        "\ud83d\udcb0 Reward"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "Opire",
-      "updated": "2026-12-21",
-      "url": "https://github.com/flowese/UdioWrapper/issues/7",
       "source": "live_bounties.json"
     },
     {
@@ -610,10 +611,10 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-3acffd326994",
+      "id": "bounty-82f9818a1b7c",
       "type": "bounty",
       "repo": "bad-antics/lateralus-lang",
-      "title": "[bounty] LTLML drops a data row containing two dash placeholders",
+      "title": "[bounty] stdlib/units.ltl gives liter and litre different factors for the same symbol L",
       "reward": "$10",
       "reward_usd": 10.0,
       "labels": [
@@ -624,7 +625,23 @@
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-21",
-      "url": "https://github.com/bad-antics/lateralus-lang/issues/2643",
+      "url": "https://github.com/bad-antics/lateralus-lang/issues/2673",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-ae50df72a97b",
+      "type": "bounty",
+      "repo": "bad-antics/lateralus-lang",
+      "title": "[bounty] Python is_palindrome skips the case normalization in stdlib/algorithms.ltl",
+      "reward": "$10",
+      "reward_usd": 10.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-21",
+      "url": "https://github.com/bad-antics/lateralus-lang/issues/2675",
       "source": "live_bounties.json"
     },
     {
@@ -689,21 +706,92 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-9267b109fa6d",
+      "id": "bounty-13c7ebdcb30f",
       "type": "bounty",
-      "repo": "Adeolu05/zec-bounty-alerts",
-      "title": "ZecHub bounty: Traducci\u00f3n de Ingl\u00e9s a Espa\u00f1ol | Zcash Shielded News 49 (0.031 ZEC)",
+      "repo": "bad-antics/lateralus-lang",
+      "title": "[bounty] ltlfmt on Windows rewrites every LF as CRLF when fixing one indentation",
       "reward": "Unspecified",
       "reward_usd": 0.0,
       "labels": [
-        "zechub-bounty"
+        "bug"
       ],
       "categories": [
         "github"
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-21",
-      "url": "https://github.com/Adeolu05/zec-bounty-alerts/issues/56",
+      "url": "https://github.com/bad-antics/lateralus-lang/issues/2667",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-ff0b06da36f7",
+      "type": "bounty",
+      "repo": "nick-transition/fitapp",
+      "title": "[Bounty Proposal] Keep single-day workouts visible to the exercise history day filter",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-21",
+      "url": "https://github.com/nick-transition/fitapp/issues/253",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-4618d423c46a",
+      "type": "bounty",
+      "repo": "LBD-Literature-Based-Discovery/conjecture-lab",
+      "title": "[Bounty \u00b7 10-Min First Claim] Literature & novelty audit for #4: Candidate 23rd genetically encoded amino acid (T1, CPU)",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "help wanted",
+        "good first issue",
+        "bounty",
+        "cpu-only"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-21",
+      "url": "https://github.com/LBD-Literature-Based-Discovery/conjecture-lab/issues/8",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-a6c02197c598",
+      "type": "bounty",
+      "repo": "Rohank143/BountyScout",
+      "title": "\ud83c\udfaf Bounty Alert: 16 New Opportunityies found",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "bounty-alert"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-21",
+      "url": "https://github.com/Rohank143/BountyScout/issues/215",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-b3379fcccafc",
+      "type": "bounty",
+      "repo": "Ayush441-python/AUREN",
+      "title": "[Bug Bounty] classify_and_register_ticker() caches \"General Equities\" as both sector and group: unrelated unmapped tickers get a phantom \"100% sits in one sector\" penalty and 0% Broad selloff shock",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-21",
+      "url": "https://github.com/Ayush441-python/AUREN/issues/663",
       "source": "live_bounties.json"
     },
     {
@@ -763,23 +851,6 @@
       "platform": "Lightning",
       "updated": "2026-12-19",
       "url": "https://github.com/CodyTseng/jumble/issues/157",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-3c0824b14dbd",
-      "type": "bounty",
-      "repo": "PrimalHQ/primal-ios-app",
-      "title": "Feature: Translate notes to user's preferred language",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [],
-      "categories": [
-        "github",
-        "crypto"
-      ],
-      "platform": "Lightning",
-      "updated": "2026-12-14",
-      "url": "https://github.com/PrimalHQ/primal-ios-app/issues/206",
       "source": "live_bounties.json"
     },
     {
