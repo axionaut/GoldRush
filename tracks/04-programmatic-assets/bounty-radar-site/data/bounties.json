@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-12-21T00:31:08Z",
-  "updated_at_display": "2026-12-21 00:31 UTC",
+  "updated_at": "2026-12-21T06:24:20Z",
+  "updated_at_display": "2026-12-21 06:24 UTC",
   "source": "live_bounties.json",
   "stats": {
     "total_active_prize_pool_usd": 295805.01,
     "hackathon_pool_usd": 235000,
     "bounty_pool_usd": 60805.01,
-    "live_bounties_count": 34,
+    "live_bounties_count": 40,
     "hackathons_count": 5,
     "algora_count": 23,
-    "crypto_count": 16,
-    "github_count": 34
+    "crypto_count": 17,
+    "github_count": 40
   },
   "hackathons": [
     {
@@ -472,7 +472,7 @@
         "github"
       ],
       "platform": "Opire",
-      "updated": "2026-12-20",
+      "updated": "2026-12-21",
       "url": "https://github.com/claude-builders-bounty/claude-builders-bounty/issues/1",
       "source": "live_bounties.json"
     },
@@ -511,7 +511,7 @@
         "crypto"
       ],
       "platform": "GitHub Bounty",
-      "updated": "2026-12-20",
+      "updated": "2026-12-21",
       "url": "https://github.com/siccfo/sic-escrow/issues/111",
       "source": "live_bounties.json"
     },
@@ -657,42 +657,145 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-b49ea7fcd69a",
+      "id": "bounty-03c49bca1cdd",
       "type": "bounty",
-      "repo": "freedom-winds/BountyScout",
-      "title": "\ud83c\udfaf Bounty Alert: 6 New Opportunityies found",
+      "repo": "vjeux/slean",
+      "title": "bounty: `ANONYMOUS_STAND_IN` (`\"\\u{0}anonymous\"`) prefix stripping in `nbe_bridge::lean_name` / `Enc::name` aliases arbitrary constants and proves `False`-defined propositions (0 axioms)",
       "reward": "Unspecified",
       "reward_usd": 0.0,
-      "labels": [
-        "bounty-alert"
+      "labels": [],
+      "categories": [
+        "github",
+        "crypto"
       ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-21",
+      "url": "https://github.com/vjeux/slean/issues/14",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-d54d51a89fcb",
+      "type": "bounty",
+      "repo": "nick-transition/fitapp",
+      "title": "[Bounty Proposal] Match composed and decomposed Hangul in coach exercise history",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [],
       "categories": [
         "github"
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-21",
-      "url": "https://github.com/freedom-winds/BountyScout/issues/1519",
+      "url": "https://github.com/nick-transition/fitapp/issues/242",
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-179c32347f9d",
+      "id": "bounty-f9a582526aa6",
       "type": "bounty",
-      "repo": "LBD-Literature-Based-Discovery/conjecture-lab",
-      "title": "[Bounty \u00b7 1.0\u00d7 First Claim] Audit #252: Pangolins & jerboas independently losing PD-1 immune checkpoint (META-10, CPU)",
+      "repo": "angeloasante/Diaspora_AI_Visa_data",
+      "title": "[BOUNTY CLAIM] ETA-IL pre-travel approval for US, CA, GB and AU \u2192 IL",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-21",
+      "url": "https://github.com/angeloasante/Diaspora_AI_Visa_data/issues/495",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-58e040d61f93",
+      "type": "bounty",
+      "repo": "vjeux/slean",
+      "title": "bounty: speculative `SpecEnv::rebase` overwrites transitive dependency and poisons shared `ClosedValues` cache (`theorem boom : False`, 0 axioms)",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-21",
+      "url": "https://github.com/vjeux/slean/issues/13",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-049e31569d65",
+      "type": "bounty",
+      "repo": "vjeux/slean",
+      "title": "bounty: `ctor_when_structure` falsely treats nested-inductive `Prop` auxiliary recursors as large-eliminating",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-21",
+      "url": "https://github.com/vjeux/slean/issues/11",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-6b6d7f1d4aac",
+      "type": "bounty",
+      "repo": "hanzoai/engine",
+      "title": "Confidential GPU inference and remote attestation client",
       "reward": "Unspecified",
       "reward_usd": 0.0,
       "labels": [
         "help wanted",
-        "good first issue",
         "bounty",
-        "cpu-only"
+        "p1",
+        "research",
+        "decentralized",
+        "proof-of-ai"
       ],
       "categories": [
         "github"
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-21",
-      "url": "https://github.com/LBD-Literature-Based-Discovery/conjecture-lab/issues/6",
+      "url": "https://github.com/hanzoai/engine/issues/69",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-faeca4c459e0",
+      "type": "bounty",
+      "repo": "hanzoai/research",
+      "title": "Community bounty: Continual learning and test-time adaptation evaluation",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "help wanted",
+        "bounty",
+        "triaged"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-21",
+      "url": "https://github.com/hanzoai/research/issues/7",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-d5c69dbae1f3",
+      "type": "bounty",
+      "repo": "hanoi96international-gif/Test",
+      "title": "\ud83c\udfaf Bounty-Radar",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "bounty-radar"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-21",
+      "url": "https://github.com/hanoi96international-gif/Test/issues/1",
       "source": "live_bounties.json"
     },
     {
