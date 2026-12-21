@@ -1,6 +1,6 @@
 # Live Open GitHub Bounties
 
-*Last scanned: 2026-12-20 18:12 UTC | Verified open unassigned issues: 35 | Spam/non-bounty filtered: 134*
+*Last scanned: 2026-12-21 00:31 UTC | Verified open unassigned issues: 34 | Spam/non-bounty filtered: 135*
 
 | # | Repo | Issue Title | Source | Est. Reward | Labels | Updated | Link |
 |---|---|---|---|---|---|---|---|
@@ -26,16 +26,15 @@
 | 20 | `tryabby/abby` | Vue Integration | Algora | **$20** | enhancement, hacktoberfest, 💎 Bounty | 2026-12-17 | [Open Issue](https://github.com/tryabby/abby/issues/68) |
 | 21 | `highlight/highlight` | document sveltekit backend instrumentation | Algora | **$20** | 💎 Bounty | 2026-12-17 | [Open Issue](https://github.com/highlight/highlight/issues/8032) |
 | 22 | `flydelabs/flyde` | Broken imports after moving files | Algora | **$15** | 💎 Bounty | 2026-12-14 | [Open Issue](https://github.com/flydelabs/flyde/issues/112) |
-| 23 | `bad-antics/lateralus-lang` | [bounty] Linter flags empty dictionary assignments as empty blocks | GitHub Bounty | **$10** | bug | 2026-12-20 | [Open Issue](https://github.com/bad-antics/lateralus-lang/issues/2611) |
-| 24 | `speakers-in-tech/conference-data` | Add QCon to the conference data tracker | Algora | **$10** | 💎 Bounty | 2026-12-14 | [Open Issue](https://github.com/speakers-in-tech/conference-data/issues/11) |
-| 25 | `speakers-in-tech/conference-data` | Add CodeMash to the conference data tracker | Algora | **$10** | 💎 Bounty | 2026-12-14 | [Open Issue](https://github.com/speakers-in-tech/conference-data/issues/10) |
+| 23 | `speakers-in-tech/conference-data` | Add QCon to the conference data tracker | Algora | **$10** | 💎 Bounty | 2026-12-14 | [Open Issue](https://github.com/speakers-in-tech/conference-data/issues/11) |
+| 24 | `speakers-in-tech/conference-data` | Add CodeMash to the conference data tracker | Algora | **$10** | 💎 Bounty | 2026-12-14 | [Open Issue](https://github.com/speakers-in-tech/conference-data/issues/10) |
+| 25 | `CodyTseng/jumble` | synchronization between two jumble pages without needing to refresh... | Lightning | **10,000 sats** | type:enhancement, status:todo, priori... | 2026-11-16 | [Open Issue](https://github.com/CodyTseng/jumble/issues/112) |
 | 26 | `PG-AGI/toingg-jarvis` | [Feature]: Cross-platform packaging and native installers for Windo... | GitHub Bounty | **$5** | enhancement, approved, reward eligibl... | 2026-12-17 | [Open Issue](https://github.com/PG-AGI/toingg-jarvis/issues/13) |
-| 27 | `SPLURT-Station/S.P.L.U.R.T-tg` | [BOUNTY] Suggestion #1390 | GitHub Bounty | **Unspecified** | bounty | 2026-12-20 | [Open Issue](https://github.com/SPLURT-Station/S.P.L.U.R.T-tg/issues/1480) |
-| 28 | `bad-antics/lateralus-lang` | [bounty] Python codegen reuses a list default across calls, carryin... | GitHub Bounty | **Unspecified** | bug | 2026-12-20 | [Open Issue](https://github.com/bad-antics/lateralus-lang/issues/2613) |
+| 27 | `freedom-winds/BountyScout` | 🎯 Bounty Alert: 6 New Opportunityies found | GitHub Bounty | **Unspecified** | bounty-alert | 2026-12-21 | [Open Issue](https://github.com/freedom-winds/BountyScout/issues/1519) |
+| 28 | `LBD-Literature-Based-Discovery/c...` | [Bounty · 1.0× First Claim] Audit #252: Pangolins & jerboas indepen... | GitHub Bounty | **Unspecified** | help wanted, good first issue, bounty... | 2026-12-21 | [Open Issue](https://github.com/LBD-Literature-Based-Discovery/conjecture-lab/issues/6) |
 | 29 | `getdozer/dozer` | Create an Introductory Video for Dozer | Algora | **Unspecified** | 💎 Bounty | 2026-12-19 | [Open Issue](https://github.com/getdozer/dozer/issues/1631) |
 | 30 | `CodyTseng/jumble` | Option to not show posts of people I'm following when browsing a sp... | Lightning | **Unspecified** | type:enhancement, priority:P3, status... | 2026-12-19 | [Open Issue](https://github.com/CodyTseng/jumble/issues/157) |
 | 31 | `PrimalHQ/primal-web-app` | Translate post to user language | Lightning | **Unspecified** | enhancement | 2026-12-19 | [Open Issue](https://github.com/PrimalHQ/primal-web-app/issues/133) |
 | 32 | `PrimalHQ/primal-android-app` | Feature: Translate notes to user's preferred language | Lightning | **Unspecified** | — | 2026-12-05 | [Open Issue](https://github.com/PrimalHQ/primal-android-app/issues/1055) |
 | 33 | `anatolykoptev/go-job` | Most HTML-scraping connectors bypass stealth entirely — standardise... | Algora | **Unspecified** | followup | 2026-12-05 | [Open Issue](https://github.com/anatolykoptev/go-job/issues/348) |
-| 34 | `CodyTseng/jumble` | synchronization between two jumble pages without needing to refresh... | Lightning | **Unspecified** | type:enhancement, status:todo, priori... | 2026-11-16 | [Open Issue](https://github.com/CodyTseng/jumble/issues/112) |
-| 35 | `lukeautry/tsoa` | Looking for additional maintainers | Opire | **Unspecified** | help wanted | 2026-11-13 | [Open Issue](https://github.com/lukeautry/tsoa/issues/236) |
+| 34 | `lukeautry/tsoa` | Looking for additional maintainers | Opire | **Unspecified** | help wanted | 2026-11-13 | [Open Issue](https://github.com/lukeautry/tsoa/issues/236) |
