@@ -1,26 +1,21 @@
 {
   "started_at": "2026-12-05T06:05:02Z",
-  "last_updated": "2026-12-22T16:12:31Z",
+  "last_updated": "2026-12-22T18:13:40Z",
   "initial_capital_usd": 10000.0,
-  "equity_usd": 10299.8292,
-  "realized_funding_usd": 299.8292,
+  "equity_usd": 10300.0892,
+  "realized_funding_usd": 300.0892,
   "positions": [
     {
       "symbol": "GRIFFAIN-PERP",
       "asset": "GRIFFAIN",
       "venue": "Hyperliquid (Zero-KYC DEX)",
       "notional_usd": 10299.83,
-      "apy_pct": 51.07,
-      "accrued_usd": 0.0,
+      "apy_pct": 10.95,
+      "accrued_usd": 0.26,
       "opened_at": "2026-12-22T16:12:31Z"
     }
   ],
   "history": [
-    {
-      "timestamp": "2026-12-18T14:11:12Z",
-      "equity_usd": 10206.6141,
-      "accrued_tick_usd": 0.4794
-    },
     {
       "timestamp": "2026-12-18T16:12:17Z",
       "equity_usd": 10206.8716,
@@ -265,6 +260,11 @@
       "timestamp": "2026-12-22T16:12:31Z",
       "equity_usd": 10299.8292,
       "accrued_tick_usd": 0.2581
+    },
+    {
+      "timestamp": "2026-12-22T18:13:40Z",
+      "equity_usd": 10300.0892,
+      "accrued_tick_usd": 0.26
     }
   ]
 }
