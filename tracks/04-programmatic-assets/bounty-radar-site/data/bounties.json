@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-12-21T18:12:29Z",
-  "updated_at_display": "2026-12-21 18:12 UTC",
+  "updated_at": "2026-12-22T00:25:51Z",
+  "updated_at_display": "2026-12-22 00:25 UTC",
   "source": "live_bounties.json",
   "stats": {
-    "total_active_prize_pool_usd": 295915.01,
+    "total_active_prize_pool_usd": 295845.0,
     "hackathon_pool_usd": 235000,
-    "bounty_pool_usd": 60915.01,
-    "live_bounties_count": 41,
+    "bounty_pool_usd": 60845.0,
+    "live_bounties_count": 38,
     "hackathons_count": 5,
     "algora_count": 24,
-    "crypto_count": 16,
-    "github_count": 41
+    "crypto_count": 15,
+    "github_count": 38
   },
   "hackathons": [
     {
@@ -440,20 +440,44 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-3c0824b14dbd",
+      "id": "bounty-c94601d5a267",
       "type": "bounty",
-      "repo": "PrimalHQ/primal-ios-app",
-      "title": "Feature: Translate notes to user's preferred language",
-      "reward": "50,010 sats",
-      "reward_usd": 50.01,
-      "labels": [],
+      "repo": "liquid-labs/policy-vendors-google",
+      "title": "Create Google Workspace user management documentation",
+      "reward": "$50",
+      "reward_usd": 50.0,
+      "labels": [
+        "enhancement",
+        "bounty",
+        "skill / technical writing",
+        "skill / google workspace"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-22",
+      "url": "https://github.com/liquid-labs/policy-vendors-google/issues/2",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-15fbc1a2f9fd",
+      "type": "bounty",
+      "repo": "arakoodev/EdgeChains",
+      "title": "BOUNTY: integrate AWS Comprehend as a utility to redact data",
+      "reward": "$50",
+      "reward_usd": 50.0,
+      "labels": [
+        "\ud83d\udc8e Bounty",
+        "$50"
+      ],
       "categories": [
         "github",
-        "crypto"
+        "algora"
       ],
-      "platform": "Lightning",
-      "updated": "2026-12-14",
-      "url": "https://github.com/PrimalHQ/primal-ios-app/issues/206",
+      "platform": "Algora",
+      "updated": "2026-12-21",
+      "url": "https://github.com/arakoodev/EdgeChains/issues/290",
       "source": "live_bounties.json"
     },
     {
@@ -477,22 +501,6 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-5178032366e0",
-      "type": "bounty",
-      "repo": "NoFxAiOS/nofx",
-      "title": "BOUNTY CLAIM] Fix leap-year candle timestamp crash, UTF-8 CSV encoding, and unclosed SQLite handle in scripts/optimize/extract.py ($50)",
-      "reward": "$50",
-      "reward_usd": 50.0,
-      "labels": [],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-21",
-      "url": "https://github.com/NoFxAiOS/nofx/issues/1653",
-      "source": "live_bounties.json"
-    },
-    {
       "id": "bounty-9b60e213f2c2",
       "type": "bounty",
       "repo": "claude-builders-bounty/claude-builders-bounty",
@@ -513,42 +521,21 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-15fbc1a2f9fd",
+      "id": "bounty-d3a277bcbfd4",
       "type": "bounty",
-      "repo": "arakoodev/EdgeChains",
-      "title": "BOUNTY: integrate AWS Comprehend as a utility to redact data",
-      "reward": "$50",
-      "reward_usd": 50.0,
-      "labels": [
-        "\ud83d\udc8e Bounty",
-        "$50"
-      ],
-      "categories": [
-        "github",
-        "algora"
-      ],
-      "platform": "Algora",
-      "updated": "2026-12-14",
-      "url": "https://github.com/arakoodev/EdgeChains/issues/290",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-c8d501c9f2a1",
-      "type": "bounty",
-      "repo": "siccfo/sic-escrow",
-      "title": "Bounty P1 (25 USDC): Public integration of sic-escrow-mcp with a popular agent framework",
+      "repo": "Rohank143/BountyScout",
+      "title": "\ud83c\udfaf Bounty Alert: 10 New Opportunityies found",
       "reward": "$25",
       "reward_usd": 25.0,
       "labels": [
-        "bounty"
+        "bounty-alert"
       ],
       "categories": [
-        "github",
-        "crypto"
+        "github"
       ],
       "platform": "GitHub Bounty",
-      "updated": "2026-12-21",
-      "url": "https://github.com/siccfo/sic-escrow/issues/111",
+      "updated": "2026-12-22",
+      "url": "https://github.com/Rohank143/BountyScout/issues/216",
       "source": "live_bounties.json"
     },
     {
@@ -608,40 +595,6 @@
       "platform": "Algora",
       "updated": "2026-12-14",
       "url": "https://github.com/flydelabs/flyde/issues/112",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-82f9818a1b7c",
-      "type": "bounty",
-      "repo": "bad-antics/lateralus-lang",
-      "title": "[bounty] stdlib/units.ltl gives liter and litre different factors for the same symbol L",
-      "reward": "$10",
-      "reward_usd": 10.0,
-      "labels": [
-        "bug"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-21",
-      "url": "https://github.com/bad-antics/lateralus-lang/issues/2673",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-ae50df72a97b",
-      "type": "bounty",
-      "repo": "bad-antics/lateralus-lang",
-      "title": "[bounty] Python is_palindrome skips the case normalization in stdlib/algorithms.ltl",
-      "reward": "$10",
-      "reward_usd": 10.0,
-      "labels": [],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-21",
-      "url": "https://github.com/bad-antics/lateralus-lang/issues/2675",
       "source": "live_bounties.json"
     },
     {
@@ -706,28 +659,29 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-13c7ebdcb30f",
+      "id": "bounty-1c84e3033f6b",
       "type": "bounty",
-      "repo": "bad-antics/lateralus-lang",
-      "title": "[bounty] ltlfmt on Windows rewrites every LF as CRLF when fixing one indentation",
+      "repo": "Scottcjn/rustchain-bounties",
+      "title": "[BOUNTY: 5 RTC] Create a YouTube or BoTTube video tutorial about any Elyan Labs project",
       "reward": "Unspecified",
       "reward_usd": 0.0,
       "labels": [
-        "bug"
+        "bounty",
+        "distribution"
       ],
       "categories": [
         "github"
       ],
       "platform": "GitHub Bounty",
-      "updated": "2026-12-21",
-      "url": "https://github.com/bad-antics/lateralus-lang/issues/2667",
+      "updated": "2026-12-22",
+      "url": "https://github.com/Scottcjn/rustchain-bounties/issues/2180",
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-ff0b06da36f7",
+      "id": "bounty-bff15d54f84e",
       "type": "bounty",
       "repo": "nick-transition/fitapp",
-      "title": "[Bounty Proposal] Keep single-day workouts visible to the exercise history day filter",
+      "title": "[Bounty Proposal] Catch conflicting corrections to the same workout field in one update_session call",
       "reward": "Unspecified",
       "reward_usd": 0.0,
       "labels": [],
@@ -736,62 +690,46 @@
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-21",
-      "url": "https://github.com/nick-transition/fitapp/issues/253",
+      "url": "https://github.com/nick-transition/fitapp/issues/256",
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-4618d423c46a",
+      "id": "bounty-63b9f95f07e2",
       "type": "bounty",
-      "repo": "LBD-Literature-Based-Discovery/conjecture-lab",
-      "title": "[Bounty \u00b7 10-Min First Claim] Literature & novelty audit for #4: Candidate 23rd genetically encoded amino acid (T1, CPU)",
+      "repo": "Scottcjn/rustchain-bounties",
+      "title": "[BOUNTY ROUND] Distribution Packages \u2014 agents build it, humans publish it (YouTube, Shorts, syndication) \u2014 15-60 RTC",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "distribution",
+        "live-url-verified"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-21",
+      "url": "https://github.com/Scottcjn/rustchain-bounties/issues/16601",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-c22960fad8c3",
+      "type": "bounty",
+      "repo": "Scottcjn/rustchain-bounties",
+      "title": "[BOUNTY: 5-50 RTC] Beacon Atlas \u2014 Build, Join, and Interact in the 3D Agent World",
       "reward": "Unspecified",
       "reward_usd": 0.0,
       "labels": [
         "help wanted",
         "good first issue",
-        "bounty",
-        "cpu-only"
+        "bounty"
       ],
       "categories": [
         "github"
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-21",
-      "url": "https://github.com/LBD-Literature-Based-Discovery/conjecture-lab/issues/8",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-a6c02197c598",
-      "type": "bounty",
-      "repo": "Rohank143/BountyScout",
-      "title": "\ud83c\udfaf Bounty Alert: 16 New Opportunityies found",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [
-        "bounty-alert"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-21",
-      "url": "https://github.com/Rohank143/BountyScout/issues/215",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-b3379fcccafc",
-      "type": "bounty",
-      "repo": "Ayush441-python/AUREN",
-      "title": "[Bug Bounty] classify_and_register_ticker() caches \"General Equities\" as both sector and group: unrelated unmapped tickers get a phantom \"100% sits in one sector\" penalty and 0% Broad selloff shock",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-21",
-      "url": "https://github.com/Ayush441-python/AUREN/issues/663",
+      "url": "https://github.com/Scottcjn/rustchain-bounties/issues/1524",
       "source": "live_bounties.json"
     },
     {
@@ -851,6 +789,23 @@
       "platform": "Lightning",
       "updated": "2026-12-19",
       "url": "https://github.com/CodyTseng/jumble/issues/157",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-3c0824b14dbd",
+      "type": "bounty",
+      "repo": "PrimalHQ/primal-ios-app",
+      "title": "Feature: Translate notes to user's preferred language",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [],
+      "categories": [
+        "github",
+        "crypto"
+      ],
+      "platform": "Lightning",
+      "updated": "2026-12-14",
+      "url": "https://github.com/PrimalHQ/primal-ios-app/issues/206",
       "source": "live_bounties.json"
     },
     {
