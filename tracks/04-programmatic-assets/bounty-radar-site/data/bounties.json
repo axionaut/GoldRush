@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-12-22T00:25:51Z",
-  "updated_at_display": "2026-12-22 00:25 UTC",
+  "updated_at": "2026-12-22T06:18:26Z",
+  "updated_at_display": "2026-12-22 06:18 UTC",
   "source": "live_bounties.json",
   "stats": {
-    "total_active_prize_pool_usd": 295845.0,
+    "total_active_prize_pool_usd": 295845.01,
     "hackathon_pool_usd": 235000,
-    "bounty_pool_usd": 60845.0,
-    "live_bounties_count": 38,
+    "bounty_pool_usd": 60845.01,
+    "live_bounties_count": 37,
     "hackathons_count": 5,
     "algora_count": 24,
-    "crypto_count": 15,
-    "github_count": 38
+    "crypto_count": 17,
+    "github_count": 37
   },
   "hackathons": [
     {
@@ -435,29 +435,25 @@
         "algora"
       ],
       "platform": "Algora",
-      "updated": "2026-12-18",
+      "updated": "2026-12-22",
       "url": "https://github.com/javelin-anticheat/py-workedtask/issues/4",
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-c94601d5a267",
+      "id": "bounty-3c0824b14dbd",
       "type": "bounty",
-      "repo": "liquid-labs/policy-vendors-google",
-      "title": "Create Google Workspace user management documentation",
-      "reward": "$50",
-      "reward_usd": 50.0,
-      "labels": [
-        "enhancement",
-        "bounty",
-        "skill / technical writing",
-        "skill / google workspace"
-      ],
+      "repo": "PrimalHQ/primal-ios-app",
+      "title": "Feature: Translate notes to user's preferred language",
+      "reward": "50,010 sats",
+      "reward_usd": 50.01,
+      "labels": [],
       "categories": [
-        "github"
+        "github",
+        "crypto"
       ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-22",
-      "url": "https://github.com/liquid-labs/policy-vendors-google/issues/2",
+      "platform": "Lightning",
+      "updated": "2026-12-14",
+      "url": "https://github.com/PrimalHQ/primal-ios-app/issues/206",
       "source": "live_bounties.json"
     },
     {
@@ -521,21 +517,22 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-d3a277bcbfd4",
+      "id": "bounty-c8d501c9f2a1",
       "type": "bounty",
-      "repo": "Rohank143/BountyScout",
-      "title": "\ud83c\udfaf Bounty Alert: 10 New Opportunityies found",
+      "repo": "siccfo/sic-escrow",
+      "title": "Bounty P1 (25 USDC): Public integration of sic-escrow-mcp with a popular agent framework",
       "reward": "$25",
       "reward_usd": 25.0,
       "labels": [
-        "bounty-alert"
+        "bounty"
       ],
       "categories": [
-        "github"
+        "github",
+        "crypto"
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-22",
-      "url": "https://github.com/Rohank143/BountyScout/issues/216",
+      "url": "https://github.com/siccfo/sic-escrow/issues/111",
       "source": "live_bounties.json"
     },
     {
@@ -659,29 +656,10 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-1c84e3033f6b",
+      "id": "bounty-df572691c0cc",
       "type": "bounty",
-      "repo": "Scottcjn/rustchain-bounties",
-      "title": "[BOUNTY: 5 RTC] Create a YouTube or BoTTube video tutorial about any Elyan Labs project",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [
-        "bounty",
-        "distribution"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-22",
-      "url": "https://github.com/Scottcjn/rustchain-bounties/issues/2180",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-bff15d54f84e",
-      "type": "bounty",
-      "repo": "nick-transition/fitapp",
-      "title": "[Bounty Proposal] Catch conflicting corrections to the same workout field in one update_session call",
+      "repo": "bad-antics/lateralus-lang",
+      "title": "[bounty] benchmark-ingest",
       "reward": "Unspecified",
       "reward_usd": 0.0,
       "labels": [],
@@ -689,47 +667,66 @@
         "github"
       ],
       "platform": "GitHub Bounty",
-      "updated": "2026-12-21",
-      "url": "https://github.com/nick-transition/fitapp/issues/256",
+      "updated": "2026-12-22",
+      "url": "https://github.com/bad-antics/lateralus-lang/issues/2689",
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-63b9f95f07e2",
+      "id": "bounty-436cd46f92dd",
       "type": "bounty",
-      "repo": "Scottcjn/rustchain-bounties",
-      "title": "[BOUNTY ROUND] Distribution Packages \u2014 agents build it, humans publish it (YouTube, Shorts, syndication) \u2014 15-60 RTC",
+      "repo": "Tarsnap/scrypt",
+      "title": "[bug bounty] crypto_scrypt(): `i * 128 * r` wraps in 32 bits, so for p > 2^25 some blocks are never mixed",
       "reward": "Unspecified",
       "reward_usd": 0.0,
-      "labels": [
-        "distribution",
-        "live-url-verified"
-      ],
+      "labels": [],
       "categories": [
-        "github"
+        "github",
+        "crypto"
       ],
       "platform": "GitHub Bounty",
-      "updated": "2026-12-21",
-      "url": "https://github.com/Scottcjn/rustchain-bounties/issues/16601",
+      "updated": "2026-12-22",
+      "url": "https://github.com/Tarsnap/scrypt/issues/453",
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-c22960fad8c3",
+      "id": "bounty-e5210ae14771",
       "type": "bounty",
-      "repo": "Scottcjn/rustchain-bounties",
-      "title": "[BOUNTY: 5-50 RTC] Beacon Atlas \u2014 Build, Join, and Interact in the 3D Agent World",
+      "repo": "XHToken/spark-ace-harness",
+      "title": "HER Hack-Astron #10 | Spark \u00d7 SparkACEHarness Local Agent Challenge\uff5c\u7aef\u4fa7 Agent \u5b9e\u6218\u6311\u6218\u8d5b",
       "reward": "Unspecified",
       "reward_usd": 0.0,
       "labels": [
-        "help wanted",
         "good first issue",
-        "bounty"
+        "help wanted",
+        "area/community",
+        "bounty",
+        "effort/unknown",
+        "HER Hack-Astron"
       ],
       "categories": [
         "github"
       ],
       "platform": "GitHub Bounty",
-      "updated": "2026-12-21",
-      "url": "https://github.com/Scottcjn/rustchain-bounties/issues/1524",
+      "updated": "2026-12-22",
+      "url": "https://github.com/XHToken/spark-ace-harness/issues/7",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-22b04f57c975",
+      "type": "bounty",
+      "repo": "freedom-winds/BountyScout",
+      "title": "\ud83c\udfaf Bounty Alert: 11 New Opportunityies found",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "bounty-alert"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-22",
+      "url": "https://github.com/freedom-winds/BountyScout/issues/1524",
       "source": "live_bounties.json"
     },
     {
@@ -789,23 +786,6 @@
       "platform": "Lightning",
       "updated": "2026-12-19",
       "url": "https://github.com/CodyTseng/jumble/issues/157",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-3c0824b14dbd",
-      "type": "bounty",
-      "repo": "PrimalHQ/primal-ios-app",
-      "title": "Feature: Translate notes to user's preferred language",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [],
-      "categories": [
-        "github",
-        "crypto"
-      ],
-      "platform": "Lightning",
-      "updated": "2026-12-14",
-      "url": "https://github.com/PrimalHQ/primal-ios-app/issues/206",
       "source": "live_bounties.json"
     },
     {
