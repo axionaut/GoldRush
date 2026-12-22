@@ -1,8 +1,8 @@
 {
   "engine": "defi-yield",
-  "updated_at": "2026-12-22T14:12:16Z",
+  "updated_at": "2026-12-22T16:12:32Z",
   "min_tvl_usd": 5000000.0,
-  "total_matching_pools": 132,
+  "total_matching_pools": 133,
   "top_pools": [
     {
       "project": "midas-rwa",
@@ -15,11 +15,21 @@
       "pool_id": "15cc07d7-3ffc-49e6-8500-deaeb414e32d"
     },
     {
+      "project": "lighter-llp",
+      "chain": "zkLighter",
+      "symbol": "USDC",
+      "asset_class": "Stablecoin",
+      "tvl_usd": 116025618.0,
+      "apy_base_pct": 18.07,
+      "apy_total_pct": 18.07,
+      "pool_id": "f85895d2-e409-53e9-8079-c1cb303762f4"
+    },
+    {
       "project": "veranta",
       "chain": "Base",
       "symbol": "USDC",
       "asset_class": "Stablecoin",
-      "tvl_usd": 9055280.0,
+      "tvl_usd": 9056067.0,
       "apy_base_pct": 16.51,
       "apy_total_pct": 16.51,
       "pool_id": "ae3397ed-1f0f-4aa4-ab62-44413ea8cd9e"
@@ -29,7 +39,7 @@
       "chain": "Pharos",
       "symbol": "USDC",
       "asset_class": "Stablecoin",
-      "tvl_usd": 74035667.0,
+      "tvl_usd": 74035377.0,
       "apy_base_pct": 13.0,
       "apy_total_pct": 13.0,
       "pool_id": "4bb64c98-2bd7-59dd-a858-1e6b6b94171b"
@@ -39,7 +49,7 @@
       "chain": "Ethereum",
       "symbol": "USDC",
       "asset_class": "Stablecoin",
-      "tvl_usd": 24111408.0,
+      "tvl_usd": 24131312.0,
       "apy_base_pct": 12.12,
       "apy_total_pct": 12.12,
       "pool_id": "0e003273-7092-52e8-ad56-5dc25a67482f"
@@ -49,7 +59,7 @@
       "chain": "Pharos",
       "symbol": "USDC",
       "asset_class": "Stablecoin",
-      "tvl_usd": 6618300.0,
+      "tvl_usd": 6618274.0,
       "apy_base_pct": 12.0,
       "apy_total_pct": 12.0,
       "pool_id": "764fdcf0-c3c9-55b7-a402-e3a9de2dae81"
@@ -59,7 +69,7 @@
       "chain": "Monad",
       "symbol": "USDC",
       "asset_class": "Stablecoin",
-      "tvl_usd": 5438893.0,
+      "tvl_usd": 5438872.0,
       "apy_base_pct": 11.64,
       "apy_total_pct": 11.64,
       "pool_id": "d0b95ca3-d601-5de8-a88e-04f3a61f4039"
@@ -69,7 +79,7 @@
       "chain": "Plume Mainnet",
       "symbol": "USDC",
       "asset_class": "Stablecoin",
-      "tvl_usd": 5649222.0,
+      "tvl_usd": 5649590.0,
       "apy_base_pct": 11.5,
       "apy_total_pct": 11.5,
       "pool_id": "730d6f13-7be8-5fe5-b749-f52a3a9313b7"
@@ -79,7 +89,7 @@
       "chain": "Avalanche",
       "symbol": "USDC",
       "asset_class": "Stablecoin",
-      "tvl_usd": 36700300.0,
+      "tvl_usd": 36702690.0,
       "apy_base_pct": 10.7,
       "apy_total_pct": 10.7,
       "pool_id": "ce5ed5c2-635b-5bf2-9385-9e2a8fb2e11a"
@@ -89,7 +99,7 @@
       "chain": "Sui",
       "symbol": "USDC",
       "asset_class": "Stablecoin",
-      "tvl_usd": 7242449.0,
+      "tvl_usd": 7242420.0,
       "apy_base_pct": 10.14,
       "apy_total_pct": 10.14,
       "pool_id": "3df50f47-02ab-537f-9a2f-d3550643f5d3"
@@ -99,7 +109,7 @@
       "chain": "Ethereum",
       "symbol": "USDC",
       "asset_class": "Stablecoin",
-      "tvl_usd": 7999285.0,
+      "tvl_usd": 7998413.0,
       "apy_base_pct": 9.98,
       "apy_total_pct": 9.98,
       "pool_id": "131faace-08f6-5516-8345-37dee670dccc"
@@ -109,7 +119,7 @@
       "chain": "Ethereum",
       "symbol": "USDC",
       "asset_class": "Stablecoin",
-      "tvl_usd": 11371818.0,
+      "tvl_usd": 11371774.0,
       "apy_base_pct": 9.58,
       "apy_total_pct": 9.58,
       "pool_id": "4ae1f481-ae46-5a2c-82a2-13e192180594"
@@ -119,40 +129,30 @@
       "chain": "Avalanche",
       "symbol": "USDC",
       "asset_class": "Stablecoin",
-      "tvl_usd": 10991528.0,
+      "tvl_usd": 10992244.0,
       "apy_base_pct": 9.5,
       "apy_total_pct": 9.5,
       "pool_id": "6b14d50c-890d-502d-a8cb-e8e9ed3be701"
-    },
-    {
-      "project": "midas-rwa",
-      "chain": "Ethereum",
-      "symbol": "USDC",
-      "asset_class": "Stablecoin",
-      "tvl_usd": 24975807.0,
-      "apy_base_pct": 9.46,
-      "apy_total_pct": 9.46,
-      "pool_id": "ebb3a954-fd67-4a3b-ac2f-3a8c7be9200b"
     },
     {
       "project": "ember",
       "chain": "Ethereum",
       "symbol": "USDC",
       "asset_class": "Stablecoin",
-      "tvl_usd": 36868863.0,
+      "tvl_usd": 36869126.0,
       "apy_base_pct": 9.41,
       "apy_total_pct": 9.41,
       "pool_id": "99989c4e-cf3b-5936-89fa-769f7e56cd34"
     },
     {
-      "project": "agua",
-      "chain": "Monad",
+      "project": "midas-rwa",
+      "chain": "Ethereum",
       "symbol": "USDC",
       "asset_class": "Stablecoin",
-      "tvl_usd": 9227010.0,
-      "apy_base_pct": 9.0,
-      "apy_total_pct": 9.0,
-      "pool_id": "2bd9aa5f-932e-5248-8588-447071521f35"
+      "tvl_usd": 25005008.0,
+      "apy_base_pct": 9.41,
+      "apy_total_pct": 9.41,
+      "pool_id": "ebb3a954-fd67-4a3b-ac2f-3a8c7be9200b"
     }
   ]
 }
