@@ -1,6 +1,6 @@
 {
   "engine": "triangular-arb",
-  "updated_at": "2026-12-22T02:15:48Z",
+  "updated_at": "2026-12-22T04:13:09Z",
   "taker_fee_pct": 0.3,
   "venues_status": {
     "kraken": "OK (9 pairs)",
@@ -9,55 +9,55 @@
   "cycles": [
     {
       "venue": "Kraken",
-      "cycle": "USD -> ETH -> BTC -> USD",
-      "gross_pct": -0.007,
-      "net_maker_pct": -0.007,
-      "net_taker_pct": -0.307,
+      "cycle": "USD -> BTC -> ETH -> USD",
+      "gross_pct": 0.0021,
+      "net_maker_pct": 0.0021,
+      "net_taker_pct": -0.2979,
+      "actionable_taker": false,
+      "actionable_maker": true
+    },
+    {
+      "venue": "Kraken",
+      "cycle": "USD -> BTC -> SOL -> USD",
+      "gross_pct": -0.0088,
+      "net_maker_pct": -0.0088,
+      "net_taker_pct": -0.3088,
       "actionable_taker": false,
       "actionable_maker": false
     },
     {
       "venue": "Kraken",
-      "cycle": "USD -> BTC -> ETH -> USD",
-      "gross_pct": -0.0182,
-      "net_maker_pct": -0.0182,
-      "net_taker_pct": -0.3182,
+      "cycle": "USD -> ETH -> BTC -> USD",
+      "gross_pct": -0.0243,
+      "net_maker_pct": -0.0243,
+      "net_taker_pct": -0.3243,
       "actionable_taker": false,
       "actionable_maker": false
     },
     {
       "venue": "Kraken",
       "cycle": "USD -> SOL -> BTC -> USD",
-      "gross_pct": -0.0188,
-      "net_maker_pct": -0.0188,
-      "net_taker_pct": -0.3188,
-      "actionable_taker": false,
-      "actionable_maker": false
-    },
-    {
-      "venue": "Kraken",
-      "cycle": "USD -> BTC -> SOL -> USD",
-      "gross_pct": -0.0381,
-      "net_maker_pct": -0.0381,
-      "net_taker_pct": -0.3381,
-      "actionable_taker": false,
-      "actionable_maker": false
-    },
-    {
-      "venue": "Kraken",
-      "cycle": "USD -> SOL -> ETH -> USD",
-      "gross_pct": -0.0841,
-      "net_maker_pct": -0.0841,
-      "net_taker_pct": -0.3841,
+      "gross_pct": -0.0323,
+      "net_maker_pct": -0.0323,
+      "net_taker_pct": -0.3323,
       "actionable_taker": false,
       "actionable_maker": false
     },
     {
       "venue": "Kraken",
       "cycle": "USD -> ETH -> SOL -> USD",
-      "gross_pct": -0.2386,
-      "net_maker_pct": -0.2386,
-      "net_taker_pct": -0.5386,
+      "gross_pct": -0.0992,
+      "net_maker_pct": -0.0992,
+      "net_taker_pct": -0.3992,
+      "actionable_taker": false,
+      "actionable_maker": false
+    },
+    {
+      "venue": "Kraken",
+      "cycle": "USD -> SOL -> ETH -> USD",
+      "gross_pct": -0.2116,
+      "net_maker_pct": -0.2116,
+      "net_taker_pct": -0.5116,
       "actionable_taker": false,
       "actionable_maker": false
     }
@@ -66,18 +66,10 @@
     {
       "venue": "Kraken",
       "pair": "USDT/USD",
-      "bid": 0.99875,
-      "ask": 0.99876,
-      "mid": 0.99876,
-      "deviation_bps": -12.45
-    },
-    {
-      "venue": "Kraken",
-      "pair": "DAI/USD",
-      "bid": 0.99898,
-      "ask": 0.99985,
-      "mid": 0.99941,
-      "deviation_bps": -5.85
+      "bid": 0.99879,
+      "ask": 0.9988,
+      "mid": 0.99879,
+      "deviation_bps": -12.05
     },
     {
       "venue": "Kraken",
@@ -86,6 +78,14 @@
       "ask": 0.9998,
       "mid": 0.99975,
       "deviation_bps": -2.5
+    },
+    {
+      "venue": "Kraken",
+      "pair": "DAI/USD",
+      "bid": 0.99968,
+      "ask": 0.99986,
+      "mid": 0.99977,
+      "deviation_bps": -2.3
     }
   ]
 }
