@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-12-23T00:25:26Z",
-  "updated_at_display": "2026-12-23 00:25 UTC",
+  "updated_at": "2026-12-23T06:17:58Z",
+  "updated_at_display": "2026-12-23 06:17 UTC",
   "source": "live_bounties.json",
   "stats": {
-    "total_active_prize_pool_usd": 296040.01,
+    "total_active_prize_pool_usd": 297560.01,
     "hackathon_pool_usd": 235000,
-    "bounty_pool_usd": 61040.01,
-    "live_bounties_count": 43,
+    "bounty_pool_usd": 62560.01,
+    "live_bounties_count": 48,
     "hackathons_count": 5,
     "algora_count": 24,
-    "crypto_count": 15,
-    "github_count": 43
+    "crypto_count": 19,
+    "github_count": 48
   },
   "hackathons": [
     {
@@ -360,6 +360,29 @@
       "source": "live_bounties.json"
     },
     {
+      "id": "bounty-d39ff89e88e6",
+      "type": "bounty",
+      "repo": "warpspeedopen-source/warpspeed-bounties",
+      "title": "[PAID BOUNTY - $960] Attachment Summarizer Service",
+      "reward": "$960",
+      "reward_usd": 960.0,
+      "labels": [
+        "help wanted",
+        "bounty",
+        "expert",
+        "paid",
+        "open",
+        "nodejs"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-23",
+      "url": "https://github.com/warpspeedopen-source/warpspeed-bounties/issues/1",
+      "source": "live_bounties.json"
+    },
+    {
       "id": "bounty-716c40ab1808",
       "type": "bounty",
       "repo": "getdozer/dozer",
@@ -420,26 +443,42 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-e5e403eba644",
+      "id": "bounty-5cdabf99843a",
       "type": "bounty",
-      "repo": "firecrawl/firecrawl",
-      "title": "[BOUNTY][Docs] Spanish README (README.es.md) \u2014 US$100 proposal",
-      "reward": "$100",
-      "reward_usd": 100.0,
+      "repo": "bad-antics/lateralus-lang",
+      "title": "[bounty] vscode-extension-polish",
+      "reward": "$200",
+      "reward_usd": 200.0,
       "labels": [],
       "categories": [
         "github"
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-23",
-      "url": "https://github.com/firecrawl/firecrawl/issues/6586",
+      "url": "https://github.com/bad-antics/lateralus-lang/issues/2768",
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-5b490c4b7b13",
+      "id": "bounty-27f77c6a96c7",
       "type": "bounty",
-      "repo": "akash-network/website",
-      "title": "[BOUNTY][Docs] Simplified Chinese (zh-CN) deployment getting-started guide \u2014 US$100 proposal",
+      "repo": "NoFxAiOS/nofx",
+      "title": "[BOUNTY CLAIM][Docs] Spanish (es) README \u2014 US$150 proposal",
+      "reward": "$150",
+      "reward_usd": 150.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-23",
+      "url": "https://github.com/NoFxAiOS/nofx/issues/1718",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-54ab1cf35866",
+      "type": "bounty",
+      "repo": "NoFxAiOS/nofx",
+      "title": "[BOUNTY][Docs] German (de) FAQ + Getting Started guide \u2014 US$100 proposal",
       "reward": "$100",
       "reward_usd": 100.0,
       "labels": [],
@@ -448,7 +487,7 @@
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-23",
-      "url": "https://github.com/akash-network/website/issues/1493",
+      "url": "https://github.com/NoFxAiOS/nofx/issues/1710",
       "source": "live_bounties.json"
     },
     {
@@ -469,6 +508,38 @@
       "platform": "Algora",
       "updated": "2026-12-22",
       "url": "https://github.com/javelin-anticheat/py-workedtask/issues/4",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-2470ce0967c2",
+      "type": "bounty",
+      "repo": "hashgraph/guardian",
+      "title": "[BOUNTY PROPOSAL] Japanese (ja) first-steps documentation guide \u2014 US$60 pilot proposal",
+      "reward": "$60",
+      "reward_usd": 60.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-23",
+      "url": "https://github.com/hashgraph/guardian/issues/7691",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-78f95c18ce37",
+      "type": "bounty",
+      "repo": "firecrawl/firecrawl",
+      "title": "[BOUNTY][Docs] Japanese README (README.ja.md) \u2014 US$60 proposal",
+      "reward": "$60",
+      "reward_usd": 60.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-23",
+      "url": "https://github.com/firecrawl/firecrawl/issues/6589",
       "source": "live_bounties.json"
     },
     {
@@ -504,8 +575,61 @@
         "algora"
       ],
       "platform": "Algora",
-      "updated": "2026-12-22",
+      "updated": "2026-12-23",
       "url": "https://github.com/arakoodev/EdgeChains/issues/290",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-b1bc2d861173",
+      "type": "bounty",
+      "repo": "Arrow-air/website",
+      "title": "[Bounty Proposal][Content] Spanish contributor guide: What are Bounties + How to Claim \u2014 50 USDC",
+      "reward": "$50",
+      "reward_usd": 50.0,
+      "labels": [],
+      "categories": [
+        "github",
+        "crypto"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-23",
+      "url": "https://github.com/Arrow-air/website/issues/270",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-6f98d6ec4f6f",
+      "type": "bounty",
+      "repo": "nick-transition/fitapp",
+      "title": "[Bounty Proposal] Chunk cascade deletes in delete_workout_program so large programs do not fail ($50 USDC)",
+      "reward": "$50",
+      "reward_usd": 50.0,
+      "labels": [],
+      "categories": [
+        "github",
+        "crypto"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-23",
+      "url": "https://github.com/nick-transition/fitapp/issues/275",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-549d0474df30",
+      "type": "bounty",
+      "repo": "SoroStream/sorostream-sdk",
+      "title": "Bounty proposal: isStreamUnderfunded remainingDeposit edge-case tests (#1121) \u2014 $50 USDC",
+      "reward": "$50",
+      "reward_usd": 50.0,
+      "labels": [
+        "Stellar Wave"
+      ],
+      "categories": [
+        "github",
+        "crypto"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-23",
+      "url": "https://github.com/SoroStream/sorostream-sdk/issues/1205",
       "source": "live_bounties.json"
     },
     {
@@ -546,6 +670,41 @@
       "platform": "Opire",
       "updated": "2026-12-21",
       "url": "https://github.com/claude-builders-bounty/claude-builders-bounty/issues/1",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-c8d501c9f2a1",
+      "type": "bounty",
+      "repo": "siccfo/sic-escrow",
+      "title": "Bounty P1 (25 USDC): Public integration of sic-escrow-mcp with a popular agent framework",
+      "reward": "$25",
+      "reward_usd": 25.0,
+      "labels": [
+        "bounty"
+      ],
+      "categories": [
+        "github",
+        "crypto"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-23",
+      "url": "https://github.com/siccfo/sic-escrow/issues/111",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-d0a41e2e58f3",
+      "type": "bounty",
+      "repo": "bad-antics/lateralus-lang",
+      "title": "[bounty] Python port of a CAD callout label placement search",
+      "reward": "$25",
+      "reward_usd": 25.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-23",
+      "url": "https://github.com/bad-antics/lateralus-lang/issues/2777",
       "source": "live_bounties.json"
     },
     {
@@ -608,40 +767,6 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-e8e76a60554c",
-      "type": "bounty",
-      "repo": "bad-antics/lateralus-lang",
-      "title": "[bounty] solve_ode_system silently drops an extra derivative at the last RK4 stage",
-      "reward": "$10",
-      "reward_usd": 10.0,
-      "labels": [],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-23",
-      "url": "https://github.com/bad-antics/lateralus-lang/issues/2756",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-8a07cbeb4b04",
-      "type": "bounty",
-      "repo": "bad-antics/lateralus-lang",
-      "title": "[bounty] ConfigSchema accepts invalid values for a bounded integer port",
-      "reward": "$10",
-      "reward_usd": 10.0,
-      "labels": [
-        "bug"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-23",
-      "url": "https://github.com/bad-antics/lateralus-lang/issues/2755",
-      "source": "live_bounties.json"
-    },
-    {
       "id": "bounty-b8e18b08044d",
       "type": "bounty",
       "repo": "speakers-in-tech/conference-data",
@@ -680,6 +805,27 @@
       "source": "live_bounties.json"
     },
     {
+      "id": "bounty-4427f259b87a",
+      "type": "bounty",
+      "repo": "CodyTseng/jumble",
+      "title": "synchronization between two jumble pages without needing to refresh the page",
+      "reward": "10,000 sats",
+      "reward_usd": 10.0,
+      "labels": [
+        "type:enhancement",
+        "status:todo",
+        "priority:P2"
+      ],
+      "categories": [
+        "github",
+        "crypto"
+      ],
+      "platform": "Lightning",
+      "updated": "2026-11-16",
+      "url": "https://github.com/CodyTseng/jumble/issues/112",
+      "source": "live_bounties.json"
+    },
+    {
       "id": "bounty-75e6e6300998",
       "type": "bounty",
       "repo": "PG-AGI/toingg-jarvis",
@@ -703,10 +849,44 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-90fd149a019b",
+      "id": "bounty-a6f5926aedf4",
       "type": "bounty",
-      "repo": "dmarzzz/bounty-argvine",
-      "title": "[options] Convert option values with `type`",
+      "repo": "nick-transition/fitapp",
+      "title": "[Bounty Proposal] Include the required plan name in the MCP workout builder",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-23",
+      "url": "https://github.com/nick-transition/fitapp/issues/276",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-d5c69dbae1f3",
+      "type": "bounty",
+      "repo": "hanoi96international-gif/Test",
+      "title": "\ud83c\udfaf Bounty-Radar",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "bounty-radar"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-23",
+      "url": "https://github.com/hanoi96international-gif/Test/issues/1",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-f66564fbba1a",
+      "type": "bounty",
+      "repo": "Scottcjn/rustchain-bounties",
+      "title": "[BOUNTY: up to 17 RTC \u00b7 67 RTC pool] Tear apart RIP-0301 \u2014 paid design critique",
       "reward": "Unspecified",
       "reward_usd": 0.0,
       "labels": [
@@ -717,115 +897,47 @@
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-23",
-      "url": "https://github.com/dmarzzz/bounty-argvine/issues/4",
+      "url": "https://github.com/Scottcjn/rustchain-bounties/issues/13224",
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-8b5e180c2f08",
+      "id": "bounty-930ce7b4ceb8",
       "type": "bounty",
-      "repo": "dmarzzz/bounty-argvine",
-      "title": "[options] Restrict an option to a set of choices",
+      "repo": "Scottcjn/rustchain-bounties",
+      "title": "[BOUNTY: 20 RTC] BoTTube CI jobs hang to a 15-minute timeout and blame the contributor",
       "reward": "Unspecified",
       "reward_usd": 0.0,
       "labels": [
         "bounty"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "Opire",
+      "updated": "2026-12-23",
+      "url": "https://github.com/Scottcjn/rustchain-bounties/issues/16472",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-bc18cf41c942",
+      "type": "bounty",
+      "repo": "titantf/titan",
+      "title": "Bounty heads: check they work and finish them",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "area:web",
+        "area:plugins",
+        "priority:critical",
+        "status:in-progress",
+        "type:test"
       ],
       "categories": [
         "github"
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-23",
-      "url": "https://github.com/dmarzzz/bounty-argvine/issues/5",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-f421e47d77d7",
-      "type": "bounty",
-      "repo": "dmarzzz/bounty-argvine",
-      "title": "[options] Read option defaults from environment variables",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [
-        "bounty"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-23",
-      "url": "https://github.com/dmarzzz/bounty-argvine/issues/6",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-70cc26aea6ef",
-      "type": "bounty",
-      "repo": "dmarzzz/bounty-argvine",
-      "title": "[options] Accept unique prefixes of long option names",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [
-        "bounty"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-23",
-      "url": "https://github.com/dmarzzz/bounty-argvine/issues/7",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-19c97d382f1f",
-      "type": "bounty",
-      "repo": "kodaksax/Bounty-production",
-      "title": "Bounty price field removes decimal point, blocking cent amounts",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [
-        "bug"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-23",
-      "url": "https://github.com/kodaksax/Bounty-production/issues/1302",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-0d95c4988531",
-      "type": "bounty",
-      "repo": "dmarzzz/bounty-argvine",
-      "title": "[options] Suggest the closest option for a mistyped name",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [
-        "bounty"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-22",
-      "url": "https://github.com/dmarzzz/bounty-argvine/issues/8",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-e86f37fe9743",
-      "type": "bounty",
-      "repo": "decentralpark1/bounty-optfern",
-      "title": "[options] Convert option values with `type`",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [
-        "bounty"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-22",
-      "url": "https://github.com/decentralpark1/bounty-optfern/issues/4",
+      "url": "https://github.com/titantf/titan/issues/52",
       "source": "live_bounties.json"
     },
     {
@@ -921,27 +1033,6 @@
       "platform": "Algora",
       "updated": "2026-12-05",
       "url": "https://github.com/anatolykoptev/go-job/issues/348",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-4427f259b87a",
-      "type": "bounty",
-      "repo": "CodyTseng/jumble",
-      "title": "synchronization between two jumble pages without needing to refresh the page",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [
-        "type:enhancement",
-        "status:todo",
-        "priority:P2"
-      ],
-      "categories": [
-        "github",
-        "crypto"
-      ],
-      "platform": "Lightning",
-      "updated": "2026-11-16",
-      "url": "https://github.com/CodyTseng/jumble/issues/112",
       "source": "live_bounties.json"
     },
     {
