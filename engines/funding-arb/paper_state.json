@@ -1,35 +1,30 @@
 {
   "started_at": "2026-12-05T06:05:02Z",
-  "last_updated": "2026-12-23T20:11:20Z",
+  "last_updated": "2026-12-23T22:10:30Z",
   "initial_capital_usd": 10000.0,
-  "equity_usd": 10315.954,
-  "realized_funding_usd": 315.954,
+  "equity_usd": 10316.8341,
+  "realized_funding_usd": 316.8341,
   "positions": [
-    {
-      "symbol": "XTEN-PERP",
-      "asset": "XTEN",
-      "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 5157.85,
-      "apy_pct": 10.95,
-      "accrued_usd": 0.1266,
-      "opened_at": "2026-12-23T18:13:31Z"
-    },
     {
       "symbol": "USUAL-PERP",
       "asset": "USUAL",
       "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 5157.85,
-      "apy_pct": 10.95,
-      "accrued_usd": 0.1266,
-      "opened_at": "2026-12-23T18:13:31Z"
+      "notional_usd": 5158.42,
+      "apy_pct": 64.31,
+      "accrued_usd": 0.8787,
+      "opened_at": "2026-12-23T22:10:30Z"
+    },
+    {
+      "symbol": "USELESS-PERP",
+      "asset": "USELESS",
+      "venue": "Hyperliquid (Zero-KYC DEX)",
+      "notional_usd": 5158.42,
+      "apy_pct": 20.06,
+      "accrued_usd": 0.0,
+      "opened_at": "2026-12-23T22:10:30Z"
     }
   ],
   "history": [
-    {
-      "timestamp": "2026-12-19T18:12:02Z",
-      "equity_usd": 10239.9516,
-      "accrued_tick_usd": 2.697
-    },
     {
       "timestamp": "2026-12-19T20:10:08Z",
       "equity_usd": 10242.0888,
@@ -274,6 +269,11 @@
       "timestamp": "2026-12-23T20:11:20Z",
       "equity_usd": 10315.954,
       "accrued_tick_usd": 0.2532
+    },
+    {
+      "timestamp": "2026-12-23T22:10:30Z",
+      "equity_usd": 10316.8341,
+      "accrued_tick_usd": 0.8801
     }
   ]
 }
