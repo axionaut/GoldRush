@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-12-22T18:12:44Z",
-  "updated_at_display": "2026-12-22 18:12 UTC",
+  "updated_at": "2026-12-23T00:25:26Z",
+  "updated_at_display": "2026-12-23 00:25 UTC",
   "source": "live_bounties.json",
   "stats": {
-    "total_active_prize_pool_usd": 296675.01,
+    "total_active_prize_pool_usd": 296040.01,
     "hackathon_pool_usd": 235000,
-    "bounty_pool_usd": 61675.01,
-    "live_bounties_count": 42,
+    "bounty_pool_usd": 61040.01,
+    "live_bounties_count": 43,
     "hackathons_count": 5,
     "algora_count": 24,
-    "crypto_count": 16,
-    "github_count": 42
+    "crypto_count": 15,
+    "github_count": 43
   },
   "hackathons": [
     {
@@ -379,28 +379,6 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-cf69f9ebd6aa",
-      "type": "bounty",
-      "repo": "markankamaransheogarat-sys/ping",
-      "title": "feat(server): add group chat creation, member management, and role permissions",
-      "reward": "$300",
-      "reward_usd": 300.0,
-      "labels": [
-        "enhancement",
-        "help wanted",
-        "bot-api",
-        "bounty: $300",
-        "complexity: hard"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-22",
-      "url": "https://github.com/markankamaransheogarat-sys/ping/issues/12",
-      "source": "live_bounties.json"
-    },
-    {
       "id": "bounty-bf63de45dbc4",
       "type": "bounty",
       "repo": "onyx-dot-app/onyx",
@@ -442,19 +420,35 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-bd35e9013460",
+      "id": "bounty-e5e403eba644",
       "type": "bounty",
-      "repo": "kyegomez/swarms",
-      "title": "[BOUNTY][Docs] Simplified Chinese (zh-CN) quickstart vertical \u2014 US$120 proposal (Platinum tier)",
-      "reward": "$120",
-      "reward_usd": 120.0,
+      "repo": "firecrawl/firecrawl",
+      "title": "[BOUNTY][Docs] Spanish README (README.es.md) \u2014 US$100 proposal",
+      "reward": "$100",
+      "reward_usd": 100.0,
       "labels": [],
       "categories": [
         "github"
       ],
       "platform": "GitHub Bounty",
-      "updated": "2026-12-22",
-      "url": "https://github.com/kyegomez/swarms/issues/4581",
+      "updated": "2026-12-23",
+      "url": "https://github.com/firecrawl/firecrawl/issues/6586",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-5b490c4b7b13",
+      "type": "bounty",
+      "repo": "akash-network/website",
+      "title": "[BOUNTY][Docs] Simplified Chinese (zh-CN) deployment getting-started guide \u2014 US$100 proposal",
+      "reward": "$100",
+      "reward_usd": 100.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-23",
+      "url": "https://github.com/akash-network/website/issues/1493",
       "source": "live_bounties.json"
     },
     {
@@ -475,70 +469,6 @@
       "platform": "Algora",
       "updated": "2026-12-22",
       "url": "https://github.com/javelin-anticheat/py-workedtask/issues/4",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-92975ef8f646",
-      "type": "bounty",
-      "repo": "firecrawl/firecrawl",
-      "title": "[BOUNTY][Docs] Simplified Chinese README (README.zh-CN.md) \u2014 US$100 proposal",
-      "reward": "$100",
-      "reward_usd": 100.0,
-      "labels": [],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-22",
-      "url": "https://github.com/firecrawl/firecrawl/issues/6579",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-5b490c4b7b13",
-      "type": "bounty",
-      "repo": "akash-network/website",
-      "title": "[BOUNTY][Docs] Simplified Chinese (zh-CN) deployment getting-started guide \u2014 US$100 proposal",
-      "reward": "$100",
-      "reward_usd": 100.0,
-      "labels": [],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-22",
-      "url": "https://github.com/akash-network/website/issues/1493",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-ad36f7c25e36",
-      "type": "bounty",
-      "repo": "NoFxAiOS/nofx",
-      "title": "[BOUNTY CLAIM] Docs: Simplified Chinese translation of the Frontier trade-planning guide (docs/features/trade-planning.zh-CN.md) \u2014 $100 proposal",
-      "reward": "$100",
-      "reward_usd": 100.0,
-      "labels": [],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-22",
-      "url": "https://github.com/NoFxAiOS/nofx/issues/1691",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-44710f46b416",
-      "type": "bounty",
-      "repo": "NoFxAiOS/nofx",
-      "title": "[BOUNTY][Docs] Simplified Chinese versions of Migration Guide + PnL guide \u2014 US$60 proposal",
-      "reward": "$60",
-      "reward_usd": 60.0,
-      "labels": [],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-22",
-      "url": "https://github.com/NoFxAiOS/nofx/issues/1697",
       "source": "live_bounties.json"
     },
     {
@@ -579,22 +509,6 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-84ba0dcb7769",
-      "type": "bounty",
-      "repo": "NoFxAiOS/nofx",
-      "title": "[BOUNTY][Docs] Romanian (ro) Getting Started + FAQ guides \u2014 PR #1694",
-      "reward": "$50",
-      "reward_usd": 50.0,
-      "labels": [],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-22",
-      "url": "https://github.com/NoFxAiOS/nofx/issues/1695",
-      "source": "live_bounties.json"
-    },
-    {
       "id": "bounty-8de20d4d41f0",
       "type": "bounty",
       "repo": "Bu1ldTh3Futur3/bounty-hunter-test",
@@ -632,25 +546,6 @@
       "platform": "Opire",
       "updated": "2026-12-21",
       "url": "https://github.com/claude-builders-bounty/claude-builders-bounty/issues/1",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-c8d501c9f2a1",
-      "type": "bounty",
-      "repo": "siccfo/sic-escrow",
-      "title": "Bounty P1 (25 USDC): Public integration of sic-escrow-mcp with a popular agent framework",
-      "reward": "$25",
-      "reward_usd": 25.0,
-      "labels": [
-        "bounty"
-      ],
-      "categories": [
-        "github",
-        "crypto"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-22",
-      "url": "https://github.com/siccfo/sic-escrow/issues/111",
       "source": "live_bounties.json"
     },
     {
@@ -710,6 +605,40 @@
       "platform": "Algora",
       "updated": "2026-12-14",
       "url": "https://github.com/flydelabs/flyde/issues/112",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-e8e76a60554c",
+      "type": "bounty",
+      "repo": "bad-antics/lateralus-lang",
+      "title": "[bounty] solve_ode_system silently drops an extra derivative at the last RK4 stage",
+      "reward": "$10",
+      "reward_usd": 10.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-23",
+      "url": "https://github.com/bad-antics/lateralus-lang/issues/2756",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-8a07cbeb4b04",
+      "type": "bounty",
+      "repo": "bad-antics/lateralus-lang",
+      "title": "[bounty] ConfigSchema accepts invalid values for a bounded integer port",
+      "reward": "$10",
+      "reward_usd": 10.0,
+      "labels": [
+        "bug"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-23",
+      "url": "https://github.com/bad-antics/lateralus-lang/issues/2755",
       "source": "live_bounties.json"
     },
     {
@@ -774,49 +703,129 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-4180abb21dde",
+      "id": "bounty-90fd149a019b",
       "type": "bounty",
-      "repo": "zoo-apps/papers",
-      "title": "Open ResearchDAO operating system",
+      "repo": "dmarzzz/bounty-argvine",
+      "title": "[options] Convert option values with `type`",
       "reward": "Unspecified",
       "reward_usd": 0.0,
       "labels": [
-        "help wanted",
-        "bounty",
-        "dao",
-        "p0",
-        "research",
-        "hip-1352"
+        "bounty"
       ],
       "categories": [
         "github"
       ],
       "platform": "GitHub Bounty",
-      "updated": "2026-12-22",
-      "url": "https://github.com/zoo-apps/papers/issues/2",
+      "updated": "2026-12-23",
+      "url": "https://github.com/dmarzzz/bounty-argvine/issues/4",
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-e5210ae14771",
+      "id": "bounty-8b5e180c2f08",
       "type": "bounty",
-      "repo": "XHToken/spark-ace-harness",
-      "title": "HER Hack-Astron #10 | Spark \u00d7 SparkACEHarness Local Agent Challenge\uff5c\u7aef\u4fa7 Agent \u5b9e\u6218\u6311\u6218\u8d5b",
+      "repo": "dmarzzz/bounty-argvine",
+      "title": "[options] Restrict an option to a set of choices",
       "reward": "Unspecified",
       "reward_usd": 0.0,
       "labels": [
-        "good first issue",
-        "help wanted",
-        "area/community",
-        "bounty",
-        "effort/unknown",
-        "HER Hack-Astron"
+        "bounty"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-23",
+      "url": "https://github.com/dmarzzz/bounty-argvine/issues/5",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-f421e47d77d7",
+      "type": "bounty",
+      "repo": "dmarzzz/bounty-argvine",
+      "title": "[options] Read option defaults from environment variables",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "bounty"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-23",
+      "url": "https://github.com/dmarzzz/bounty-argvine/issues/6",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-70cc26aea6ef",
+      "type": "bounty",
+      "repo": "dmarzzz/bounty-argvine",
+      "title": "[options] Accept unique prefixes of long option names",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "bounty"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-23",
+      "url": "https://github.com/dmarzzz/bounty-argvine/issues/7",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-19c97d382f1f",
+      "type": "bounty",
+      "repo": "kodaksax/Bounty-production",
+      "title": "Bounty price field removes decimal point, blocking cent amounts",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "bug"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-23",
+      "url": "https://github.com/kodaksax/Bounty-production/issues/1302",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-0d95c4988531",
+      "type": "bounty",
+      "repo": "dmarzzz/bounty-argvine",
+      "title": "[options] Suggest the closest option for a mistyped name",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "bounty"
       ],
       "categories": [
         "github"
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-22",
-      "url": "https://github.com/XHToken/spark-ace-harness/issues/7",
+      "url": "https://github.com/dmarzzz/bounty-argvine/issues/8",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-e86f37fe9743",
+      "type": "bounty",
+      "repo": "decentralpark1/bounty-optfern",
+      "title": "[options] Convert option values with `type`",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "bounty"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-22",
+      "url": "https://github.com/decentralpark1/bounty-optfern/issues/4",
       "source": "live_bounties.json"
     },
     {
