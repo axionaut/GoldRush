@@ -1,44 +1,39 @@
 {
   "started_at": "2026-12-05T06:05:02Z",
-  "last_updated": "2026-12-22T22:10:49Z",
+  "last_updated": "2026-12-23T00:28:02Z",
   "initial_capital_usd": 10000.0,
-  "equity_usd": 10302.1586,
-  "realized_funding_usd": 302.1586,
+  "equity_usd": 10306.7601,
+  "realized_funding_usd": 306.7601,
   "positions": [
     {
       "symbol": "PURR-PERP",
       "asset": "PURR",
       "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 3434.05,
-      "apy_pct": 253.11,
-      "accrued_usd": 0.0,
-      "opened_at": "2026-12-22T22:10:49Z"
+      "notional_usd": 3435.59,
+      "apy_pct": 491.34,
+      "accrued_usd": 4.4052,
+      "opened_at": "2026-12-23T00:28:02Z"
     },
     {
-      "symbol": "RUNE-PERP",
-      "asset": "RUNE",
+      "symbol": "GRIFFAIN-PERP",
+      "asset": "GRIFFAIN",
       "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 3434.05,
-      "apy_pct": 212.55,
+      "notional_usd": 3435.59,
+      "apy_pct": 143.66,
       "accrued_usd": 0.0,
-      "opened_at": "2026-12-22T22:10:49Z"
+      "opened_at": "2026-12-23T00:28:02Z"
     },
     {
-      "symbol": "ZEC-PERP",
-      "asset": "ZEC",
+      "symbol": "XMR-PERP",
+      "asset": "XMR",
       "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 3434.05,
-      "apy_pct": 110.98,
-      "accrued_usd": 1.2986,
-      "opened_at": "2026-12-22T22:10:49Z"
+      "notional_usd": 3435.59,
+      "apy_pct": 37.29,
+      "accrued_usd": 0.0,
+      "opened_at": "2026-12-23T00:28:02Z"
     }
   ],
   "history": [
-    {
-      "timestamp": "2026-12-18T20:10:58Z",
-      "equity_usd": 10209.3799,
-      "accrued_tick_usd": 1.9351
-    },
     {
       "timestamp": "2026-12-18T22:08:50Z",
       "equity_usd": 10210.604,
@@ -283,6 +278,11 @@
       "timestamp": "2026-12-22T22:10:49Z",
       "equity_usd": 10302.1586,
       "accrued_tick_usd": 1.6937
+    },
+    {
+      "timestamp": "2026-12-23T00:28:02Z",
+      "equity_usd": 10306.7601,
+      "accrued_tick_usd": 4.6015
     }
   ]
 }
