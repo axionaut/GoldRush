@@ -1,35 +1,21 @@
 {
   "started_at": "2026-12-05T06:05:02Z",
-  "last_updated": "2026-12-23T14:11:50Z",
+  "last_updated": "2026-12-23T16:13:03Z",
   "initial_capital_usd": 10000.0,
-  "equity_usd": 10313.6304,
-  "realized_funding_usd": 313.6304,
+  "equity_usd": 10315.4419,
+  "realized_funding_usd": 315.4419,
   "positions": [
-    {
-      "symbol": "XTEN-PERP",
-      "asset": "XTEN",
-      "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 5156.82,
-      "apy_pct": 269.08,
-      "accrued_usd": 2.033,
-      "opened_at": "2026-12-23T14:11:50Z"
-    },
     {
       "symbol": "GRIFFAIN-PERP",
       "asset": "GRIFFAIN",
       "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 5156.82,
-      "apy_pct": 15.96,
-      "accrued_usd": 0.1206,
-      "opened_at": "2026-12-23T14:11:50Z"
+      "notional_usd": 10315.44,
+      "apy_pct": 141.36,
+      "accrued_usd": 1.8019,
+      "opened_at": "2026-12-23T16:13:03Z"
     }
   ],
   "history": [
-    {
-      "timestamp": "2026-12-19T12:14:16Z",
-      "equity_usd": 10230.7226,
-      "accrued_tick_usd": 2.5737
-    },
     {
       "timestamp": "2026-12-19T14:10:04Z",
       "equity_usd": 10234.3984,
@@ -274,6 +260,11 @@
       "timestamp": "2026-12-23T14:11:50Z",
       "equity_usd": 10313.6304,
       "accrued_tick_usd": 2.2364
+    },
+    {
+      "timestamp": "2026-12-23T16:13:03Z",
+      "equity_usd": 10315.4419,
+      "accrued_tick_usd": 1.8115
     }
   ]
 }
