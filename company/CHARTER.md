@@ -29,3 +29,11 @@ No experiment is ever written in stone. GoldRush operates as a continuous multi-
 | **Red-Team Strategist** | Boardroom Reviewer Subagent | Adversarial critique of department outputs, assumption killing, and EV ranking |
 | **QA & System Integrity Dept** | `scripts/qa_audit.py` + `QA Visual & Console Tester` (`browser`) | Enforce engine/UI count parity, DOM/JSON validity, zero fake-money/internal leaks, visual rendering, and hard pre-push gate |
 
+## Lean Desk & Token Optimization Mandate
+Ported from Rocket Scanner to eliminate redundant cold-start context burn without lowering model quality or rigor. Full active rules live in [`AGENTS.md`](../AGENTS.md):
+- **Flagship Model Tier Always (`Model: "inherit"`):** Never downgrade specialist roles to `flash` or `flash_lite`.
+- **5-Role Warm Desk Reuse:** Reuse persistent subagents via `send_message` (CEO, Bounty & Revenue Engineer, Unseen Scale 3D Cinema Producer, Ops/Telemetry/QA Gatekeeper, Browser & Social Connector) instead of spawning duplicate cold-start instances.
+- **Zero-Token Pre-Check Gate (`scripts/boardroom_digest.py`):** Every cron cycle runs the 0-LLM-token digest script (`--refresh-yt`) and checks GoldRush Gmail first. On `STATUS: NO_DELTA` with zero new GoldRush emails and `>= 3` scheduled YouTube episodes, finish in 1 quiet line with zero subagent wakes.
+- **2-Hour Boardroom Cadence (`0 */2 * * *`):** Cuts routine cron LLM turns by **75%** (12x/day vs 48x/day) while reacting immediately to real on-chain, PR, or YouTube deltas.
+- **Autonomous Chat Rotation:** When context bloats after heavy sprints or at EOD, persist state to `AGENTS.md`, spawn the fresh continuation chat via `CreateConversation`, verify the new `conversationId`, kill all old subagents/tasks/crons, archive the old chat, and share a single clickable `conversation://<new-id>` link.
+
