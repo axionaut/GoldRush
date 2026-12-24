@@ -1,6 +1,6 @@
 {
   "engine": "spot-arb",
-  "updated_at": "2026-12-24T06:19:38Z",
+  "updated_at": "2026-12-24T08:15:05Z",
   "fee_assumption_pct": 0.2,
   "venues_status": {
     "Hyperliquid": "OK (6 assets)",
@@ -11,91 +11,91 @@
     {
       "asset": "AVAX",
       "buy_venue": "Coinbase",
-      "buy_price": 5.887,
+      "buy_price": 5.94,
       "sell_venue": "Hyperliquid",
-      "sell_price": 5.8974,
-      "gross_spread_pct": 0.1767,
-      "net_spread_pct": -0.0233,
+      "sell_price": 5.9504,
+      "gross_spread_pct": 0.1751,
+      "net_spread_pct": -0.0249,
       "actionable": false,
       "quotes": {
-        "Coinbase": 5.887,
-        "Kraken": 5.892,
-        "Hyperliquid": 5.8974
-      }
-    },
-    {
-      "asset": "DOGE",
-      "buy_venue": "Kraken",
-      "buy_price": 0.0501,
-      "sell_venue": "Hyperliquid",
-      "sell_price": 0.0502,
-      "gross_spread_pct": 0.1067,
-      "net_spread_pct": -0.0933,
-      "actionable": false,
-      "quotes": {
-        "Kraken": 0.0501,
-        "Coinbase": 0.0501,
-        "Hyperliquid": 0.0502
+        "Coinbase": 5.94,
+        "Kraken": 5.942,
+        "Hyperliquid": 5.9504
       }
     },
     {
       "asset": "BTC",
       "buy_venue": "Kraken",
-      "buy_price": 47802.8,
+      "buy_price": 47885.8,
       "sell_venue": "Hyperliquid",
-      "sell_price": 47844.5,
-      "gross_spread_pct": 0.0872,
-      "net_spread_pct": -0.1128,
+      "sell_price": 47946.5,
+      "gross_spread_pct": 0.1268,
+      "net_spread_pct": -0.0732,
       "actionable": false,
       "quotes": {
-        "Kraken": 47802.8,
-        "Coinbase": 47803.02,
-        "Hyperliquid": 47844.5
+        "Kraken": 47885.8,
+        "Coinbase": 47895.82,
+        "Hyperliquid": 47946.5
+      }
+    },
+    {
+      "asset": "DOGE",
+      "buy_venue": "Kraken",
+      "buy_price": 0.0503,
+      "sell_venue": "Hyperliquid",
+      "sell_price": 0.0503,
+      "gross_spread_pct": 0.1207,
+      "net_spread_pct": -0.0793,
+      "actionable": false,
+      "quotes": {
+        "Kraken": 0.0503,
+        "Coinbase": 0.0503,
+        "Hyperliquid": 0.0503
+      }
+    },
+    {
+      "asset": "LINK",
+      "buy_venue": "Coinbase",
+      "buy_price": 7.846,
+      "sell_venue": "Hyperliquid",
+      "sell_price": 7.8544,
+      "gross_spread_pct": 0.1077,
+      "net_spread_pct": -0.0923,
+      "actionable": false,
+      "quotes": {
+        "Coinbase": 7.846,
+        "Kraken": 7.8494,
+        "Hyperliquid": 7.8544
       }
     },
     {
       "asset": "ETH",
-      "buy_venue": "Coinbase",
-      "buy_price": 1546.23,
+      "buy_venue": "Kraken",
+      "buy_price": 1559.66,
       "sell_venue": "Hyperliquid",
-      "sell_price": 1547.55,
-      "gross_spread_pct": 0.0854,
-      "net_spread_pct": -0.1146,
+      "sell_price": 1561.25,
+      "gross_spread_pct": 0.1019,
+      "net_spread_pct": -0.0981,
       "actionable": false,
       "quotes": {
-        "Coinbase": 1546.23,
-        "Kraken": 1546.3,
-        "Hyperliquid": 1547.55
+        "Kraken": 1559.66,
+        "Coinbase": 1559.85,
+        "Hyperliquid": 1561.25
       }
     },
     {
       "asset": "SOL",
       "buy_venue": "Kraken",
-      "buy_price": 59.63,
+      "buy_price": 59.91,
       "sell_venue": "Hyperliquid",
-      "sell_price": 59.6655,
-      "gross_spread_pct": 0.0595,
-      "net_spread_pct": -0.1405,
+      "sell_price": 59.9625,
+      "gross_spread_pct": 0.0876,
+      "net_spread_pct": -0.1124,
       "actionable": false,
       "quotes": {
-        "Kraken": 59.63,
-        "Coinbase": 59.63,
-        "Hyperliquid": 59.6655
-      }
-    },
-    {
-      "asset": "LINK",
-      "buy_venue": "Kraken",
-      "buy_price": 7.7664,
-      "sell_venue": "Hyperliquid",
-      "sell_price": 7.771,
-      "gross_spread_pct": 0.0586,
-      "net_spread_pct": -0.1414,
-      "actionable": false,
-      "quotes": {
-        "Kraken": 7.7664,
-        "Coinbase": 7.768,
-        "Hyperliquid": 7.771
+        "Kraken": 59.91,
+        "Coinbase": 59.91,
+        "Hyperliquid": 59.9625
       }
     }
   ]
