@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-12-24T06:18:20Z",
-  "updated_at_display": "2026-12-24 06:18 UTC",
+  "updated_at": "2026-12-24T12:14:53Z",
+  "updated_at_display": "2026-12-24 12:14 UTC",
   "source": "live_bounties.json",
   "stats": {
-    "total_active_prize_pool_usd": 297110.01,
+    "total_active_prize_pool_usd": 296875.01,
     "hackathon_pool_usd": 235000,
-    "bounty_pool_usd": 62110.01,
-    "live_bounties_count": 46,
+    "bounty_pool_usd": 61875.01,
+    "live_bounties_count": 49,
     "hackathons_count": 5,
     "algora_count": 27,
-    "crypto_count": 17,
-    "github_count": 46
+    "crypto_count": 16,
+    "github_count": 49
   },
   "hackathons": [
     {
@@ -398,22 +398,6 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-f4fd65c310be",
-      "type": "bounty",
-      "repo": "Clawland-AI/picclaw",
-      "title": "bounty: edge HTTP server for PicClaw",
-      "reward": "$500",
-      "reward_usd": 500.0,
-      "labels": [],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-24",
-      "url": "https://github.com/Clawland-AI/picclaw/issues/22",
-      "source": "live_bounties.json"
-    },
-    {
       "id": "bounty-bf63de45dbc4",
       "type": "bounty",
       "repo": "onyx-dot-app/onyx",
@@ -455,6 +439,42 @@
       "source": "live_bounties.json"
     },
     {
+      "id": "bounty-a01877867712",
+      "type": "bounty",
+      "repo": "NoFxAiOS/nofx",
+      "title": "[BOUNTY CLAIM] Docs proposal: English AI model & Claw402 cost-control guide (docs/guides/ai-model-cost-control.md) \u2014 $125",
+      "reward": "$125",
+      "reward_usd": 125.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-24",
+      "url": "https://github.com/NoFxAiOS/nofx/issues/1766",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-a0c7da5e5ad0",
+      "type": "bounty",
+      "repo": "digitopia376-sketch/bounty-board",
+      "title": "[BOUNTY $125] NoFxAiOS/nofx#1766 \u2014 [BOUNTY CLAIM] Docs proposal: English AI model & Claw402 cost-control guide (doc",
+      "reward": "$125",
+      "reward_usd": 125.0,
+      "labels": [
+        "bounty",
+        "open",
+        "lang:go"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-24",
+      "url": "https://github.com/digitopia376-sketch/bounty-board/issues/113",
+      "source": "live_bounties.json"
+    },
+    {
       "id": "bounty-3c6b56f04f7a",
       "type": "bounty",
       "repo": "javelin-anticheat/py-workedtask",
@@ -487,31 +507,33 @@
         "crypto"
       ],
       "platform": "Lightning",
-      "updated": "2026-12-14",
+      "updated": "2026-12-24",
       "url": "https://github.com/PrimalHQ/primal-ios-app/issues/206",
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-037e1ee25fce",
+      "id": "bounty-033a1029eb02",
       "type": "bounty",
-      "repo": "hatchlight/hatchlight",
-      "title": "[Bounty Proposal] Simplified Chinese (zh-CN) UI locale for #196 \u2014 $50 proposal",
+      "repo": "sybil-solutions/local-ai-registry",
+      "title": "[Bounty Proposal][Docs] Simplified Chinese standalone + data guides \u2014 $50 proposal",
       "reward": "$50",
       "reward_usd": 50.0,
-      "labels": [],
+      "labels": [
+        "bug"
+      ],
       "categories": [
         "github"
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-24",
-      "url": "https://github.com/hatchlight/hatchlight/issues/199",
+      "url": "https://github.com/sybil-solutions/local-ai-registry/issues/792",
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-a7b372a49ec3",
+      "id": "bounty-94d46835ce85",
       "type": "bounty",
-      "repo": "mallonepay/pay-per-token-llm-gateway",
-      "title": "[Bounty proposal] Simplified Chinese (zh-CN) quickstart + contributor guide \u2014 US$50 (Maybe Rewarded)",
+      "repo": "NoFxAiOS/nofx",
+      "title": "[BOUNTY][Docs] Simplified Chinese docs/community/README + OFFICIAL_ACCOUNTS \u2014 $50 proposal",
       "reward": "$50",
       "reward_usd": 50.0,
       "labels": [],
@@ -520,7 +542,7 @@
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-24",
-      "url": "https://github.com/mallonepay/pay-per-token-llm-gateway/issues/136",
+      "url": "https://github.com/NoFxAiOS/nofx/issues/1765",
       "source": "live_bounties.json"
     },
     {
@@ -600,6 +622,22 @@
       "platform": "Algora",
       "updated": "2026-12-23",
       "url": "https://github.com/arakoodev/EdgeChains/issues/273",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-586ce1c79ca3",
+      "type": "bounty",
+      "repo": "bad-antics/lateralus-lang",
+      "title": "[bounty] frame_of_reference tutorial - Lossless timestamp batch recovery",
+      "reward": "$25",
+      "reward_usd": 25.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-24",
+      "url": "https://github.com/bad-antics/lateralus-lang/issues/2837",
       "source": "live_bounties.json"
     },
     {
@@ -700,25 +738,6 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-bb3dc21051f4",
-      "type": "bounty",
-      "repo": "bad-antics/lateralus-lang",
-      "title": "[bounty] Python lexer raises IndexError at EOF after a character literal opener or escape",
-      "reward": "$10",
-      "reward_usd": 10.0,
-      "labels": [
-        "bug"
-      ],
-      "categories": [
-        "github",
-        "crypto"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-24",
-      "url": "https://github.com/bad-antics/lateralus-lang/issues/2817",
-      "source": "live_bounties.json"
-    },
-    {
       "id": "bounty-b8e18b08044d",
       "type": "bounty",
       "repo": "speakers-in-tech/conference-data",
@@ -780,46 +799,10 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-930ce7b4ceb8",
+      "id": "bounty-3737a78d6ec7",
       "type": "bounty",
-      "repo": "Scottcjn/rustchain-bounties",
-      "title": "[BOUNTY: 20 RTC] BoTTube CI jobs hang to a 15-minute timeout and blame the contributor",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [
-        "bounty"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "Opire",
-      "updated": "2026-12-24",
-      "url": "https://github.com/Scottcjn/rustchain-bounties/issues/16472",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-52d62538e4b3",
-      "type": "bounty",
-      "repo": "Solizardking/crust-svm",
-      "title": "[Bounty][Round 2] TCB audit of CrustSVM/Core.lean & CrustSVM/Frontend/Elab.lean (0.25 SOL)",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [
-        "bounty"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-24",
-      "url": "https://github.com/Solizardking/crust-svm/issues/4",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-0b2eec8c8c85",
-      "type": "bounty",
-      "repo": "organicoder42/openclawresearch",
-      "title": "[Bounty Claim] Synthesize Agent Findings \u2014 Q1 2026",
+      "repo": "Tarsnap/tarsnap",
+      "title": "[bug bounty] tarsnap(1) gives stale mode restrictions for --cachedir and --strip-components",
       "reward": "Unspecified",
       "reward_usd": 0.0,
       "labels": [],
@@ -828,7 +811,41 @@
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-24",
-      "url": "https://github.com/organicoder42/openclawresearch/issues/10",
+      "url": "https://github.com/Tarsnap/tarsnap/issues/1079",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-c7ff2e36f6bb",
+      "type": "bounty",
+      "repo": "AI-WorkDeck/aiworkdeck",
+      "title": "[BOUNTY][Docs] Simplified Chinese (zh-CN) plugin distribution + partner center guides \u2014 \u00a5300 proposal",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-24",
+      "url": "https://github.com/AI-WorkDeck/aiworkdeck/issues/2630",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-a925e51f6425",
+      "type": "bounty",
+      "repo": "AI-WorkDeck/aiworkdeck",
+      "title": "[BOUNTY][Docs] Simplified Chinese local-deployment bundle: self-hosting + docker-sidecars + DESKTOP_LOCAL_BUNDLE_PLAN + NATIVE_PACK_DISTRIBUTION \u2014 \u00a5300 proposal",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "enhancement"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-24",
+      "url": "https://github.com/AI-WorkDeck/aiworkdeck/issues/2629",
       "source": "live_bounties.json"
     },
     {
@@ -850,24 +867,6 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-d38614968d9e",
-      "type": "bounty",
-      "repo": "Solizardking/Crust",
-      "title": "Bounty: Rootbit \u00d7 Crust rootbit-abi-1 ABI 1.0 conformance and rejection parity (0.25 SOL per slot)",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [
-        "help wanted"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-24",
-      "url": "https://github.com/Solizardking/Crust/issues/305",
-      "source": "live_bounties.json"
-    },
-    {
       "id": "bounty-f3946bb969b3",
       "type": "bounty",
       "repo": "Solizardking/crust-svm",
@@ -886,6 +885,77 @@
       "source": "live_bounties.json"
     },
     {
+      "id": "bounty-52d62538e4b3",
+      "type": "bounty",
+      "repo": "Solizardking/crust-svm",
+      "title": "[Bounty][Round 2] TCB audit of CrustSVM/Core.lean & CrustSVM/Frontend/Elab.lean (0.25 SOL)",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "bounty"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-24",
+      "url": "https://github.com/Solizardking/crust-svm/issues/4",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-a9fbb3c68bb5",
+      "type": "bounty",
+      "repo": "AI-WorkDeck/aiworkdeck",
+      "title": "[BOUNTY][Docs] Simplified Chinese PARTNER_CENTER_GUIDE + PLUGIN_API_ROADMAP \u2014 \u00a5300 proposal",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "enhancement"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-24",
+      "url": "https://github.com/AI-WorkDeck/aiworkdeck/issues/2628",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-aad1386734a4",
+      "type": "bounty",
+      "repo": "Solizardking/crust-svm",
+      "title": "[Bounty][Round 2] Cross-platform reproduction & leanchecker audit (0.25 SOL)",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "bounty"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-24",
+      "url": "https://github.com/Solizardking/crust-svm/issues/3",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-36809bcea8bc",
+      "type": "bounty",
+      "repo": "PrimalHQ/primal-android-app",
+      "title": "Feature: Translate notes to user's preferred language",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [],
+      "categories": [
+        "github",
+        "crypto"
+      ],
+      "platform": "Lightning",
+      "updated": "2026-12-24",
+      "url": "https://github.com/PrimalHQ/primal-android-app/issues/1055",
+      "source": "live_bounties.json"
+    },
+    {
       "id": "bounty-6397dab91a74",
       "type": "bounty",
       "repo": "PrimalHQ/primal-web-app",
@@ -900,7 +970,7 @@
         "crypto"
       ],
       "platform": "Lightning",
-      "updated": "2026-12-21",
+      "updated": "2026-12-24",
       "url": "https://github.com/PrimalHQ/primal-web-app/issues/133",
       "source": "live_bounties.json"
     },
@@ -942,23 +1012,6 @@
       "platform": "Lightning",
       "updated": "2026-12-19",
       "url": "https://github.com/CodyTseng/jumble/issues/157",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-36809bcea8bc",
-      "type": "bounty",
-      "repo": "PrimalHQ/primal-android-app",
-      "title": "Feature: Translate notes to user's preferred language",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [],
-      "categories": [
-        "github",
-        "crypto"
-      ],
-      "platform": "Lightning",
-      "updated": "2026-12-05",
-      "url": "https://github.com/PrimalHQ/primal-android-app/issues/1055",
       "source": "live_bounties.json"
     },
     {
