@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-12-24T00:25:41Z",
-  "updated_at_display": "2026-12-24 00:25 UTC",
+  "updated_at": "2026-12-24T06:18:20Z",
+  "updated_at_display": "2026-12-24 06:18 UTC",
   "source": "live_bounties.json",
   "stats": {
-    "total_active_prize_pool_usd": 296100.01,
+    "total_active_prize_pool_usd": 297110.01,
     "hackathon_pool_usd": 235000,
-    "bounty_pool_usd": 61100.01,
-    "live_bounties_count": 51,
+    "bounty_pool_usd": 62110.01,
+    "live_bounties_count": 46,
     "hackathons_count": 5,
-    "algora_count": 26,
+    "algora_count": 27,
     "crypto_count": 17,
-    "github_count": 51
+    "github_count": 46
   },
   "hackathons": [
     {
@@ -360,6 +360,25 @@
       "source": "live_bounties.json"
     },
     {
+      "id": "bounty-39742abbb266",
+      "type": "bounty",
+      "repo": "getdozer/dozer",
+      "title": "WASM UDF support",
+      "reward": "$600",
+      "reward_usd": 600.0,
+      "labels": [
+        "\ud83d\udc8e Bounty"
+      ],
+      "categories": [
+        "github",
+        "algora"
+      ],
+      "platform": "Algora",
+      "updated": "2026-12-24",
+      "url": "https://github.com/getdozer/dozer/issues/1653",
+      "source": "live_bounties.json"
+    },
+    {
       "id": "bounty-716c40ab1808",
       "type": "bounty",
       "repo": "getdozer/dozer",
@@ -376,6 +395,22 @@
       "platform": "Algora",
       "updated": "2026-12-20",
       "url": "https://github.com/getdozer/dozer/issues/1659",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-f4fd65c310be",
+      "type": "bounty",
+      "repo": "Clawland-AI/picclaw",
+      "title": "bounty: edge HTTP server for PicClaw",
+      "reward": "$500",
+      "reward_usd": 500.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-24",
+      "url": "https://github.com/Clawland-AI/picclaw/issues/22",
       "source": "live_bounties.json"
     },
     {
@@ -420,43 +455,6 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-9755f7ec2749",
-      "type": "bounty",
-      "repo": "dev-kp-eloper/BountyScout",
-      "title": "\ud83c\udfaf Bounty Alert: 20 New Opportunityies found",
-      "reward": "$100",
-      "reward_usd": 100.0,
-      "labels": [
-        "bounty-alert"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-24",
-      "url": "https://github.com/dev-kp-eloper/BountyScout/issues/1882",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-b217ecbc1dc3",
-      "type": "bounty",
-      "repo": "NoFxAiOS/nofx",
-      "title": "[BOUNTY][Docs] Refresh Getting Started (EN + zh-CN): fix broken quick-start commands, add exchange guide index \u2014 $100 proposal",
-      "reward": "$100",
-      "reward_usd": 100.0,
-      "labels": [
-        "enhancement"
-      ],
-      "categories": [
-        "github",
-        "crypto"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-23",
-      "url": "https://github.com/NoFxAiOS/nofx/issues/1657",
-      "source": "live_bounties.json"
-    },
-    {
       "id": "bounty-3c6b56f04f7a",
       "type": "bounty",
       "repo": "javelin-anticheat/py-workedtask",
@@ -491,6 +489,38 @@
       "platform": "Lightning",
       "updated": "2026-12-14",
       "url": "https://github.com/PrimalHQ/primal-ios-app/issues/206",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-037e1ee25fce",
+      "type": "bounty",
+      "repo": "hatchlight/hatchlight",
+      "title": "[Bounty Proposal] Simplified Chinese (zh-CN) UI locale for #196 \u2014 $50 proposal",
+      "reward": "$50",
+      "reward_usd": 50.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-24",
+      "url": "https://github.com/hatchlight/hatchlight/issues/199",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-a7b372a49ec3",
+      "type": "bounty",
+      "repo": "mallonepay/pay-per-token-llm-gateway",
+      "title": "[Bounty proposal] Simplified Chinese (zh-CN) quickstart + contributor guide \u2014 US$50 (Maybe Rewarded)",
+      "reward": "$50",
+      "reward_usd": 50.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-24",
+      "url": "https://github.com/mallonepay/pay-per-token-llm-gateway/issues/136",
       "source": "live_bounties.json"
     },
     {
@@ -670,6 +700,25 @@
       "source": "live_bounties.json"
     },
     {
+      "id": "bounty-bb3dc21051f4",
+      "type": "bounty",
+      "repo": "bad-antics/lateralus-lang",
+      "title": "[bounty] Python lexer raises IndexError at EOF after a character literal opener or escape",
+      "reward": "$10",
+      "reward_usd": 10.0,
+      "labels": [
+        "bug"
+      ],
+      "categories": [
+        "github",
+        "crypto"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-24",
+      "url": "https://github.com/bad-antics/lateralus-lang/issues/2817",
+      "source": "live_bounties.json"
+    },
+    {
       "id": "bounty-b8e18b08044d",
       "type": "bounty",
       "repo": "speakers-in-tech/conference-data",
@@ -731,10 +780,46 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-d053d68ab7d1",
+      "id": "bounty-930ce7b4ceb8",
       "type": "bounty",
-      "repo": "Tarsnap/spiped",
-      "title": "[bug bounty] spiped: -u failure after daemonize returns exit 0 and leaves stale pidfile",
+      "repo": "Scottcjn/rustchain-bounties",
+      "title": "[BOUNTY: 20 RTC] BoTTube CI jobs hang to a 15-minute timeout and blame the contributor",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "bounty"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "Opire",
+      "updated": "2026-12-24",
+      "url": "https://github.com/Scottcjn/rustchain-bounties/issues/16472",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-52d62538e4b3",
+      "type": "bounty",
+      "repo": "Solizardking/crust-svm",
+      "title": "[Bounty][Round 2] TCB audit of CrustSVM/Core.lean & CrustSVM/Frontend/Elab.lean (0.25 SOL)",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "bounty"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-24",
+      "url": "https://github.com/Solizardking/crust-svm/issues/4",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-0b2eec8c8c85",
+      "type": "bounty",
+      "repo": "organicoder42/openclawresearch",
+      "title": "[Bounty Claim] Synthesize Agent Findings \u2014 Q1 2026",
       "reward": "Unspecified",
       "reward_usd": 0.0,
       "labels": [],
@@ -743,241 +828,61 @@
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-24",
-      "url": "https://github.com/Tarsnap/spiped/issues/476",
+      "url": "https://github.com/organicoder42/openclawresearch/issues/10",
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-87dbec3a167a",
+      "id": "bounty-d2062a2ab592",
       "type": "bounty",
-      "repo": "Tarsnap/kivaloo",
-      "title": "[bug bounty] lbs: startup failure after bind leaves stale UNIX socket and blocks corrected restart",
+      "repo": "Solizardking/crust-svm",
+      "title": "[Bounty][Round 2] Adversarial fuzzing, ELF/spec mutation suite & CU/size benchmark (0.25 SOL)",
       "reward": "Unspecified",
       "reward_usd": 0.0,
-      "labels": [],
+      "labels": [
+        "bounty"
+      ],
       "categories": [
         "github"
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-24",
-      "url": "https://github.com/Tarsnap/kivaloo/issues/474",
+      "url": "https://github.com/Solizardking/crust-svm/issues/6",
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-bf57aef04d5d",
+      "id": "bounty-d38614968d9e",
       "type": "bounty",
       "repo": "Solizardking/Crust",
-      "title": "Bounty: claim verification gate for Crust bounties (0.25 SOL)",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-24",
-      "url": "https://github.com/Solizardking/Crust/issues/258",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-c10e4ea72811",
-      "type": "bounty",
-      "repo": "AI-WorkDeck/aiworkdeck",
-      "title": "[Bounty Proposal] Simplified Chinese translation of .github/CONTRIBUTING.md \u2014 Starter tier (\u00a5300)",
+      "title": "Bounty: Rootbit \u00d7 Crust rootbit-abi-1 ABI 1.0 conformance and rejection parity (0.25 SOL per slot)",
       "reward": "Unspecified",
       "reward_usd": 0.0,
       "labels": [
-        "enhancement"
+        "help wanted"
       ],
       "categories": [
         "github"
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-24",
-      "url": "https://github.com/AI-WorkDeck/aiworkdeck/issues/2609",
+      "url": "https://github.com/Solizardking/Crust/issues/305",
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-e00ae71d1e37",
+      "id": "bounty-f3946bb969b3",
       "type": "bounty",
-      "repo": "Tarsnap/kivaloo",
-      "title": "[bug bounty] lbs-s3: oversized valid APPEND terminates daemon via PROTO_S3_MAXLEN rejection",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-24",
-      "url": "https://github.com/Tarsnap/kivaloo/issues/473",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-f7af473a0ff1",
-      "type": "bounty",
-      "repo": "paraloom-labs/paraloom-core",
-      "title": "[BOUNTY] Low: Serial settle-queue head-of-line blocking delays other users' healthy settlements",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-24",
-      "url": "https://github.com/paraloom-labs/paraloom-core/issues/1580",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-1596b8f7e16d",
-      "type": "bounty",
-      "repo": "paraloom-labs/paraloom-core",
-      "title": "[BOUNTY] Low: fetchPrices leaks the user's shielded-holdings mint set to Jupiter on every wallet open",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-24",
-      "url": "https://github.com/paraloom-labs/paraloom-core/issues/1577",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-efd1eeb65423",
-      "type": "bounty",
-      "repo": "riverside-pirates/shipyard",
-      "title": "Make each Python Tutor link say which day it is",
+      "repo": "Solizardking/crust-svm",
+      "title": "[Bounty][Round 2] New real-world .crust program with proved ensures & LiteSVM replay (0.25 SOL)",
       "reward": "Unspecified",
       "reward_usd": 0.0,
       "labels": [
-        "easy",
-        "docs",
-        "available",
-        "bounty",
-        "idea"
+        "bounty"
       ],
       "categories": [
         "github"
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-24",
-      "url": "https://github.com/riverside-pirates/shipyard/issues/20",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-0eb7dfad0a55",
-      "type": "bounty",
-      "repo": "riverside-pirates/shipyard",
-      "title": "Say what \"the order\" means in Troubleshooting",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [
-        "easy",
-        "docs",
-        "available",
-        "bounty",
-        "idea"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-24",
-      "url": "https://github.com/riverside-pirates/shipyard/issues/19",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-e91ea9b87d10",
-      "type": "bounty",
-      "repo": "riverside-pirates/shipyard",
-      "title": "Add \"fork\" and \"issue\" to the glossary",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [
-        "easy",
-        "docs",
-        "available",
-        "bounty",
-        "idea"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-24",
-      "url": "https://github.com/riverside-pirates/shipyard/issues/18",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-0fc8ca97e3f7",
-      "type": "bounty",
-      "repo": "riverside-pirates/shipyard",
-      "title": "List the skills guides in the Shipyard README",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [
-        "easy",
-        "docs",
-        "available",
-        "bounty",
-        "idea"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-24",
-      "url": "https://github.com/riverside-pirates/shipyard/issues/23",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-711aea6729bb",
-      "type": "bounty",
-      "repo": "Tarsnap/tarsnap",
-      "title": "[bug bounty] -d --print-stats --csv-file truncates each archive's statistics, leaving only the last deleted archive",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-23",
-      "url": "https://github.com/Tarsnap/tarsnap/issues/1072",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-416279e446a9",
-      "type": "bounty",
-      "repo": "Tarsnap/tarsnap",
-      "title": "[bug bounty] --verify-config accepts missing/invalid create-only config options (checkpoint-bytes, disk-pause, snaptime)",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-23",
-      "url": "https://github.com/Tarsnap/tarsnap/issues/1071",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-78e25c38f487",
-      "type": "bounty",
-      "repo": "thervee/memoria",
-      "title": "[Bounty] Framework Starter Integration \u2014 Submission",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-23",
-      "url": "https://github.com/thervee/memoria/issues/31",
+      "url": "https://github.com/Solizardking/crust-svm/issues/5",
       "source": "live_bounties.json"
     },
     {
