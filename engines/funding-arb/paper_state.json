@@ -1,44 +1,39 @@
 {
   "started_at": "2026-12-05T06:05:02Z",
-  "last_updated": "2026-12-25T00:28:24Z",
+  "last_updated": "2026-12-25T02:16:09Z",
   "initial_capital_usd": 10000.0,
-  "equity_usd": 10333.9594,
-  "realized_funding_usd": 333.9594,
+  "equity_usd": 10334.3538,
+  "realized_funding_usd": 334.3538,
   "positions": [
     {
-      "symbol": "XTEN-PERP",
-      "asset": "XTEN",
+      "symbol": "USELESS-PERP",
+      "asset": "USELESS",
       "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 3444.65,
-      "apy_pct": 124.72,
+      "notional_usd": 3444.78,
+      "apy_pct": 103.92,
       "accrued_usd": 0.0,
-      "opened_at": "2026-12-25T00:28:24Z"
-    },
-    {
-      "symbol": "CASHCAT-PERP",
-      "asset": "CASHCAT",
-      "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 3444.65,
-      "apy_pct": 96.19,
-      "accrued_usd": 0.0,
-      "opened_at": "2026-12-25T00:28:24Z"
+      "opened_at": "2026-12-25T02:16:09Z"
     },
     {
       "symbol": "ZEC-PERP",
       "asset": "ZEC",
       "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 3444.65,
-      "apy_pct": 44.51,
+      "notional_usd": 3444.78,
+      "apy_pct": 33.95,
+      "accrued_usd": 0.2398,
+      "opened_at": "2026-12-25T02:16:09Z"
+    },
+    {
+      "symbol": "PUMP-PERP",
+      "asset": "PUMP",
+      "venue": "Hyperliquid (Zero-KYC DEX)",
+      "notional_usd": 3444.78,
+      "apy_pct": 30.42,
       "accrued_usd": 0.0,
-      "opened_at": "2026-12-25T00:28:24Z"
+      "opened_at": "2026-12-25T02:16:09Z"
     }
   ],
   "history": [
-    {
-      "timestamp": "2026-12-20T22:12:09Z",
-      "equity_usd": 10267.6225,
-      "accrued_tick_usd": 0.2524
-    },
     {
       "timestamp": "2026-12-21T00:34:20Z",
       "equity_usd": 10268.1691,
@@ -283,6 +278,11 @@
       "timestamp": "2026-12-25T00:28:24Z",
       "equity_usd": 10333.9594,
       "accrued_tick_usd": 0.2976
+    },
+    {
+      "timestamp": "2026-12-25T02:16:09Z",
+      "equity_usd": 10334.3538,
+      "accrued_tick_usd": 0.3944
     }
   ]
 }
