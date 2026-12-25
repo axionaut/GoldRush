@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-12-25T12:14:52Z",
-  "updated_at_display": "2026-12-25 12:14 UTC",
+  "updated_at": "2026-12-25T18:12:22Z",
+  "updated_at_display": "2026-12-25 18:12 UTC",
   "source": "live_bounties.json",
   "stats": {
-    "total_active_prize_pool_usd": 296735.0,
+    "total_active_prize_pool_usd": 296600.0,
     "hackathon_pool_usd": 235000,
-    "bounty_pool_usd": 61735.0,
-    "live_bounties_count": 46,
+    "bounty_pool_usd": 61600.0,
+    "live_bounties_count": 50,
     "hackathons_count": 5,
     "algora_count": 27,
     "crypto_count": 16,
-    "github_count": 46
+    "github_count": 50
   },
   "hackathons": [
     {
@@ -439,26 +439,6 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-c45844d2196b",
-      "type": "bounty",
-      "repo": "hanzoai/research",
-      "title": "Community bounty: World-model and continual-learning literature review",
-      "reward": "$200",
-      "reward_usd": 200.0,
-      "labels": [
-        "help wanted",
-        "bounty",
-        "triaged"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-25",
-      "url": "https://github.com/hanzoai/research/issues/9",
-      "source": "live_bounties.json"
-    },
-    {
       "id": "bounty-3c6b56f04f7a",
       "type": "bounty",
       "repo": "javelin-anticheat/py-workedtask",
@@ -479,10 +459,10 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-0fda4b8daa4b",
+      "id": "bounty-f49d1d970a4b",
       "type": "bounty",
-      "repo": "NoFxAiOS/nofx",
-      "title": "[BOUNTY CLAIM] Docs: Indonesian translation of Binance + Hyperliquid exchange guides ($50 proposal)",
+      "repo": "liana-banyan/librarian-mcp",
+      "title": "[BOUNTY][Docs] Indonesian (id) README + Getting Started translation \u2014 $50 proposal",
       "reward": "$50",
       "reward_usd": 50.0,
       "labels": [],
@@ -491,7 +471,39 @@
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-25",
-      "url": "https://github.com/NoFxAiOS/nofx/issues/1790",
+      "url": "https://github.com/liana-banyan/librarian-mcp/issues/74",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-e766bc255c00",
+      "type": "bounty",
+      "repo": "NoFxAiOS/nofx",
+      "title": "[BOUNTY][Docs] Indonesian (id) Migration Guide (docs/MIGRATION_GUIDE.id.md) \u2014 $50 proposal",
+      "reward": "$50",
+      "reward_usd": 50.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-25",
+      "url": "https://github.com/NoFxAiOS/nofx/issues/1797",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-4254dc2e58a4",
+      "type": "bounty",
+      "repo": "sybil-solutions/local-ai-registry",
+      "title": "[Bounty Proposal][Docs] Arabic (ar) contributor guide \u2014 $50",
+      "reward": "$50",
+      "reward_usd": 50.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-25",
+      "url": "https://github.com/sybil-solutions/local-ai-registry/issues/803",
       "source": "live_bounties.json"
     },
     {
@@ -593,22 +605,6 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-1ed23206107d",
-      "type": "bounty",
-      "repo": "BasedHardware/omi",
-      "title": "[Bounty suggestion $25] parse_event_times ignores Google Calendar timeZone for floating dateTime",
-      "reward": "$25",
-      "reward_usd": 25.0,
-      "labels": [],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-25",
-      "url": "https://github.com/BasedHardware/omi/issues/29851",
-      "source": "live_bounties.json"
-    },
-    {
       "id": "bounty-4314a3a193fb",
       "type": "bounty",
       "repo": "arakoodev/EdgeChains",
@@ -687,22 +683,6 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-6fe70d0fd5ff",
-      "type": "bounty",
-      "repo": "Emmanuel-Ugochukwu1/auditpulse-core",
-      "title": "test: add test fixtures for edge-case TTL and storage expirations",
-      "reward": "$10",
-      "reward_usd": 10.0,
-      "labels": [],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-25",
-      "url": "https://github.com/Emmanuel-Ugochukwu1/auditpulse-core/issues/3",
-      "source": "live_bounties.json"
-    },
-    {
       "id": "bounty-b8e18b08044d",
       "type": "bounty",
       "repo": "speakers-in-tech/conference-data",
@@ -764,44 +744,133 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-867f2e7eff40",
+      "id": "bounty-abe015ebbda3",
       "type": "bounty",
-      "repo": "Scottcjn/rustchain-bounties",
-      "title": "[30 RTC] Dual-Mining: NiceHash / MoneroOcean / Profit-Switching Miner Integration",
+      "repo": "layters/testshop",
+      "title": "Tor integration (testing phase)",
       "reward": "Unspecified",
       "reward_usd": 0.0,
       "labels": [
-        "bounty"
+        ":moneybag: bounty",
+        "urgent"
       ],
       "categories": [
         "github"
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-25",
-      "url": "https://github.com/Scottcjn/rustchain-bounties/issues/463",
+      "url": "https://github.com/layters/testshop/issues/363",
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-e5210ae14771",
+      "id": "bounty-55c3c7f72506",
       "type": "bounty",
-      "repo": "XHToken/spark-ace-harness",
-      "title": "HER Hack-Astron #10 | Spark \u00d7 SparkACEHarness Local Agent Challenge\uff5c\u7aef\u4fa7 Agent \u5b9e\u6218\u6311\u6218\u8d5b",
+      "repo": "Solizardking/Crust",
+      "title": "[Crust Anything bounty] CA-09: image-rs/image automatic translation (0.25 SOL)",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-25",
+      "url": "https://github.com/Solizardking/Crust/issues/520",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-19dd2ea0a9e7",
+      "type": "bounty",
+      "repo": "Solizardking/Crust",
+      "title": "[Crust Anything bounty] CA-06: rust-lang/regex automatic translation (0.25 SOL)",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-25",
+      "url": "https://github.com/Solizardking/Crust/issues/517",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-91493008173c",
+      "type": "bounty",
+      "repo": "atharvnaik1/ipaship-audit",
+      "title": "Bounty: Design a Logo for ipaship",
       "reward": "Unspecified",
       "reward_usd": 0.0,
       "labels": [
-        "good first issue",
         "help wanted",
-        "area/community",
+        "good first issue",
         "bounty",
-        "effort/unknown",
-        "HER Hack-Astron"
+        "design"
       ],
       "categories": [
         "github"
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-25",
-      "url": "https://github.com/XHToken/spark-ace-harness/issues/7",
+      "url": "https://github.com/atharvnaik1/ipaship-audit/issues/2",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-0fc8ca97e3f7",
+      "type": "bounty",
+      "repo": "riverside-pirates/shipyard",
+      "title": "List the skills guides in the Shipyard README",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "easy",
+        "docs",
+        "available",
+        "bounty",
+        "idea"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-25",
+      "url": "https://github.com/riverside-pirates/shipyard/issues/23",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-fec2f093a36d",
+      "type": "bounty",
+      "repo": "prasenjeet-symon/shipli-ai",
+      "title": "Create a logo for Shipli",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "help wanted",
+        "bounty",
+        "design"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-25",
+      "url": "https://github.com/prasenjeet-symon/shipli-ai/issues/2",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-df01ab5417da",
+      "type": "bounty",
+      "repo": "Solizardking/Crust",
+      "title": "[Bounty Proposal] Malay (ms) docs translation: README.ms.md + GETTING_STARTED.ms.md \u2014 0.25 SOL proposal",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-25",
+      "url": "https://github.com/Solizardking/Crust/issues/497",
       "source": "live_bounties.json"
     },
     {
@@ -821,10 +890,10 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-df3a95bd6282",
+      "id": "bounty-d050ece20dee",
       "type": "bounty",
       "repo": "Solizardking/Crust",
-      "title": "[Bounty] Percolator-Lean \u00d7 Crust research wave (5 slots \u00d7 0.25 SOL)",
+      "title": "[Crust Anything bounty] CA-01: TheAlgorithms/Rust automatic translation (0.25 SOL)",
       "reward": "Unspecified",
       "reward_usd": 0.0,
       "labels": [],
@@ -833,14 +902,14 @@
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-25",
-      "url": "https://github.com/Solizardking/Crust/issues/471",
+      "url": "https://github.com/Solizardking/Crust/issues/512",
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-4862de6ed589",
+      "id": "bounty-2e0b4389636a",
       "type": "bounty",
-      "repo": "Tarsnap/tarsnap",
-      "title": "[bug bounty] --list-archives --hashes -f <nonexistent hash> echoes the hash and exits 0 without verifying the archive exists",
+      "repo": "Solizardking/Crust",
+      "title": "[Bounty] Break the Crust deploy action: independent security review (0.25 SOL)",
       "reward": "Unspecified",
       "reward_usd": 0.0,
       "labels": [],
@@ -849,23 +918,25 @@
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-25",
-      "url": "https://github.com/Tarsnap/tarsnap/issues/1108",
+      "url": "https://github.com/Solizardking/Crust/issues/504",
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-4109a91aea09",
+      "id": "bounty-f7a3c3df0ed0",
       "type": "bounty",
-      "repo": "thervee/memoria",
-      "title": "[Bounty] Framework Starter Integration \u2014 Claim",
+      "repo": "MergeFi/frontend",
+      "title": "Bounty search is case-sensitive for tag matching despite tags being stored lowercase",
       "reward": "Unspecified",
       "reward_usd": 0.0,
-      "labels": [],
+      "labels": [
+        "bug"
+      ],
       "categories": [
         "github"
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-25",
-      "url": "https://github.com/thervee/memoria/issues/34",
+      "url": "https://github.com/MergeFi/frontend/issues/1140",
       "source": "live_bounties.json"
     },
     {
