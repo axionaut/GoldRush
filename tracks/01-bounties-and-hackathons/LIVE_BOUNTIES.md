@@ -1,6 +1,6 @@
 # Live Open GitHub Bounties
 
-*Last scanned: 2026-12-24 18:12 UTC | Verified open unassigned issues: 47 | Spam/non-bounty filtered: 127*
+*Last scanned: 2026-12-25 00:26 UTC | Verified open unassigned issues: 47 | Spam/non-bounty filtered: 127*
 
 | # | Repo | Issue Title | Source | Est. Reward | Labels | Updated | Link |
 |---|---|---|---|---|---|---|---|
@@ -20,13 +20,13 @@
 | 14 | `onyx-dot-app/onyx` | Jira Service Management Connector | Algora | **$250** | enhancement, maintainer approved, 💎 B... | 2026-12-23 | [Open Issue](https://github.com/onyx-dot-app/onyx/issues/2281) |
 | 15 | `getdozer/dozer` | Sample: Dozer + LLM + Vector database + Langchain sample | Algora | **$250** | documentation, 💎 Bounty | 2026-12-18 | [Open Issue](https://github.com/getdozer/dozer/issues/1690) |
 | 16 | `javelin-anticheat/py-workedtask` | [Feature] Add Integrity Verification (Hash of Executable/Script) | GitHub Bounty | **$100** | 💎 Bounty, $100 | 2026-12-22 | [Open Issue](https://github.com/javelin-anticheat/py-workedtask/issues/4) |
-| 17 | `kyegomez/zeta` | [BOUNTY][Docs] Japanese (ja) README and examples guide for Zeta — U... | GitHub Bounty | **$50** | — | 2026-12-24 | [Open Issue](https://github.com/kyegomez/zeta/issues/431) |
-| 18 | `bondprobe/bondprobe` | [Bounty proposal] Spanish README (README.es.md) — 50 USDC | GitHub Bounty | **$50** | — | 2026-12-24 | [Open Issue](https://github.com/bondprobe/bondprobe/issues/72) |
+| 17 | `PrimalHQ/primal-ios-app` | Feature: Translate notes to user's preferred language | Lightning | **50,010 sats** | — | 2026-12-24 | [Open Issue](https://github.com/PrimalHQ/primal-ios-app/issues/206) |
+| 18 | `Solizardking/Crust` | [Bounty Proposal][Docs] Native Japanese review of README.ja.md + GE... | GitHub Bounty | **$50** | — | 2026-12-25 | [Open Issue](https://github.com/Solizardking/Crust/issues/417) |
 | 19 | `arakoodev/EdgeChains` | BOUNTY: integrate AWS Comprehend as a utility to redact data | GitHub Bounty | **$50** | 💎 Bounty, $50 | 2026-12-23 | [Open Issue](https://github.com/arakoodev/EdgeChains/issues/290) |
 | 20 | `claude-builders-bounty/claude-bu...` | [BOUNTY $50] SKILL: Generate a structured CHANGELOG from git history | Opire | **$50** | bounty, skill, good first issue | 2026-12-23 | [Open Issue](https://github.com/claude-builders-bounty/claude-builders-bounty/issues/1) |
 | 21 | `Bu1ldTh3Futur3/bounty-hunter-test` | Fix formatCurrency and parseCurrency bugs | Algora | **$50** | 💎 Bounty, $50 | 2026-12-21 | [Open Issue](https://github.com/Bu1ldTh3Futur3/bounty-hunter-test/issues/1) |
 | 22 | `arakoodev/EdgeChains` | BOUNTY: add support for qdrant vector database in javascript sdk | Algora | **$30** | 💎 Bounty | 2026-12-23 | [Open Issue](https://github.com/arakoodev/EdgeChains/issues/273) |
-| 23 | `siccfo/sic-escrow` | Bounty P1 (25 USDC): Public integration of sic-escrow-mcp with a po... | GitHub Bounty | **$25** | bounty | 2026-12-24 | [Open Issue](https://github.com/siccfo/sic-escrow/issues/111) |
+| 23 | `siccfo/sic-escrow` | Bounty P1 (25 USDC): Public integration of sic-escrow-mcp with a po... | GitHub Bounty | **$25** | bounty | 2026-12-25 | [Open Issue](https://github.com/siccfo/sic-escrow/issues/111) |
 | 24 | `arakoodev/EdgeChains` | BOUNTY: add support for Google Palm2 API in javascript/typescript | Algora | **$25** | 💎 Bounty | 2026-12-23 | [Open Issue](https://github.com/arakoodev/EdgeChains/issues/279) |
 | 25 | `tryabby/abby` | Vue Integration | Algora | **$20** | enhancement, hacktoberfest, 💎 Bounty | 2026-12-23 | [Open Issue](https://github.com/tryabby/abby/issues/68) |
 | 26 | `highlight/highlight` | document sveltekit backend instrumentation | Algora | **$20** | 💎 Bounty | 2026-12-17 | [Open Issue](https://github.com/highlight/highlight/issues/8032) |
@@ -34,17 +34,17 @@
 | 28 | `speakers-in-tech/conference-data` | Add QCon to the conference data tracker | Algora | **$10** | 💎 Bounty | 2026-12-23 | [Open Issue](https://github.com/speakers-in-tech/conference-data/issues/11) |
 | 29 | `speakers-in-tech/conference-data` | Add CodeMash to the conference data tracker | Algora | **$10** | 💎 Bounty | 2026-12-23 | [Open Issue](https://github.com/speakers-in-tech/conference-data/issues/10) |
 | 30 | `PG-AGI/toingg-jarvis` | [Feature]: Cross-platform packaging and native installers for Windo... | GitHub Bounty | **$5** | enhancement, approved, reward eligibl... | 2026-12-23 | [Open Issue](https://github.com/PG-AGI/toingg-jarvis/issues/13) |
-| 31 | `Solizardking/Crust` | Bounty (Round 3): Crust × Percolator, Lean-SVM & SIMD 0772 offline... | GitHub Bounty | **Unspecified** | help wanted | 2026-12-24 | [Open Issue](https://github.com/Solizardking/Crust/issues/321) |
-| 32 | `Solizardking/Crust` | [SVM Notes bounty] SVMN-B01: Deterministic receipt provenance (0.25... | GitHub Bounty | **Unspecified** | help wanted | 2026-12-24 | [Open Issue](https://github.com/Solizardking/Crust/issues/332) |
-| 33 | `Tarsnap/tarsnap` | [bug bounty] -w confirmation reads fd 2 instead of stdin: redirecte... | GitHub Bounty | **Unspecified** | — | 2026-12-24 | [Open Issue](https://github.com/Tarsnap/tarsnap/issues/1086) |
-| 34 | `Solizardking/Crust` | [Bounty] Independent reproduction: Bitcoin policy and Clarity count... | GitHub Bounty | **Unspecified** | — | 2026-12-24 | [Open Issue](https://github.com/Solizardking/Crust/issues/348) |
-| 35 | `Solizardking/Crust` | [SVM Notes bounty] SVMN-B05: Bounded numerical equivalence (0.25 SOL) | GitHub Bounty | **Unspecified** | help wanted | 2026-12-24 | [Open Issue](https://github.com/Solizardking/Crust/issues/336) |
-| 36 | `Solizardking/Crust` | [SVM Notes bounty] SVMN-B03: Portable checked arithmetic (0.25 SOL) | GitHub Bounty | **Unspecified** | help wanted | 2026-12-24 | [Open Issue](https://github.com/Solizardking/Crust/issues/334) |
-| 37 | `Solizardking/Crust` | [SVM Notes bounty] SVMN-B04: Proof and fixture evidence taxonomy (0... | GitHub Bounty | **Unspecified** | help wanted | 2026-12-24 | [Open Issue](https://github.com/Solizardking/Crust/issues/335) |
-| 38 | `Solizardking/Crust` | Bounty: PqAI SHRINCS signer-state model and evidence review (2 slot... | GitHub Bounty | **Unspecified** | help wanted | 2026-12-24 | [Open Issue](https://github.com/Solizardking/Crust/issues/339) |
-| 39 | `Solizardking/Crust` | [SVM Notes bounty] SVMN-B02: Exact fee rounding (0.25 SOL) | GitHub Bounty | **Unspecified** | help wanted | 2026-12-24 | [Open Issue](https://github.com/Solizardking/Crust/issues/333) |
-| 40 | `PrimalHQ/primal-android-app` | Feature: Translate notes to user's preferred language | Lightning | **Unspecified** | — | 2026-12-24 | [Open Issue](https://github.com/PrimalHQ/primal-android-app/issues/1055) |
-| 41 | `PrimalHQ/primal-ios-app` | Feature: Translate notes to user's preferred language | Lightning | **Unspecified** | — | 2026-12-24 | [Open Issue](https://github.com/PrimalHQ/primal-ios-app/issues/206) |
+| 31 | `Tarsnap/libcperciva` | [bug bounty] tests/sysendian: make test omits required -x/-t flag a... | GitHub Bounty | **Unspecified** | — | 2026-12-25 | [Open Issue](https://github.com/Tarsnap/libcperciva/issues/595) |
+| 32 | `Solizardking/Crust` | [Bounty] MagicBlock MB-05: adversarial search for a model mismatch... | GitHub Bounty | **Unspecified** | — | 2026-12-25 | [Open Issue](https://github.com/Solizardking/Crust/issues/422) |
+| 33 | `Solizardking/Crust` | [Bounty] MagicBlock MB-04: what happens when scheduler runs are mis... | GitHub Bounty | **Unspecified** | — | 2026-12-25 | [Open Issue](https://github.com/Solizardking/Crust/issues/421) |
+| 34 | `Solizardking/Crust` | [Bounty] MagicBlock MB-03: fairness of liquidity share pricing (0.2... | GitHub Bounty | **Unspecified** | — | 2026-12-25 | [Open Issue](https://github.com/Solizardking/Crust/issues/420) |
+| 35 | `Solizardking/Crust` | [Bounty] MagicBlock MB-01: native Crust proof of the refund rules (... | GitHub Bounty | **Unspecified** | — | 2026-12-25 | [Open Issue](https://github.com/Solizardking/Crust/issues/418) |
+| 36 | `Solizardking/Crust` | [Bounty] MagicBlock MB-02: check compiled settlements against the l... | GitHub Bounty | **Unspecified** | — | 2026-12-25 | [Open Issue](https://github.com/Solizardking/Crust/issues/419) |
+| 37 | `relayhop/sn-monetization-runtime` | [radar] SN open bounty 2026-12-25T00:16 | GitHub Bounty | **Unspecified** | radar, sn, bounty | 2026-12-25 | [Open Issue](https://github.com/relayhop/sn-monetization-runtime/issues/1500) |
+| 38 | `atlasindeed/The-Black-Ledger` | [CHALLENGE BOUNTY \| AVAILABLE \| P2] Measure resource use and dete... | GitHub Bounty | **Unspecified** | enhancement, help wanted | 2026-12-25 | [Open Issue](https://github.com/atlasindeed/The-Black-Ledger/issues/7) |
+| 39 | `atlasindeed/The-Black-Ledger` | [CHALLENGE BOUNTY \| AVAILABLE \| P1] Counterfactual actor knowledg... | GitHub Bounty | **Unspecified** | enhancement, help wanted | 2026-12-25 | [Open Issue](https://github.com/atlasindeed/The-Black-Ledger/issues/9) |
+| 40 | `atlasindeed/The-Black-Ledger` | [CHALLENGE BOUNTY \| AVAILABLE \| P0] Diagnose late-century cash an... | GitHub Bounty | **Unspecified** | enhancement, help wanted | 2026-12-25 | [Open Issue](https://github.com/atlasindeed/The-Black-Ledger/issues/16) |
+| 41 | `PrimalHQ/primal-android-app` | Feature: Translate notes to user's preferred language | Lightning | **Unspecified** | — | 2026-12-24 | [Open Issue](https://github.com/PrimalHQ/primal-android-app/issues/1055) |
 | 42 | `PrimalHQ/primal-web-app` | Translate post to user language | Lightning | **Unspecified** | enhancement | 2026-12-24 | [Open Issue](https://github.com/PrimalHQ/primal-web-app/issues/133) |
 | 43 | `getdozer/dozer` | Create an Introductory Video for Dozer | Algora | **Unspecified** | 💎 Bounty | 2026-12-19 | [Open Issue](https://github.com/getdozer/dozer/issues/1631) |
 | 44 | `CodyTseng/jumble` | Option to not show posts of people I'm following when browsing a sp... | Lightning | **Unspecified** | type:enhancement, priority:P3, status... | 2026-12-19 | [Open Issue](https://github.com/CodyTseng/jumble/issues/157) |
