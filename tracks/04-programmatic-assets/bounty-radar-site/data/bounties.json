@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-12-25T06:17:54Z",
-  "updated_at_display": "2026-12-25 06:17 UTC",
+  "updated_at": "2026-12-25T12:14:52Z",
+  "updated_at_display": "2026-12-25 12:14 UTC",
   "source": "live_bounties.json",
   "stats": {
-    "total_active_prize_pool_usd": 296585.01,
+    "total_active_prize_pool_usd": 296735.0,
     "hackathon_pool_usd": 235000,
-    "bounty_pool_usd": 61585.01,
-    "live_bounties_count": 48,
+    "bounty_pool_usd": 61735.0,
+    "live_bounties_count": 46,
     "hackathons_count": 5,
-    "algora_count": 28,
+    "algora_count": 27,
     "crypto_count": 16,
-    "github_count": 48
+    "github_count": 46
   },
   "hackathons": [
     {
@@ -439,6 +439,26 @@
       "source": "live_bounties.json"
     },
     {
+      "id": "bounty-c45844d2196b",
+      "type": "bounty",
+      "repo": "hanzoai/research",
+      "title": "Community bounty: World-model and continual-learning literature review",
+      "reward": "$200",
+      "reward_usd": 200.0,
+      "labels": [
+        "help wanted",
+        "bounty",
+        "triaged"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-25",
+      "url": "https://github.com/hanzoai/research/issues/9",
+      "source": "live_bounties.json"
+    },
+    {
       "id": "bounty-3c6b56f04f7a",
       "type": "bounty",
       "repo": "javelin-anticheat/py-workedtask",
@@ -459,20 +479,19 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-3c0824b14dbd",
+      "id": "bounty-0fda4b8daa4b",
       "type": "bounty",
-      "repo": "PrimalHQ/primal-ios-app",
-      "title": "Feature: Translate notes to user's preferred language",
-      "reward": "50,010 sats",
-      "reward_usd": 50.01,
+      "repo": "NoFxAiOS/nofx",
+      "title": "[BOUNTY CLAIM] Docs: Indonesian translation of Binance + Hyperliquid exchange guides ($50 proposal)",
+      "reward": "$50",
+      "reward_usd": 50.0,
       "labels": [],
       "categories": [
-        "github",
-        "crypto"
+        "github"
       ],
-      "platform": "Lightning",
-      "updated": "2026-12-24",
-      "url": "https://github.com/PrimalHQ/primal-ios-app/issues/206",
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-25",
+      "url": "https://github.com/NoFxAiOS/nofx/issues/1790",
       "source": "live_bounties.json"
     },
     {
@@ -536,23 +555,6 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-72c326bbb60c",
-      "type": "bounty",
-      "repo": "xpex-systems-ai/GXEON-Wallet-Command-Center",
-      "title": "Money Truth: reconcile Stripe LIVE orders and prove first external buyer checkout\u2192credits\u2192delivery",
-      "reward": "$50",
-      "reward_usd": 50.0,
-      "labels": [],
-      "categories": [
-        "github",
-        "algora"
-      ],
-      "platform": "Algora",
-      "updated": "2026-11-04",
-      "url": "https://github.com/xpex-systems-ai/GXEON-Wallet-Command-Center/issues/57",
-      "source": "live_bounties.json"
-    },
-    {
       "id": "bounty-e2ad51943031",
       "type": "bounty",
       "repo": "arakoodev/EdgeChains",
@@ -591,10 +593,10 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-bf412d5f21ee",
+      "id": "bounty-1ed23206107d",
       "type": "bounty",
-      "repo": "liana-banyan/librarian-mcp",
-      "title": "[Bounty Proposal][Docs] Simplified Chinese (zh-CN) README \u2014 $25",
+      "repo": "BasedHardware/omi",
+      "title": "[Bounty suggestion $25] parse_event_times ignores Google Calendar timeZone for floating dateTime",
       "reward": "$25",
       "reward_usd": 25.0,
       "labels": [],
@@ -603,7 +605,7 @@
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-25",
-      "url": "https://github.com/liana-banyan/librarian-mcp/issues/71",
+      "url": "https://github.com/BasedHardware/omi/issues/29851",
       "source": "live_bounties.json"
     },
     {
@@ -685,6 +687,22 @@
       "source": "live_bounties.json"
     },
     {
+      "id": "bounty-6fe70d0fd5ff",
+      "type": "bounty",
+      "repo": "Emmanuel-Ugochukwu1/auditpulse-core",
+      "title": "test: add test fixtures for edge-case TTL and storage expirations",
+      "reward": "$10",
+      "reward_usd": 10.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-25",
+      "url": "https://github.com/Emmanuel-Ugochukwu1/auditpulse-core/issues/3",
+      "source": "live_bounties.json"
+    },
+    {
       "id": "bounty-b8e18b08044d",
       "type": "bounty",
       "repo": "speakers-in-tech/conference-data",
@@ -723,27 +741,6 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-4427f259b87a",
-      "type": "bounty",
-      "repo": "CodyTseng/jumble",
-      "title": "synchronization between two jumble pages without needing to refresh the page",
-      "reward": "10,000 sats",
-      "reward_usd": 10.0,
-      "labels": [
-        "type:enhancement",
-        "status:todo",
-        "priority:P2"
-      ],
-      "categories": [
-        "github",
-        "crypto"
-      ],
-      "platform": "Lightning",
-      "updated": "2026-11-16",
-      "url": "https://github.com/CodyTseng/jumble/issues/112",
-      "source": "live_bounties.json"
-    },
-    {
       "id": "bounty-75e6e6300998",
       "type": "bounty",
       "repo": "PG-AGI/toingg-jarvis",
@@ -764,6 +761,24 @@
       "platform": "Algora",
       "updated": "2026-12-23",
       "url": "https://github.com/PG-AGI/toingg-jarvis/issues/13",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-867f2e7eff40",
+      "type": "bounty",
+      "repo": "Scottcjn/rustchain-bounties",
+      "title": "[30 RTC] Dual-Mining: NiceHash / MoneroOcean / Profit-Switching Miner Integration",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "bounty"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-25",
+      "url": "https://github.com/Scottcjn/rustchain-bounties/issues/463",
       "source": "live_bounties.json"
     },
     {
@@ -790,10 +805,10 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-59a5c23d07a4",
+      "id": "bounty-e6cfc9e566f2",
       "type": "bounty",
-      "repo": "NoFxAiOS/nofx",
-      "title": "[BOUNTY][Code] Fix decision JSON validator rejecting valid decisions when reasoning text contains ~ or 1,000",
+      "repo": "Solizardking/Crust",
+      "title": "[Bounty] Crust-C CC-04: adversarial \u2014 find a wrong verdict in the supported matrix (0.25 SOL)",
       "reward": "Unspecified",
       "reward_usd": 0.0,
       "labels": [],
@@ -802,7 +817,7 @@
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-25",
-      "url": "https://github.com/NoFxAiOS/nofx/issues/1775",
+      "url": "https://github.com/Solizardking/Crust/issues/407",
       "source": "live_bounties.json"
     },
     {
@@ -822,10 +837,10 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-5d2169ede479",
+      "id": "bounty-4862de6ed589",
       "type": "bounty",
       "repo": "Tarsnap/tarsnap",
-      "title": "[bug bounty] tarsnap-recrypt: a re-run after an interruption keeps the old version of a replaced archive and deletes the only copy of the new one (exit 0)",
+      "title": "[bug bounty] --list-archives --hashes -f <nonexistent hash> echoes the hash and exits 0 without verifying the archive exists",
       "reward": "Unspecified",
       "reward_usd": 0.0,
       "labels": [],
@@ -834,34 +849,14 @@
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-25",
-      "url": "https://github.com/Tarsnap/tarsnap/issues/1104",
+      "url": "https://github.com/Tarsnap/tarsnap/issues/1108",
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-a3c386c6e29f",
+      "id": "bounty-4109a91aea09",
       "type": "bounty",
-      "repo": "relayhop/sn-monetization-runtime",
-      "title": "[radar] SN open bounty 2026-12-25T05:46",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [
-        "radar",
-        "sn",
-        "bounty"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-25",
-      "url": "https://github.com/relayhop/sn-monetization-runtime/issues/1501",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-4ecfc4cb3c9e",
-      "type": "bounty",
-      "repo": "Solizardking/Crust",
-      "title": "[Bounty] Crust-C CC-01: add a third prove-c profile \u2014 saturating fee-split (0.25 SOL)",
+      "repo": "thervee/memoria",
+      "title": "[Bounty] Framework Starter Integration \u2014 Claim",
       "reward": "Unspecified",
       "reward_usd": 0.0,
       "labels": [],
@@ -870,71 +865,7 @@
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-25",
-      "url": "https://github.com/Solizardking/Crust/issues/404",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-718839a690f9",
-      "type": "bounty",
-      "repo": "Solizardking/Crust",
-      "title": "[Bounty] Rerun nine Crust results on your own machine (3 slots \u00d7 0.25 SOL)",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-25",
-      "url": "https://github.com/Solizardking/Crust/issues/444",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-e6cfc9e566f2",
-      "type": "bounty",
-      "repo": "Solizardking/Crust",
-      "title": "[Bounty] Crust-C CC-04: adversarial \u2014 find a wrong verdict in the supported matrix (0.25 SOL)",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-25",
-      "url": "https://github.com/Solizardking/Crust/issues/407",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-a5a215d5fb93",
-      "type": "bounty",
-      "repo": "Solizardking/Crust",
-      "title": "[Bounty] Crust-C CC-05: independent shrinker reproducibility review (0.25 SOL)",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-25",
-      "url": "https://github.com/Solizardking/Crust/issues/430",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-6f1ba6074ece",
-      "type": "bounty",
-      "repo": "Solizardking/Crust",
-      "title": "[CUDA \u00d7 Crust bounty] CUDA-02: Bounded numerical equivalence (0.25 SOL)",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-25",
-      "url": "https://github.com/Solizardking/Crust/issues/364",
+      "url": "https://github.com/thervee/memoria/issues/34",
       "source": "live_bounties.json"
     },
     {
@@ -952,6 +883,23 @@
       "platform": "Lightning",
       "updated": "2026-12-24",
       "url": "https://github.com/PrimalHQ/primal-android-app/issues/1055",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-3c0824b14dbd",
+      "type": "bounty",
+      "repo": "PrimalHQ/primal-ios-app",
+      "title": "Feature: Translate notes to user's preferred language",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [],
+      "categories": [
+        "github",
+        "crypto"
+      ],
+      "platform": "Lightning",
+      "updated": "2026-12-24",
+      "url": "https://github.com/PrimalHQ/primal-ios-app/issues/206",
       "source": "live_bounties.json"
     },
     {
@@ -1030,6 +978,27 @@
       "platform": "Algora",
       "updated": "2026-12-05",
       "url": "https://github.com/anatolykoptev/go-job/issues/348",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-4427f259b87a",
+      "type": "bounty",
+      "repo": "CodyTseng/jumble",
+      "title": "synchronization between two jumble pages without needing to refresh the page",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "type:enhancement",
+        "status:todo",
+        "priority:P2"
+      ],
+      "categories": [
+        "github",
+        "crypto"
+      ],
+      "platform": "Lightning",
+      "updated": "2026-11-16",
+      "url": "https://github.com/CodyTseng/jumble/issues/112",
       "source": "live_bounties.json"
     },
     {
