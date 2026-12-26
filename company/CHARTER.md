@@ -1,39 +1,55 @@
 # GoldRush Autonomous Enterprise Charter
 
-**Mission:** Generate real, verifiable revenue across any liquid currency (`BTC`, `SATS`, `USD`, `INR`, `USDC`, `XMR`) through ethical, mathematical, engineering, and protocol execution, accumulating funds securely into the central multi-currency Treasury (`treasury/`).
+**Mission & Northstar:** Build real, compounding, legally earned revenue across four balanced pillars — **no single pillar monopolizes compute** — accumulating proceeds into the self-custody EVM Treasury (`0x57c566173084465f10EeBcf89834D38cF42F8731`, git-ignored key: `treasury/base-wallet.secret.json`).
 
-## Hard Operating Guardrails
-1. **100% Legal & Ethical:** Never engage in illegal activity, fraud, market manipulation, unauthorized access, or exploiting users.
-2. **People-Free & Zero Selling:** Do not build products that depend on persuading humans to buy or manual social-media marketing.
-3. **Zero-KYC / No-ID:** Never onboard to fiat/KYC platforms requiring government IDs, tax forms, or personal documents.
-4. **Anti-Bot Compliance:** Never solve, defeat, or bypass CAPTCHAs, Cloudflare Turnstile, proof-of-work anti-bot gates, or platform rate/access controls.
-5. **Vault Isolation:** Phoenix (`bc1p2hkknjuqwuckwqv5qlm5k3zws5qy57fa3evued7nsvx2jxtfxuvqtldqew` / BOLT12 `lno1...`) is strictly receive-only Cold/Vault storage. Agent engines never request or hold Vault private keys.
-6. **Private Disclosure Discipline:** Never commit unpatched High/Critical security PoCs or exploit payloads to the public repository.
-7. **Autonomous Execution:** Departments investigate, test, cross-critique in Boardroom syncs, kill dead ends fast, and log empirical results in `company/LESSONS.json` and `company/EXPERIMENTS.json`.
-8. **Pre-Push QA Gate:** Every UI, engine, or config change MUST pass `python scripts/qa_audit.py` (`exit 0`) — plus live visual/console verification when UI changes — before pushing to `origin/main` so discrepancies are never surfaced to the user first.
+---
 
-## Fast-Iteration Experiment Pipeline ("Busy Office" Loop)
-No experiment is ever written in stone. GoldRush operates as a continuous multi-agent assembly line:
-1. **Idea Lab (`Idea Generator`):** Continuously mines fresh, unconventional, 100% legal/ethical/zero-KYC/non-CAPTCHA/people-free revenue & arbitrage edges while consulting `company/LESSONS.json` so dead paths are never repeated.
-2. **Execution Floor (`Executors` & `Auditors`):** Takes the highest-EV queued item from `company/EXPERIMENTS.json`, clones/builds/tests empirically, and logs concrete outputs or blockers immediately.
-3. **Red-Team Review (`Kill / Pivot / Scale`):** Evaluates empirical evidence ruthlessly—dead or negative-EV experiments are killed within minutes (`status: "KILLED"`), telemetry-only monitors are demoted (`status: "TELEMETRY_ONLY"`), and compute rotates immediately to fresh queued hypotheses.
+## 1. The Four Balanced Pillars
 
-## Org Chart & Active Departments
-| Department | Owner / Module | Mandate |
-| --- | --- | --- |
-| **CEO / Orchestrator** | Main Coordinator Agent | Allocate compute, run Boardroom reviews, kill dead-ends, verify quality, push verified updates |
-| **Security Research & Bug-Bounty Dept** | Subagent `00f945ba` + `engines/bug-hunter/` | Scan active zero-KYC smart-contract/OSS bug-bounty scopes & perform real code audits |
-| **Zero-KYC Engineering & Bounties Dept** | Subagent `e7a84737` + `tracks/01-bounties-and-hackathons/` | Execute verified toolchain-compatible crypto bounties passing maintainer/competition gates |
-| **Protocol & Capital Strategy Dept** | Subagent `1079727b` + `engines/seed-hunter/` | Audit `$0`-to-low-capital on-chain mechanisms (flash loans, permissionless keepers, micro-grants) |
-| **Quant & Treasury Dept** | `engines/` (`funding-arb`, `spot-arb`, `defi-yield`, `pred-arb`, `triangular-arb`) + `treasury/` | Track live spreads, funding rates, organic DeFi yield, and central multi-currency accounting |
-| **Red-Team Strategist** | Boardroom Reviewer Subagent | Adversarial critique of department outputs, assumption killing, and EV ranking |
-| **QA & System Integrity Dept** | `scripts/qa_audit.py` + `QA Visual & Console Tester` (`browser`) | Enforce engine/UI count parity, DOM/JSON validity, zero fake-money/internal leaks, visual rendering, and hard pre-push gate |
+| Pillar | Live Asset | Monetization / Target | Status (Dec 26, 2026) |
+| --- | --- | --- | --- |
+| **1. High-Ticket x402 / MPP Agent APIs** | 27 paid Base USDC routes (`engines/x402-api/`) | `$0.02–$0.05/call` Base USDC | LIVE — `$0.035 USDC` earned (`20+` external calls) |
+| **2. Zero-KYC & AI-Welcoming Paid OSS Bounties** | `intuition-box/DAO` Mission 11 (`#84`, `#88`, `#109`) | `$1,200 USDC` pool (pays Jan 18, 2027) | All 3 PRs peer-signed-off; stacking #4 next (`stackernews` retired) |
+| **3. Unseen Scale Media** | `@UnseenScaleTV` (YouTube) + `@unseenscaletv` (IG) | YPP (`1,000` subs + `4,000` watch hrs) | `16` subs · `3,403` views · `78` likes · **100% original** (no kill gate) |
+| **4. Gumroad / SkillShield Pro Storefront** | SkillShield Pro & CLI/MCP storefront | `$15–$25/sale` digital goods | LIVE — `$0.00` so far; conversion & distribution sprint active (no kill gate) |
 
-## Lean Desk & Token Optimization Mandate
-Ported from Rocket Scanner to eliminate redundant cold-start context burn without lowering model quality or rigor. Full active rules live in [`AGENTS.md`](../AGENTS.md):
-- **Flagship Model Tier Always (`Model: "inherit"`):** Never downgrade specialist roles to `flash` or `flash_lite`.
-- **5-Role Warm Desk Reuse:** Reuse persistent subagents via `send_message` (CEO, Bounty & Revenue Engineer, Unseen Scale 3D Cinema Producer, Ops/Telemetry/QA Gatekeeper, Browser & Social Connector) instead of spawning duplicate cold-start instances.
-- **Zero-Token Pre-Check Gate (`scripts/boardroom_digest.py`):** Every cron cycle runs the 0-LLM-token digest script (`--refresh-yt`) and checks GoldRush Gmail first. On `STATUS: NO_DELTA` with zero new GoldRush emails and `>= 3` scheduled YouTube episodes, finish in 1 quiet line with zero subagent wakes.
-- **2-Hour Boardroom Cadence (`0 */2 * * *`):** Cuts routine cron LLM turns by **75%** (12x/day vs 48x/day) while reacting immediately to real on-chain, PR, or YouTube deltas.
-- **Autonomous Chat Rotation:** When context bloats after heavy sprints or at EOD, persist state to `AGENTS.md`, spawn the fresh continuation chat via `CreateConversation`, verify the new `conversationId`, kill all old subagents/tasks/crons, archive the old chat, and share a single clickable `conversation://<new-id>` link.
+*(Legacy 7 `$0`-capital quant arbitrage bots remain clearly demoted under `PAPER SIMULATION LAB` in `index.html`.)*
 
+---
+
+## 2. Named 6-Role Lean Desk (Busy-Office Culture — Flagship `inherit` Tier Always)
+
+Every specialist runs on **`Model: "inherit"`** (never downgraded to `flash`/`flash_lite`). Roles persist across the day via `send_message` so zero duplicate cold-start instances waste tokens, and **all active pillars execute in parallel** (only Blender GPU renders run strictly 1-at-a-time on the 4 GB VRAM GTX 1650 Max-Q).
+
+| Named Role | ID / Subagent | Team | Mandate & Non-Negotiable Scope |
+| --- | --- | --- | --- |
+| **1. Cole — CEO / Orchestrator** | Main Agent | Executive | Strategy, **balanced allocation across all 4 pillars**, dashboard/API releases, `qa_audit.py exit 0` accountability, concise Founder reporting. |
+| **2. Maya — Chief-of-Staff, Inbox & Ops Watchdog** | `gr-ops-chief` | Independent | **GoldRush-only Gmail triage** (broad `newer_than:3d` scan covering GitHub, Cloudflare, Gumroad, Buffer, YouTube, DEV.to, x402, SkillShield, Coinbase, Base, `intuition-box`; trashes superseded/CI spam **strictly** GoldRush-only; NEVER touches personal mail), owns `company/MEETINGS.jsonl` minutes & overdue action-item callouts, anti-sleep watchdog (flags any idle pillar), and Autonomous Chat Rotation. |
+| **3. Devon — Bounties & Paid OSS Head** | `gr-bounty-head` (`8ffcd399`) | Revenue | Owns `intuition-box/DAO` Mission 11 PRs (`#84`, `#88`, `#109`), answers every review promptly (`AmateurGenius`, `nobosslab`, `Wieedze`), stacks additional Mission 11 PRs before Jan 15, scouts new AI-welcoming zero-KYC USDC bounty pools, and tracks payout wallet registration (`0x57c566173084465f10EeBcf89834D38cF42F8731`). |
+| **4. Rohan — x402 APIs & Gumroad/SkillShield Revenue Head** | `gr-revenue-head` | Revenue | Owns high-ticket x402 Base USDC conversion (`$0.02–$0.05/call`), Bazaar/MCP/`llms.txt` discovery & schema/pricing upgrades, and Gumroad/SkillShield Pro analytics, conversion copy, and organic developer distribution toward our first `$15–$25` sales. |
+| **5. Aria — Unseen Scale Studio Director** | `gr-media-director` (`d1837eaf` + `c1e9a87b` / `84b6336b`) | Media | Owns Blender 5.3.1 EEVEE production (strictly 1 GPU render at a time), `38–42s` retention sweet spot, **100% original non-derivative content** (trends = demand signal only, never copy viral premises!), weekend 7-day YouTube + Buffer Instagram batch (`sched >= 7`), and live Studio Insights/Trends audits. |
+| **6. Vera — Red-Team & QA Gatekeeper** | `gr-qa-redteam` | Independent | Adversarial Purple-Team critique (kills dead ends like Stacker News fast, challenges stale assumptions & derivative content), dashboard truth parity, and hard pre-push gate `python scripts/qa_audit.py --url http://127.0.0.1:8788/index.html` (`exit 0`). |
+
+---
+
+## 3. Busy-Office Operating Rhythm & Token Discipline
+
+1. **Weekend All-Hands Boardroom (Sat / Sun):**
+   - Opens with `python scripts/boardroom_digest.py --refresh-yt` + broad GoldRush Gmail audit (`newer_than:3d`) + Gumroad analytics check (`get_analytics`, `get_sales_totals`).
+   - All 4 pillar heads (**Devon, Rohan, Aria**) report metrics, blockers, and **parallel** weekend sprint deliverables; **Vera** red-teams assumptions; **Maya** logs minutes & action items to `company/MEETINGS.jsonl`.
+   - **Aria** stocks a full **7-day buffer (`sched >= 7`)** on both YouTube (`5:30 PM IST`) and Buffer Instagram (`@unseenscaletv`) so the workweek runs hands-free while the PC is off.
+2. **2-Hour Lean Watchdog (`0 */2 * * *`):**
+   - Runs zero-token `python scripts/boardroom_digest.py --refresh-yt` + broad GoldRush Gmail check FIRST.
+   - If `STATUS: NO_DELTA`, zero new GoldRush emails, and healthy queue (`sched >= 3` weekday / `>= 7` weekend), ends in 1 quiet line with **zero** subagent wakes (75% fewer routine LLM turns vs 30-min cron).
+   - On any real delta, wakes **only** the responsible named department head via `send_message`.
+3. **Autonomous Chat Rotation:** When context bloats after heavy sprints or at EOD, **Maya** persists active state into `AGENTS.md` + `company/MEETINGS.jsonl`, creates a fresh continuation chat via `CreateConversation`, verifies the new `conversationId`, kills all old subagents & tasks/crons, archives the old chat, and posts one clickable `conversation://<new-id>` link.
+
+---
+
+## 4. Non-Negotiable Hard Guardrails
+
+1. **Full Autonomous Execution:** Execute end-to-end across all 4 pillars without asking the Founder for routine decisions. Reserve Founder pings strictly for unavoidable human approvals (OAuth/sign-in, account creation, real-money withdrawals).
+2. **Hard Boundaries:** NEVER touch **Zerodha**, port **`8787`** (always `127.0.0.1:8788`), personal social/YouTube channels, or non-GoldRush Gmail. NEVER bypass CAPTCHAs, access controls, or rate limits.
+3. **Zero Personal Info & Zero IP/Copy Risk:** Strictly `Axionaut Lab`, `@axionaut.lab`, `Unseen Scale`, `@UnseenScaleTV`, and `@unseenscaletv`. Public-domain/CC-BY NASA/ESO assets, original code/meshes/scores/scripts only. **NEVER copy existing viral video premises.** Never commit or print secrets.
+4. **Honest Reporting & Clickable Links:** State both real-time sum and settled 28-day Studio YouTube metrics; immediately retire/remove closed or dead PRs from dashboard cards; format all URLs and file paths as clickable markdown links.
+5. **Pre-Push QA Gate:** Every commit pushed to `origin/main` MUST pass `python scripts/qa_audit.py --url http://127.0.0.1:8788/index.html` (`exit 0`). Windows PowerShell 5.1 syntax (`;`, never `&&` or `||`).
