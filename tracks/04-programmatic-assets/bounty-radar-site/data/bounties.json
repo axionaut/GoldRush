@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-12-26T06:16:26Z",
-  "updated_at_display": "2026-12-26 06:16 UTC",
+  "updated_at": "2026-12-26T12:13:32Z",
+  "updated_at_display": "2026-12-26 12:13 UTC",
   "source": "live_bounties.json",
   "stats": {
-    "total_active_prize_pool_usd": 296775.01,
+    "total_active_prize_pool_usd": 306870.01,
     "hackathon_pool_usd": 235000,
-    "bounty_pool_usd": 61775.01,
-    "live_bounties_count": 48,
+    "bounty_pool_usd": 71870.01,
+    "live_bounties_count": 42,
     "hackathons_count": 5,
-    "algora_count": 27,
-    "crypto_count": 16,
-    "github_count": 48
+    "algora_count": 28,
+    "crypto_count": 15,
+    "github_count": 42
   },
   "hackathons": [
     {
@@ -90,6 +90,26 @@
     }
   ],
   "bounties": [
+    {
+      "id": "bounty-16a7df98718a",
+      "type": "bounty",
+      "repo": "javelin-anticheat/py-workedtask",
+      "title": "[Feature] Implement Basic Anti-Cheat Protection",
+      "reward": "$10,000",
+      "reward_usd": 10000.0,
+      "labels": [
+        "\ud83d\udc8e Bounty",
+        "$10K"
+      ],
+      "categories": [
+        "github",
+        "algora"
+      ],
+      "platform": "Algora",
+      "updated": "2026-12-26",
+      "url": "https://github.com/javelin-anticheat/py-workedtask/issues/2",
+      "source": "live_bounties.json"
+    },
     {
       "id": "bounty-3598cd9c3b46",
       "type": "bounty",
@@ -439,10 +459,26 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-f105be3299f2",
+      "id": "bounty-2332c3675364",
       "type": "bounty",
-      "repo": "welshDog/HyperCode-V1",
-      "title": "[BOUNTY][Docs] \"From Python to HyperCode\" beginner guide + 3 examples + short video \u2014 $100 proposal",
+      "repo": "UniflexAI/tinynav",
+      "title": "[Bounty] Would desktop GPU benchmarks qualify for DINOv2 INT8?",
+      "reward": "$200",
+      "reward_usd": 200.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-26",
+      "url": "https://github.com/UniflexAI/tinynav/issues/292",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-a14ec91c023a",
+      "type": "bounty",
+      "repo": "NoFxAiOS/nofx",
+      "title": "[BOUNTY][Docs] Turkish (tr) README + FAQ translation \u2014 US$100 proposal",
       "reward": "$100",
       "reward_usd": 100.0,
       "labels": [],
@@ -451,7 +487,7 @@
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-26",
-      "url": "https://github.com/welshDog/HyperCode-V1/issues/91",
+      "url": "https://github.com/NoFxAiOS/nofx/issues/1814",
       "source": "live_bounties.json"
     },
     {
@@ -492,10 +528,10 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-567de5ddb16e",
+      "id": "bounty-f7a45f05c662",
       "type": "bounty",
-      "repo": "inakilasa/lumiglot",
-      "title": "[Bounty Proposal] Translate the app into Japanese (ja) \u2014 US$50",
+      "repo": "liana-banyan/librarian-mcp",
+      "title": "[Bounty Proposal][Docs] Malayalam (ml) README + getting-started guide \u2014 $50 proposal",
       "reward": "$50",
       "reward_usd": 50.0,
       "labels": [],
@@ -504,23 +540,7 @@
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-26",
-      "url": "https://github.com/inakilasa/lumiglot/issues/178",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-4ad7e18c2f8e",
-      "type": "bounty",
-      "repo": "NoFxAiOS/nofx",
-      "title": "[Bounty Proposal][Docs] Thai (th) FAQ + Getting Started localization \u2014 US$50",
-      "reward": "$50",
-      "reward_usd": 50.0,
-      "labels": [],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-26",
-      "url": "https://github.com/NoFxAiOS/nofx/issues/1807",
+      "url": "https://github.com/liana-banyan/librarian-mcp/issues/77",
       "source": "live_bounties.json"
     },
     {
@@ -603,77 +623,22 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-1f640552ba2b",
+      "id": "bounty-c8d501c9f2a1",
       "type": "bounty",
-      "repo": "Bx1-dev/bounty-board",
-      "title": "[BOUNTY $25] bad-antics/lateralus-lang#2905 \u2014 [bounty] Is the $25 Python port open for weighted interval scheduling with a job",
+      "repo": "siccfo/sic-escrow",
+      "title": "Bounty P1 (25 USDC): Public integration of sic-escrow-mcp with a popular agent framework",
       "reward": "$25",
       "reward_usd": 25.0,
       "labels": [
-        "bounty",
-        "lang:python",
-        "open"
+        "bounty"
       ],
       "categories": [
-        "github"
+        "github",
+        "crypto"
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-26",
-      "url": "https://github.com/Bx1-dev/bounty-board/issues/135",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-d338bc46e9b2",
-      "type": "bounty",
-      "repo": "bad-antics/lateralus-lang",
-      "title": "[bounty] Is the $25 Python port open for weighted interval scheduling with a job limit?",
-      "reward": "$25",
-      "reward_usd": 25.0,
-      "labels": [
-        "enhancement"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-26",
-      "url": "https://github.com/bad-antics/lateralus-lang/issues/2905",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-44fddb8eba71",
-      "type": "bounty",
-      "repo": "bad-antics/lateralus-lang",
-      "title": "[bounty] Python port \u2014 Kubernetes quota drift summary",
-      "reward": "$25",
-      "reward_usd": 25.0,
-      "labels": [],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-26",
-      "url": "https://github.com/bad-antics/lateralus-lang/issues/2901",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-5680536c8e70",
-      "type": "bounty",
-      "repo": "Bx1-dev/bounty-board",
-      "title": "[BOUNTY $25] bad-antics/lateralus-lang#2901 \u2014 [bounty] Python port \u2014 Kubernetes quota drift summary",
-      "reward": "$25",
-      "reward_usd": 25.0,
-      "labels": [
-        "bounty",
-        "lang:python",
-        "open"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-26",
-      "url": "https://github.com/Bx1-dev/bounty-board/issues/134",
+      "url": "https://github.com/siccfo/sic-escrow/issues/111",
       "source": "live_bounties.json"
     },
     {
@@ -755,6 +720,22 @@
       "source": "live_bounties.json"
     },
     {
+      "id": "bounty-a82fdc390a5b",
+      "type": "bounty",
+      "repo": "bad-antics/lateralus-lang",
+      "title": "[bounty] Nested batch() runs Effect before the outer block finishes",
+      "reward": "$10",
+      "reward_usd": 10.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-26",
+      "url": "https://github.com/bad-antics/lateralus-lang/issues/2923",
+      "source": "live_bounties.json"
+    },
+    {
       "id": "bounty-b8e18b08044d",
       "type": "bounty",
       "repo": "speakers-in-tech/conference-data",
@@ -793,6 +774,27 @@
       "source": "live_bounties.json"
     },
     {
+      "id": "bounty-4427f259b87a",
+      "type": "bounty",
+      "repo": "CodyTseng/jumble",
+      "title": "synchronization between two jumble pages without needing to refresh the page",
+      "reward": "10,000 sats",
+      "reward_usd": 10.0,
+      "labels": [
+        "type:enhancement",
+        "status:todo",
+        "priority:P2"
+      ],
+      "categories": [
+        "github",
+        "crypto"
+      ],
+      "platform": "Lightning",
+      "updated": "2026-11-16",
+      "url": "https://github.com/CodyTseng/jumble/issues/112",
+      "source": "live_bounties.json"
+    },
+    {
       "id": "bounty-75e6e6300998",
       "type": "bounty",
       "repo": "PG-AGI/toingg-jarvis",
@@ -816,109 +818,39 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-bc8f863134b1",
+      "id": "bounty-e3124b930ef4",
       "type": "bounty",
-      "repo": "vivirony955/ShopVerse",
-      "title": "Bounty proposal: let scheduled catalog imports fail on skipped rows",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-26",
-      "url": "https://github.com/vivirony955/ShopVerse/issues/58",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-d5c69dbae1f3",
-      "type": "bounty",
-      "repo": "hanoi96international-gif/Test",
-      "title": "\ud83c\udfaf Bounty-Radar",
+      "repo": "bad-antics/lateralus-lang",
+      "title": "[bounty] ltllint counts a tab-separated import as its own use",
       "reward": "Unspecified",
       "reward_usd": 0.0,
       "labels": [
-        "bounty-radar"
+        "bug"
       ],
       "categories": [
         "github"
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-26",
-      "url": "https://github.com/hanoi96international-gif/Test/issues/1",
+      "url": "https://github.com/bad-antics/lateralus-lang/issues/2924",
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-aee9092445b8",
+      "id": "bounty-3f4e210f389a",
       "type": "bounty",
-      "repo": "Solizardking/Crust",
-      "title": "[Crust Bot bounty] BOT-04: Crust Bot counter/vault boundary refusal suite with Z3 rule proofs (0.25 SOL)",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-26",
-      "url": "https://github.com/Solizardking/Crust/issues/667",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-6f1ba6074ece",
-      "type": "bounty",
-      "repo": "Solizardking/Crust",
-      "title": "[CUDA \u00d7 Crust bounty] CUDA-02: Bounded numerical equivalence (0.25 SOL)",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-26",
-      "url": "https://github.com/Solizardking/Crust/issues/364",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-f43df23df174",
-      "type": "bounty",
-      "repo": "Solizardking/Crust",
-      "title": "[AMM ecosystem bounty] MET-02: Meteora: synthetic fee allocation conformance (0.25 SOL)",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [],
-      "categories": [
-        "github",
-        "crypto"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-26",
-      "url": "https://github.com/Solizardking/Crust/issues/653",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-e5210ae14771",
-      "type": "bounty",
-      "repo": "XHToken/spark-ace-harness",
-      "title": "HER Hack-Astron #10 | Spark \u00d7 SparkACEHarness Local Agent Challenge\uff5c\u7aef\u4fa7 Agent \u5b9e\u6218\u6311\u6218\u8d5b",
+      "repo": "bad-antics/lateralus-lang",
+      "title": "[bounty] ltlfmt silently drops the unified diff when --check and --diff are combined",
       "reward": "Unspecified",
       "reward_usd": 0.0,
       "labels": [
-        "good first issue",
-        "help wanted",
-        "area/community",
-        "bounty",
-        "effort/unknown",
-        "HER Hack-Astron"
+        "bug"
       ],
       "categories": [
         "github"
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-26",
-      "url": "https://github.com/XHToken/spark-ace-harness/issues/7",
+      "url": "https://github.com/bad-antics/lateralus-lang/issues/2921",
       "source": "live_bounties.json"
     },
     {
@@ -936,25 +868,6 @@
       "platform": "Lightning",
       "updated": "2026-12-24",
       "url": "https://github.com/PrimalHQ/primal-android-app/issues/1055",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-6397dab91a74",
-      "type": "bounty",
-      "repo": "PrimalHQ/primal-web-app",
-      "title": "Translate post to user language",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [
-        "enhancement"
-      ],
-      "categories": [
-        "github",
-        "crypto"
-      ],
-      "platform": "Lightning",
-      "updated": "2026-12-24",
-      "url": "https://github.com/PrimalHQ/primal-web-app/issues/133",
       "source": "live_bounties.json"
     },
     {
@@ -1014,27 +927,6 @@
       "platform": "Algora",
       "updated": "2026-12-05",
       "url": "https://github.com/anatolykoptev/go-job/issues/348",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-4427f259b87a",
-      "type": "bounty",
-      "repo": "CodyTseng/jumble",
-      "title": "synchronization between two jumble pages without needing to refresh the page",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [
-        "type:enhancement",
-        "status:todo",
-        "priority:P2"
-      ],
-      "categories": [
-        "github",
-        "crypto"
-      ],
-      "platform": "Lightning",
-      "updated": "2026-11-16",
-      "url": "https://github.com/CodyTseng/jumble/issues/112",
       "source": "live_bounties.json"
     },
     {
