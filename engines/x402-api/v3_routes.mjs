@@ -126,7 +126,7 @@ export const MCP_TOOLS = [
   {
     name: "redact_batch",
     description:
-      "Batch PII & secret redactor ($0.02 USDC for up to 50 docs — 20x cheaper per doc vs single redact): strips emails, SSNs, cards, phones, IPs, IBANs, and API keys with GDPR/SOC2 compliance score.",
+      "Batch PII & secret redactor ($0.02 USDC for up to 50 docs — $0.0004/doc, 2.5x cheaper, 60% savings & 50x fewer signatures vs single /v1/redact): strips emails, SSNs, cards, phones, IPs, IBANs, and API keys with GDPR/SOC2 compliance score.",
     inputSchema: {
       type: "object",
       properties: {
@@ -1974,7 +1974,7 @@ export function createV3Routes({
       category: "security",
       title: "MCP JSON-RPC 2.0 Security Server",
       description:
-        "Model Context Protocol endpoint. Discovery (initialize, tools/list) is free; tools/call executes scan_skill, scan_mcp_manifest, scan_package, or redact_secrets behind x402 Base USDC ($0.002) payment.",
+        "Model Context Protocol endpoint. Discovery (initialize, tools/list) is free; tools/call executes 8 x402 tools (scan_skill, scan_mcp_manifest, scan_package, redact_secrets, guard_evm_tx, redact_batch, repo_audit_deep, token_rug_dossier) from $0.001-$0.05 Base USDC.",
       tags: ["mcp", "json-rpc", "security", "x402"],
       requestSchema: {
         type: "object",

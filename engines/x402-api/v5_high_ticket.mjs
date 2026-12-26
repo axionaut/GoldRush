@@ -1146,7 +1146,7 @@ export function createV5HighTicketRoutes({
       category: "security",
       title: "Batch PII & Secret Redaction + GDPR/SOC2 Compliance Score",
       description:
-        "Recommended for batches (20x cheaper per doc vs /v1/redact): batch PII (emails, SSNs, cards, phones, IPs, IBANs) and secret redaction across up to 50 documents for $0.02 USDC total, with GDPR Art. 4/9/32 + SOC2 CC6.1/C1.1 compliance score and entity counts.",
+        "Recommended for batches ($0.0004/doc — 2.5x cheaper, 60% savings & 50x fewer signatures vs /v1/redact): batch PII (emails, SSNs, cards, phones, IPs, IBANs) and secret redaction across up to 50 documents for $0.02 USDC total, with GDPR Art. 4/9/32 + SOC2 CC6.1/C1.1 compliance score and entity counts.",
       tags: ["redact", "pii", "gdpr", "soc2", "x402"],
       requestSchema: {
         type: "object",

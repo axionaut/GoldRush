@@ -1927,7 +1927,7 @@ export function buildOpenApiDocument(requestUrl, config) {
       description:
         "Machine-to-machine paid token/batch honeypot audits, full GitHub repo supply-chain & OSV CVE bundles, contract trust dossiers, DEX liquidity screener, URL-to-Markdown + injection firewall, DNS/RDAP domain intel, Skill Shield MCP, and live DeFi/perp telemetry over HTTP 402 (x402 v2).",
       "x-guidance":
-        "Start with high-value pro & composite audits on Base USDC (eip155:8453) for lowest cost-per-item and complete decision context: POST /v1/redact-batch ($0.02, up to 50 docs — 20x cheaper per doc vs $0.001 /v1/redact, adds GDPR/SOC2 score), POST /v1/tx-sign-guard ($0.03), GET /v1/wallet-approvals ($0.02), POST /v1/repo-audit-deep ($0.05, 39 rules + OSV CVEs + A-F grade vs 14-rule basic scan), GET /v1/token-rug-dossier ($0.05, LP lock % + concentration + DO_NOT_BUY/PROCEED verdict), GET /v1/agent-endpoint-lint ($0.05), and composite bundles ($0.10-$0.50: /v1/batch-token-shield, /v1/repo-security-bundle, /v1/contract-trust-dossier). Single-call micro routes remain available at $0.001-$0.005 USDC (/v1/price, /v1/wallet-balance, /v1/dex-screener, /v1/domain-intel, /v1/redact, /v1/token-safety, /v1/web-markdown, /v1/scan/*, /v1/funding-arb, /v1/defi-yield, /v1/l2-gas, /v1/spot-arb, /v1/bounties, /v1/snapshot, /mcp).",
+        "Start with high-value pro & composite audits on Base USDC (eip155:8453) for lowest cost-per-item and complete decision context: POST /v1/redact-batch ($0.02, up to 50 docs — $0.0004/doc, 2.5x cheaper, 60% savings & 50x fewer signatures vs $0.001 /v1/redact, adds GDPR/SOC2 score), POST /v1/tx-sign-guard ($0.03), GET /v1/wallet-approvals ($0.02), POST /v1/repo-audit-deep ($0.05, 39 rules + OSV CVEs + A-F grade vs 14-rule basic scan), GET /v1/token-rug-dossier ($0.05, LP lock % + concentration + DO_NOT_BUY/PROCEED verdict), GET /v1/agent-endpoint-lint ($0.05), and composite bundles ($0.10-$0.50: /v1/batch-token-shield, /v1/repo-security-bundle, /v1/contract-trust-dossier). Single-call micro routes remain available at $0.001-$0.005 USDC (/v1/price, /v1/wallet-balance, /v1/dex-screener, /v1/domain-intel, /v1/redact, /v1/token-safety, /v1/web-markdown, /v1/scan/*, /v1/funding-arb, /v1/defi-yield, /v1/l2-gas, /v1/spot-arb, /v1/bounties, /v1/snapshot, /mcp).",
     },
     ...(config.ownershipProof
       ? { "x-discovery": { ownershipProofs: [config.ownershipProof] } }
@@ -2530,7 +2530,7 @@ export function createHandler({ fetchImpl } = {}) {
           {
             name: "SkillShield Batch PII & Secret Redactor (x402)",
             description:
-              "Batch $0.02/call PII & API-key redactor for up to 50 documents (20x cheaper per doc vs single /v1/redact) with GDPR/SOC2 compliance risk score.",
+              "Batch $0.02/call PII & API-key redactor for up to 50 documents ($0.0004/doc — 2.5x cheaper, 60% savings & 50x fewer signatures vs single /v1/redact) with GDPR/SOC2 compliance risk score.",
             endpoint:
               "https://goldrush-x402-api.goldrush-axionaut.workers.dev/v1/redact-batch",
             protocol: "http",
@@ -3047,7 +3047,7 @@ export function createHandler({ fetchImpl } = {}) {
       const lines = [
         `# ${SERVICE_NAME} v4.0.0`,
         "",
-        `> Paid Base USDC (x402 v2) API & MCP server for AI agents: batch PII/secret redaction ($0.02, 20x cheaper per doc), deep 39-rule repo/MCP audits ($0.05), pre-trade token rug dossiers ($0.05), pre-sign tx guard ($0.03), composite bundles ($0.10-$0.50), plus single-call utility/telemetry endpoints ($0.001-$0.005).`,
+        `> Paid Base USDC (x402 v2) API & MCP server for AI agents: batch PII/secret redaction ($0.02 for up to 50 docs — 2.5x cheaper, 60% savings & 50x fewer signatures vs single /v1/redact), deep 39-rule repo/MCP audits ($0.05), pre-trade token rug dossiers ($0.05), pre-sign tx guard ($0.03), composite bundles ($0.10-$0.50), plus single-call utility/telemetry endpoints ($0.001-$0.005).`,
         "",
         `- Protocol: x402 v2 (exact, EIP-3009 USDC on Base ${config.network})`,
         `- Tiers: $0.001 USDC (${MICRO_PRICE_USDC_UNITS} units), $0.002 USDC (${SAFETY_PRICE_USDC_UNITS} units), $0.005 USDC (${config.amount} units), $0.02-$0.05 pro audits (${REDACT_BATCH_PRICE_USDC_UNITS}-${TOKEN_RUG_DOSSIER_PRICE_USDC_UNITS} units), $0.10-$0.50 high-ticket composites (${BATCH_PRICE_USDC_UNITS}-${DOSSIER_PRICE_USDC_UNITS} units) on ${config.asset}`,
