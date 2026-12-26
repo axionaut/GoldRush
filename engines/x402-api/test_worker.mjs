@@ -1441,6 +1441,7 @@ test("Skill Shield POST routes, free /v1/demo, /mcp JSON-RPC, and PayAI 403 fall
   const redactBody = await redactRes.json();
   assert.equal(redactBody.contains_secrets, true);
   assert.equal(redactBody.redacted_text.includes("super_secret_token"), false);
+  assert.ok(String(redactBody.upgrade_hint || "").includes("/v1/redact-batch"));
 
   // GET /mcp metadata & POST /mcp {} 402 probe work cleanly
   const mcpGetRes = await handler(makeRequest("/mcp"), makeEnv());

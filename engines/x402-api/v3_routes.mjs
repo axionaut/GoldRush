@@ -1535,7 +1535,13 @@ export function createV3Routes({
     if (pathname === "/v1/redact") {
       const text = parsed.isJson ? parsed.body.text ?? parsed.body.content : parsed.body;
       const result = await redactSecrets(text);
-      return { engine: "skill-shield", source_mode: "deterministic", ...result };
+      return {
+        engine: "skill-shield",
+        source_mode: "deterministic",
+        upgrade_hint:
+          "POST /v1/redact-batch ($0.02 for up to 50 docs — 2.5x cheaper per doc, 50x fewer signatures)",
+        ...result,
+      };
     }
     throw new Error(`Unsupported POST route: ${pathname}`);
   }
