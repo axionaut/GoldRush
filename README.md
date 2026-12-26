@@ -20,6 +20,10 @@ Scan your repository's `SKILL.md`, `CLAUDE.md`, `AGENTS.md`, `.cursorrules`, `mc
 
 - **SkillShield AI, MCP & Contract Security Scanner:** https://axionaut.github.io/GoldRush/skillshield/  
   Instant client-side risk scan for `SKILL.md` agent prompts, MCP manifests (`mcp.json` / `package.json`), GitHub repos, and EVM smart contracts, with optional full dossier + compliance certificate unlock via Card/PayPal or Base USDC.
+- **SlopScore 2026 Wrapped — Repo AI-Slop Scanner:** https://axionaut.github.io/GoldRush/slopscore/  
+  Paste any public GitHub repo (or README markdown offline) to get a 0–100 SlopScore, archetype, downloadable 1200×630 PNG roast card, and live README badge.
+- **TokenReceipt — Thermal AI Burn Receipt & Context Estimator:** https://axionaut.github.io/GoldRush/tokenreceipt/  
+  Estimate stale-context bloat and retry-loop spend across Claude, ChatGPT, Gemini, and DeepSeek, and export a thermal receipt PNG.
 - **Freelance Hourly Rate, Day Rate & Tax Reserve Calculator:** https://axionaut.github.io/GoldRush/finance-os/  
   Live multi-currency pricing simulator calculating break-even floor, recommended hourly/day rates, weekly retainers, monthly tax reserves, and 3-tier project quotes.
 - **Job Offer & Total Compensation Comparator:** https://axionaut.github.io/GoldRush/career-kit/  
@@ -55,7 +59,7 @@ Scan your repository's `SKILL.md`, `CLAUDE.md`, `AGENTS.md`, `.cursorrules`, `mc
 - **Pro & Composite Security Audits (`$0.02`–`$0.50` USDC — Best Value per Call):**
   | Endpoint | Price | Why Upgrade from Micro-Calls |
   | --- | --- | --- |
-  | `POST /v1/redact-batch` | `$0.02` | Up to 50 docs (20× cheaper per doc vs `$0.001 /v1/redact`) + GDPR/SOC2 score |
+  | `POST /v1/redact-batch` | `$0.02` | Up to 50 docs (`$0.0004/doc` — 2.5× cheaper & 50× fewer signatures vs `$0.001 /v1/redact`) + GDPR/SOC2 score |
   | `POST /v1/repo-audit-deep` | `$0.05` | Full 39-rule SkillShield + supply-chain/exfil audit (vs 14-rule basic scan) + OSV CVEs & A–F grade |
   | `GET /v1/token-rug-dossier` | `$0.05` | Multi-source DexScreener + GoPlus + Honeypot.is + LP lock %, whale concentration & verdict |
   | `POST /v1/tx-sign-guard` | `$0.03` | Pre-sign ERC-20 approve, Permit2 & EIP-7702 drain guard |

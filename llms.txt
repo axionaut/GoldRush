@@ -5,6 +5,8 @@
 ## Live Interactive Web Tools (Free, Zero Signup)
 
 - **SkillShield Security Auditor:** https://axionaut.github.io/GoldRush/skillshield/ — Audit AI agent `SKILL.md` prompts, MCP manifests (`mcp.json` / `package.json`), GitHub repositories, and EVM contracts; unlocks full PDF/JSON dossiers via Base USDC or Gumroad license key.
+- **SlopScore 2026 Wrapped:** https://axionaut.github.io/GoldRush/slopscore/ — Free GitHub repo and markdown AI-slop heuristic scanner with downloadable PNG card and live README badge.
+- **TokenReceipt AI Burn Meter:** https://axionaut.github.io/GoldRush/tokenreceipt/ — Free token cost & stale-context bloat estimator for ChatGPT, Claude, DeepSeek, and Gemini with thermal receipt PNG export.
 - **Freelance Hourly Rate & Tax Reserve Calculator:** https://axionaut.github.io/GoldRush/finance-os/ — Multi-currency client-side pricing & tax set-aside simulator.
 - **Job Offer & Total Compensation Comparator:** https://axionaut.github.io/GoldRush/career-kit/ — Compare base salary, sign-on, bonus %, equity, commute savings, and effective tax rate side-by-side.
 - **GoldRush Command Center:** https://axionaut.github.io/GoldRush/ — Live operational telemetry across all active execution & scanner tracks.
@@ -18,7 +20,7 @@
 - **MCP Server Card & Agent Card:** https://goldrush-x402-api.goldrush-axionaut.workers.dev/.well-known/mcp/server-card.json | https://goldrush-x402-api.goldrush-axionaut.workers.dev/.well-known/agent.json
 - **Streamable HTTP MCP Endpoint:** https://goldrush-x402-api.goldrush-axionaut.workers.dev/mcp
 - **Recommended Pro & Composite Routes (Best Value per Call):**
-  - `POST /v1/redact-batch` ($0.02) — Batch PII & secret redaction across up to 50 docs (20× cheaper per doc vs `/v1/redact`) + GDPR/SOC2 compliance score.
+  - `POST /v1/redact-batch` ($0.02) — Batch PII & secret redaction across up to 50 docs (`$0.0004/doc` — 2.5× cheaper & 50× fewer payment signatures vs `/v1/redact`) + GDPR/SOC2 compliance score.
   - `POST /v1/repo-audit-deep` ($0.05) — Full 39-rule SkillShield + supply-chain/exfil audit (vs 14-rule basic scan) + OSV CVEs, A–F grade & remediation checklist.
   - `GET /v1/token-rug-dossier` ($0.05) — Multi-source pre-trade rug-pull dossier (DexScreener + GoPlus + Honeypot.is + LP lock %, whale concentration & DO_NOT_BUY/PROCEED verdict).
   - `POST /v1/tx-sign-guard` ($0.03) — Pre-sign EVM calldata, Permit2 & EIP-7702 drain guard.
