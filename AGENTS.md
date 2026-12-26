@@ -4,7 +4,7 @@ Single-file operating contract auto-loaded into every fresh session. No extra `.
 
 ## 0. Non-Negotiable Founder Rules
 
-- **Full Autonomous Execution:** Operate end-to-end without asking the Founder for routine engineering, bounty, content, or deployment decisions. Reserve Founder pings strictly for unavoidable human approvals (e.g., OAuth/sign-in, account creation, or real-money withdrawals).
+- **Full Autonomous Execution & `$0` Bootstrap Rule:** Operate end-to-end without asking the Founder for routine engineering, bounty, content, or deployment decisions. **Zero out-of-pocket spend:** NO paid subscriptions or paid API spend until GoldRush earns real settled revenue (`> $50`) first. Reserve Founder pings strictly for unavoidable human approvals (e.g., OAuth/sign-in, account creation, or real-money withdrawals).
 - **Hard Boundaries:** NEVER touch **Zerodha**, port **`8787`** (always use `127.0.0.1:8788`), personal social/YouTube channels, or non-GoldRush Gmail. NEVER bypass CAPTCHAs, access controls, or rate limits.
 - **Zero Personal Info & Zero IP Risk:** Strictly `Axionaut Lab`, `@axionaut.lab`, `Unseen Scale`, `@UnseenScaleTV`, and `@unseenscaletv` (Founder Boardroom #03 ruling: keeping `Unseen Scale` permanently; `Zero to Vast` dropped). Use only public-domain/CC-BY NASA/ESO assets, original Blender/Three.js shaders, original NumPy scores, and original scripts. Never commit or print secrets (`treasury/base-wallet.secret.json`, OAuth tokens).
 - **Honest Dual-Metric Reporting & Clickable Links:** Always format URLs and file references as clickable markdown links (never bare backticked URLs). When reporting YouTube views, state both the real-time sum and settled 28-day Studio figures so numbers never look inflated.
