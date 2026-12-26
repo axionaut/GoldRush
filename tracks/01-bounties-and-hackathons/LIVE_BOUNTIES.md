@@ -1,6 +1,6 @@
 # Live Open GitHub Bounties
 
-*Last scanned: 2026-12-26 12:13 UTC | Verified open unassigned issues: 42 | Spam/non-bounty filtered: 132*
+*Last scanned: 2026-12-26 18:11 UTC | Verified open unassigned issues: 61 | Spam/non-bounty filtered: 114*
 
 | # | Repo | Issue Title | Source | Est. Reward | Labels | Updated | Link |
 |---|---|---|---|---|---|---|---|
@@ -20,29 +20,48 @@
 | 14 | `getdozer/dozer` | Support for `IN` clause in streaming SQL | Algora | **$600** | 💎 Bounty | 2026-12-20 | [Open Issue](https://github.com/getdozer/dozer/issues/1659) |
 | 15 | `onyx-dot-app/onyx` | Jira Service Management Connector | Algora | **$250** | enhancement, maintainer approved, 💎 B... | 2026-12-23 | [Open Issue](https://github.com/onyx-dot-app/onyx/issues/2281) |
 | 16 | `getdozer/dozer` | Sample: Dozer + LLM + Vector database + Langchain sample | Algora | **$250** | documentation, 💎 Bounty | 2026-12-18 | [Open Issue](https://github.com/getdozer/dozer/issues/1690) |
-| 17 | `UniflexAI/tinynav` | [Bounty] Would desktop GPU benchmarks qualify for DINOv2 INT8? | GitHub Bounty | **$200** | — | 2026-12-26 | [Open Issue](https://github.com/UniflexAI/tinynav/issues/292) |
-| 18 | `NoFxAiOS/nofx` | [BOUNTY][Docs] Turkish (tr) README + FAQ translation — US$100 proposal | GitHub Bounty | **$100** | — | 2026-12-26 | [Open Issue](https://github.com/NoFxAiOS/nofx/issues/1814) |
-| 19 | `javelin-anticheat/py-workedtask` | [Feature] Add Integrity Verification (Hash of Executable/Script) | GitHub Bounty | **$100** | 💎 Bounty, $100 | 2026-12-22 | [Open Issue](https://github.com/javelin-anticheat/py-workedtask/issues/4) |
-| 20 | `PrimalHQ/primal-ios-app` | Feature: Translate notes to user's preferred language | Lightning | **50,010 sats** | — | 2026-12-24 | [Open Issue](https://github.com/PrimalHQ/primal-ios-app/issues/206) |
-| 21 | `liana-banyan/librarian-mcp` | [Bounty Proposal][Docs] Malayalam (ml) README + getting-started gui... | GitHub Bounty | **$50** | — | 2026-12-26 | [Open Issue](https://github.com/liana-banyan/librarian-mcp/issues/77) |
-| 22 | `arakoodev/EdgeChains` | BOUNTY: integrate AWS Comprehend as a utility to redact data | GitHub Bounty | **$50** | 💎 Bounty, $50 | 2026-12-23 | [Open Issue](https://github.com/arakoodev/EdgeChains/issues/290) |
-| 23 | `claude-builders-bounty/claude-bu...` | [BOUNTY $50] SKILL: Generate a structured CHANGELOG from git history | Opire | **$50** | bounty, skill, good first issue | 2026-12-23 | [Open Issue](https://github.com/claude-builders-bounty/claude-builders-bounty/issues/1) |
-| 24 | `Bu1ldTh3Futur3/bounty-hunter-test` | Fix formatCurrency and parseCurrency bugs | Algora | **$50** | 💎 Bounty, $50 | 2026-12-21 | [Open Issue](https://github.com/Bu1ldTh3Futur3/bounty-hunter-test/issues/1) |
-| 25 | `arakoodev/EdgeChains` | BOUNTY: add support for qdrant vector database in javascript sdk | Algora | **$30** | 💎 Bounty | 2026-12-23 | [Open Issue](https://github.com/arakoodev/EdgeChains/issues/273) |
-| 26 | `siccfo/sic-escrow` | Bounty P1 (25 USDC): Public integration of sic-escrow-mcp with a po... | GitHub Bounty | **$25** | bounty | 2026-12-26 | [Open Issue](https://github.com/siccfo/sic-escrow/issues/111) |
-| 27 | `arakoodev/EdgeChains` | BOUNTY: add support for Google Palm2 API in javascript/typescript | Algora | **$25** | 💎 Bounty | 2026-12-23 | [Open Issue](https://github.com/arakoodev/EdgeChains/issues/279) |
-| 28 | `tryabby/abby` | Vue Integration | Algora | **$20** | enhancement, hacktoberfest, 💎 Bounty | 2026-12-26 | [Open Issue](https://github.com/tryabby/abby/issues/68) |
-| 29 | `highlight/highlight` | document sveltekit backend instrumentation | Algora | **$20** | 💎 Bounty | 2026-12-17 | [Open Issue](https://github.com/highlight/highlight/issues/8032) |
-| 30 | `flydelabs/flyde` | Broken imports after moving files | Algora | **$15** | 💎 Bounty | 2026-12-23 | [Open Issue](https://github.com/flydelabs/flyde/issues/112) |
-| 31 | `bad-antics/lateralus-lang` | [bounty] Nested batch() runs Effect before the outer block finishes | GitHub Bounty | **$10** | — | 2026-12-26 | [Open Issue](https://github.com/bad-antics/lateralus-lang/issues/2923) |
-| 32 | `speakers-in-tech/conference-data` | Add QCon to the conference data tracker | Algora | **$10** | 💎 Bounty | 2026-12-23 | [Open Issue](https://github.com/speakers-in-tech/conference-data/issues/11) |
-| 33 | `speakers-in-tech/conference-data` | Add CodeMash to the conference data tracker | Algora | **$10** | 💎 Bounty | 2026-12-23 | [Open Issue](https://github.com/speakers-in-tech/conference-data/issues/10) |
-| 34 | `CodyTseng/jumble` | synchronization between two jumble pages without needing to refresh... | Lightning | **10,000 sats** | type:enhancement, status:todo, priori... | 2026-11-16 | [Open Issue](https://github.com/CodyTseng/jumble/issues/112) |
-| 35 | `PG-AGI/toingg-jarvis` | [Feature]: Cross-platform packaging and native installers for Windo... | GitHub Bounty | **$5** | enhancement, approved, reward eligibl... | 2026-12-23 | [Open Issue](https://github.com/PG-AGI/toingg-jarvis/issues/13) |
-| 36 | `bad-antics/lateralus-lang` | [bounty] ltllint counts a tab-separated import as its own use | GitHub Bounty | **Unspecified** | bug | 2026-12-26 | [Open Issue](https://github.com/bad-antics/lateralus-lang/issues/2924) |
-| 37 | `bad-antics/lateralus-lang` | [bounty] ltlfmt silently drops the unified diff when --check and --... | GitHub Bounty | **Unspecified** | bug | 2026-12-26 | [Open Issue](https://github.com/bad-antics/lateralus-lang/issues/2921) |
-| 38 | `PrimalHQ/primal-android-app` | Feature: Translate notes to user's preferred language | Lightning | **Unspecified** | — | 2026-12-24 | [Open Issue](https://github.com/PrimalHQ/primal-android-app/issues/1055) |
-| 39 | `getdozer/dozer` | Create an Introductory Video for Dozer | Algora | **Unspecified** | 💎 Bounty | 2026-12-19 | [Open Issue](https://github.com/getdozer/dozer/issues/1631) |
-| 40 | `CodyTseng/jumble` | Option to not show posts of people I'm following when browsing a sp... | Lightning | **Unspecified** | type:enhancement, priority:P3, status... | 2026-12-19 | [Open Issue](https://github.com/CodyTseng/jumble/issues/157) |
-| 41 | `anatolykoptev/go-job` | Most HTML-scraping connectors bypass stealth entirely — standardise... | Algora | **Unspecified** | followup | 2026-12-05 | [Open Issue](https://github.com/anatolykoptev/go-job/issues/348) |
-| 42 | `lukeautry/tsoa` | Looking for additional maintainers | Opire | **Unspecified** | help wanted | 2026-11-13 | [Open Issue](https://github.com/lukeautry/tsoa/issues/236) |
+| 17 | `Bx1-dev/bounty-board` | [BOUNTY $100] fastify/fastify#7493 — [Docs + bounty request] Add RE... | GitHub Bounty | **$100** | bounty, open, lang:javascript | 2026-12-26 | [Open Issue](https://github.com/Bx1-dev/bounty-board/issues/146) |
+| 18 | `firecrawl/firecrawl` | [Bounty Proposal $100] Python example: crawl a docs site into a loc... | GitHub Bounty | **$100** | — | 2026-12-26 | [Open Issue](https://github.com/firecrawl/firecrawl/issues/6688) |
+| 19 | `fastify/fastify` | [Docs + bounty request] Add README.id.md Indonesian translation — $100 | GitHub Bounty | **$100** | — | 2026-12-26 | [Open Issue](https://github.com/fastify/fastify/issues/7493) |
+| 20 | `javelin-anticheat/py-workedtask` | [Feature] Add Integrity Verification (Hash of Executable/Script) | GitHub Bounty | **$100** | 💎 Bounty, $100 | 2026-12-22 | [Open Issue](https://github.com/javelin-anticheat/py-workedtask/issues/4) |
+| 21 | `NoFxAiOS/nofx` | [BOUNTY][Docs] Simplified Chinese (zh-CN) exchange API setup guides... | GitHub Bounty | **$75** | — | 2026-12-26 | [Open Issue](https://github.com/NoFxAiOS/nofx/issues/1818) |
+| 22 | `PrimalHQ/primal-ios-app` | Feature: Translate notes to user's preferred language | Lightning | **50,010 sats** | — | 2026-12-24 | [Open Issue](https://github.com/PrimalHQ/primal-ios-app/issues/206) |
+| 23 | `NoFxAiOS/nofx` | [BOUNTY][Docs] Simplified Chinese versions of docs index + i18n gui... | GitHub Bounty | **$50** | — | 2026-12-26 | [Open Issue](https://github.com/NoFxAiOS/nofx/issues/1787) |
+| 24 | `welshDog/HyperCode-V1` | [BOUNTY][Docs] Simplified Chinese (zh-CN) "Your First HyperCode Pro... | GitHub Bounty | **$50** | — | 2026-12-26 | [Open Issue](https://github.com/welshDog/HyperCode-V1/issues/97) |
+| 25 | `arakoodev/EdgeChains` | BOUNTY: integrate AWS Comprehend as a utility to redact data | GitHub Bounty | **$50** | 💎 Bounty, $50 | 2026-12-23 | [Open Issue](https://github.com/arakoodev/EdgeChains/issues/290) |
+| 26 | `claude-builders-bounty/claude-bu...` | [BOUNTY $50] SKILL: Generate a structured CHANGELOG from git history | Opire | **$50** | bounty, skill, good first issue | 2026-12-23 | [Open Issue](https://github.com/claude-builders-bounty/claude-builders-bounty/issues/1) |
+| 27 | `Bu1ldTh3Futur3/bounty-hunter-test` | Fix formatCurrency and parseCurrency bugs | Algora | **$50** | 💎 Bounty, $50 | 2026-12-21 | [Open Issue](https://github.com/Bu1ldTh3Futur3/bounty-hunter-test/issues/1) |
+| 28 | `arakoodev/EdgeChains` | BOUNTY: add support for qdrant vector database in javascript sdk | Algora | **$30** | 💎 Bounty | 2026-12-23 | [Open Issue](https://github.com/arakoodev/EdgeChains/issues/273) |
+| 29 | `Bx1-dev/bounty-board` | [BOUNTY $25] bad-antics/lateralus-lang#2987 — [bounty] Python port... | GitHub Bounty | **$25** | bounty, lang:python, open | 2026-12-26 | [Open Issue](https://github.com/Bx1-dev/bounty-board/issues/145) |
+| 30 | `siccfo/sic-escrow` | Bounty P1 (25 USDC): Public integration of sic-escrow-mcp with a po... | GitHub Bounty | **$25** | bounty | 2026-12-26 | [Open Issue](https://github.com/siccfo/sic-escrow/issues/111) |
+| 31 | `arakoodev/EdgeChains` | BOUNTY: add support for Google Palm2 API in javascript/typescript | Algora | **$25** | 💎 Bounty | 2026-12-23 | [Open Issue](https://github.com/arakoodev/EdgeChains/issues/279) |
+| 32 | `highlight/highlight` | document sveltekit backend instrumentation | Algora | **$20** | 💎 Bounty | 2026-12-26 | [Open Issue](https://github.com/highlight/highlight/issues/8032) |
+| 33 | `tryabby/abby` | Vue Integration | Algora | **$20** | enhancement, hacktoberfest, 💎 Bounty | 2026-12-26 | [Open Issue](https://github.com/tryabby/abby/issues/68) |
+| 34 | `flydelabs/flyde` | Broken imports after moving files | Algora | **$15** | 💎 Bounty | 2026-12-23 | [Open Issue](https://github.com/flydelabs/flyde/issues/112) |
+| 35 | `bad-antics/lateralus-lang` | [bounty] NotebookExecutor drops stdout written before a cell fails | GitHub Bounty | **$10** | — | 2026-12-26 | [Open Issue](https://github.com/bad-antics/lateralus-lang/issues/2986) |
+| 36 | `speakers-in-tech/conference-data` | Add QCon to the conference data tracker | Algora | **$10** | 💎 Bounty | 2026-12-23 | [Open Issue](https://github.com/speakers-in-tech/conference-data/issues/11) |
+| 37 | `speakers-in-tech/conference-data` | Add CodeMash to the conference data tracker | Algora | **$10** | 💎 Bounty | 2026-12-23 | [Open Issue](https://github.com/speakers-in-tech/conference-data/issues/10) |
+| 38 | `PG-AGI/toingg-jarvis` | [Feature]: Cross-platform packaging and native installers for Windo... | GitHub Bounty | **$5** | enhancement, approved, reward eligibl... | 2026-12-23 | [Open Issue](https://github.com/PG-AGI/toingg-jarvis/issues/13) |
+| 39 | `Solizardking/Crust` | [Crust Bot bounty] BOT-03: Crust Bot MCP, bounty API and Studio rea... | GitHub Bounty | **Unspecified** | — | 2026-12-26 | [Open Issue](https://github.com/Solizardking/Crust/issues/666) |
+| 40 | `Solizardking/Crust` | [Crust Bot bounty] BOT-02: Crust Bot offline CTC1 replay and exact-... | GitHub Bounty | **Unspecified** | — | 2026-12-26 | [Open Issue](https://github.com/Solizardking/Crust/issues/665) |
+| 41 | `Solizardking/Crust` | [Imperial × Crust bounty] IMP-05: Static paper-only evidence view (... | GitHub Bounty | **Unspecified** | — | 2026-12-26 | [Open Issue](https://github.com/Solizardking/Crust/issues/768) |
+| 42 | `Solizardking/Crust` | [Imperial × Crust bounty] IMP-04: Read-only schema and evidence loo... | GitHub Bounty | **Unspecified** | — | 2026-12-26 | [Open Issue](https://github.com/Solizardking/Crust/issues/767) |
+| 43 | `Solizardking/Crust` | [Imperial × Crust bounty] IMP-03: Fictional fee and funding display... | GitHub Bounty | **Unspecified** | — | 2026-12-26 | [Open Issue](https://github.com/Solizardking/Crust/issues/766) |
+| 44 | `Solizardking/Crust` | [Imperial × Crust bounty] IMP-01: Documentation and version matrix... | GitHub Bounty | **Unspecified** | — | 2026-12-26 | [Open Issue](https://github.com/Solizardking/Crust/issues/764) |
+| 45 | `Solizardking/Crust` | [Imperial × Crust bounty] IMP-02: Fictional market-record normaliza... | GitHub Bounty | **Unspecified** | — | 2026-12-26 | [Open Issue](https://github.com/Solizardking/Crust/issues/765) |
+| 46 | `Solizardking/Crust` | [Crust Perps bounty] PERPS-05: Independent review (0.25 SOL) | GitHub Bounty | **Unspecified** | — | 2026-12-26 | [Open Issue](https://github.com/Solizardking/Crust/issues/763) |
+| 47 | `Solizardking/Crust` | [Crust Perps bounty] PERPS-04: Host performance (0.25 SOL) | GitHub Bounty | **Unspecified** | — | 2026-12-26 | [Open Issue](https://github.com/Solizardking/Crust/issues/762) |
+| 48 | `Solizardking/Crust` | [Crust Perps bounty] PERPS-01: Record schema and provenance (0.25 SOL) | GitHub Bounty | **Unspecified** | — | 2026-12-26 | [Open Issue](https://github.com/Solizardking/Crust/issues/759) |
+| 49 | `Solizardking/Crust` | [Crust Perps bounty] PERPS-03: Replay receipts (0.25 SOL) | GitHub Bounty | **Unspecified** | — | 2026-12-26 | [Open Issue](https://github.com/Solizardking/Crust/issues/761) |
+| 50 | `Solizardking/Crust` | [Crust Perps bounty] PERPS-02: Fictional accounting parity (0.25 SOL) | GitHub Bounty | **Unspecified** | — | 2026-12-26 | [Open Issue](https://github.com/Solizardking/Crust/issues/760) |
+| 51 | `bad-antics/lateralus-lang` | [bounty] ltlfmt --diff emits a non-applicable patch when a director... | GitHub Bounty | **Unspecified** | — | 2026-12-26 | [Open Issue](https://github.com/bad-antics/lateralus-lang/issues/2989) |
+| 52 | `BasedHardware/omi` | [Bounty] security: zapier routes trust client-supplied uid — unauth... | GitHub Bounty | **Unspecified** | retrieval-action, p2 | 2026-12-26 | [Open Issue](https://github.com/BasedHardware/omi/issues/14428) |
+| 53 | `Solizardking/Crust` | [Crust Bot bounty] BOT-05: Crust Bot multilingual onboarding and pa... | GitHub Bounty | **Unspecified** | — | 2026-12-26 | [Open Issue](https://github.com/Solizardking/Crust/issues/668) |
+| 54 | `Solizardking/Crust` | [Crust Bot bounty] BOT-04: Crust Bot counter/vault boundary refusal... | GitHub Bounty | **Unspecified** | — | 2026-12-26 | [Open Issue](https://github.com/Solizardking/Crust/issues/667) |
+| 55 | `PrimalHQ/primal-web-app` | Translate post to user language | Lightning | **Unspecified** | enhancement | 2026-12-26 | [Open Issue](https://github.com/PrimalHQ/primal-web-app/issues/133) |
+| 56 | `PrimalHQ/primal-android-app` | Feature: Translate notes to user's preferred language | Lightning | **Unspecified** | — | 2026-12-24 | [Open Issue](https://github.com/PrimalHQ/primal-android-app/issues/1055) |
+| 57 | `getdozer/dozer` | Create an Introductory Video for Dozer | Algora | **Unspecified** | 💎 Bounty | 2026-12-19 | [Open Issue](https://github.com/getdozer/dozer/issues/1631) |
+| 58 | `CodyTseng/jumble` | Option to not show posts of people I'm following when browsing a sp... | Lightning | **Unspecified** | type:enhancement, priority:P3, status... | 2026-12-19 | [Open Issue](https://github.com/CodyTseng/jumble/issues/157) |
+| 59 | `anatolykoptev/go-job` | Most HTML-scraping connectors bypass stealth entirely — standardise... | Algora | **Unspecified** | followup | 2026-12-05 | [Open Issue](https://github.com/anatolykoptev/go-job/issues/348) |
+| 60 | `CodyTseng/jumble` | synchronization between two jumble pages without needing to refresh... | Lightning | **Unspecified** | type:enhancement, status:todo, priori... | 2026-11-16 | [Open Issue](https://github.com/CodyTseng/jumble/issues/112) |
+| 61 | `lukeautry/tsoa` | Looking for additional maintainers | Opire | **Unspecified** | help wanted | 2026-11-13 | [Open Issue](https://github.com/lukeautry/tsoa/issues/236) |

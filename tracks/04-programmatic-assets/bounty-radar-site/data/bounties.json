@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-12-26T12:13:32Z",
-  "updated_at_display": "2026-12-26 12:13 UTC",
+  "updated_at": "2026-12-26T18:11:34Z",
+  "updated_at_display": "2026-12-26 18:11 UTC",
   "source": "live_bounties.json",
   "stats": {
-    "total_active_prize_pool_usd": 306870.01,
+    "total_active_prize_pool_usd": 307010.01,
     "hackathon_pool_usd": 235000,
-    "bounty_pool_usd": 71870.01,
-    "live_bounties_count": 42,
+    "bounty_pool_usd": 72010.01,
+    "live_bounties_count": 61,
     "hackathons_count": 5,
     "algora_count": 28,
-    "crypto_count": 15,
-    "github_count": 42
+    "crypto_count": 17,
+    "github_count": 61
   },
   "hackathons": [
     {
@@ -459,26 +459,30 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-2332c3675364",
+      "id": "bounty-472ab202f8d4",
       "type": "bounty",
-      "repo": "UniflexAI/tinynav",
-      "title": "[Bounty] Would desktop GPU benchmarks qualify for DINOv2 INT8?",
-      "reward": "$200",
-      "reward_usd": 200.0,
-      "labels": [],
+      "repo": "Bx1-dev/bounty-board",
+      "title": "[BOUNTY $100] fastify/fastify#7493 \u2014 [Docs + bounty request] Add README.id.md Indonesian translation \u2014 $100",
+      "reward": "$100",
+      "reward_usd": 100.0,
+      "labels": [
+        "bounty",
+        "open",
+        "lang:javascript"
+      ],
       "categories": [
         "github"
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-26",
-      "url": "https://github.com/UniflexAI/tinynav/issues/292",
+      "url": "https://github.com/Bx1-dev/bounty-board/issues/146",
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-a14ec91c023a",
+      "id": "bounty-c99bc412bc12",
       "type": "bounty",
-      "repo": "NoFxAiOS/nofx",
-      "title": "[BOUNTY][Docs] Turkish (tr) README + FAQ translation \u2014 US$100 proposal",
+      "repo": "firecrawl/firecrawl",
+      "title": "[Bounty Proposal $100] Python example: crawl a docs site into a local Markdown knowledge base with resume support",
       "reward": "$100",
       "reward_usd": 100.0,
       "labels": [],
@@ -487,7 +491,23 @@
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-26",
-      "url": "https://github.com/NoFxAiOS/nofx/issues/1814",
+      "url": "https://github.com/firecrawl/firecrawl/issues/6688",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-6076bcf413c0",
+      "type": "bounty",
+      "repo": "fastify/fastify",
+      "title": "[Docs + bounty request] Add README.id.md Indonesian translation \u2014 $100",
+      "reward": "$100",
+      "reward_usd": 100.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-26",
+      "url": "https://github.com/fastify/fastify/issues/7493",
       "source": "live_bounties.json"
     },
     {
@@ -511,6 +531,22 @@
       "source": "live_bounties.json"
     },
     {
+      "id": "bounty-1327e2a68931",
+      "type": "bounty",
+      "repo": "NoFxAiOS/nofx",
+      "title": "[BOUNTY][Docs] Simplified Chinese (zh-CN) exchange API setup guides (Aster / Hyperliquid / Lighter) \u2014 $75 proposal",
+      "reward": "$75",
+      "reward_usd": 75.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-26",
+      "url": "https://github.com/NoFxAiOS/nofx/issues/1818",
+      "source": "live_bounties.json"
+    },
+    {
       "id": "bounty-3c0824b14dbd",
       "type": "bounty",
       "repo": "PrimalHQ/primal-ios-app",
@@ -528,10 +564,27 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-f7a45f05c662",
+      "id": "bounty-b4b98af8043c",
       "type": "bounty",
-      "repo": "liana-banyan/librarian-mcp",
-      "title": "[Bounty Proposal][Docs] Malayalam (ml) README + getting-started guide \u2014 $50 proposal",
+      "repo": "NoFxAiOS/nofx",
+      "title": "[BOUNTY][Docs] Simplified Chinese versions of docs index + i18n guide \u2014 US$50 proposal",
+      "reward": "$50",
+      "reward_usd": 50.0,
+      "labels": [],
+      "categories": [
+        "github",
+        "crypto"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-26",
+      "url": "https://github.com/NoFxAiOS/nofx/issues/1787",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-c462f9f413d6",
+      "type": "bounty",
+      "repo": "welshDog/HyperCode-V1",
+      "title": "[BOUNTY][Docs] Simplified Chinese (zh-CN) \"Your First HyperCode Program\" Getting Started guide \u2014 $50 proposal",
       "reward": "$50",
       "reward_usd": 50.0,
       "labels": [],
@@ -540,7 +593,7 @@
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-26",
-      "url": "https://github.com/liana-banyan/librarian-mcp/issues/77",
+      "url": "https://github.com/welshDog/HyperCode-V1/issues/97",
       "source": "live_bounties.json"
     },
     {
@@ -623,6 +676,26 @@
       "source": "live_bounties.json"
     },
     {
+      "id": "bounty-43a76e6f23ab",
+      "type": "bounty",
+      "repo": "Bx1-dev/bounty-board",
+      "title": "[BOUNTY $25] bad-antics/lateralus-lang#2987 \u2014 [bounty] Python port of a knitted sleeve shaping planner",
+      "reward": "$25",
+      "reward_usd": 25.0,
+      "labels": [
+        "bounty",
+        "lang:python",
+        "open"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-26",
+      "url": "https://github.com/Bx1-dev/bounty-board/issues/145",
+      "source": "live_bounties.json"
+    },
+    {
       "id": "bounty-c8d501c9f2a1",
       "type": "bounty",
       "repo": "siccfo/sic-escrow",
@@ -661,6 +734,25 @@
       "source": "live_bounties.json"
     },
     {
+      "id": "bounty-78898de2e1ee",
+      "type": "bounty",
+      "repo": "highlight/highlight",
+      "title": "document sveltekit backend instrumentation",
+      "reward": "$20",
+      "reward_usd": 20.0,
+      "labels": [
+        "\ud83d\udc8e Bounty"
+      ],
+      "categories": [
+        "github",
+        "algora"
+      ],
+      "platform": "Algora",
+      "updated": "2026-12-26",
+      "url": "https://github.com/highlight/highlight/issues/8032",
+      "source": "live_bounties.json"
+    },
+    {
       "id": "bounty-2cae9942c4fd",
       "type": "bounty",
       "repo": "tryabby/abby",
@@ -679,25 +771,6 @@
       "platform": "Algora",
       "updated": "2026-12-26",
       "url": "https://github.com/tryabby/abby/issues/68",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-78898de2e1ee",
-      "type": "bounty",
-      "repo": "highlight/highlight",
-      "title": "document sveltekit backend instrumentation",
-      "reward": "$20",
-      "reward_usd": 20.0,
-      "labels": [
-        "\ud83d\udc8e Bounty"
-      ],
-      "categories": [
-        "github",
-        "algora"
-      ],
-      "platform": "Algora",
-      "updated": "2026-12-17",
-      "url": "https://github.com/highlight/highlight/issues/8032",
       "source": "live_bounties.json"
     },
     {
@@ -720,10 +793,10 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-a82fdc390a5b",
+      "id": "bounty-89ed0f69dfba",
       "type": "bounty",
       "repo": "bad-antics/lateralus-lang",
-      "title": "[bounty] Nested batch() runs Effect before the outer block finishes",
+      "title": "[bounty] NotebookExecutor drops stdout written before a cell fails",
       "reward": "$10",
       "reward_usd": 10.0,
       "labels": [],
@@ -732,7 +805,7 @@
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-26",
-      "url": "https://github.com/bad-antics/lateralus-lang/issues/2923",
+      "url": "https://github.com/bad-antics/lateralus-lang/issues/2986",
       "source": "live_bounties.json"
     },
     {
@@ -774,27 +847,6 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-4427f259b87a",
-      "type": "bounty",
-      "repo": "CodyTseng/jumble",
-      "title": "synchronization between two jumble pages without needing to refresh the page",
-      "reward": "10,000 sats",
-      "reward_usd": 10.0,
-      "labels": [
-        "type:enhancement",
-        "status:todo",
-        "priority:P2"
-      ],
-      "categories": [
-        "github",
-        "crypto"
-      ],
-      "platform": "Lightning",
-      "updated": "2026-11-16",
-      "url": "https://github.com/CodyTseng/jumble/issues/112",
-      "source": "live_bounties.json"
-    },
-    {
       "id": "bounty-75e6e6300998",
       "type": "bounty",
       "repo": "PG-AGI/toingg-jarvis",
@@ -818,39 +870,281 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-e3124b930ef4",
+      "id": "bounty-95e0ab1e8dc5",
       "type": "bounty",
-      "repo": "bad-antics/lateralus-lang",
-      "title": "[bounty] ltllint counts a tab-separated import as its own use",
+      "repo": "Solizardking/Crust",
+      "title": "[Crust Bot bounty] BOT-03: Crust Bot MCP, bounty API and Studio read-only surface verification (0.25 SOL)",
       "reward": "Unspecified",
       "reward_usd": 0.0,
-      "labels": [
-        "bug"
-      ],
+      "labels": [],
       "categories": [
         "github"
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-26",
-      "url": "https://github.com/bad-antics/lateralus-lang/issues/2924",
+      "url": "https://github.com/Solizardking/Crust/issues/666",
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-3f4e210f389a",
+      "id": "bounty-22c364017b59",
+      "type": "bounty",
+      "repo": "Solizardking/Crust",
+      "title": "[Crust Bot bounty] BOT-02: Crust Bot offline CTC1 replay and exact-ELF verification reproduction (0.25 SOL)",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-26",
+      "url": "https://github.com/Solizardking/Crust/issues/665",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-42ddc4faac5d",
+      "type": "bounty",
+      "repo": "Solizardking/Crust",
+      "title": "[Imperial \u00d7 Crust bounty] IMP-05: Static paper-only evidence view (0.25 SOL)",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-26",
+      "url": "https://github.com/Solizardking/Crust/issues/768",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-9ab27868f280",
+      "type": "bounty",
+      "repo": "Solizardking/Crust",
+      "title": "[Imperial \u00d7 Crust bounty] IMP-04: Read-only schema and evidence lookup (0.25 SOL)",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-26",
+      "url": "https://github.com/Solizardking/Crust/issues/767",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-b82e9f367d52",
+      "type": "bounty",
+      "repo": "Solizardking/Crust",
+      "title": "[Imperial \u00d7 Crust bounty] IMP-03: Fictional fee and funding display (0.25 SOL)",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-26",
+      "url": "https://github.com/Solizardking/Crust/issues/766",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-073bac676097",
+      "type": "bounty",
+      "repo": "Solizardking/Crust",
+      "title": "[Imperial \u00d7 Crust bounty] IMP-01: Documentation and version matrix (0.25 SOL)",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-26",
+      "url": "https://github.com/Solizardking/Crust/issues/764",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-67dc457a4559",
+      "type": "bounty",
+      "repo": "Solizardking/Crust",
+      "title": "[Imperial \u00d7 Crust bounty] IMP-02: Fictional market-record normalization (0.25 SOL)",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-26",
+      "url": "https://github.com/Solizardking/Crust/issues/765",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-4f93d7d1ac8e",
+      "type": "bounty",
+      "repo": "Solizardking/Crust",
+      "title": "[Crust Perps bounty] PERPS-05: Independent review (0.25 SOL)",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-26",
+      "url": "https://github.com/Solizardking/Crust/issues/763",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-c09e237d3e4d",
+      "type": "bounty",
+      "repo": "Solizardking/Crust",
+      "title": "[Crust Perps bounty] PERPS-04: Host performance (0.25 SOL)",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-26",
+      "url": "https://github.com/Solizardking/Crust/issues/762",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-d750ad31ee6a",
+      "type": "bounty",
+      "repo": "Solizardking/Crust",
+      "title": "[Crust Perps bounty] PERPS-01: Record schema and provenance (0.25 SOL)",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-26",
+      "url": "https://github.com/Solizardking/Crust/issues/759",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-a217db0dad24",
+      "type": "bounty",
+      "repo": "Solizardking/Crust",
+      "title": "[Crust Perps bounty] PERPS-03: Replay receipts (0.25 SOL)",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-26",
+      "url": "https://github.com/Solizardking/Crust/issues/761",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-e7a978852679",
+      "type": "bounty",
+      "repo": "Solizardking/Crust",
+      "title": "[Crust Perps bounty] PERPS-02: Fictional accounting parity (0.25 SOL)",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-26",
+      "url": "https://github.com/Solizardking/Crust/issues/760",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-6fa31c9fae70",
       "type": "bounty",
       "repo": "bad-antics/lateralus-lang",
-      "title": "[bounty] ltlfmt silently drops the unified diff when --check and --diff are combined",
+      "title": "[bounty] ltlfmt --diff emits a non-applicable patch when a directory and a listed file overlap",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-26",
+      "url": "https://github.com/bad-antics/lateralus-lang/issues/2989",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-ca48907a02a8",
+      "type": "bounty",
+      "repo": "BasedHardware/omi",
+      "title": "[Bounty] security: zapier routes trust client-supplied uid \u2014 unauthenticated transcript read, account write, and exfiltration subscription",
       "reward": "Unspecified",
       "reward_usd": 0.0,
       "labels": [
-        "bug"
+        "retrieval-action",
+        "p2"
       ],
       "categories": [
         "github"
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-26",
-      "url": "https://github.com/bad-antics/lateralus-lang/issues/2921",
+      "url": "https://github.com/BasedHardware/omi/issues/14428",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-08d91f8ebba7",
+      "type": "bounty",
+      "repo": "Solizardking/Crust",
+      "title": "[Crust Bot bounty] BOT-05: Crust Bot multilingual onboarding and parity audit (0.25 SOL)",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-26",
+      "url": "https://github.com/Solizardking/Crust/issues/668",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-aee9092445b8",
+      "type": "bounty",
+      "repo": "Solizardking/Crust",
+      "title": "[Crust Bot bounty] BOT-04: Crust Bot counter/vault boundary refusal suite with Z3 rule proofs (0.25 SOL)",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-26",
+      "url": "https://github.com/Solizardking/Crust/issues/667",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-6397dab91a74",
+      "type": "bounty",
+      "repo": "PrimalHQ/primal-web-app",
+      "title": "Translate post to user language",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "enhancement"
+      ],
+      "categories": [
+        "github",
+        "crypto"
+      ],
+      "platform": "Lightning",
+      "updated": "2026-12-26",
+      "url": "https://github.com/PrimalHQ/primal-web-app/issues/133",
       "source": "live_bounties.json"
     },
     {
@@ -927,6 +1221,27 @@
       "platform": "Algora",
       "updated": "2026-12-05",
       "url": "https://github.com/anatolykoptev/go-job/issues/348",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-4427f259b87a",
+      "type": "bounty",
+      "repo": "CodyTseng/jumble",
+      "title": "synchronization between two jumble pages without needing to refresh the page",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "type:enhancement",
+        "status:todo",
+        "priority:P2"
+      ],
+      "categories": [
+        "github",
+        "crypto"
+      ],
+      "platform": "Lightning",
+      "updated": "2026-11-16",
+      "url": "https://github.com/CodyTseng/jumble/issues/112",
       "source": "live_bounties.json"
     },
     {
