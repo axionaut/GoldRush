@@ -17,18 +17,28 @@
 - **x402 Discovery:** https://goldrush-x402-api.goldrush-axionaut.workers.dev/.well-known/x402
 - **MCP Server Card & Agent Card:** https://goldrush-x402-api.goldrush-axionaut.workers.dev/.well-known/mcp/server-card.json | https://goldrush-x402-api.goldrush-axionaut.workers.dev/.well-known/agent.json
 - **Streamable HTTP MCP Endpoint:** https://goldrush-x402-api.goldrush-axionaut.workers.dev/mcp
-- **Key Paid Routes:**
-  - Security & Firewalls: `POST /v1/scan/skill` ($0.002), `POST /v1/scan/mcp` ($0.002), `POST /v1/scan/package` ($0.002), `POST /v1/redact` ($0.001), `POST /v1/batch-token-shield` ($0.10), `POST /v1/repo-security-bundle` ($0.25), `GET /v1/contract-trust-dossier` ($0.50)
-  - Market & Intel Feeds: `GET /v1/token-safety` ($0.002), `GET /v1/dex-screener` ($0.001), `GET /v1/web-markdown` ($0.002), `GET /v1/domain-intel` ($0.001), `GET /v1/price` ($0.001), `GET /v1/wallet-balance` ($0.001)
+- **Recommended Pro & Composite Routes (Best Value per Call):**
+  - `POST /v1/redact-batch` ($0.02) — Batch PII & secret redaction across up to 50 docs (20× cheaper per doc vs `/v1/redact`) + GDPR/SOC2 compliance score.
+  - `POST /v1/repo-audit-deep` ($0.05) — Full 39-rule SkillShield + supply-chain/exfil audit (vs 14-rule basic scan) + OSV CVEs, A–F grade & remediation checklist.
+  - `GET /v1/token-rug-dossier` ($0.05) — Multi-source pre-trade rug-pull dossier (DexScreener + GoPlus + Honeypot.is + LP lock %, whale concentration & DO_NOT_BUY/PROCEED verdict).
+  - `POST /v1/tx-sign-guard` ($0.03) — Pre-sign EVM calldata, Permit2 & EIP-7702 drain guard.
+  - `GET /v1/wallet-approvals` ($0.02) — Active ERC-20 / Permit2 allowance & malicious spender audit.
+  - `GET /v1/agent-endpoint-lint` ($0.05) — Live x402, A2A, `llms.txt` & MCP endpoint readiness/security linter.
+  - Composite Bundles: `POST /v1/batch-token-shield` ($0.10, up to 25 tokens), `POST /v1/repo-security-bundle` ($0.25), `POST /v1/contract-trust-dossier` ($0.50).
+- **Single-Call Entry Routes ($0.001–$0.005 USDC):**
+  - Security & Firewalls: `POST /v1/scan/skill` ($0.002), `POST /v1/scan/mcp` ($0.002), `POST /v1/scan/package` ($0.002), `POST /v1/redact` ($0.001), `GET /v1/solana-token-safety` ($0.002)
+  - Market & Intel Feeds: `GET /v1/token-safety` ($0.002), `GET /v1/dex-screener` ($0.001), `GET /v1/web-markdown` ($0.002), `GET /v1/domain-intel` ($0.001), `GET /v1/price` ($0.001), `GET /v1/wallet-balance` ($0.001), `GET /v1/funding-arb` ($0.005), `GET /v1/defi-yield` ($0.005), `GET /v1/l2-gas` ($0.005), `GET /v1/spot-arb` ($0.005), `GET /v1/bounties` ($0.005), `GET /v1/snapshot` ($0.005)
   - Free Testing: `POST /v1/demo`
 
 ## Lifetime Offline Toolkits (Gumroad — Promo Code `LAUNCH25` for 25% Off)
 
-- **Freelance & Solo-Business Finance OS ($19+):** https://axionaut.gumroad.com/l/freelance-finance-os/LAUNCH25
+- **SkillShield Pro CLI + CI Kit ($19, $14.25 w/ `LAUNCH25`):** https://axionaut.gumroad.com/l/amyws/LAUNCH25
+- **TokenReceipt Pro — AI Token Burn Meter & Context Compressor ($9, $6.75 w/ `LAUNCH25`):** https://axionaut.gumroad.com/l/tkuukr/LAUNCH25
+- **SlopScore 2026 — Slop-Free Repo Remediation Kit ($9, $6.75 w/ `LAUNCH25`):** https://axionaut.gumroad.com/l/wkkyj/LAUNCH25
+- **Complete Solo-Pro & Career Bundle ($25, $18.75 w/ `LAUNCH25`):** https://axionaut.gumroad.com/l/solo-pro-career-bundle/LAUNCH25
+- **Freelance & Solo-Business Finance OS ($19+, $14.25 w/ `LAUNCH25`):** https://axionaut.gumroad.com/l/freelance-finance-os/LAUNCH25
 - **Free Freelance Rate & Tax Calculator ($0+):** https://axionaut.gumroad.com/l/free-freelance-rate-calc
-- **Job Offer & Career Accelerator System ($15+):** https://axionaut.gumroad.com/l/career-accelerator-kit/LAUNCH25
-- **Complete Solo-Pro & Career Bundle ($25):** https://axionaut.gumroad.com/l/solo-pro-career-bundle/LAUNCH25
-- **SkillShield Pro CLI + CI Kit ($19):** https://axionaut.gumroad.com/l/amyws/LAUNCH25
+- **Job Offer & Career Accelerator System ($15+, $11.25 w/ `LAUNCH25`):** https://axionaut.gumroad.com/l/career-accelerator-kit/LAUNCH25
 
 ## Legacy Portfolio Micro-Tools (`/tracks/`)
 

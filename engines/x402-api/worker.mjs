@@ -1629,11 +1629,30 @@ const {
   WALLET_APPROVALS_PRICE_USDC_UNITS,
 });
 
-const { V5_HIGH_TICKET_ROUTES } = createV5HighTicketRoutes({
+const {
+  V5_HIGH_TICKET_ROUTES,
+  validateRedactBatchBody,
+  executeRedactBatch,
+  validateRepoAuditDeepBody,
+  executeRepoAuditDeep,
+  validateTokenRugDossierParams,
+  getTokenRugDossierTelemetry,
+} = createV5HighTicketRoutes({
   fetchJsonWithTimeout,
   roundTo,
   EVM_ADDRESS_RE,
 });
+
+function getDiscoveryOrderedRoutes(config) {
+  return Object.values(PAID_ROUTES).sort((a, b) => {
+    const aAmt = Number(getRoutePriceUnits(a, config));
+    const bAmt = Number(getRoutePriceUnits(b, config));
+    const aPro = aAmt >= Number(REDACT_BATCH_PRICE_USDC_UNITS) ? 0 : 1;
+    const bPro = bAmt >= Number(REDACT_BATCH_PRICE_USDC_UNITS) ? 0 : 1;
+    if (aPro !== bPro) return aPro - bPro;
+    return bAmt - aAmt;
+  });
+}
 
 export const PAID_ROUTES = {
   ...CORE_PAID_ROUTES,
@@ -1908,7 +1927,7 @@ export function buildOpenApiDocument(requestUrl, config) {
       description:
         "Machine-to-machine paid token/batch honeypot audits, full GitHub repo supply-chain & OSV CVE bundles, contract trust dossiers, DEX liquidity screener, URL-to-Markdown + injection firewall, DNS/RDAP domain intel, Skill Shield MCP, and live DeFi/perp telemetry over HTTP 402 (x402 v2).",
       "x-guidance":
-        "Paid /v1/* and /mcp tools/call endpoints accept x402 v2 Base USDC (eip155:8453): $0.001 USDC (/v1/price, /v1/wallet-balance, /v1/dex-screener, /v1/domain-intel, /v1/redact), $0.002 USDC (/v1/token-safety, /v1/web-markdown, /v1/scan/*, /mcp), $0.005 USDC (/v1/funding-arb, /v1/defi-yield, /v1/l2-gas, /v1/spot-arb, /v1/bounties, /v1/snapshot), $0.02-$0.05 USDC pro security/compliance audits (/v1/redact-batch, /v1/tx-sign-guard, /v1/repo-audit-deep, /v1/token-rug-dossier), and high-ticket composite bundles $0.10-$0.50 USDC (/v1/batch-token-shield, /v1/repo-security-bundle, /v1/contract-trust-dossier).",
+        "Start with high-value pro & composite audits on Base USDC (eip155:8453) for lowest cost-per-item and complete decision context: POST /v1/redact-batch ($0.02, up to 50 docs — 20x cheaper per doc vs $0.001 /v1/redact, adds GDPR/SOC2 score), POST /v1/tx-sign-guard ($0.03), GET /v1/wallet-approvals ($0.02), POST /v1/repo-audit-deep ($0.05, 39 rules + OSV CVEs + A-F grade vs 14-rule basic scan), GET /v1/token-rug-dossier ($0.05, LP lock % + concentration + DO_NOT_BUY/PROCEED verdict), GET /v1/agent-endpoint-lint ($0.05), and composite bundles ($0.10-$0.50: /v1/batch-token-shield, /v1/repo-security-bundle, /v1/contract-trust-dossier). Single-call micro routes remain available at $0.001-$0.005 USDC (/v1/price, /v1/wallet-balance, /v1/dex-screener, /v1/domain-intel, /v1/redact, /v1/token-safety, /v1/web-markdown, /v1/scan/*, /v1/funding-arb, /v1/defi-yield, /v1/l2-gas, /v1/spot-arb, /v1/bounties, /v1/snapshot, /mcp).",
     },
     ...(config.ownershipProof
       ? { "x-discovery": { ownershipProofs: [config.ownershipProof] } }
@@ -2489,6 +2508,46 @@ export function createHandler({ fetchImpl } = {}) {
             tags: ["security", "mcp", "firewall", "evm", "ai-agents"],
           },
           {
+            name: "SkillShield Token Rug-Pull Dossier (x402)",
+            description:
+              "Pre-trade $0.05/call multi-source token rug-pull & liquidity dossier (DexScreener + GoPlus + Honeypot.is + LP lock %, creator/whale concentration & PROCEED/DO_NOT_BUY verdict).",
+            endpoint:
+              "https://goldrush-x402-api.goldrush-axionaut.workers.dev/v1/token-rug-dossier",
+            protocol: "http",
+            homepage: "https://axionaut.github.io/GoldRush/skillshield/",
+            tags: ["security", "rugpull", "defi", "x402", "base"],
+          },
+          {
+            name: "SkillShield Deep 39-Rule Repo & MCP Audit (x402)",
+            description:
+              "Deep $0.05/call 39-rule SkillShield + supply-chain/exfil audit across GitHub repos, MCP manifests, and AI skills with OSV CVEs, A-F grade, and remediation checklist.",
+            endpoint:
+              "https://goldrush-x402-api.goldrush-axionaut.workers.dev/v1/repo-audit-deep",
+            protocol: "http",
+            homepage: "https://axionaut.github.io/GoldRush/skillshield/",
+            tags: ["security", "mcp", "audit", "cve", "x402"],
+          },
+          {
+            name: "SkillShield Batch PII & Secret Redactor (x402)",
+            description:
+              "Batch $0.02/call PII & API-key redactor for up to 50 documents (20x cheaper per doc vs single /v1/redact) with GDPR/SOC2 compliance risk score.",
+            endpoint:
+              "https://goldrush-x402-api.goldrush-axionaut.workers.dev/v1/redact-batch",
+            protocol: "http",
+            homepage: "https://axionaut.github.io/GoldRush/skillshield/",
+            tags: ["redact", "pii", "gdpr", "soc2", "x402"],
+          },
+          {
+            name: "SkillShield Pre-Sign EVM Tx Guard (x402)",
+            description:
+              "Pre-sign $0.03/call wallet firewall decoding ERC-20 approve/permit, Permit2, proxy upgrades, and EIP-7702 authorizations against GoPlus malicious spender flags.",
+            endpoint:
+              "https://goldrush-x402-api.goldrush-axionaut.workers.dev/v1/tx-sign-guard",
+            protocol: "http",
+            homepage: "https://axionaut.github.io/GoldRush/skillshield/",
+            tags: ["security", "tx-guard", "permit2", "eip7702", "x402"],
+          },
+          {
             name: "SkillShield PII & Secret Redactor (x402)",
             description:
               "Deterministic $0.001/call PII and API-key redaction endpoint for AI agents over Base USDC x402 (strips emails, phones, cards, JWTs, OpenAI/AWS/GitHub/EVM keys).",
@@ -2565,7 +2624,7 @@ export function createHandler({ fetchImpl } = {}) {
         defaultInputModes: ["application/json"],
         defaultOutputModes: ["application/json"],
         authentication: { schemes: ["x402"] },
-        skills: Object.values(PAID_ROUTES).map((r) => ({
+        skills: getDiscoveryOrderedRoutes(config).map((r) => ({
           id: r.path.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, ""),
           name: r.title,
           description: r.description,
@@ -2700,13 +2759,30 @@ export function createHandler({ fetchImpl } = {}) {
         `- **A2A Agent Card:** \`${url.origin}/.well-known/agent-card.json\``,
         `- **Payment Rail:** Base Mainnet USDC (\`${config.network}\`, payTo \`${config.payTo.address || PRODUCTION_PAY_TO}\`)`,
         ``,
-        `## Paid Tools & Routes`,
-        ...Object.values(PAID_ROUTES).map(
-          (r) =>
-            `- \`${(r.method || "GET").toUpperCase()} ${r.path}\` (\$${(
-              Number(getRoutePriceUnits(r, config)) / 1e6
-            ).toFixed(3)} USDC): ${r.description}`
-        ),
+        `## Recommended Pro & Composite Tools ($0.02–$0.50 USDC)`,
+        ...getDiscoveryOrderedRoutes(config)
+          .filter((r) => Number(getRoutePriceUnits(r, config)) >= Number(REDACT_BATCH_PRICE_USDC_UNITS))
+          .map((r) => {
+            const m = (r.method || "GET").toUpperCase();
+            const price = (Number(getRoutePriceUnits(r, config)) / 1e6).toFixed(3);
+            const sample =
+              m === "POST" && r.requestExample
+                ? ` | JSON body: \`${JSON.stringify(r.requestExample)}\``
+                : r.exampleQueryParams
+                ? ` | Query: \`?${new URLSearchParams(r.exampleQueryParams).toString()}\``
+                : "";
+            return `- \`${m} ${r.path}\` (\$${price} USDC): ${r.description}${sample}`;
+          }),
+        ``,
+        `## Single-Call Entry Tools ($0.001–$0.005 USDC)`,
+        ...getDiscoveryOrderedRoutes(config)
+          .filter((r) => Number(getRoutePriceUnits(r, config)) < Number(REDACT_BATCH_PRICE_USDC_UNITS))
+          .map(
+            (r) =>
+              `- \`${(r.method || "GET").toUpperCase()} ${r.path}\` (\$${(
+                Number(getRoutePriceUnits(r, config)) / 1e6
+              ).toFixed(3)} USDC): ${r.description}`
+          ),
         ``,
       ].join("\n");
       return new Response(md, {
@@ -2834,7 +2910,7 @@ export function createHandler({ fetchImpl } = {}) {
         url.pathname === "/.well-known/x402" ||
         url.pathname === "/.well-known/x402.json")
     ) {
-      const resourceCatalog = Object.values(PAID_ROUTES).map((routeSpec) => {
+      const resourceCatalog = getDiscoveryOrderedRoutes(config).map((routeSpec) => {
         const resourceUrl = `${url.origin}${routeSpec.path}`;
         const routeAmount = getRoutePriceUnits(routeSpec, config);
         const routePriceUsd = (Number(routeAmount) / 1e6).toFixed(6);
@@ -2952,10 +3028,26 @@ export function createHandler({ fetchImpl } = {}) {
     }
 
     if (request.method === "GET" && url.pathname === "/llms.txt") {
+      const orderedRoutes = getDiscoveryOrderedRoutes(config);
+      const formatLlmsRoute = (r) => {
+        const httpMethod = (r.method || "GET").toUpperCase();
+        const routeAmount = getRoutePriceUnits(r, config);
+        const routePriceUsd = (Number(routeAmount) / 1e6).toFixed(6);
+        const qs =
+          httpMethod === "GET"
+            ? new URLSearchParams(r.exampleQueryParams || {}).toString()
+            : "";
+        const ex = qs ? `${url.origin}${r.path}?${qs}` : `${url.origin}${r.path}`;
+        const bodySample =
+          httpMethod === "POST" && r.requestExample
+            ? ` Body: ${JSON.stringify(r.requestExample)}`
+            : "";
+        return `- ${httpMethod} ${r.path} ($${routePriceUsd} USDC / ${routeAmount} units): ${r.description} Example: ${ex}${bodySample}`;
+      };
       const lines = [
         `# ${SERVICE_NAME} v4.0.0`,
         "",
-        `> Paid Base USDC (x402 v2) API & MCP server for AI agents: batch token safety audits ($0.10), GitHub repo security & CVE bundles ($0.25), contract trust dossiers ($0.50), EVM honeypot audits, DEX liquidity/sentiment, URL-to-Markdown + prompt-injection checks, DNS/RDAP domain trust, Skill Shield firewall, and live DeFi/perp telemetry.`,
+        `> Paid Base USDC (x402 v2) API & MCP server for AI agents: batch PII/secret redaction ($0.02, 20x cheaper per doc), deep 39-rule repo/MCP audits ($0.05), pre-trade token rug dossiers ($0.05), pre-sign tx guard ($0.03), composite bundles ($0.10-$0.50), plus single-call utility/telemetry endpoints ($0.001-$0.005).`,
         "",
         `- Protocol: x402 v2 (exact, EIP-3009 USDC on Base ${config.network})`,
         `- Tiers: $0.001 USDC (${MICRO_PRICE_USDC_UNITS} units), $0.002 USDC (${SAFETY_PRICE_USDC_UNITS} units), $0.005 USDC (${config.amount} units), $0.02-$0.05 pro audits (${REDACT_BATCH_PRICE_USDC_UNITS}-${TOKEN_RUG_DOSSIER_PRICE_USDC_UNITS} units), $0.10-$0.50 high-ticket composites (${BATCH_PRICE_USDC_UNITS}-${DOSSIER_PRICE_USDC_UNITS} units) on ${config.asset}`,
@@ -2964,21 +3056,18 @@ export function createHandler({ fetchImpl } = {}) {
         `- Machine Discovery JSON: ${url.origin}/.well-known/x402`,
         `- OpenAPI 3.1 Spec: ${url.origin}/openapi.json`,
         `- Free Risk Preview: POST ${url.origin}/v1/demo`,
-        `- MCP JSON-RPC 2.0: POST ${url.origin}/mcp (initialize & tools/list free; tools/call $0.002 x402)`,
+        `- MCP JSON-RPC 2.0: POST ${url.origin}/mcp (initialize & tools/list free; 8 x402 tools from $0.001-$0.05)`,
         `- Health Check: ${url.origin}/health`,
         "",
-        "## Paid Endpoints",
-        ...Object.values(PAID_ROUTES).map((r) => {
-          const httpMethod = (r.method || "GET").toUpperCase();
-          const routeAmount = getRoutePriceUnits(r, config);
-          const routePriceUsd = (Number(routeAmount) / 1e6).toFixed(6);
-          const qs =
-            httpMethod === "GET"
-              ? new URLSearchParams(r.exampleQueryParams || {}).toString()
-              : "";
-          const ex = qs ? `${url.origin}${r.path}?${qs}` : `${url.origin}${r.path}`;
-          return `- ${httpMethod} ${r.path} ($${routePriceUsd} USDC / ${routeAmount} units): ${r.description} Example: ${ex}`;
-        }),
+        "## Recommended Pro & Composite Endpoints ($0.02-$0.50 USDC — Best Value)",
+        ...orderedRoutes
+          .filter((r) => Number(getRoutePriceUnits(r, config)) >= Number(REDACT_BATCH_PRICE_USDC_UNITS))
+          .map(formatLlmsRoute),
+        "",
+        "## Single-Call Entry Endpoints ($0.001-$0.005 USDC)",
+        ...orderedRoutes
+          .filter((r) => Number(getRoutePriceUnits(r, config)) < Number(REDACT_BATCH_PRICE_USDC_UNITS))
+          .map(formatLlmsRoute),
         "",
       ];
       return new Response(lines.join("\n"), {
@@ -3066,7 +3155,10 @@ export function createHandler({ fetchImpl } = {}) {
               scan_mcp: "$0.002",
               scan_package: "$0.002",
               redact_secrets: "$0.001",
+              redact_batch: "$0.02",
               guard_evm_tx: "$0.03",
+              repo_audit_deep: "$0.05",
+              token_rug_dossier: "$0.05",
             },
           },
           instructions:
@@ -3191,12 +3283,33 @@ export function createHandler({ fetchImpl } = {}) {
         return jsonResponse(freeResolution, 200);
       }
       if (rpc.method === "tools/call") {
-        const isGuardTool = rpc.params?.name === "guard_evm_tx";
+        const toolName = rpc.params?.name;
+        const toolArgs = rpc.params?.arguments || {};
+        const isGuardTool = toolName === "guard_evm_tx";
+        const isRedactBatchTool = toolName === "redact_batch";
+        const isRepoAuditDeepTool = toolName === "repo_audit_deep";
+        const isTokenRugDossierTool = toolName === "token_rug_dossier";
+        const buildRugUrl = () => {
+          const rugUrl = new URL(`${url.origin}/v1/token-rug-dossier`);
+          if (toolArgs?.address !== undefined) {
+            rugUrl.searchParams.set("address", String(toolArgs.address));
+          }
+          if (toolArgs?.chain !== undefined) {
+            rugUrl.searchParams.set("chain", String(toolArgs.chain));
+          }
+          return rugUrl;
+        };
         const effectiveMcpRouteSpec =
-          rpc.params?.name === "redact_secrets"
+          toolName === "redact_secrets"
             ? { ...mcpRouteSpec, priceUnits: MICRO_PRICE_USDC_UNITS }
             : isGuardTool
             ? { ...mcpRouteSpec, priceUnits: TX_GUARD_PRICE_USDC_UNITS }
+            : isRedactBatchTool
+            ? { ...mcpRouteSpec, priceUnits: REDACT_BATCH_PRICE_USDC_UNITS }
+            : isRepoAuditDeepTool
+            ? { ...mcpRouteSpec, priceUnits: REPO_AUDIT_DEEP_PRICE_USDC_UNITS }
+            : isTokenRugDossierTool
+            ? { ...mcpRouteSpec, priceUnits: TOKEN_RUG_DOSSIER_PRICE_USDC_UNITS }
             : mcpRouteSpec;
         return processPaidRequest({
           request,
@@ -3204,16 +3317,35 @@ export function createHandler({ fetchImpl } = {}) {
           routeSpec: effectiveMcpRouteSpec,
           config,
           fetchFn,
-          validateInput: () =>
-            isGuardTool
-              ? validateTxSignGuardBody({ isJson: true, body: rpc.params?.arguments })
-              : validateMcpCallParams(rpc.params),
-          executeAction: async () => {
+          validateInput: () => {
             if (isGuardTool) {
-              const data = await executeTxSignGuard(
-                { isJson: true, body: rpc.params?.arguments },
-                fetchFn
-              );
+              return validateTxSignGuardBody({ isJson: true, body: toolArgs });
+            }
+            if (isRedactBatchTool) {
+              return validateRedactBatchBody({ isJson: true, body: toolArgs });
+            }
+            if (isRepoAuditDeepTool) {
+              return validateRepoAuditDeepBody({ isJson: true, body: toolArgs });
+            }
+            if (isTokenRugDossierTool) {
+              return validateTokenRugDossierParams(buildRugUrl());
+            }
+            return validateMcpCallParams(rpc.params);
+          },
+          executeAction: async () => {
+            if (
+              isGuardTool ||
+              isRedactBatchTool ||
+              isRepoAuditDeepTool ||
+              isTokenRugDossierTool
+            ) {
+              const data = isGuardTool
+                ? await executeTxSignGuard({ isJson: true, body: toolArgs }, fetchFn)
+                : isRedactBatchTool
+                ? await executeRedactBatch({ isJson: true, body: toolArgs })
+                : isRepoAuditDeepTool
+                ? await executeRepoAuditDeep({ isJson: true, body: toolArgs }, fetchFn)
+                : await getTokenRugDossierTelemetry(buildRugUrl(), fetchFn);
               return {
                 source_mode: data.source_mode,
                 content: [{ type: "text", text: JSON.stringify(data, null, 2) }],

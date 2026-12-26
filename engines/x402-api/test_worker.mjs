@@ -691,7 +691,10 @@ test("GET /health and GET / return free discovery metadata and payTo configurati
   assert.equal(mcpCardRes.status, 200);
   const mcpCard = await mcpCardRes.json();
   assert.equal(mcpCard.transport.type, "streamable-http");
-  assert.equal(mcpCard.tools.length, 5);
+  assert.equal(mcpCard.tools.length, 8);
+  assert.ok(mcpCard.tools.some((t) => t.name === "redact_batch"));
+  assert.ok(mcpCard.tools.some((t) => t.name === "repo_audit_deep"));
+  assert.ok(mcpCard.tools.some((t) => t.name === "token_rug_dossier"));
 
   const agentCardRes = await worker.fetch(makeRequest("/.well-known/agent.json"), makeEnv());
   assert.equal(agentCardRes.status, 200);
@@ -715,6 +718,13 @@ test("GET /health and GET / return free discovery metadata and payTo configurati
   assert.ok(llmsText.includes("1000"));
   assert.ok(llmsText.includes("0.005000"));
   assert.ok(llmsText.includes("5000"));
+  assert.ok(llmsText.includes("Recommended Pro & Composite Endpoints"));
+  assert.ok(
+    llmsText.indexOf("/v1/redact-batch") < llmsText.indexOf("/v1/price"),
+    "/llms.txt must promote pro routes before single-call micro routes"
+  );
+  assert.ok(llmsText.includes('"documents"'), "/llms.txt must include POST body example for /v1/redact-batch");
+  assert.ok(llmsText.includes('"repo":"coinbase/x402"'), "/llms.txt must include POST body example for /v1/repo-audit-deep");
 
   const verify402IdxRes = await worker.fetch(
     makeRequest(FOUR02_INDEX_VERIFY_PATH),
@@ -1459,8 +1469,11 @@ test("Skill Shield POST routes, free /v1/demo, /mcp JSON-RPC, and PayAI 403 fall
   );
   assert.equal(listRes.status, 200);
   const listBody = await listRes.json();
-  assert.equal(listBody.result.tools.length, 5);
+  assert.equal(listBody.result.tools.length, 8);
   assert.ok(listBody.result.tools.some((t) => t.name === "guard_evm_tx"));
+  assert.ok(listBody.result.tools.some((t) => t.name === "redact_batch"));
+  assert.ok(listBody.result.tools.some((t) => t.name === "repo_audit_deep"));
+  assert.ok(listBody.result.tools.some((t) => t.name === "token_rug_dossier"));
 
   const call402Res = await handler(
     makeRequest("/mcp", {

@@ -34,7 +34,9 @@ Scan your repository's `SKILL.md`, `CLAUDE.md`, `AGENTS.md`, `.cursorrules`, `mc
 | **Freelance & Solo-Business Finance OS** (`$19+`) | 6-tab 471-formula Excel/Sheets dashboard + Offline PDF Invoice Studio + 6 client templates | https://axionaut.gumroad.com/l/freelance-finance-os/LAUNCH25 |
 | **Free Freelance Rate & Tax Calculator** (`$0+`) | 2-tab Excel/Sheets pricing & monthly budget workbook | https://axionaut.gumroad.com/l/free-freelance-rate-calc |
 | **Job Offer & Career Accelerator System** (`$15+`) | Offline ATS Resume & Cover Letter PDF Studio + 4-tab Job/Offer Tracker + 35-Q & 40-prompt Playbook | https://axionaut.gumroad.com/l/career-accelerator-kit/LAUNCH25 |
-| **SkillShield Pro Security CLI + CI Kit** (`$19`) | Zero-dependency Node 18+ CLI, GitHub Actions workflow, Rule Reference + Web Unlock Key | https://axionaut.gumroad.com/l/amyws/LAUNCH25 |
+| **SkillShield Pro Security CLI + CI Kit** (`$19`, `$14.25` w/ `LAUNCH25`) | Zero-dependency Node 18+ CLI, GitHub Actions workflow, Rule Reference + Web Unlock Key | https://axionaut.gumroad.com/l/amyws/LAUNCH25 |
+| **TokenReceipt Pro — Context Compressor & Extension Kit** (`$9`, `$6.75` w/ `LAUNCH25`) | Chrome/Firefox MV3 extension guide, 70% Context Compressor prompts + Client AI Billing CSV exporter | https://axionaut.gumroad.com/l/tkuukr/LAUNCH25 |
+| **SlopScore 2026 Remediation Kit** (`$9`, `$6.75` w/ `LAUNCH25`) | Zero-dep offline SlopScore CLI, PR Slop Gate, `.cursorrules` & `CLAUDE.md` guardrails + Playbook | https://axionaut.gumroad.com/l/wkkyj/LAUNCH25 |
 
 ## GoldRush x402 API & Streamable HTTP MCP (Base Mainnet USDC)
 
@@ -50,4 +52,16 @@ Scan your repository's `SKILL.md`, `CLAUDE.md`, `AGENTS.md`, `.cursorrules`, `mc
   - Web-to-Markdown + Injection Reader (`$0.01`): https://1ly.store/api/link/goldrush/web-markdown
   - Live Crypto Prices & USD/INR FX (`$0.005`): https://1ly.store/api/link/goldrush/crypto-price-fx
 - **Dynamic Shields.io Badge Endpoint:** https://goldrush-x402-api.goldrush-axionaut.workers.dev/v1/badge
-- **Highlights:** 21+ live permissionless HTTP 402 endpoints (`$0.001`–`$0.50` USDC on Base `eip155:8453`) covering Solana & EVM token safety, Skill Shield security scans, web-to-markdown, domain intel, secret redaction, ETH/BTC price feeds, and Base wallet/tx lookup.
+- **Pro & Composite Security Audits (`$0.02`–`$0.50` USDC — Best Value per Call):**
+  | Endpoint | Price | Why Upgrade from Micro-Calls |
+  | --- | --- | --- |
+  | `POST /v1/redact-batch` | `$0.02` | Up to 50 docs (20× cheaper per doc vs `$0.001 /v1/redact`) + GDPR/SOC2 score |
+  | `POST /v1/repo-audit-deep` | `$0.05` | Full 39-rule SkillShield + supply-chain/exfil audit (vs 14-rule basic scan) + OSV CVEs & A–F grade |
+  | `GET /v1/token-rug-dossier` | `$0.05` | Multi-source DexScreener + GoPlus + Honeypot.is + LP lock %, whale concentration & verdict |
+  | `POST /v1/tx-sign-guard` | `$0.03` | Pre-sign ERC-20 approve, Permit2 & EIP-7702 drain guard |
+  | `GET /v1/wallet-approvals` | `$0.02` | Active wallet allowances & malicious spender audit |
+  | `GET /v1/agent-endpoint-lint` | `$0.05` | Live x402, A2A, `llms.txt` & MCP endpoint readiness linter |
+  | `POST /v1/batch-token-shield` | `$0.10` | Sweep up to 25 EVM tokens in one call |
+  | `POST /v1/repo-security-bundle` | `$0.25` | Full GitHub repo secrets, lifecycle hooks, MCP & OSV CVE dossier |
+  | `POST /v1/contract-trust-dossier` | `$0.50` | Deep Sourcify + GoPlus + Honeypot.is + TVL contract due-diligence dossier |
+- **Highlights:** 27 live permissionless HTTP 402 endpoints (`$0.001`–`$0.50` USDC on Base `eip155:8453`) covering Solana & EVM token safety, Skill Shield security scans, web-to-markdown, domain intel, secret/PII redaction, ETH/BTC price feeds, and Base wallet/tx lookup.

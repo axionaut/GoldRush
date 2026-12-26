@@ -1146,7 +1146,7 @@ export function createV5HighTicketRoutes({
       category: "security",
       title: "Batch PII & Secret Redaction + GDPR/SOC2 Compliance Score",
       description:
-        "High-value ($0.02 USDC) batch PII (emails, SSNs, cards, phones, IPs, IBANs) and secret redaction across up to 50 documents/messages with structured GDPR/SOC2 risk scoring, entity counts, and redaction summary.",
+        "Recommended for batches (20x cheaper per doc vs /v1/redact): batch PII (emails, SSNs, cards, phones, IPs, IBANs) and secret redaction across up to 50 documents for $0.02 USDC total, with GDPR Art. 4/9/32 + SOC2 CC6.1/C1.1 compliance score and entity counts.",
       tags: ["redact", "pii", "gdpr", "soc2", "x402"],
       requestSchema: {
         type: "object",
@@ -1207,7 +1207,7 @@ export function createV5HighTicketRoutes({
       category: "security",
       title: "Deep 39-Rule AI Skill, MCP & Repo Security Audit",
       description:
-        "Deep ($0.05 USDC) security & prompt-injection audit for an MCP server, AI agent skill, or GitHub repo payload running the full 39-rule SkillShield engine + supply-chain/exfiltration risk breakdown, OSV CVEs, severity grade, and prioritized remediation checklist.",
+        "Recommended deep audit ($0.05 USDC vs basic 14-rule /v1/scan/skill): runs full 39-rule SkillShield + supply-chain/exfiltration engine across GitHub repos, MCP manifests, and AI skills, adding OSV CVEs, A-F severity grade, and prioritized remediation checklist.",
       tags: ["security", "skillshield", "mcp", "audit", "x402"],
       requestSchema: {
         type: "object",
@@ -1260,7 +1260,7 @@ export function createV5HighTicketRoutes({
       category: "security",
       title: "Multi-Source Token Rug-Pull & Liquidity Risk Dossier",
       description:
-        "Comprehensive ($0.05 USDC) multi-source token rug-pull dossier fusing live DexScreener pair telemetry, GoPlus token/address security, Honeypot.is simulation, liquidity-to-FDV & holder concentration heuristics, and an actionable safety verdict.",
+        "Recommended pre-trade audit before sizing >$100 ($0.05 USDC vs basic /v1/token-safety): fuses live DexScreener pair telemetry, GoPlus token/address security, and Honeypot.is simulation with LP lock %, creator/top-10 concentration, FDV-to-liquidity skew, and PROCEED/CAUTION/AVOID/DO_NOT_BUY verdict.",
       tags: ["security", "rugpull", "liquidity", "base", "x402"],
       requiredParams: ["address"],
       queryParamsSchema: {
@@ -1293,5 +1293,13 @@ export function createV5HighTicketRoutes({
     },
   };
 
-  return { V5_HIGH_TICKET_ROUTES };
+  return {
+    V5_HIGH_TICKET_ROUTES,
+    validateRedactBatchBody,
+    executeRedactBatch,
+    validateRepoAuditDeepBody,
+    executeRepoAuditDeep,
+    validateTokenRugDossierParams,
+    getTokenRugDossierTelemetry,
+  };
 }

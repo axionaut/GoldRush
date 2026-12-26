@@ -123,6 +123,51 @@ export const MCP_TOOLS = [
       required: ["to"],
     },
   },
+  {
+    name: "redact_batch",
+    description:
+      "Batch PII & secret redactor ($0.02 USDC for up to 50 docs — 20x cheaper per doc vs single redact): strips emails, SSNs, cards, phones, IPs, IBANs, and API keys with GDPR/SOC2 compliance score.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        documents: {
+          type: "array",
+          description: "Array of 1-50 strings or { id, text } objects to redact.",
+          items: { type: "object" },
+        },
+      },
+      required: ["documents"],
+    },
+  },
+  {
+    name: "repo_audit_deep",
+    description:
+      "Deep 39-rule SkillShield + supply-chain audit ($0.05 USDC vs 14-rule scan_skill): audits GitHub repos, MCP manifests, skills, and package.json with OSV CVEs, A-F grade, and remediation checklist.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        repo: { type: "string", description: "Optional public GitHub repo slug ('owner/name')." },
+        ref: { type: "string", description: "Optional branch or tag." },
+        skill_markdown: { type: "string", description: "Optional inline SKILL.md or prompt markdown." },
+        mcp_manifest: { type: "object", description: "Optional inline MCP tools[] manifest object." },
+        package_json: { type: "object", description: "Optional inline package.json object." },
+        files: { type: "array", description: "Optional array of inline { path, content } files." },
+      },
+    },
+  },
+  {
+    name: "token_rug_dossier",
+    description:
+      "Pre-trade token rug-pull & liquidity dossier ($0.05 USDC, recommended before sizing >$100): fuses DexScreener, GoPlus, and Honeypot.is with LP lock %, holder concentration, FDV/liquidity skew, and PROCEED/CAUTION/AVOID/DO_NOT_BUY verdict.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        address: { type: "string", description: "0x-prefixed 40-hex-character EVM token contract address." },
+        chain: { type: "string", description: "base (default), ethereum, arbitrum, optimism, polygon, bsc, avalanche" },
+      },
+      required: ["address"],
+    },
+  },
 ];
 
 export function isDisallowedHost(hostname) {
@@ -1566,6 +1611,7 @@ export function createV3Routes({
         finding_count: full.finding_count,
         preview_rule_ids: [...new Set(full.findings.map((f) => f.rule_id))].slice(0, 3),
         upgrade_hint: `Pay $0.002 Base USDC via x402 at POST ${origin}/v1/scan/skill for exact line/column IOCs, extracted URLs, SHA-256 attestation, and sanitized_text.`,
+        deep_audit_hint: `For full 39-rule supply-chain, exfil, and OSV CVE auditing with A-F grade and remediation checklist, call POST ${origin}/v1/repo-audit-deep ($0.05 USDC). For batch PII/secret redaction across up to 50 docs, call POST ${origin}/v1/redact-batch ($0.02 USDC).`,
       },
     };
   }
