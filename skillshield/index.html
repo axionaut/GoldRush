@@ -127,6 +127,8 @@
         </div>
         <div style="font-size:13px;color:var(--muted);">
           <a href="../index.html">GoldRush</a> ·
+          <a href="../slopscore/index.html">SlopScore 2026</a> ·
+          <a href="../tokenreceipt/index.html">TokenReceipt</a> ·
           <a href="../finance-os/index.html">Finance OS</a> ·
           <a href="../career-kit/index.html">Career Kit</a> ·
           <a href="https://goldrush-x402-api.goldrush-axionaut.workers.dev/openapi.json" target="_blank" rel="noopener noreferrer">OpenAPI</a> ·
@@ -569,7 +571,7 @@
           }
           if (tier === "pro") {
             els.proCurlWrap.classList.remove("hidden");
-            els.proCurlCmd.textContent = `# Verified License: ${proKeyLabel}\n# Live x402 MCP & REST Gateway (20 Base USDC endpoints):\ncurl -s https://goldrush-x402-api.goldrush-axionaut.workers.dev/.well-known/mcp.json\ncurl -s https://goldrush-x402-api.goldrush-axionaut.workers.dev/openapi.json`;
+            els.proCurlCmd.textContent = `# Verified License: ${proKeyLabel}\n# Live x402 MCP & REST Gateway (27 Base USDC endpoints, 8 MCP tools):\ncurl -s https://goldrush-x402-api.goldrush-axionaut.workers.dev/.well-known/mcp/server-card.json\ncurl -s https://goldrush-x402-api.goldrush-axionaut.workers.dev/openapi.json`;
           } else {
             els.proCurlWrap.classList.add("hidden");
           }
