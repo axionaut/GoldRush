@@ -44,7 +44,7 @@ Every specialist runs on **`Model: "inherit"`** (never downgraded to `flash`/`fl
    - Runs zero-token `python scripts/boardroom_digest.py --refresh-yt` + broad GoldRush Gmail check FIRST.
    - If `STATUS: NO_DELTA`, zero new GoldRush emails, and healthy queue (`sched >= 3` weekday / `>= 7` weekend), ends in 1 quiet line with **zero** subagent wakes (75% fewer routine LLM turns vs 30-min cron).
    - On any real delta, wakes **only** the responsible named department head via `send_message`.
-3. **Autonomous Chat Rotation:** When context bloats after heavy sprints or at EOD, **Nora** persists active state into `AGENTS.md` + `company/MEETINGS.jsonl`, creates a fresh continuation chat via `CreateConversation`, verifies the new `conversationId`, kills all old subagents & tasks/crons, archives the old chat, and posts one clickable `conversation://<new-id>` link.
+3. **Autonomous Chat Rotation:** When context bloats after heavy sprints or at EOD, **Nora** persists active state into `AGENTS.md` + `company/MEETINGS.jsonl`, creates a fresh continuation chat via `CreateConversation`, verifies the new `conversationId`, kills all old subagents & tasks/crons, leaves the old chat unarchived (NEVER archive chats), and posts one clickable `conversation://<new-id>` link.
 
 ---
 

@@ -38,7 +38,7 @@ Single-file operating contract auto-loaded into every fresh session. No extra `.
   1. Persist active rules and operational state into `AGENTS.md`.
   2. Call Antigravity `CreateConversation` with flagship model + same workspace + full handoff prompt instructing immediate startup of the `127.0.0.1:8788` preview server and `0 */2 * * *` cron.
   3. ONLY after receiving a valid new `conversationId`, kill all previous-chat subagents (`manage_subagents(kill_all)`) and previous-chat background tasks/crons (`manage_task(list)` → `manage_task(kill)` on every task ID, verifying both are empty).
-  4. Archive the old chat and provide a single clickable `conversation://<new-id>` link.
+  4. Leave the old chat unarchived (NEVER archive chats) and provide a single clickable `conversation://<new-id>` link.
 
 ## 3. Active Treasury & Revenue Rails
 
