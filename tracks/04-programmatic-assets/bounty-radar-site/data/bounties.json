@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-12-26T00:25:59Z",
-  "updated_at_display": "2026-12-26 00:25 UTC",
+  "updated_at": "2026-12-26T06:16:26Z",
+  "updated_at_display": "2026-12-26 06:16 UTC",
   "source": "live_bounties.json",
   "stats": {
-    "total_active_prize_pool_usd": 296510.01,
+    "total_active_prize_pool_usd": 296775.01,
     "hackathon_pool_usd": 235000,
-    "bounty_pool_usd": 61510.01,
-    "live_bounties_count": 46,
+    "bounty_pool_usd": 61775.01,
+    "live_bounties_count": 48,
     "hackathons_count": 5,
     "algora_count": 27,
-    "crypto_count": 24,
-    "github_count": 46
+    "crypto_count": 16,
+    "github_count": 48
   },
   "hackathons": [
     {
@@ -439,6 +439,22 @@
       "source": "live_bounties.json"
     },
     {
+      "id": "bounty-f105be3299f2",
+      "type": "bounty",
+      "repo": "welshDog/HyperCode-V1",
+      "title": "[BOUNTY][Docs] \"From Python to HyperCode\" beginner guide + 3 examples + short video \u2014 $100 proposal",
+      "reward": "$100",
+      "reward_usd": 100.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-26",
+      "url": "https://github.com/welshDog/HyperCode-V1/issues/91",
+      "source": "live_bounties.json"
+    },
+    {
       "id": "bounty-3c6b56f04f7a",
       "type": "bounty",
       "repo": "javelin-anticheat/py-workedtask",
@@ -473,6 +489,38 @@
       "platform": "Lightning",
       "updated": "2026-12-24",
       "url": "https://github.com/PrimalHQ/primal-ios-app/issues/206",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-567de5ddb16e",
+      "type": "bounty",
+      "repo": "inakilasa/lumiglot",
+      "title": "[Bounty Proposal] Translate the app into Japanese (ja) \u2014 US$50",
+      "reward": "$50",
+      "reward_usd": 50.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-26",
+      "url": "https://github.com/inakilasa/lumiglot/issues/178",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-4ad7e18c2f8e",
+      "type": "bounty",
+      "repo": "NoFxAiOS/nofx",
+      "title": "[Bounty Proposal][Docs] Thai (th) FAQ + Getting Started localization \u2014 US$50",
+      "reward": "$50",
+      "reward_usd": 50.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-26",
+      "url": "https://github.com/NoFxAiOS/nofx/issues/1807",
       "source": "live_bounties.json"
     },
     {
@@ -555,22 +603,77 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-c8d501c9f2a1",
+      "id": "bounty-1f640552ba2b",
       "type": "bounty",
-      "repo": "siccfo/sic-escrow",
-      "title": "Bounty P1 (25 USDC): Public integration of sic-escrow-mcp with a popular agent framework",
+      "repo": "Bx1-dev/bounty-board",
+      "title": "[BOUNTY $25] bad-antics/lateralus-lang#2905 \u2014 [bounty] Is the $25 Python port open for weighted interval scheduling with a job",
       "reward": "$25",
       "reward_usd": 25.0,
       "labels": [
-        "bounty"
+        "bounty",
+        "lang:python",
+        "open"
       ],
       "categories": [
-        "github",
-        "crypto"
+        "github"
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-26",
-      "url": "https://github.com/siccfo/sic-escrow/issues/111",
+      "url": "https://github.com/Bx1-dev/bounty-board/issues/135",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-d338bc46e9b2",
+      "type": "bounty",
+      "repo": "bad-antics/lateralus-lang",
+      "title": "[bounty] Is the $25 Python port open for weighted interval scheduling with a job limit?",
+      "reward": "$25",
+      "reward_usd": 25.0,
+      "labels": [
+        "enhancement"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-26",
+      "url": "https://github.com/bad-antics/lateralus-lang/issues/2905",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-44fddb8eba71",
+      "type": "bounty",
+      "repo": "bad-antics/lateralus-lang",
+      "title": "[bounty] Python port \u2014 Kubernetes quota drift summary",
+      "reward": "$25",
+      "reward_usd": 25.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-26",
+      "url": "https://github.com/bad-antics/lateralus-lang/issues/2901",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-5680536c8e70",
+      "type": "bounty",
+      "repo": "Bx1-dev/bounty-board",
+      "title": "[BOUNTY $25] bad-antics/lateralus-lang#2901 \u2014 [bounty] Python port \u2014 Kubernetes quota drift summary",
+      "reward": "$25",
+      "reward_usd": 25.0,
+      "labels": [
+        "bounty",
+        "lang:python",
+        "open"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-26",
+      "url": "https://github.com/Bx1-dev/bounty-board/issues/134",
       "source": "live_bounties.json"
     },
     {
@@ -652,24 +755,6 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-233c692966a2",
-      "type": "bounty",
-      "repo": "bad-antics/lateralus-lang",
-      "title": "[bounty] Linter reports 'mut' as unused variable for every 'let mut'",
-      "reward": "$10",
-      "reward_usd": 10.0,
-      "labels": [
-        "bug"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-26",
-      "url": "https://github.com/bad-antics/lateralus-lang/issues/2866",
-      "source": "live_bounties.json"
-    },
-    {
       "id": "bounty-b8e18b08044d",
       "type": "bounty",
       "repo": "speakers-in-tech/conference-data",
@@ -731,90 +816,69 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-eaca490270e6",
+      "id": "bounty-bc8f863134b1",
       "type": "bounty",
-      "repo": "Solizardking/Crust",
-      "title": "[AMM ecosystem bounty] PUMP-01: Pump: synthetic quote rounding conformance (0.25 SOL)",
+      "repo": "vivirony955/ShopVerse",
+      "title": "Bounty proposal: let scheduled catalog imports fail on skipped rows",
       "reward": "Unspecified",
       "reward_usd": 0.0,
       "labels": [],
       "categories": [
-        "github",
-        "crypto"
+        "github"
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-26",
-      "url": "https://github.com/Solizardking/Crust/issues/648",
+      "url": "https://github.com/vivirony955/ShopVerse/issues/58",
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-0c821e1d3dda",
+      "id": "bounty-d5c69dbae1f3",
       "type": "bounty",
-      "repo": "Solizardking/Crust",
-      "title": "[AMM ecosystem bounty] JUP-01: Jupiter: deterministic fictional quote normalization (0.25 SOL)",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [],
-      "categories": [
-        "github",
-        "crypto"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-26",
-      "url": "https://github.com/Solizardking/Crust/issues/650",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-e1dd3db0fd2e",
-      "type": "bounty",
-      "repo": "Solizardking/Crust",
-      "title": "[AMM ecosystem bounty] JUP-02: Jupiter: synthetic quote precision and rounding (0.25 SOL)",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [],
-      "categories": [
-        "github",
-        "crypto"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-26",
-      "url": "https://github.com/Solizardking/Crust/issues/651",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-abe015ebbda3",
-      "type": "bounty",
-      "repo": "layters/testshop",
-      "title": "Tor integration (testing phase)",
+      "repo": "hanoi96international-gif/Test",
+      "title": "\ud83c\udfaf Bounty-Radar",
       "reward": "Unspecified",
       "reward_usd": 0.0,
       "labels": [
-        ":moneybag: bounty",
-        "urgent"
+        "bounty-radar"
       ],
       "categories": [
         "github"
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-26",
-      "url": "https://github.com/layters/testshop/issues/363",
+      "url": "https://github.com/hanoi96international-gif/Test/issues/1",
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-91e57ba895ae",
+      "id": "bounty-aee9092445b8",
       "type": "bounty",
       "repo": "Solizardking/Crust",
-      "title": "[AMM ecosystem bounty] PUMP-02: Pump: synthetic launch accounting lifecycle (0.25 SOL)",
+      "title": "[Crust Bot bounty] BOT-04: Crust Bot counter/vault boundary refusal suite with Z3 rule proofs (0.25 SOL)",
       "reward": "Unspecified",
       "reward_usd": 0.0,
       "labels": [],
       "categories": [
-        "github",
-        "crypto"
+        "github"
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-26",
-      "url": "https://github.com/Solizardking/Crust/issues/649",
+      "url": "https://github.com/Solizardking/Crust/issues/667",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-6f1ba6074ece",
+      "type": "bounty",
+      "repo": "Solizardking/Crust",
+      "title": "[CUDA \u00d7 Crust bounty] CUDA-02: Bounded numerical equivalence (0.25 SOL)",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-26",
+      "url": "https://github.com/Solizardking/Crust/issues/364",
       "source": "live_bounties.json"
     },
     {
@@ -835,54 +899,26 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-c250969080ab",
+      "id": "bounty-e5210ae14771",
       "type": "bounty",
-      "repo": "Solizardking/Crust",
-      "title": "[AMM ecosystem bounty] RAY-01: Raydium: CPMM quote arithmetic reproducibility (0.25 SOL)",
+      "repo": "XHToken/spark-ace-harness",
+      "title": "HER Hack-Astron #10 | Spark \u00d7 SparkACEHarness Local Agent Challenge\uff5c\u7aef\u4fa7 Agent \u5b9e\u6218\u6311\u6218\u8d5b",
       "reward": "Unspecified",
       "reward_usd": 0.0,
-      "labels": [],
+      "labels": [
+        "good first issue",
+        "help wanted",
+        "area/community",
+        "bounty",
+        "effort/unknown",
+        "HER Hack-Astron"
+      ],
       "categories": [
-        "github",
-        "crypto"
+        "github"
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-26",
-      "url": "https://github.com/Solizardking/Crust/issues/654",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-f776cc0a9241",
-      "type": "bounty",
-      "repo": "Solizardking/Crust",
-      "title": "[AMM ecosystem bounty] MET-01: Meteora: synthetic liquidity-position bookkeeping (0.25 SOL)",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [],
-      "categories": [
-        "github",
-        "crypto"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-26",
-      "url": "https://github.com/Solizardking/Crust/issues/652",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-8bdb697412e8",
-      "type": "bounty",
-      "repo": "Solizardking/Crust",
-      "title": "[AMM ecosystem bounty] RAY-02: Raydium: synthetic liquidity share arithmetic (0.25 SOL)",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [],
-      "categories": [
-        "github",
-        "crypto"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-26",
-      "url": "https://github.com/Solizardking/Crust/issues/655",
+      "url": "https://github.com/XHToken/spark-ace-harness/issues/7",
       "source": "live_bounties.json"
     },
     {
