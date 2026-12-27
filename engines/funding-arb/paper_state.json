@@ -1,26 +1,39 @@
 {
   "started_at": "2026-12-05T06:05:02Z",
-  "last_updated": "2026-12-27T14:10:05Z",
+  "last_updated": "2026-12-27T16:11:12Z",
   "initial_capital_usd": 10000.0,
-  "equity_usd": 10369.991,
-  "realized_funding_usd": 369.991,
+  "equity_usd": 10393.5317,
+  "realized_funding_usd": 393.5317,
   "positions": [
     {
-      "symbol": "INIT-PERP",
-      "asset": "INIT",
+      "symbol": "PUMP-PERP",
+      "asset": "PUMP",
       "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 10369.99,
-      "apy_pct": 985.1,
+      "notional_usd": 3464.51,
+      "apy_pct": 77.23,
       "accrued_usd": 0.0,
-      "opened_at": "2026-12-27T14:10:05Z"
+      "opened_at": "2026-12-27T16:11:12Z"
+    },
+    {
+      "symbol": "USELESS-PERP",
+      "asset": "USELESS",
+      "venue": "Hyperliquid (Zero-KYC DEX)",
+      "notional_usd": 3464.51,
+      "apy_pct": 63.11,
+      "accrued_usd": 0.0,
+      "opened_at": "2026-12-27T16:11:12Z"
+    },
+    {
+      "symbol": "TAO-PERP",
+      "asset": "TAO",
+      "venue": "Hyperliquid (Zero-KYC DEX)",
+      "notional_usd": 3464.51,
+      "apy_pct": 19.59,
+      "accrued_usd": 0.0,
+      "opened_at": "2026-12-27T16:11:12Z"
     }
   ],
   "history": [
-    {
-      "timestamp": "2026-12-23T12:16:18Z",
-      "equity_usd": 10311.394,
-      "accrued_tick_usd": 0.4454
-    },
     {
       "timestamp": "2026-12-23T14:11:50Z",
       "equity_usd": 10313.6304,
@@ -265,6 +278,11 @@
       "timestamp": "2026-12-27T14:10:05Z",
       "equity_usd": 10369.991,
       "accrued_tick_usd": 0.2481
+    },
+    {
+      "timestamp": "2026-12-27T16:11:12Z",
+      "equity_usd": 10393.5317,
+      "accrued_tick_usd": 23.5407
     }
   ]
 }
