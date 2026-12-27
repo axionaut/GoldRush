@@ -1,26 +1,21 @@
 {
   "started_at": "2026-12-05T06:05:02Z",
-  "last_updated": "2026-12-27T20:10:54Z",
+  "last_updated": "2026-12-27T22:09:56Z",
   "initial_capital_usd": 10000.0,
-  "equity_usd": 10394.5448,
-  "realized_funding_usd": 394.5448,
+  "equity_usd": 10394.8026,
+  "realized_funding_usd": 394.8026,
   "positions": [
     {
       "symbol": "USELESS-PERP",
       "asset": "USELESS",
       "venue": "Hyperliquid (Zero-KYC DEX)",
       "notional_usd": 10394.54,
-      "apy_pct": 36.83,
-      "accrued_usd": 0.7064,
+      "apy_pct": 10.95,
+      "accrued_usd": 0.9642,
       "opened_at": "2026-12-27T20:10:54Z"
     }
   ],
   "history": [
-    {
-      "timestamp": "2026-12-23T18:13:31Z",
-      "equity_usd": 10315.7008,
-      "accrued_tick_usd": 0.2589
-    },
     {
       "timestamp": "2026-12-23T20:11:20Z",
       "equity_usd": 10315.954,
@@ -265,6 +260,11 @@
       "timestamp": "2026-12-27T20:10:54Z",
       "equity_usd": 10394.5448,
       "accrued_tick_usd": 0.56
+    },
+    {
+      "timestamp": "2026-12-27T22:09:56Z",
+      "equity_usd": 10394.8026,
+      "accrued_tick_usd": 0.2578
     }
   ]
 }
