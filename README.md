@@ -2,6 +2,11 @@
 
 [![SkillShield CI](https://img.shields.io/endpoint?url=https%3A%2F%2Fgoldrush-x402-api.goldrush-axionaut.workers.dev%2Fv1%2Fbadge)](https://axionaut.github.io/GoldRush/skillshield/)
 
+![SkillShield 6-second silent terminal proof blocking a poisoned SKILL.md in <1ms](assets/covers/skillshield-proof-6s.gif)
+
+> **Stop poisoned `SKILL.md` prompts & MCP tool hijacks before your agent runs them:**  
+> **[Get SkillShield Pro CLI + GitHub Action Kit ($19 · `$14.25` w/ `LAUNCH25`)](https://axionaut.gumroad.com/l/amyws/LAUNCH25)** · **[Try Free Web Scanner](https://axionaut.github.io/GoldRush/skillshield/)** · **[Pay-Per-Call x402 API: `POST /v1/scan/skill` (`$0.05` Base USDC)](https://goldrush-x402-api.goldrush-axionaut.workers.dev/health)**
+
 Live interactive browser security & financial tools, lifetime offline kits, an open-core GitHub Action, and permissionless HTTP 402 / MCP / A2A endpoints on Base USDC.
 
 ## SkillShield GitHub Action (Free Open-Core CI Scanner)

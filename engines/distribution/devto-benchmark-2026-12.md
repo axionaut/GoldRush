@@ -5,6 +5,15 @@ description: "Reproducible Node.js microbenchmarks across 39-rule MCP/SKILL.md s
 tags: ai, security, devtools, webdev
 ---
 
+![SkillShield 6-second silent terminal proof blocking a poisoned SKILL.md in <1ms](https://raw.githubusercontent.com/axionaut/GoldRush/main/assets/covers/skillshield-proof-6s.gif)
+
+> **Want this 39-rule static firewall in your repo or agent pipeline right now?**  
+> - **Offline Node 18+ CLI + Drop-In GitHub Action (`$19`, `$14.25` w/ `LAUNCH25`):** [SkillShield Pro on Gumroad](https://axionaut.gumroad.com/l/amyws/LAUNCH25?utm_source=devto&utm_medium=benchmark&utm_campaign=hunch002)  
+> - **Automated Agent Pipelines (`$0.05` Base USDC, zero API keys):** `POST https://goldrush-x402-api.goldrush-axionaut.workers.dev/v1/scan/skill`  
+> - **Free Browser Preview (Zero Signup):** [SkillShield Web Scanner](https://axionaut.github.io/GoldRush/skillshield/)
+
+---
+
 When building AI-agent workflows in 2026, three hidden failure modes keep showing up before code even reaches production:
 
 1. **Untrusted agent inputs** — `SKILL.md` prompt packs, MCP tool descriptions, and `package.json` postinstall hooks that sneak in prompt overrides, hidden `<IMPORTANT>` tags, or credential exfiltration.
