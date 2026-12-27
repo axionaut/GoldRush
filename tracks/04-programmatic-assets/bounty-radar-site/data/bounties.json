@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-12-27T12:13:58Z",
-  "updated_at_display": "2026-12-27 12:13 UTC",
+  "updated_at": "2026-12-27T18:11:35Z",
+  "updated_at_display": "2026-12-27 18:11 UTC",
   "source": "live_bounties.json",
   "stats": {
-    "total_active_prize_pool_usd": 306850.01,
+    "total_active_prize_pool_usd": 310125.01,
     "hackathon_pool_usd": 235000,
-    "bounty_pool_usd": 71850.01,
-    "live_bounties_count": 52,
+    "bounty_pool_usd": 75125.01,
+    "live_bounties_count": 56,
     "hackathons_count": 5,
-    "algora_count": 28,
-    "crypto_count": 15,
-    "github_count": 52
+    "algora_count": 29,
+    "crypto_count": 25,
+    "github_count": 56
   },
   "hackathons": [
     {
@@ -336,6 +336,26 @@
       "source": "live_bounties.json"
     },
     {
+      "id": "bounty-defd25cc671c",
+      "type": "bounty",
+      "repo": "aLexzzz430/Cognitive-OS",
+      "title": "[ Bounty $3k ] [ Research ] Collect and compare AI-generated AGI architecture proposals",
+      "reward": "$3,000",
+      "reward_usd": 3000.0,
+      "labels": [
+        "reward",
+        "bounty",
+        "research"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-27",
+      "url": "https://github.com/aLexzzz430/Cognitive-OS/issues/5",
+      "source": "live_bounties.json"
+    },
+    {
       "id": "bounty-91677453af30",
       "type": "bounty",
       "repo": "ClankerNation/OpenAgents",
@@ -459,22 +479,6 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-7abf0af3ff56",
-      "type": "bounty",
-      "repo": "superplanehq/superplane",
-      "title": "[Integration request + bounty proposal] Mattermost base integration with Send Message action and Message Received trigger \u2014 $200",
-      "reward": "$200",
-      "reward_usd": 200.0,
-      "labels": [],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-27",
-      "url": "https://github.com/superplanehq/superplane/issues/10409",
-      "source": "live_bounties.json"
-    },
-    {
       "id": "bounty-3c6b56f04f7a",
       "type": "bounty",
       "repo": "javelin-anticheat/py-workedtask",
@@ -495,19 +499,54 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-7a24592e5ff4",
+      "id": "bounty-ce61a34fc709",
       "type": "bounty",
-      "repo": "remotion-dev/remotion",
-      "title": "[Bounty proposal $90] Example: batch-render vertical product promo videos from a JSON catalog",
-      "reward": "$90",
-      "reward_usd": 90.0,
+      "repo": "sendaifun/solana-agent-kit",
+      "title": "[Bounty Proposal][Docs] Simplified Chinese (zh-CN) README and first-agent guide \u2014 $60 USDC",
+      "reward": "$60",
+      "reward_usd": 60.0,
       "labels": [],
       "categories": [
-        "github"
+        "github",
+        "crypto"
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-27",
-      "url": "https://github.com/remotion-dev/remotion/issues/14973",
+      "url": "https://github.com/sendaifun/solana-agent-kit/issues/683",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-f10625f3c704",
+      "type": "bounty",
+      "repo": "browser-use/browser-use",
+      "title": "[Bounty Proposal][Docs] Simplified Chinese (zh-CN) README translation (README.zh-CN.md) \u2014 $60 USDC",
+      "reward": "$60",
+      "reward_usd": 60.0,
+      "labels": [],
+      "categories": [
+        "github",
+        "crypto"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-27",
+      "url": "https://github.com/browser-use/browser-use/issues/6854",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-f566c366794a",
+      "type": "bounty",
+      "repo": "chunxiaoxx/nautilus-compass",
+      "title": "[Bounty Proposal][Docs] Simplified Chinese (zh-CN) README and quickstart \u2014 $60 USDC",
+      "reward": "$60",
+      "reward_usd": 60.0,
+      "labels": [],
+      "categories": [
+        "github",
+        "crypto"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-27",
+      "url": "https://github.com/chunxiaoxx/nautilus-compass/issues/72",
       "source": "live_bounties.json"
     },
     {
@@ -525,6 +564,108 @@
       "platform": "Lightning",
       "updated": "2026-12-24",
       "url": "https://github.com/PrimalHQ/primal-ios-app/issues/206",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-d98e8a212228",
+      "type": "bounty",
+      "repo": "lastmile-ai/mcp-agent",
+      "title": "[Bounty Proposal][Docs] Simplified Chinese (zh-CN) README and hello-world example guide \u2014 $50 USDC",
+      "reward": "$50",
+      "reward_usd": 50.0,
+      "labels": [],
+      "categories": [
+        "github",
+        "crypto"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-27",
+      "url": "https://github.com/lastmile-ai/mcp-agent/issues/889",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-f5b2f1ce49a2",
+      "type": "bounty",
+      "repo": "nkoteskey/Constellate",
+      "title": "[Bounty Proposal][Docs] Simplified Chinese (zh-CN) README and concepts guide \u2014 $50 USDC",
+      "reward": "$50",
+      "reward_usd": 50.0,
+      "labels": [],
+      "categories": [
+        "github",
+        "crypto"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-27",
+      "url": "https://github.com/nkoteskey/Constellate/issues/54",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-f5dd1e5c424a",
+      "type": "bounty",
+      "repo": "opencue/cuecards",
+      "title": "[Bounty Proposal][Docs] Simplified Chinese (zh-CN) README and profile guide \u2014 $50 USDC",
+      "reward": "$50",
+      "reward_usd": 50.0,
+      "labels": [],
+      "categories": [
+        "github",
+        "crypto"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-27",
+      "url": "https://github.com/opencue/cuecards/issues/369",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-7070fe7e3fdf",
+      "type": "bounty",
+      "repo": "kwizzlesurp10-ctrl/x402-mcp",
+      "title": "[Bounty Proposal][Docs] Simplified Chinese (zh-CN) README and x402 payment walkthrough \u2014 $50 USDC",
+      "reward": "$50",
+      "reward_usd": 50.0,
+      "labels": [],
+      "categories": [
+        "github",
+        "crypto"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-27",
+      "url": "https://github.com/kwizzlesurp10-ctrl/x402-mcp/issues/969",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-766b7ec8b026",
+      "type": "bounty",
+      "repo": "BankrBot/skills",
+      "title": "[Bounty Proposal][Docs] Simplified Chinese (zh-CN) getting-started guide for Bankr Skills \u2014 $50 USDC",
+      "reward": "$50",
+      "reward_usd": 50.0,
+      "labels": [],
+      "categories": [
+        "github",
+        "crypto"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-27",
+      "url": "https://github.com/BankrBot/skills/issues/966",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-78442fb4af88",
+      "type": "bounty",
+      "repo": "hanzoai/mcp",
+      "title": "[Bounty Proposal][Docs] Simplified Chinese (zh-CN) cookbook guide (cookbook/README.zh-CN.md) \u2014 $50 USDC",
+      "reward": "$50",
+      "reward_usd": 50.0,
+      "labels": [],
+      "categories": [
+        "github",
+        "crypto"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-27",
+      "url": "https://github.com/hanzoai/mcp/issues/134",
       "source": "live_bounties.json"
     },
     {
@@ -588,24 +729,20 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-5ed396d373b8",
+      "id": "bounty-72c326bbb60c",
       "type": "bounty",
-      "repo": "weilixiong/zeroeye",
-      "title": "[$30 BOUNTY] [Python] Fix HighMemoryUsage alert ratio expression",
-      "reward": "$30",
-      "reward_usd": 30.0,
-      "labels": [
-        "help wanted",
-        "good first issue",
-        "bounty",
-        "language:python"
-      ],
+      "repo": "xpex-systems-ai/GXEON-Wallet-Command-Center",
+      "title": "Money Truth: reconcile Stripe LIVE orders and prove first external buyer checkout\u2192credits\u2192delivery",
+      "reward": "$50",
+      "reward_usd": 50.0,
+      "labels": [],
       "categories": [
-        "github"
+        "github",
+        "algora"
       ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-27",
-      "url": "https://github.com/weilixiong/zeroeye/issues/1",
+      "platform": "Algora",
+      "updated": "2026-11-04",
+      "url": "https://github.com/xpex-systems-ai/GXEON-Wallet-Command-Center/issues/57",
       "source": "live_bounties.json"
     },
     {
@@ -628,10 +765,42 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-30d2d6201aa5",
+      "id": "bounty-53534e54ede9",
       "type": "bounty",
       "repo": "bad-antics/lateralus-lang",
-      "title": "[bounty] Python port \u2014 wait times for a shared laundry room",
+      "title": "[bounty] Python port \u2014 boundary-value test-data generator with pinned vectors",
+      "reward": "$25",
+      "reward_usd": 25.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-27",
+      "url": "https://github.com/bad-antics/lateralus-lang/issues/3157",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-2919efa2613e",
+      "type": "bounty",
+      "repo": "josedab/chronicle",
+      "title": "[BOUNTY][Docs] Malayalam (ml) README (README.ml.md) \u2014 $25 proposal",
+      "reward": "$25",
+      "reward_usd": 25.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-27",
+      "url": "https://github.com/josedab/chronicle/issues/135",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-d866cd8d4df5",
+      "type": "bounty",
+      "repo": "bad-antics/lateralus-lang",
+      "title": "[bounty] Python port \u2014 rolling attendance alerts with excused sessions",
       "reward": "$25",
       "reward_usd": 25.0,
       "labels": [
@@ -642,7 +811,26 @@
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-27",
-      "url": "https://github.com/bad-antics/lateralus-lang/issues/3113",
+      "url": "https://github.com/bad-antics/lateralus-lang/issues/3128",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-c8d501c9f2a1",
+      "type": "bounty",
+      "repo": "siccfo/sic-escrow",
+      "title": "Bounty P1 (25 USDC): Public integration of sic-escrow-mcp with a popular agent framework",
+      "reward": "$25",
+      "reward_usd": 25.0,
+      "labels": [
+        "bounty"
+      ],
+      "categories": [
+        "github",
+        "crypto"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-27",
+      "url": "https://github.com/siccfo/sic-escrow/issues/111",
       "source": "live_bounties.json"
     },
     {
@@ -724,39 +912,19 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-b60375120a08",
+      "id": "bounty-91dde49d0c0a",
       "type": "bounty",
       "repo": "bad-antics/lateralus-lang",
-      "title": "[bounty] LSP Rename misplaces edits for references following emoji",
+      "title": "[bounty] Python ltlfmt removes a newline from a multiline raw string",
       "reward": "$10",
       "reward_usd": 10.0,
-      "labels": [
-        "bug"
-      ],
+      "labels": [],
       "categories": [
         "github"
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-27",
-      "url": "https://github.com/bad-antics/lateralus-lang/issues/2954",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-b5b7e992aab2",
-      "type": "bounty",
-      "repo": "bad-antics/lateralus-lang",
-      "title": "[bounty] LQL silently drops matching rows when a field path ends in .order or .group",
-      "reward": "$10",
-      "reward_usd": 10.0,
-      "labels": [
-        "bug"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-27",
-      "url": "https://github.com/bad-antics/lateralus-lang/issues/2958",
+      "url": "https://github.com/bad-antics/lateralus-lang/issues/3158",
       "source": "live_bounties.json"
     },
     {
@@ -842,47 +1010,10 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-e6e6a1c88adb",
-      "type": "bounty",
-      "repo": "bad-antics/lateralus-lang",
-      "title": "[bounty] stdlib/interval.ltl add returns [2, 2] for [2, 2] + [2, 2]",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [
-        "bug"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-27",
-      "url": "https://github.com/bad-antics/lateralus-lang/issues/3111",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-abe015ebbda3",
-      "type": "bounty",
-      "repo": "layters/testshop",
-      "title": "Tor integration (testing phase)",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [
-        ":moneybag: bounty",
-        "urgent"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-27",
-      "url": "https://github.com/layters/testshop/issues/363",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-49950bbf5dab",
+      "id": "bounty-4a73abf510d7",
       "type": "bounty",
       "repo": "Solizardking/Crust",
-      "title": "[Bounty] BUILD-03: Task status state machine (0.25 SOL)",
+      "title": "[Bounty] CQ-02: CQ race: jq 1.8.2 independent 38-case reproduction (0.25 SOL)",
       "reward": "Unspecified",
       "reward_usd": 0.0,
       "labels": [],
@@ -891,32 +1022,14 @@
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-27",
-      "url": "https://github.com/Solizardking/Crust/issues/727",
+      "url": "https://github.com/Solizardking/Crust/issues/882",
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-10e50d801a2e",
+      "id": "bounty-f83e7d2f8606",
       "type": "bounty",
       "repo": "Solizardking/Crust",
-      "title": "[Crust DeFAI bounty] DEFAI-02: Crust stake accounting and proof receipts (0.25 SOL)",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [
-        "bounty"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-27",
-      "url": "https://github.com/Solizardking/Crust/issues/812",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-4fcd3c35b4f9",
-      "type": "bounty",
-      "repo": "Solizardking/Crust",
-      "title": "[Bounty] BUILD-08: Two-asset pool accounting teaching model (0.25 SOL)",
+      "title": "[Bounty] CQ-04: CQ race: native query pipeline optimization (0.25 SOL)",
       "reward": "Unspecified",
       "reward_usd": 0.0,
       "labels": [],
@@ -925,14 +1038,14 @@
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-27",
-      "url": "https://github.com/Solizardking/Crust/issues/732",
+      "url": "https://github.com/Solizardking/Crust/issues/884",
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-abfc283d5d65",
+      "id": "bounty-cf73765fc1f6",
       "type": "bounty",
       "repo": "Solizardking/Crust",
-      "title": "[Bounty] BUILD-04: Subscription usage ledger (0.25 SOL)",
+      "title": "[Bounty] CQ-03: CQ race: kjq 0.2.0 / Kova 0.3.0 matched comparison (0.25 SOL)",
       "reward": "Unspecified",
       "reward_usd": 0.0,
       "labels": [],
@@ -941,77 +1054,27 @@
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-27",
-      "url": "https://github.com/Solizardking/Crust/issues/728",
+      "url": "https://github.com/Solizardking/Crust/issues/883",
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-9c0f7ef650ee",
+      "id": "bounty-fec2f093a36d",
       "type": "bounty",
-      "repo": "bad-antics/lateralus-lang",
-      "title": "[Feature]: [bounty] Python port \u2014 odd-order magic square generator",
+      "repo": "prasenjeet-symon/shipli-ai",
+      "title": "Create a logo for Shipli",
       "reward": "Unspecified",
       "reward_usd": 0.0,
       "labels": [
-        "enhancement"
+        "help wanted",
+        "bounty",
+        "design"
       ],
       "categories": [
         "github"
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-27",
-      "url": "https://github.com/bad-antics/lateralus-lang/issues/3115",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-87aac3e6d2d7",
-      "type": "bounty",
-      "repo": "codecheesee/altspace",
-      "title": "[Bounty]: Preserve all 64 bits in Smart Query base conversions",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [
-        "enhancement"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-27",
-      "url": "https://github.com/codecheesee/altspace/issues/7",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-2eae116a7578",
-      "type": "bounty",
-      "repo": "bad-antics/lateralus-lang",
-      "title": "[bounty] Python interp returns zero on y = x until a collinear point is added",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-27",
-      "url": "https://github.com/bad-antics/lateralus-lang/issues/3110",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-d38614968d9e",
-      "type": "bounty",
-      "repo": "Solizardking/Crust",
-      "title": "Bounty: Rootbit \u00d7 Crust rootbit-abi-1 ABI 1.0 conformance and rejection parity (0.25 SOL per slot)",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [
-        "help wanted"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-27",
-      "url": "https://github.com/Solizardking/Crust/issues/305",
+      "url": "https://github.com/prasenjeet-symon/shipli-ai/issues/2",
       "source": "live_bounties.json"
     },
     {
