@@ -1,342 +1,53 @@
 {
-  "updated_utc": "2026-12-07T07:05:00Z",
-  "company_status": "SPRINT_18_CDP_FACILITATOR_LIVE_AND_SLOPSCORE_VIRAL_LAUNCHED",
-  "verified_constraints": [
+  "updated_utc": "2026-12-27T07:35:00Z",
+  "killed_dead_ends": [
     {
-      "id": "mcp-streamable-http-200-and-crawler-discovery",
-      "category": "distribution",
-      "finding": "Cloudflare Observability logs revealed plug.directory, agentprobe.org, AgentValCon, BOTERNITY, ToolhandBot, AgenstryBot, and PlatformCensus hitting HTTP 404/405 due to JSON-RPC -32601 returning HTTP 404 instead of 200, missing DELETE/HEAD/batch /mcp support, unpaid GET probes on POST routes returning 405 instead of 402, and missing /.well-known/ard.json, /.well-known/ai-catalog.json, /mcp/server-card, /skill.md, and /.well-known/security.txt.",
-      "action": "KEEP_MCP_JSONRPC_200_AND_DISCOVERY_WELL_KNOWN_200"
-    },
-    {
-      "id": "mppscan-requires-www-authenticate-payment",
-      "category": "distribution",
-      "finding": "Sprint 14 scout confirmed mppscan.com/register and tempoxyz/mpp service-health checks require WWW-Authenticate: Payment headers on 402 responses plus x-payment-info.protocols:[{\"mpp\":...}] in OpenAPI.",
-      "action": "Only submit to mppscan.com / tempoxyz/mpp after verifying dual x402+MPP header formatting does not trigger x402scan warningDetails."
+      "id": "L-001",
+      "area": "media_visuals",
+      "lesson": "NEVER stitch static PNG/JPG plates with zoompan/Ken Burns or clunky HUD boxes. Always use real NASA/ESO 4K motion video + Blender 5.3.1 volumetric CGI.",
+      "date": "2026-12-26"
     },
     {
-      "id": "a2a-and-1ly-healthcheck-conformance",
-      "category": "distribution",
-      "finding": "Directory indexers probe aggressively: 1ly-HealthCheck/1.0 strips user inputs when polling ?proxy_key URLs (400 hides links from /api/discover), and a2aregistry.org marks agents 0% uptime if JSON-RPC message/send at card.url returns 404.",
-      "action": "Always return HTTP 200 metadata/healthcheck on bare proxy_key GET probes without query params, and implement A2A message/send + tasks/send JSON-RPC 2.0 at card.url."
+      "id": "L-002",
+      "area": "media_visuals",
+      "lesson": "NEVER render procedural Blender human/organic/anatomy meshes (cartoon hands, eyes, cells).",
+      "date": "2026-12-26"
     },
     {
-      "id": "1ly-store-fees-and-solana-payout",
-      "category": "distribution",
-      "finding": "Red-Team Sprint 11 audit verified 1ly.store llms.txt promotes 0% founding fees while docs.1ly.store/getting-started/get-paid specifies 5% USDC fee (4% $1LY) and Solana-only withdrawal min 0.1 USDC.",
-      "action": "Keep 1ly.store as zero-KYC discovery/proxy storefront while retaining direct Base x402 Worker routes for zero-fee settlement."
+      "id": "L-003",
+      "area": "media_audio",
+      "lesson": "NEVER use np.random / white / pink noise whoosh SFX — sounds like static hiss. Use pure tonal Fmaj9 harmonic bed + clean sine sub-pulses only.",
+      "date": "2026-12-26"
     },
     {
-      "id": "payapi-decimal-title-truncation",
-      "category": "distribution",
-      "finding": "PayAPI Market submit_listing auto-extracts the API name by splitting HTTP 402 resource.description at the first period when 'name' is omitted, truncating descriptions like 'Sub-cent ($0.001 USDC)...' to 'Sub-cent ($0'.",
-      "action": "Never start HTTP 402 resource.description with decimals like $0.001; always lead with a crisp title phrase and always pass explicit 'name' in submit_listing."
+      "id": "L-004",
+      "area": "media_audio_qa",
+      "lesson": "NEVER feed hyphenated compounds ('light-day', 'forty-five-letter') or 'farthest' to Chatterbox CB5 (drops 'day' or slurs to 'father\\'s'). ALWAYS run local Whisper qa_asr_verify.py (0 diffs) before any upload; PNGs + LUFS alone is a QA failure.",
+      "date": "2026-12-27"
     },
     {
-      "id": "no-captcha-faucets",
-      "category": "guardrail",
-      "finding": "Faucets, free giveaways, and coupon/voucher claim flows are CAPTCHA/Turnstile-gated, require verified human/purchase accounts, or yield fractions of a cent; strictly off-limits and economically non-viable.",
-      "action": "DO_NOT_PURSUE"
+      "id": "L-005",
+      "area": "media_story",
+      "lesson": "NEVER bolt loose 'Tomorrow:' verbal glue onto disconnected trivia topics. Use finite 10-episode 'therefore' Seasons with Cold-Viewer Standalone (0-32s) + Organic Physics Escalation + STEP X OF 10 card.",
+      "date": "2026-12-27"
     },
     {
-      "id": "phoenix-vault-receive-only",
-      "category": "wallet",
-      "finding": "User Phoenix wallet (bc1p2hk... / lno1...) is strictly receive-only self-custodial Vault for sweeping BTC/Lightning earnings; never spend from it. Also $1 is below exchange MIN_NOTIONAL ($5-$10) and on-chain BTC/L1 fee thresholds.",
-      "action": "KEEP_RECEIVE_ONLY_VAULT"
+      "id": "L-006",
+      "area": "media_queue",
+      "lesson": "NEVER jump ahead to later episodes while older banned slideshows still sit at the front of the publish queue. Always rebuild & swap strictly in chronological publish order.",
+      "date": "2026-12-27"
     },
     {
-      "id": "binance-offramp-or-bridge-only",
-      "category": "wallet",
-      "finding": "Binance API endpoints (fapi.binance.com) time out from this local IP, no user API keys exist, and MIN_NOTIONAL is $5-$10+. Only useful to user as an INR off-ramp from Phoenix or as a bridge to fund a separate dedicated agent EVM wallet (e.g., $15-$50 USDC on Arbitrum/Hyperliquid or $2 ETH on Base/OP).",
-      "action": "NEVER_CONNECT_BINANCE_DIRECTLY"
+      "id": "L-007",
+      "area": "instagram_buffer",
+      "lesson": "Buffer enforces a hard 5-hashtag maximum on Instagram posts (6+ disables Schedule). Always select a bright mid-video Reel cover (16-18s, never Frame-0 black fade-in) because Instagram Web blocks cover edits after publish.",
+      "date": "2026-12-27"
     },
     {
-      "id": "jumble-157-dead",
-      "category": "bounty_dead_end",
-      "finding": "CodyTseng/jumble#157 is dead: comment states 'No bounties will be paid.', CreatePullRequest restricted, requires Node >=24.22.1 + Electron vs local Node v20.12.2.",
-      "action": "PERMANENT_SKIP"
-    },
-    {
-      "id": "lateralus-lang-stalled",
-      "category": "bounty_dead_end",
-      "finding": "bad-antics/lateralus-lang has not merged external PRs since May 2026 while 1,600+ issues/PRs sit unreviewed.",
-      "action": "PERMANENT_SKIP"
-    },
-    {
-      "id": "kyc-platforms-excluded",
-      "category": "bounty_dead_end",
-      "finding": "Algora, Opire, CrunchDAO, DoraHacks, ETHGlobal, Superteam Earn, Octant, Gitcoin, and BugRap certified/private tiers require Stripe/KYC/KYB/W-8BEN before releasing payouts.",
-      "action": "PERMANENT_SKIP"
-    },
-    {
-      "id": "beefy-base-harvest-negative-ev",
-      "category": "protocol_dead_end",
-      "finding": "Empirical Base receipts prove Beefy harvest() is negative EV: callFee 0.01% yielded $0.003-$0.010 vs 1.76M-3.28M gas costing $0.015-$0.028.",
-      "action": "DO_NOT_PURSUE"
-    },
-    {
-      "id": "public-lightning-ubiquity-bounties-saturated",
-      "category": "bounty_dead_end",
-      "finding": "Zero-KYC Bounty Executor tested all 23 open Lightning Bounties, 79 Ubiquity DevPool issues, and 30 Monero Bounties: 0 passed all 3 gates due to closed/stale issues, 4-26 competing PRs, auto-closing bots, or Node >=22/24 / Bun 1.4.0 / Swift / Kotlin / Go / Rust mismatches.",
-      "action": "KILL_BLIND_BOUNTY_SPAM"
-    },
-    {
-      "id": "dead-platforms-sprint2",
-      "category": "idea_lab_killed",
-      "finding": "Live Sprint 2 probes proved dead/unviable: Nostr NIP-90 DVMs (99/100 kind-7000 error spam), Hats Finance (shut down Dec 2025, 502/404), Remedy (404), Sherlock (502), Recall Network (wound down Oct 2026), Numerai (stake mandatory), Allora/Pond (502/404 + stake/compliance), Gib.work (6/6 Twitter promo), Bountycaster (502), Dework (500), and DePIN on local 4GB GTX 1650 (~$0.03-$0.07/mo).",
-      "action": "PERMANENT_SKIP"
-    },
-    {
-      "id": "x402-payai-permissionless-verified",
-      "category": "active_opportunity",
-      "finding": "Coinbase CDP Bazaar x402 API returns 401 without CDP API keys, BUT https://facilitator.payai.network/supported (HTTP 200) and https://facilitator.ultravioletadao.xyz/supported (HTTP 200) settle EIP-3009 USDC on Base/Solana gaslessly with zero KYC and zero CDP keys.",
-      "action": "BUILD_DIFFERENTIATED_X402_TELEMETRY_API"
-    },
-    {
-      "id": "cantina-concrete-fee-and-undeployed-check",
-      "category": "audit_constraint",
-      "finding": "Always verify on-chain PeripheryFactory / deployed TVL and Cantina submission fees ($20) + 10%-of-funds-at-risk cap BEFORE deep-auditing any Cantina scope; Concrete BaseLoopingStrategy had $0 deployed TVL across all 104 PeripheryFactory events.",
-      "action": "VERIFY_ONCHAIN_TVL_FIRST"
-    },
-    {
-      "id": "ui-cleanliness",
-      "category": "dashboard",
-      "finding": "Never expose internal docs, charters, lessons, or simulated Paper Portfolio fake PnL on index.html.",
-      "action": "KEEP_REAL_METRICS_ONLY"
-    },
-    {
-      "id": "compounding-and-velocity-floor",
-      "category": "treasury_policy",
-      "finding": "Founder velocity benchmark is AT LEAST 1 paisa/sec average (Rs 36/hr = Rs 864/day minimum floor, no upper cap) with mandatory compounding: reinvest Base USDC earnings across tiers ($2+ L2 gas & paid discovery -> $15-$50+ zero-KYC Base USDC DeFi yield 13-14% APY & Hyperliquid funding carry 15-58% APY).",
-      "action": "COMPOUND_ALL_EARNINGS_NO_CAP"
-    },
-    {
-      "id": "x402-ultravioleta-free-bazaar-vs-payai-cap",
-      "category": "active_opportunity",
-      "finding": "PayAI caps free merchants at 1,000 credits ($0.00134 per Base EIP-3009 settlement -> ~746 txs before HTTP 403 free_tier_exhausted), whereas https://facilitator.ultravioletadao.xyz charges $0 (\"charges\": false) and hosts a 4,517-entry Bazaar with public POST /discovery/register. CDP Bazaar (92,548 resources) + Base USDC logs prove real buyer demand ($1.58-$29.64 per 2.7h for indexed sellers).",
-      "action": "REGISTER_X402_IN_ULTRAVIOLETA_AND_X402SCAN"
-    },
-    {
-      "id": "x402scan-openapi-discovery-requirement",
-      "category": "x402_distribution",
-      "finding": "Merit-Systems/x402scan public tRPC endpoint /api/trpc/public.resources.registerFromOrigin ignores /.well-known/x402 and requires GET /openapi.json (OpenAPI 3.1.0 with x-payment-info on paid routes). Adding /openapi.json registered all 6 GoldRush endpoints immediately with registered=6, failed=0.",
-      "action": "KEEP_OPENAPI_JSON_UPDATED"
-    },
-    {
-      "id": "dead-platforms-sprint4",
-      "category": "idea_lab_killed",
-      "finding": "Sprint 4 live probes killed: MoltJobs (recent OPEN $5-$200 jobs funded=false; human owner claim needed to withdraw), ERC-8004 standalone registries (8004scan total_validations=0, no escrow), Olas Mech (15% fee + ETH gas + OLAS stake), Virtuals ACP (gas required), Harvest Finance Base (doHardWork permissioned), Moonwell/Extra/Euler/Yearn Base cranks (0 logs/reverts), Morpho Base & Solana Kamino/Jupiter/Drift cranks at \u20b90 (gas required + MEV-bot dominated, Drift 502), Code4rena (wound down May 2026 + $1k KYC), Polar.sh (Stripe Connect KYC), OnlyDust (HTTP 530 + KYC), AuditOne (mandatory KYC), HackenProof (EU/program KYC), CodeHawks-Contests (stale since July 2026).",
-      "action": "PERMANENT_SKIP_AT_ZERO_CAPITAL"
-    },
-    {
-      "id": "agent402-toolkit-bot-swarm-and-opire",
-      "category": "bounty_dead_end",
-      "finding": "Live inspection of agent402-dev/agent402-toolkit#2 ($100) and #3 ($50) showed both were Opire-managed (/try & /claim) without explicit zero-KYC crypto payout terms, #2 drew 6 competing /try bots + open PR #4 within 26 minutes, #3 drew 4 /try bots + Node 22/LLM runtime dependency, and all 13 recent GitHub sniper hits failed verification.",
-      "action": "DO_NOT_CHASE_SWARMED_OPIRE_ISSUES"
-    },
-    {
-      "id": "x402scan-buyer-demand-forensics",
-      "category": "active_opportunity",
-      "finding": "30-day x402scan.com forensics (8,287,175 txs, $2,175,836.31 USDC, 346 featured sellers) + Base RPC EIP-3009 logs proved top zero-API-key $0.001-$0.002 Worker categories are: (1) Crypto/DEX Market Data (73 sellers, 226,254 txs / 7,542/d), (2) Web Fetch/Markdown & Injection Scan (28 sellers, 60,044 txs / 2,001/d), and (3) Token Safety/Security Audits & Domain Trust (36 sellers, 40,401 txs / 1,347/d).",
-      "action": "FOCUS_X402_ON_SECURITY_DEX_MARKDOWN_DOMAIN"
-    },
-    {
-      "id": "no-personal-social-profiles",
-      "category": "guardrail",
-      "finding": "User explicitly mandated never opening, reading, or posting from personal social media profiles (Reddit, X, LinkedIn, Pinterest, Dev.to, Product Hunt, etc.).",
-      "action": "STRICTLY_BRAND_SURFACES_AND_MARKETPLACES_ONLY"
-    },
-    {
-      "id": "distribution-and-edge-truth-2026-12-06",
-      "category": "distribution_and_infra",
-      "finding": "Live probes confirmed: (1) axionaut.gumroad.com has discover_eligible=false and 0 views across 5 products; (2) goldrush-x402-api.goldrush-axionaut.workers.dev returns HTTP 403 (Cloudflare error 1010) to default Python-urllib User-Agent; (3) PayAI Bazaar has 0 SkillShield/composite routes while PayAPI Market (4,217 APIs) takes 0% and verifies via its own USDC call; (4) Gumroad India payouts restrict new INR bank accounts, reinforcing Base USDC/Lightning mirror checkouts.",
-      "action": "FIX_SURFACE_FUNNELS_AND_SUBMIT_PAYAPI_MARKET"
-    },
-    {
-      "id": "cf-1010-ua-matrix-2026-12-06",
-      "category": "infra_and_discovery",
-      "finding": "Cloudflare Error 1010 (HTTP 403) on workers.dev specifically rejects Python-urllib/* User-Agent (Browser Integrity Check), while empty UA, curl, node-fetch/undici, python-requests, python-httpx, aiohttp, Go-http-client, and Mozilla/5.0 all receive valid HTTP 200/402 responses.",
-      "action": "DISABLE_BIC_ON_WORKERS_WHEN_CF_RECONNECTED"
-    },
-    {
-      "id": "gumroad-discover-gate-2026-12-06",
-      "category": "gumroad_distribution",
-      "finding": "Gumroad Discover requires $100 USD in genuine external customer sales (self-purchases excluded) plus ~3-week risk team verification review. Zero-outreach Gumroad listings receive 0 views until external buyer channels drive initial sales.",
-      "action": "DO_NOT_RELY_ON_GUMROAD_DISCOVER_FOR_FIRST_DOLLAR"
-    },
-    {
-      "id": "payapi-title-dot-truncation-2026-12-06",
-      "category": "x402_distribution",
-      "finding": "PayAPI Market submit_listing splits HTTP 402 resource.description at the first '.' when auto-generating a listing name if 'name' is omitted (turning 'Sub-cent ($0.001 USDC)...' into 'Sub-cent ($0').",
-      "action": "AVOID_DECIMALS_BEFORE_FIRST_PERIOD_AND_PASS_EXPLICIT_NAME"
-    },
-    {
-      "id": "x402-list-free-host-fee-2026-12-06",
-      "category": "x402_distribution",
-      "finding": "x402-list.com/api/v1/submit enforces HTTP 402 ($1.00 USDC free_host_fee_required) for services hosted on workers.dev. Skip paid directory fees at INR 0 budget.",
-      "action": "USE_FREE_ZERO_KYC_CHANNELS_1LY_NPM_PYPI_PAYAPI"
-    },
-    {
-      "id": "cloudflare-mcp-token-expired-2026-12-06",
-      "category": "infra_blocker",
-      "finding": "Cloudflare MCP returned HTTP 403 (code 9109 Invalid access token) on /accounts and HTTP 401 (code 10000 Authentication error) on /workers/scripts, with no local wrangler auth present. v4.2 Worker deployment is paused cleanly in git until user reconnects Cloudflare.",
-      "action": "ASK_USER_TO_RECONNECT_CLOUDFLARE_PLUGIN"
-    }
-  ],
-  "department_reports": {
-    "security_bug_bounty": {
-      "agent_id": "00f945ba-0f19-4000-bd14-9b68355b66f6",
-      "engine": "engines/bug-hunter/scanner.py",
-      "runtime_sec": 5.23,
-      "scopes_scanned": 440,
-      "zero_kyc_targets": 34,
-      "stateful_vault_audit_status": "Audited Metric ($30.37M TVL, 0 High/Critical) & Zest Protocol V2 ($37.37M Stacks TVL, 0 High/Critical, 5 Low/Info) privately in .scratch/audits/; tightened fresh_sniper.py -> 14 strict bounty hits (incl. $2,000 monocle-network/website#2 & $100 fitapp#109)."
-    },
-    "idea_lab_sprint4": {
-      "agent_id": "d900e1f6-cdeb-4c5a-acf5-29b714855957",
-      "probed_count": 16,
-      "killed_count": 14,
-      "promoted_top_1": "x402 Multi-Bazaar Distribution + Zero-Fee Ultravioleta DAO Facilitator"
-    },
-    "x402_distribution": {
-      "agent_id": "a18c37d4-40b0-4356-8ac6-ae3187f55841",
-      "registered_live": [
-        "x402scan.com (8/8 paid routes via OpenAPI 3.1, warningDetails=[])",
-        "402index.io (domain verified, 6 prior approved + /v1/price & /v1/wallet-balance HTTP 201 live)",
-        "facilitator.ultravioletadao.xyz (HTTP 201 listings + gasless Base ERC-8004 Agent NFT #1233617)"
-      ]
-    },
-    "idea_lab_sprint2": {
-      "agent_id": "4ab0624e-877e-4465-92b0-090e7f0798b4",
-      "probed_count": 5,
-      "killed_count": 14,
-      "nominated_top_2": [
-        "x402 Zero-KYC Agentic Telemetry API via Permissionless PayAI Facilitator",
-        "CodeHawks Zero-KYC Public Audit Track (GitHub-Sourced, Post-Foundry)"
-      ]
-    },
-    "zero_kyc_code_bounties": {
-      "agent_id": "e7a84737-28bd-40af-ad32-1e24019ce25d",
-      "log": "tracks/01-bounties-and-hackathons/EXECUTION_LOG.md",
-      "candidates_screened": "23 open LB issues + 79 Ubiquity DevPool issues + 30 Monero Bounties + GitHub Search",
-      "passed_all_gates": 0
-    },
-    "protocol_and_capital_strategy": {
-      "agent_id": "1079727b-6038-4672-984c-095b8dd48d38",
-      "engine": "engines/seed-hunter/scanner.py",
-      "runtime_sec": 6.65,
-      "l2_gas_350k_usd": {
-        "optimism": 0.000595,
-        "base": 0.002957,
-        "arbitrum": 0.009873
-      }
-    }
-  },
-  "boardroom_decisions": [
-    {
-      "timestamp_utc": "2026-12-05T07:17:00Z",
-      "reviewer": "Red-Team Strategist (18518fd3)",
-      "decision": "Kill saturated bounties, regex audits on blue-chips, and negative-EV Beefy keepers; rotate to stateful Concrete ($250k) audit and fast-iteration Idea Lab."
-    },
-    {
-      "timestamp_utc": "2026-12-05T07:32:00Z",
-      "reviewer": "CEO / Fast-Iteration Boardroom Sync",
-      "decision": "Removed fake Paper Portfolio from index.html; killed 14+ dead Idea Lab mechanisms; launched Sprint 3 with x402 Agentic API Builder (PayAI Base USDC EIP-3009) and Cantina Concrete Scope & Mainnet Verifier."
-    },
-    {
-      "timestamp_utc": "2026-12-05T07:42:00Z",
-      "reviewer": "CEO / Sprint 3 Closeout",
-      "decision": "KILLED EXP-009 Concrete ($0 deployed TVL on target strategy, $20 submission fee, 369 triaged findings); verified EXP-012 engines/x402-api/ (9/9 tests passing against live PayAI Base eip155:8453); added Engines 6 & 7 panels to index.html so all 7/7 engines render visibly."
-    },
-    {
-      "timestamp_utc": "2026-12-05T09:07:00Z",
-      "reviewer": "CEO / Parallel 3-Track Sprint 4 Execution",
-      "decision": "Hired 3 parallel specialists: (1) Added /openapi.json to worker.mjs, redeployed goldrush-x402-api, and registered all 6 paid routes live on x402scan.com, facilitator.ultravioletadao.xyz, and 402index.io; (2) Audited Metric ($30.37M TVL, 0 High/Critical bugs), killed stale CodeHawks, and deployed fresh_sniper.py (31 <2h alerts); (3) Probed 16 new Dec 2026 paths and killed 14 dead/KYC/gas-gated ones while confirming real Base Bazaar demand ($1.58-$29.64/2.7h) and Ultravioleta $0 facilitator."
-    },
-    {
-      "timestamp_utc": "2026-12-05T09:33:00Z",
-      "reviewer": "CEO / Speed-Up & Compounding Sprint",
-      "decision": "Upgraded x402 API to 8 routes (added $0.001 / ~9 paisa /v1/price & /v1/wallet-balance, removed WWW-Authenticate, verified 402index.io domain, re-registered 8/8 on x402scan with 0 warnings, minted gasless ERC-8004 #1233617); tightened fresh_sniper.py; audited Zest Protocol V2 ($37.37M TVL, 0 High/Critical); codified >=1 paisa/sec floor + compounding mandate."
-    },
-    {
-      "timestamp_utc": "2026-12-05T10:15:00Z",
-      "reviewer": "CEO / Continuous Brainstorm War Room \u2014 Sprint 5",
-      "decision": "Empirically killed swarmed Opire agent402-toolkit issues; reverse-engineered x402scan 30d buyer volume (8.29M txs, $2.18M USDC); built & deployed GoldRush x402 v3 + Skill Shield MCP (17 paid routes across token-safety, dex-screener, web-markdown, domain-intel, SKILL.md/MCP/package.json firewall, secret redactor, free /v1/demo, and JSON-RPC 2.0 /mcp with PayAI->Ultravioleta DAO 403 fallback, 13/13 tests passing); started continuous 15-minute brainstorming daemon."
-    },
-    {
-      "timestamp_utc": "2026-12-06T04:55:00Z",
-      "reviewer": "CEO / Sprint 6 War Room Closeout",
-      "decision": "Fixed GET tags>5 validation blocker, pre-verify validation, ownershipProofs, OpenX402 fallback, and MCP/Agent discovery; deployed GoldRush x402 v4 (20 endpoints incl. $0.10-$0.50 composite SKUs, 13/13 live PayAI tests passing); shipped across 402index.io, Official MCP Registry (Glama sync), x402scan (19/19 REST registered, 0 failed, 0 warnings), Ultravioleta DAO, PayAI Bazaar self-seed (0.001000 USDC vault intact), and ClawHub SKILL.md. Closed Lido Lend private audit cleanly (0 High/Critical)."
-    },
-    {
-      "timestamp_utc": "2026-12-06T05:38:00Z",
-      "reviewer": "CEO / Red-Team Truth & Execution Reset",
-      "decision": "Diagnosed 4 live x402 upstream bugs via Cloudflare Observability + local benchmarking (missing User-Agent headers, dead Sourcify v1 + 31.8MB DeFiLlama /protocol payload, throttled single Base RPC, OpenX402 address_not_registered not cascading) and shipped v4.1 fixes; fixed Engine 4 Polymarket 404 links caused by passing market.slug instead of events[0].slug; separated index.html into Phase 1 Active \u20b90 Execution (x402 Storefront + Active Zero-KYC Security Audits) vs Phase 2 Capital-Gated Read-Only Radar so passive scanners are never presented as active trading; launched Twyne/Hermetica private exploit auditor."
-    },
-    {
-      "timestamp_utc": "2026-12-06T06:04:00Z",
-      "reviewer": "CEO / Digital Product & Execution Pivot",
-      "decision": "Closed Twyne ($50k) private audit cleanly (0 High/Critical bugs across all core & operator contracts at block 26569165); built engines/skillshield-api/ (4/4 tests) and shipped skillshield/index.html 100% self-contained on GitHub Pages with live 4-mode browser scanning + direct Base Mainnet RPC USDC payment verification ($5/$19) so checkout and fulfillment run autonomously without Cloudflare OAuth write dependency."
-    },
-    {
-      "timestamp_utc": "2026-12-06T10:10:00Z",
-      "reviewer": "Sprint 8 Busy Office Reboot (Red-Team 43e821fb + Idea Lab aec19663 + Hermetica 07d5d6c0 + Surface 5adec02b)",
-      "decision": "Killed EXP-011 fresh_sniper.py spam, closed Hermetica $100k cleanly (0 High/Critical across 13 mainnet contracts), paused generic non-dev Gumroad expansion while discover_eligible=false, locked hard no-personal-social-profiles guardrail, and pivoted immediately to PayAPI Market MCP submission + root README/index/llms/Gumroad funnel fixes."
-    },
-    {
-      "timestamp_utc": "2026-12-06T10:30:00Z",
-      "reviewer": "Sprint 9 Boardroom (Auditor 063e33db + Red-Team 243d2f26 + Idea Lab 84ab6f85)",
-      "decision": "Closed SushiSwap (failed scope-delta gate) & GMTrade gmx-solana ($19.07M TVL, 0 High/Critical); built & verified x402 v4.2 tx_guard.mjs ($0.03 tx-sign-guard, $0.02 wallet-approvals, MCP guard_evm_tx, /.well-known/agent-card.json, 12/12 tests PASS) + fixed all 6 decimal-truncated 402 descriptions; queued CF deploy behind Cloudflare plugin reconnect; prioritized 1ly.store (0% fee, 0 security listings) and open-core npm/PyPI/skills.sh distribution to break out of Rs 0.09 vault."
-    },
-    {
-      "timestamp_utc": "2026-12-06T10:32:00Z",
-      "reviewer": "Sprint 9 Execution Closeout",
-      "decision": "Patched live Cloudflare Worker goldrush-x402-api via Cloudflare MCP PUT (deployment_id d2e47b069b1f414981e621b04b2ea797) with all 6 clean title-first 402 descriptions + /.well-known/agent-card.json (verified HTTP 200/402 live); verified PayAPI Market receipt emails ('Sub-cent ($0') require zero user action and held new submissions to keep user inbox quiet while awaiting Base USDC settlement probes."
-    },
-    {
-      "timestamp_utc": "2026-12-06T11:02:00Z",
-      "reviewer": "Sprint 10 Autonomous Distribution Closeout",
-      "decision": "Verified 2026-12-05T12:18:12Z 0.001 USDC tx (0x3a8d...3214) was a standalone PayAI probe (~$0.00 real external sales). With zero personal social access, shipped two zero-input organic distribution rails: (1) Deployed ONELY_PROXY_SECRET (deployment_id 507191f35ecf499988db4ca1bed622c6), registered 'goldrush' on 1ly.store (0% fee, zero KYC via Base EIP-191), and published 4 live USDC API links; (2) Shipped open-core SkillShield GitHub Action (action.yml + scripts/skillshield_action.mjs + @v1 tag) so repositories can run free CI scans linking to SkillShield Pro and MCP."
-    },
-    {
-      "timestamp_utc": "2026-12-06T11:31:00Z",
-      "reviewer": "Sprint 11 Boardroom (Red-Team 17d2bae6 + Idea Lab c73b303d + Execution)",
-      "decision": "Diagnosed live external scraper 405/404s in Cloudflare Observability and deployed HEAD->402 + MCP ping/resources/prompts/notifications handlers (152c28c6a1534f0d8b3b107a916c0eb4); polished 1ly.store/goldrush bio; registered /.well-known/agent-card.json on a2aregistry.org (HTTP 201); added MPP (mpp.dev), OpenVSX/VS Code, and Docker MCP Registry ideas (idea-s11-01..03)."
-    },
-    {
-      "timestamp_utc": "2026-12-06T12:00:00Z",
-      "reviewer": "Sprint 12 Boardroom (Red-Team d26c9341 + Directory Auditor 60b9688c + Execution)",
-      "decision": "Audited PayAPI (0), 1ly (2/4 visible due to 400 healthcheck), Official MCP Registry + Glama (1 synced), x402scan/402index (19 routes), and a2aregistry (404 conformance). Fixed bare proxy_key 1ly healthchecks (200), added A2A v0.3.0 card + POST / & /a2a message/send handler, /.well-known/x402.json, /robots.txt, /sitemap.xml, and /mcp/ trailing-slash; deployed live to Cloudflare (b4b4628e679348af8d40fdc799c158e3) and refreshed 1ly.store + a2aregistry.org."
-    },
-    {
-      "timestamp_utc": "2026-12-06T12:33:00Z",
-      "reviewer": "Sprint 13 Boardroom (MPP/MCP Scout 7a525014 + Red-Team/Bounty Triage 149c8bd6)",
-      "decision": "Verified 0 fresh (<72h, zero-KYC, >=$1M TVL) Immunefi/Cantina/Code4rena exploit targets; noted a2aregistry uptime jumped to 100.0% and web-markdown indexed on 1ly.store; shipped GET /v1/solana-token-safety ($0.002 RugCheck + DexScreener), free GET /v1/badge, GET /v1/demo guide, A2A aliases, and MCP roots/logging/completion handlers live (a5d0699372d8423d909cee9fb20e8f2e); listed solana-token-safety on 1ly.store (HTTP 201) and promoted SkillShield Action + badge to top of README.md."
-    },
-    {
-      "timestamp_utc": "2026-12-06T12:58:00Z",
-      "reviewer": "Sprint 14 Boardroom (Directory Scout 04f737c0 + Red-Team 926a2103 + Execution)",
-      "decision": "Synced all 4 zero-KYC directories cleanly: x402scan registerFromOrigin HTTP 200 (20 paid + 4 public, 0 failed), 402index.io POST /v1/solana-token-safety HTTP 201 + 6 metadata PATCHes HTTP 200, Ultravioleta DAO HTTP 201, and Official MCP Registry v4.1.0 HTTP 200; confirmed img.shields.io/endpoint SVG 200 (1,353B) and 0 new <72h >=$1M exploit targets; added $0.05 agent-endpoint-lint & upgrade-diff ideas while noting external sales stay $0 pending buyer-facing marketplace/CLI unlock."
-    },
-    {
-      "timestamp_utc": "2026-12-06T13:31:00Z",
-      "reviewer": "Sprint 15 Boardroom (Red-Team cd379bd8 + Architect b820f4ec + Execution)",
-      "decision": "Confirmed 5/5 1ly.store links visible via search, 0 fresh <72h >=$1M bounties since 13:00Z, and built/deployed $0.05 GET /v1/agent-endpoint-lint + GET /a2a + GET /favicon.ico live (e8c9aa26a7bd4cc8ba954ad3a812554f, 12/12 unit tests PASS), registered live across 402index (201), x402scan (200: 21 paid/26 total), Ultravioleta (201), and 1ly.store (201), and queued /v1/pkg-typosquat-guard ($0.02) + Firefox AMO extension."
-    },
-    {
-      "timestamp_utc": "2026-12-07T03:06:00Z",
-      "reviewer": "Sprint 16 Boardroom Autonomous Cycle",
-      "decision": "Fixed every live Cloudflare Observability 404/405 crawler failure: changed POST /mcp unknown-method HTTP status 404->200 (-32601), added DELETE/HEAD/JSON-RPC batch handling on /mcp, made unpaid GET on POST-only paid routes emit 402 PAYMENT-REQUIRED instead of 405, and added /mcp/server-card, /.well-known/ard.json, /.well-known/ai-catalog.json, /skill.md, and /.well-known/security.txt (13/13 tests pass; live Cloudflare Worker deployed preserving ONELY_PROXY_SECRET)."
-    },
-    {
-      "timestamp_utc": "2026-12-07T03:45:00Z",
-      "reviewer": "Sprint 17 Boardroom Autonomous Cycle",
-      "decision": "Confirmed 0 live 404/405 errors post-Sprint 16 deploy in Cloudflare Observability. Deployed tx_guard.mjs live to Cloudflare Worker goldrush-x402-api (SHA-256 1b32830d..., preserving ONELY_PROXY_SECRET + all 6 plain_text bindings), expanding live Worker from 22 -> 24 paid routes ($0.03 POST /v1/tx-sign-guard, $0.02 GET /v1/wallet-approvals) and 4 -> 5 MCP tools (guard_evm_tx). Registered across all 5 zero-KYC channels: x402scan (200: 23 registered/28 total, 0 failed), 402index (201+201), Ultravioleta DAO (201+200), Official MCP Registry v4.2.0 (200), and 1ly.store/goldrush (wallet-approvals live)."
-    },
-    {
-      "timestamp_utc": "2026-12-07T07:05:00Z",
-      "reviewer": "Sprint 18 Boardroom INCOME Cycle (4-Employee Bottleneck Audit + Floodgate #2 Unlocked)",
-      "decision": "Founder unlocked Floodgate #2 (Coinbase CDP Ed25519 API key, minimal Read/None permissions). Wired zero-dep Web Crypto Ed25519 JWT signing + Coinbase CDP Facilitator (https://api.cdp.coinbase.com/platform/v2/x402, 98.2% of x402 volume) as primary facilitator on live Cloudflare Worker goldrush-x402-api with encrypted secret_text bindings (CDP_API_KEY_ID, CDP_API_KEY_SECRET) preserving ONELY_PROXY_SECRET; verified live CDP /supported HTTP 200 and live CDP /verify signature acceptance (self_send_not_allowed on self-canary confirms live auth & Bazaar schema). Also shipped viral SlopScore 2026 Wrapped (slopscore/index.html: GitHub repo roast card, 1200x630 PNG export, Shields.io README badge, Base USDC $5 verifier) + published $9 Gumroad Slop-Free Remediation Kit (axionaut.gumroad.com/l/wkkyj)."
+      "id": "L-008",
+      "area": "bounties",
+      "lesson": "Always verify real human maintainer legitimacy and inspect package.json lifecycle scripts before cloning/installing any bounty repo; never sign arbitrary wallet approvals (receive-only address 0x57c5...8731 only).",
+      "date": "2026-12-27"
     }
   ]
 }
