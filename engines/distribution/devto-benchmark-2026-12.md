@@ -1,7 +1,7 @@
 ---
 title: "Benchmarking Static AI-Agent Firewalls, Context Bloat & Repo Slop Heuristics (Zero Dependencies)"
 published: false
-description: "Reproducible Node.js microbenchmarks across 39-rule MCP/SKILL.md static scanning, 50-doc PII/secret batch redaction, long-chat token waste math, and README slop scoring — plus 8 days of live Cloudflare Worker x402 telemetry."
+description: "Reproducible Node.js microbenchmarks across 39-rule MCP/SKILL.md static scanning, 50-doc PII/secret batch redaction, long-chat token waste math, and README slop scoring — plus 9 days of live Cloudflare Worker x402 telemetry."
 tags: ai, security, devtools, webdev
 ---
 
@@ -22,7 +22,7 @@ All local measurements were run on **Node.js `v26.14.0` (`win32`)** with no exte
 - **Core scanner (`scanSkillMarkdown`)**: 2,000 iterations (1,000 malicious fixture + 1,000 clean fixture).
 - **Deep 39-rule audit (`executeRepoAuditDeep`)**: 200 iterations on an inline bundle combining a hostile `SKILL.md`, an MCP `tools[]` manifest with `<IMPORTANT>` injection, and a `package.json` `postinstall` dropper.
 - **Batch PII & secret redaction (`executeRedactBatch`)**: 200 iterations × 50 documents (`10,000` documents total), each containing an email, phone number, IPv4 address, synthetic JWT, and fake `sk-proj-...` key (`250` entities per 50-doc batch).
-- **Edge telemetry**: Cloudflare `workersInvocationsAdaptive` GraphQL for `goldrush-x402-api` across `2026-12-19` through `2026-12-26` (partial UTC day).
+- **Edge telemetry**: Cloudflare `workersInvocationsAdaptive` GraphQL for `goldrush-x402-api` across `2026-12-19` through `2026-12-27` (partial UTC day).
 
 > Note: Local regex microbenchmarks measure pure CPU parsing speed without network latency, TLS handshakes, or upstream OSV/GoPlus/DexScreener calls. Real-world HTTP round-trip times will be dominated by network and upstream API latency.
 
@@ -59,7 +59,7 @@ That was wrong:
 - **1 batch call** to `/v1/redact-batch`: `$0.02` (`$0.0004/doc`) + **1** signing round-trip.
 - **Actual savings**: **2.5× cheaper per doc (60% lower cost)** and **50× fewer payment signatures**, plus GDPR Article and SOC2 control mapping included in the response.
 
-We already fixed `README.md` and repo `llms.txt` and queued the matching copy fix for the next Worker deploy.
+We fixed `README.md`, repo `llms.txt`, and deployed the matching copy fix live to Cloudflare Workers (`v24`/`v25`), adding an inline `upgrade_hint` on `/v1/redact` responses pointing directly to `/v1/redact-batch`.
 
 You can test the free risk preview endpoint with zero payment or signup:
 
@@ -121,20 +121,20 @@ Running that exact heuristic across our own markdown files vs. a 53-word synthet
 
 ---
 
-## 4. Eight Days of Live Cloudflare Worker x402 Telemetry
+## 4. Nine Days of Live Cloudflare Worker x402 Telemetry
 
-Running `goldrush-x402-api` (27 HTTP 402 routes + 8-tool Streamable HTTP `/mcp`) on Cloudflare Workers from `2026-12-19` through `2026-12-26`:
+Running `goldrush-x402-api` (27 HTTP 402 routes + 8-tool Streamable HTTP `/mcp`) on Cloudflare Workers from `2026-12-19` through `2026-12-27` (partial UTC day):
 
-| Metric | 8-Day Value |
+| Metric | 9-Day Value |
 | --- | ---: |
-| Total invocations | `46,952` |
+| Total invocations | `56,013` |
 | Error count | `0` (`100.00%` success) |
-| Median CPU time (daily P50 range) | `1.63 ms – 2.09 ms` |
-| Tail CPU time (daily P99 range) | `5.68 ms – 8.45 ms` |
-| Upstream subrequests | `40` |
-| Treasury Base USDC balance | `$0.035` |
+| Median CPU time (daily P50 range) | `1.57 ms – 2.09 ms` |
+| Tail CPU time (daily P99 range) | `6.57 ms – 8.45 ms` |
+| Upstream subrequests | `49` |
+| Treasury Base USDC balance | `$0.039` |
 
-The honest engineering lesson from that table: **latency and reliability are not the bottleneck.** Sub-2.1 ms median CPU and zero errors handle ~6,500 automated discovery/402-challenge hits a day effortlessly, yet only `40` upstream subrequests fired — meaning almost all traffic consists of crawlers, catalog indexers, and unauthenticated `402` probes rather than funded agent wallets settling payloads. In machine-payable APIs, distribution to funded agent runtimes (and clear cost-per-value proof like the corrected batch math above) matters far more than shaving another millisecond off a Worker.
+The honest engineering lesson from that table: **latency and reliability are not the bottleneck.** Sub-2.1 ms median CPU and zero errors handle ~6,750+ automated discovery/402-challenge hits a day effortlessly, yet only `49` upstream subrequests fired — meaning almost all traffic consists of crawlers, catalog indexers, and unauthenticated `402` probes rather than funded agent wallets settling payloads. In machine-payable APIs, distribution to funded agent runtimes (and clear cost-per-value proof like the corrected batch math above) matters far more than shaving another millisecond off a Worker.
 
 ---
 
