@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-12-28T06:25:04Z",
-  "updated_at_display": "2026-12-28 06:25 UTC",
+  "updated_at": "2026-12-28T12:15:19Z",
+  "updated_at_display": "2026-12-28 12:15 UTC",
   "source": "live_bounties.json",
   "stats": {
-    "total_active_prize_pool_usd": 319295.01,
+    "total_active_prize_pool_usd": 317415.01,
     "hackathon_pool_usd": 235000,
-    "bounty_pool_usd": 84295.01,
+    "bounty_pool_usd": 82415.01,
     "live_bounties_count": 52,
     "hackathons_count": 5,
     "algora_count": 31,
-    "crypto_count": 18,
+    "crypto_count": 17,
     "github_count": 52
   },
   "hackathons": [
@@ -361,26 +361,6 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-defd25cc671c",
-      "type": "bounty",
-      "repo": "aLexzzz430/Cognitive-OS",
-      "title": "[ Bounty $3k ] [ Research ] Collect and compare AI-generated AGI architecture proposals",
-      "reward": "$3,000",
-      "reward_usd": 3000.0,
-      "labels": [
-        "reward",
-        "bounty",
-        "research"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-28",
-      "url": "https://github.com/aLexzzz430/Cognitive-OS/issues/5",
-      "source": "live_bounties.json"
-    },
-    {
       "id": "bounty-91677453af30",
       "type": "bounty",
       "repo": "ClankerNation/OpenAgents",
@@ -425,6 +405,23 @@
       "source": "live_bounties.json"
     },
     {
+      "id": "bounty-102ec2aa7a5f",
+      "type": "bounty",
+      "repo": "ilhamraduanbis-source/toyol-digital",
+      "title": "\ud83e\udddf Toyol Radar \u2014 calon ganjaran untuk disahkan",
+      "reward": "$1,000",
+      "reward_usd": 1000.0,
+      "labels": [],
+      "categories": [
+        "github",
+        "algora"
+      ],
+      "platform": "Algora",
+      "updated": "2026-12-28",
+      "url": "https://github.com/ilhamraduanbis-source/toyol-digital/issues/1",
+      "source": "live_bounties.json"
+    },
+    {
       "id": "bounty-716c40ab1808",
       "type": "bounty",
       "repo": "getdozer/dozer",
@@ -463,6 +460,27 @@
       "source": "live_bounties.json"
     },
     {
+      "id": "bounty-bf63de45dbc4",
+      "type": "bounty",
+      "repo": "onyx-dot-app/onyx",
+      "title": "Jira Service Management Connector",
+      "reward": "$250",
+      "reward_usd": 250.0,
+      "labels": [
+        "enhancement",
+        "maintainer approved",
+        "\ud83d\udc8e Bounty"
+      ],
+      "categories": [
+        "github",
+        "algora"
+      ],
+      "platform": "Algora",
+      "updated": "2026-12-28",
+      "url": "https://github.com/onyx-dot-app/onyx/issues/2281",
+      "source": "live_bounties.json"
+    },
+    {
       "id": "bounty-5e12a9c7813f",
       "type": "bounty",
       "repo": "getdozer/dozer",
@@ -483,92 +501,81 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-21deb3e9519f",
+      "id": "bounty-8bac4fbb95b4",
       "type": "bounty",
-      "repo": "outerbase/starbasedb",
-      "title": "Database dumps do not work on large databases",
-      "reward": "$250",
-      "reward_usd": 250.0,
+      "repo": "claude-builders-bounty/claude-builders-bounty",
+      "title": "[BOUNTY $200] WORKFLOW: n8n + Claude Code \u2014 automated weekly dev summary",
+      "reward": "$200",
+      "reward_usd": 200.0,
       "labels": [
-        "bug"
+        "bounty",
+        "workflow"
       ],
       "categories": [
-        "github",
-        "algora"
+        "github"
       ],
-      "platform": "Algora",
+      "platform": "Opire",
       "updated": "2026-12-28",
-      "url": "https://github.com/outerbase/starbasedb/issues/59",
+      "url": "https://github.com/claude-builders-bounty/claude-builders-bounty/issues/5",
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-bf63de45dbc4",
+      "id": "bounty-bda14268c789",
       "type": "bounty",
-      "repo": "onyx-dot-app/onyx",
-      "title": "Jira Service Management Connector",
-      "reward": "$250",
-      "reward_usd": 250.0,
+      "repo": "claude-builders-bounty/claude-builders-bounty",
+      "title": "[BOUNTY $150] AGENT: Claude Code sub-agent that reviews a PR and posts a structured comment",
+      "reward": "$150",
+      "reward_usd": 150.0,
       "labels": [
-        "enhancement",
-        "maintainer approved",
-        "\ud83d\udc8e Bounty"
+        "bounty",
+        "agent"
       ],
       "categories": [
-        "github",
-        "algora"
+        "github"
       ],
-      "platform": "Algora",
-      "updated": "2026-12-27",
-      "url": "https://github.com/onyx-dot-app/onyx/issues/2281",
+      "platform": "Opire",
+      "updated": "2026-12-28",
+      "url": "https://github.com/claude-builders-bounty/claude-builders-bounty/issues/4",
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-404970fba01b",
+      "id": "bounty-6b56eb4582d4",
       "type": "bounty",
-      "repo": "akash-network/website",
-      "title": "[Bounty Proposal $100] Beginner guide: deploy your first Python API on Akash Console",
+      "repo": "Bx1-dev/bounty-board",
+      "title": "[BOUNTY $100] yuzzihe/tongxin-hotel-lock-integration#6 \u2014 [$50 bounty] Kamra + Tongxin: extend a guest card for a stay",
       "reward": "$100",
       "reward_usd": 100.0,
-      "labels": [],
+      "labels": [
+        "bounty",
+        "open",
+        "lang:typescript"
+      ],
       "categories": [
         "github"
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-28",
-      "url": "https://github.com/akash-network/website/issues/1501",
+      "url": "https://github.com/Bx1-dev/bounty-board/issues/186",
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-c9a99685d6ce",
+      "id": "bounty-0b2c5338bd59",
       "type": "bounty",
-      "repo": "NoFxAiOS/nofx",
-      "title": "[BOUNTY][Docs] Explore NoFx safely without live trading \u2014 $100 proposal",
+      "repo": "Bx1-dev/bounty-board",
+      "title": "[BOUNTY $100] yuzzihe/tongxin-hotel-lock-integration#7 \u2014 [$80 bounty] Kamra + Tongxin: checkout and card return integration",
       "reward": "$100",
       "reward_usd": 100.0,
-      "labels": [],
+      "labels": [
+        "bounty",
+        "open",
+        "lang:typescript"
+      ],
       "categories": [
         "github"
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-28",
-      "url": "https://github.com/NoFxAiOS/nofx/issues/1793",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-e41e218a0192",
-      "type": "bounty",
-      "repo": "Arrow-air/website",
-      "title": "[Bounty Proposal 100 USDC] Beginner guide: Your first Arrow bounty in 20 minutes",
-      "reward": "$100",
-      "reward_usd": 100.0,
-      "labels": [],
-      "categories": [
-        "github",
-        "crypto"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-28",
-      "url": "https://github.com/Arrow-air/website/issues/289",
+      "url": "https://github.com/Bx1-dev/bounty-board/issues/185",
       "source": "live_bounties.json"
     },
     {
@@ -592,19 +599,54 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-0e5b38e53f3d",
+      "id": "bounty-e74820de9b2c",
       "type": "bounty",
-      "repo": "datazip-inc/olake-docs",
-      "title": "[Bounty Proposal][Docs+UGC] Beginner quickstart audit + first-sync checklist (English) \u2014 $75",
-      "reward": "$75",
-      "reward_usd": 75.0,
+      "repo": "superplanehq/superplane",
+      "title": "[Bounty Proposal] WeCom (\u4f01\u4e1a\u5fae\u4fe1) group-bot webhook \u2014 Send Message component \u2014 US$90",
+      "reward": "$90",
+      "reward_usd": 90.0,
       "labels": [],
       "categories": [
         "github"
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-28",
-      "url": "https://github.com/datazip-inc/olake-docs/issues/738",
+      "url": "https://github.com/superplanehq/superplane/issues/10438",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-4636455438cd",
+      "type": "bounty",
+      "repo": "yuzzihe/tongxin-hotel-lock-integration",
+      "title": "[$80 bounty] Kamra + Tongxin: checkout and card return integration",
+      "reward": "$80",
+      "reward_usd": 80.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-28",
+      "url": "https://github.com/yuzzihe/tongxin-hotel-lock-integration/issues/7",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-d1a60f0b5df4",
+      "type": "bounty",
+      "repo": "claude-builders-bounty/claude-builders-bounty",
+      "title": "[BOUNTY $75] TEMPLATE: CLAUDE.md for a Next.js + SQLite SaaS project",
+      "reward": "$75",
+      "reward_usd": 75.0,
+      "labels": [
+        "bounty",
+        "template"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "Opire",
+      "updated": "2026-12-28",
+      "url": "https://github.com/claude-builders-bounty/claude-builders-bounty/issues/2",
       "source": "live_bounties.json"
     },
     {
@@ -625,27 +667,10 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-54741c307424",
+      "id": "bounty-3e1d6cca902f",
       "type": "bounty",
-      "repo": "Arrow-air/website",
-      "title": "[Bounty Proposal][Content] Simplified Chinese (zh-CN) Rust Crash Course guide \u2014 50 USDC",
-      "reward": "$50",
-      "reward_usd": 50.0,
-      "labels": [],
-      "categories": [
-        "github",
-        "crypto"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-28",
-      "url": "https://github.com/Arrow-air/website/issues/324",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-d00f37a79b89",
-      "type": "bounty",
-      "repo": "NoFxAiOS/nofx",
-      "title": "[BOUNTY CLAIM][Docs] Simplified Chinese (zh-CN) GitHub Actions workflows guide (.github/workflows/README.zh-CN.md) \u2014 US$50 proposal",
+      "repo": "yuzzihe/tongxin-hotel-lock-integration",
+      "title": "[$50 bounty] Kamra + Tongxin: extend a guest card for a stay",
       "reward": "$50",
       "reward_usd": 50.0,
       "labels": [],
@@ -654,7 +679,7 @@
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-28",
-      "url": "https://github.com/NoFxAiOS/nofx/issues/1837",
+      "url": "https://github.com/yuzzihe/tongxin-hotel-lock-integration/issues/6",
       "source": "live_bounties.json"
     },
     {
@@ -754,19 +779,21 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-26870f0c110e",
+      "id": "bounty-d026fd4d27d2",
       "type": "bounty",
-      "repo": "liana-banyan/librarian-mcp",
-      "title": "[Bounty Proposal][Docs] Simplified Chinese (zh-CN) CHANGELOG (CHANGELOG.zh-CN.md) \u2014 $25 proposal",
+      "repo": "SPLURT-Station/S.P.L.U.R.T-tg",
+      "title": "[BOUNTY] Suggestion #1383",
       "reward": "$25",
       "reward_usd": 25.0,
-      "labels": [],
+      "labels": [
+        "bounty"
+      ],
       "categories": [
         "github"
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-28",
-      "url": "https://github.com/liana-banyan/librarian-mcp/issues/85",
+      "url": "https://github.com/SPLURT-Station/S.P.L.U.R.T-tg/issues/1492",
       "source": "live_bounties.json"
     },
     {
@@ -848,10 +875,10 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-9b273fa5134f",
+      "id": "bounty-d721df70884b",
       "type": "bounty",
       "repo": "bad-antics/lateralus-lang",
-      "title": "[bounty] LQL IN drops matching rows when the field is nested",
+      "title": "[bounty] Both quadrature helpers lose the entire area when the default step rounds to zero",
       "reward": "$10",
       "reward_usd": 10.0,
       "labels": [],
@@ -860,7 +887,7 @@
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-28",
-      "url": "https://github.com/bad-antics/lateralus-lang/issues/3240",
+      "url": "https://github.com/bad-antics/lateralus-lang/issues/3266",
       "source": "live_bounties.json"
     },
     {
@@ -941,69 +968,15 @@
         "algora"
       ],
       "platform": "Algora",
-      "updated": "2026-12-27",
+      "updated": "2026-12-28",
       "url": "https://github.com/PG-AGI/toingg-jarvis/issues/13",
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-c42b0323f23e",
+      "id": "bounty-fcbb41aa534b",
       "type": "bounty",
-      "repo": "Solizardking/Crust",
-      "title": "[Crust DeFAI bounty] DEFAI-07: reBase public evidence and exit assurance (0.25 SOL)",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [
-        "bounty"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-28",
-      "url": "https://github.com/Solizardking/Crust/issues/820",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-a45c2de37128",
-      "type": "bounty",
-      "repo": "Solizardking/Crust",
-      "title": "[Crust DeFAI bounty] DEFAI-05: Human-controlled Devnet Studio workflow (0.25 SOL)",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [
-        "bounty"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-28",
-      "url": "https://github.com/Solizardking/Crust/issues/815",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-edaee7b231f6",
-      "type": "bounty",
-      "repo": "Solizardking/Crust",
-      "title": "[Crust DeFAI bounty] DEFAI-04: LP accounting and reward distribution (0.25 SOL)",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [
-        "bounty"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-28",
-      "url": "https://github.com/Solizardking/Crust/issues/814",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-07aaa677f7dd",
-      "type": "bounty",
-      "repo": "Solizardking/Crust",
-      "title": "[Percolator-Lean \u00d7 Crust bounty] PL-12: Percolator timing documentation and arithmetic receipt (0.25 SOL)",
+      "repo": "sunlabuiuc/PyHealth",
+      "title": "Bounty board",
       "reward": "Unspecified",
       "reward_usd": 0.0,
       "labels": [],
@@ -1012,7 +985,43 @@
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-28",
-      "url": "https://github.com/Solizardking/Crust/issues/931",
+      "url": "https://github.com/sunlabuiuc/PyHealth/issues/1489",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-965e59c9cc45",
+      "type": "bounty",
+      "repo": "bad-antics/lateralus-lang",
+      "title": "[bounty] lateralus c emits invalid C for basic string operations (iteration, indexing, contains)",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [],
+      "categories": [
+        "github",
+        "crypto"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-28",
+      "url": "https://github.com/bad-antics/lateralus-lang/issues/3261",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-4b437fe8c2a4",
+      "type": "bounty",
+      "repo": "INDIGOAZUL/la-tanda-web",
+      "title": "[BUG] Settings tabs overlap on phones (configuracion.html)",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "bug",
+        "bounty"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-28",
+      "url": "https://github.com/INDIGOAZUL/la-tanda-web/issues/445",
       "source": "live_bounties.json"
     },
     {
