@@ -23,6 +23,8 @@ Scan your repository's `SKILL.md`, `CLAUDE.md`, `AGENTS.md`, `.cursorrules`, `mc
 
 ## Free Online Interactive Tools (Zero Signup)
 
+- **Axionaut Free Browser Tools Hub (6 Zero-Signup Client-Side Utilities):** https://axionaut.github.io/GoldRush/tools/  
+  100% client-side utilities: [SKILL.md / `.mcp.json` Prompt-Injection Checker](https://axionaut.github.io/GoldRush/tools/prompt-injection-checker.html), [LLM Token Receipt Calculator](https://axionaut.github.io/GoldRush/tools/token-receipt.html), [YouTube Shorts Thumbnail Collision & Slop Checker](https://axionaut.github.io/GoldRush/tools/shorts-thumbnail-checker.html), [EVM Token Approval & Drainer Decoder](https://axionaut.github.io/GoldRush/tools/evm-approval-decoder.html), [`llms.txt` & Agent Discovery Validator](https://axionaut.github.io/GoldRush/tools/llms-txt-validator.html), and [Vibe-Coding Pre-Launch Security Audit](https://axionaut.github.io/GoldRush/tools/vibe-audit.html).
 - **SkillShield AI, MCP & Contract Security Scanner:** https://axionaut.github.io/GoldRush/skillshield/  
   Instant client-side risk scan for `SKILL.md` agent prompts, MCP manifests (`mcp.json` / `package.json`), GitHub repos, and EVM smart contracts, with optional full dossier + compliance certificate unlock via Card/PayPal or Base USDC.
 - **SlopScore 2026 Wrapped — Repo AI-Slop Scanner:** https://axionaut.github.io/GoldRush/slopscore/  

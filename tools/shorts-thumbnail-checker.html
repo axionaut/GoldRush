@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YouTube Shorts Thumbnail Collision &amp; Slop Checker — Free dHash QA Tool</title>
+  <meta name="description" content="Free client-side browser tool to run 64-bit perceptual dHash collision detection, dark-frame luminance checks, and contrast QA across YouTube Shorts &amp; Reels thumbnails." />
+  <link rel="canonical" href="https://axionaut.github.io/GoldRush/tools/shorts-thumbnail-checker.html" />
+  <link rel="stylesheet" href="tools.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="index.html"><span class="brand-mark">A</span><span>Axionaut Free Tools</span></a>
+      <nav class="nav-pills">
+        <a class="nav-pill" href="index.html">All 5 Tools</a>
+        <a class="nav-pill" href="prompt-injection-checker.html">Prompt-Injection</a>
+        <a class="nav-pill" href="token-receipt.html">Token Receipt</a>
+        <a class="nav-pill active" href="shorts-thumbnail-checker.html">Shorts Thumb QA</a>
+        <a class="nav-pill" href="evm-approval-decoder.html">EVM Decoder</a>
+        <a class="nav-pill" href="llms-txt-validator.html">llms.txt</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <span class="kicker">Creator QA Gate &middot; In-Browser Canvas dHash</span>
+      <h1>YouTube Shorts Thumbnail Collision &amp; Slop Checker</h1>
+      <p class="subtitle">Upload 2 or more Shorts/Reels frames or covers. Computes 64-bit perceptual <code>dHash</code> Hamming distances to catch duplicate/recycled frames before upload, plus average luminance (&lt;30/255 dark-frame trap) and contrast checks — 100% locally on HTML5 Canvas.</p>
+    </section>
+
+    <section class="card" style="margin-bottom:16px;">
+      <h2>1. Upload Thumbnails or Run Instant Synthetic Demo</h2>
+      <div class="toolbar">
+        <input type="file" id="fileInput" accept="image/*" multiple style="max-width:340px;" />
+        <button class="btn btn-primary" type="button" id="btnDemo">Run Demo (3 Synthetic Frames)</button>
+        <button class="btn" type="button" id="btnClear">Clear</button>
+      </div>
+      <p class="muted" style="margin:0;">Threshold: Hamming distance <strong>&le; 10 bits</strong> = duplicate/collision risk; mean luminance <strong>&lt; 30/255</strong> = dark-frame scroll-killer.</p>
+    </section>
+
+    <div class="grid-2">
+      <section class="card">
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <h2>2. Frame Quality &amp; dHash Fingerprints</h2>
+          <span class="badge badge-info" id="qaBadge">WAITING</span>
+        </div>
+        <div id="thumbsGrid" class="grid-2"></div>
+      </section>
+
+      <section class="card">
+        <h2>3. Pairwise Collision Matrix</h2>
+        <div id="collisionResults" style="display:flex;flex-direction:column;gap:8px;">
+          <p class="muted">Upload 2+ images or click <strong>Run Demo</strong> to see pairwise Hamming distances.</p>
+        </div>
+      </section>
+    </div>
+
+    <section class="cta-strip">
+      <div>
+        <h3>Eliminate AI slop across your repos, docs &amp; creator workflow</h3>
+        <p>Grab <strong>SlopScore 2026</strong> (offline CLI + PR slop gate + `.cursorrules` / `CLAUDE.md` guardrails) or browse the full Axionaut creator &amp; developer toolkit.</p>
+      </div>
+      <div class="toolbar">
+        <a class="btn btn-primary" href="https://axionaut.gumroad.com/l/wkkyj/LAUNCH25?utm_source=goldrush_tools&utm_medium=shorts_thumb_qa&utm_campaign=hunch005" target="_blank" rel="noopener">Get SlopScore 2026 ($6.75 w/ LAUNCH25)</a>
+        <a class="btn" href="https://axionaut.gumroad.com/?utm_source=goldrush_tools&utm_medium=shorts_thumb_qa&utm_campaign=hunch005" target="_blank" rel="noopener">All Gumroad Kits</a>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>100% browser Canvas API &middot; Zero images uploaded anywhere</span>
+      <a href="index.html">&larr; Back to All 5 Free Tools</a>
+    </footer>
+  </div>
+
+  <script>
+    const frames = [];
+
+    function computeImageMetrics(img, name, srcUrl) {
+      // 9x8 grayscale canvas for 64-bit dHash
+      const cHash = document.createElement("canvas");
+      cHash.width = 9; cHash.height = 8;
+      const ctxH = cHash.getContext("2d");
+      ctxH.drawImage(img, 0, 0, 9, 8);
+      const d = ctxH.getImageData(0, 0, 9, 8).data;
+      const gray = [];
+      for (let i = 0; i < d.length; i += 4) {
+        gray.push(0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]);
+      }
+      let bits = "";
+      for (let y = 0; y < 8; y++) {
+        for (let x = 0; x < 8; x++) {
+          bits += gray[y * 9 + x] > gray[y * 9 + x + 1] ? "1" : "0";
+        }
+      }
+      // Hex string of 64-bit hash
+      let hex = "";
+      for (let i = 0; i < 64; i += 4) {
+        hex += parseInt(bits.slice(i, i + 4), 2).toString(16);
+      }
+
+      // 64x64 canvas for luminance & contrast std-dev
+      const cStat = document.createElement("canvas");
+      cStat.width = 64; cStat.height = 64;
+      const ctxS = cStat.getContext("2d");
+      ctxS.drawImage(img, 0, 0, 64, 64);
+      const sd = ctxS.getImageData(0, 0, 64, 64).data;
+      let sum = 0, sumSq = 0, n = 64 * 64;
+      for (let i = 0; i < sd.length; i += 4) {
+        const l = 0.299 * sd[i] + 0.587 * sd[i + 1] + 0.114 * sd[i + 2];
+        sum += l; sumSq += l * l;
+      }
+      const meanLuma = sum / n;
+      const contrast = Math.sqrt(Math.max(0, sumSq / n - meanLuma * meanLuma));
+      const darkFail = meanLuma < 30;
+      const flatWarn = contrast < 24;
+
+      return { name, srcUrl, bits, hex, meanLuma, contrast, darkFail, flatWarn };
+    }
+
+    function hamming(a, b) {
+      let dist = 0;
+      for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) dist++;
+      return dist;
+    }
+
+    function render() {
+      const grid = document.getElementById("thumbsGrid");
+      const col = document.getElementById("collisionResults");
+      grid.innerHTML = "";
+      col.innerHTML = "";
+
+      if (!frames.length) {
+        document.getElementById("qaBadge").textContent = "WAITING";
+        document.getElementById("qaBadge").className = "badge badge-info";
+        col.innerHTML = `<p class="muted">Upload 2+ images or click <strong>Run Demo</strong>.</p>`;
+        return;
+      }
+
+      let hasFail = false;
+      for (const f of frames) {
+        if (f.darkFail) hasFail = true;
+        const card = document.createElement("div");
+        card.className = "stat-box";
+        card.innerHTML = `
+          <img src="${f.srcUrl}" alt="${f.name}" style="width:100%;height:110px;object-fit:cover;border-radius:6px;margin-bottom:8px;border:1px solid var(--border);" />
+          <div style="font-weight:700;font-size:13px;word-break:break-all;">${f.name}</div>
+          <div style="font-family:var(--mono);font-size:11.5px;color:var(--muted);margin:4px 0;">dHash: ${f.hex}</div>
+          <div style="font-size:12px;">Luma: <strong>${f.meanLuma.toFixed(1)}</strong>/255 &middot; Contrast: <strong>${f.contrast.toFixed(1)}</strong></div>
+          <div style="margin-top:6px;">
+            ${f.darkFail ? '<span class="badge badge-critical">DARK FRAME (&lt;30)</span>' : f.flatWarn ? '<span class="badge badge-high">LOW CONTRAST</span>' : '<span class="badge badge-safe">BRIGHT &amp; CRISP</span>'}
+          </div>`;
+        grid.appendChild(card);
+      }
+
+      if (frames.length < 2) {
+        col.innerHTML = `<div class="finding warn">Upload at least 2 images to run pairwise collision checks.</div>`;
+      } else {
+        for (let i = 0; i < frames.length; i++) {
+          for (let j = i + 1; j < frames.length; j++) {
+            const d = hamming(frames[i].bits, frames[j].bits);
+            const collision = d <= 10;
+            if (collision) hasFail = true;
+            const row = document.createElement("div");
+            row.className = "finding " + (collision ? "" : "ok");
+            row.innerHTML = `<strong>${frames[i].name}</strong> vs <strong>${frames[j].name}</strong> &mdash; Hamming distance: <code>${d}/64</code> ${collision ? '<span class="badge badge-critical" style="margin-left:6px;">COLLISION / RECYCLED</span>' : '<span class="badge badge-safe" style="margin-left:6px;">UNIQUE</span>'}`;
+            col.appendChild(row);
+          }
+        }
+      }
+
+      const badge = document.getElementById("qaBadge");
+      badge.textContent = hasFail ? "QA FAILED" : "ALL CLEAR";
+      badge.className = "badge " + (hasFail ? "badge-critical" : "badge-safe");
+    }
+
+    document.getElementById("fileInput").addEventListener("change", (e) => {
+      for (const file of e.target.files) {
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => {
+          frames.push(computeImageMetrics(img, file.name, url));
+          render();
+        };
+        img.src = url;
+      }
+    });
+
+    function makeSyntheticCanvas(mode) {
+      const c = document.createElement("canvas");
+      c.width = 270; c.height = 480;
+      const ctx = c.getContext("2d");
+      if (mode === "brightA" || mode === "dupA") {
+        const g = ctx.createLinearGradient(0, 0, 270, 480);
+        g.addColorStop(0, "#0f172a"); g.addColorStop(0.5, "#1d4ed8"); g.addColorStop(1, "#f59e0b");
+        ctx.fillStyle = g; ctx.fillRect(0, 0, 270, 480);
+        ctx.fillStyle = "#fde68a"; ctx.beginPath(); ctx.arc(135, 190, 68, 0, Math.PI * 2); ctx.fill();
+        if (mode === "dupA") { ctx.fillStyle = "rgba(255,255,255,0.12)"; ctx.fillRect(20, 380, 230, 34); }
+      } else {
+        ctx.fillStyle = "#06080c"; ctx.fillRect(0, 0, 270, 480);
+        ctx.fillStyle = "#181e2c"; ctx.fillRect(60, 200, 150, 80);
+      }
+      return c.toDataURL("image/png");
+    }
+
+    document.getElementById("btnDemo").addEventListener("click", () => {
+      frames.length = 0;
+      const demos = [
+        ["ep01_hero_frame.png", makeSyntheticCanvas("brightA")],
+        ["ep02_recycled_crop.png", makeSyntheticCanvas("dupA")],
+        ["ep03_dark_intro.png", makeSyntheticCanvas("dark")]
+      ];
+      let loaded = 0;
+      demos.forEach(([name, dataUrl]) => {
+        const img = new Image();
+        img.onload = () => {
+          frames.push(computeImageMetrics(img, name, dataUrl));
+          loaded++;
+          if (loaded === demos.length) render();
+        };
+        img.src = dataUrl;
+      });
+    });
+
+    document.getElementById("btnClear").addEventListener("click", () => { frames.length = 0; render(); });
+    document.getElementById("btnDemo").click();
+  </script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>llms.txt &amp; Agent Discovery Validator — Free x402 / A2A Spec Checker</title>
+  <meta name="description" content="Validate your llms.txt, /.well-known/x402, or A2A agent-card.json for AI agent discoverability, token budget, and HTTP 402 payment metadata. 100% client-side, zero signup." />
+  <link rel="canonical" href="https://axionaut.github.io/GoldRush/tools/llms-txt-validator.html" />
+  <link rel="stylesheet" href="tools.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="index.html"><span class="brand-mark">A</span><span>Axionaut Free Tools</span></a>
+      <nav class="nav-pills">
+        <a class="nav-pill" href="index.html">All 5 Tools</a>
+        <a class="nav-pill" href="prompt-injection-checker.html">Prompt-Injection</a>
+        <a class="nav-pill" href="token-receipt.html">Token Receipt</a>
+        <a class="nav-pill" href="shorts-thumbnail-checker.html">Shorts Thumb QA</a>
+        <a class="nav-pill" href="evm-approval-decoder.html">EVM Decoder</a>
+        <a class="nav-pill active" href="llms-txt-validator.html">llms.txt</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <span class="kicker">Agent SEO &amp; Discovery &middot; llms.txt + x402 + A2A</span>
+      <h1><code>llms.txt</code> &amp; Agent Discovery Validator</h1>
+      <p class="subtitle">Check whether autonomous coding agents and MCP/x402 crawlers can parse your <code>llms.txt</code> or <code>/.well-known/x402</code> manifest cleanly — scores structure, absolute HTTPS links, token budget, and payment metadata.</p>
+    </section>
+
+    <div class="grid-2">
+      <section class="card">
+        <h2>1. Paste <code>llms.txt</code> or <code>x402</code> / <code>agent-card.json</code></h2>
+        <div class="toolbar">
+          <button class="btn btn-primary" type="button" id="btnValidate">Validate Spec</button>
+          <button class="btn btn-green" type="button" id="btnGold">Load Gold-Standard llms.txt</button>
+          <button class="btn" type="button" id="btnBroken">Load Broken llms.txt</button>
+          <button class="btn" type="button" id="btnX402">Load x402 Discovery JSON</button>
+        </div>
+        <textarea id="specInput" spellcheck="false" placeholder="Paste llms.txt Markdown or /.well-known/x402 JSON..."></textarea>
+      </section>
+
+      <section class="card">
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <h2>2. Discoverability Score</h2>
+          <span class="badge badge-info" id="specBadge">WAITING</span>
+        </div>
+        <div class="stat-row">
+          <div class="stat-box"><div class="stat-label">Score</div><div class="stat-value" id="specScore">0/100</div></div>
+          <div class="stat-box"><div class="stat-label">Est. Tokens</div><div class="stat-value" id="specTokens">0</div></div>
+          <div class="stat-box"><div class="stat-label">Links / Routes</div><div class="stat-value" id="specLinks">0</div></div>
+        </div>
+        <div id="specChecks" style="display:flex;flex-direction:column;gap:8px;"></div>
+      </section>
+    </div>
+
+    <section class="cta-strip">
+      <div>
+        <h3>See a live 27-route x402 + MCP + A2A reference deployment</h3>
+        <p>Inspect our production <code>/.well-known/x402</code> directory on Base Mainnet USDC or secure your own agent manifests with <strong>SkillShield Pro</strong>.</p>
+      </div>
+      <div class="toolbar">
+        <a class="btn btn-blue" href="https://goldrush-x402-api.goldrush-axionaut.workers.dev/.well-known/x402" target="_blank" rel="noopener">Inspect Live x402 Directory</a>
+        <a class="btn btn-primary" href="https://axionaut.gumroad.com/l/amyws/LAUNCH25?utm_source=goldrush_tools&utm_medium=llms_validator&utm_campaign=hunch005" target="_blank" rel="noopener">Get SkillShield Pro ($14.25 w/ LAUNCH25)</a>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>Validates llmstxt.org &amp; x402 v2 discovery schemas locally</span>
+      <a href="index.html">&larr; Back to All 5 Free Tools</a>
+    </footer>
+  </div>
+
+  <script>
+    const SAMPLES = {
+      gold: `# GoldRush x402 Telemetry & Security API\n\n> Permissionless HTTP 402 (x402 v2) microservices and Streamable HTTP MCP endpoints settled in Base Mainnet USDC.\n\n## Core Discovery\n- [Health & 27-Route Catalog](https://goldrush-x402-api.goldrush-axionaut.workers.dev/health): Live route list and pricing\n- [OpenAPI 3.1 Spec](https://goldrush-x402-api.goldrush-axionaut.workers.dev/openapi.json): Machine-readable schemas\n- [x402 Discovery](https://goldrush-x402-api.goldrush-axionaut.workers.dev/.well-known/x402): Facilitator and Base USDC payment metadata\n\n## Security Endpoints\n- [Skill Audit ($0.05)](https://goldrush-x402-api.goldrush-axionaut.workers.dev/v1/scan/skill): Static SKILL.md and MCP firewall`,
+      broken: `Welcome to my API!\nCheck out /docs and /pricing for info.\nTODO add endpoints later.`,
+      x402: JSON.stringify({
+        x402Version: 2,
+        network: "eip155:8453",
+        asset: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        payTo: "0x57c566173084465f10EeBcf89834D38cF42F8731",
+        resources: [
+          { resource: "https://goldrush-x402-api.goldrush-axionaut.workers.dev/v1/scan/skill", priceUsd: "0.05" },
+          { resource: "https://goldrush-x402-api.goldrush-axionaut.workers.dev/v1/redact-batch", priceUsd: "0.02" }
+        ]
+      }, null, 2)
+    };
+
+    function validate() {
+      const text = (document.getElementById("specInput").value || "").trim();
+      const checks = [];
+      const estTokens = Math.ceil(text.length / 4);
+      document.getElementById("specTokens").textContent = String(estTokens);
+
+      let score = 0;
+      let linkCount = 0;
+
+      if (text.startsWith("{")) {
+        try {
+          const obj = JSON.parse(text);
+          const hasVer = Boolean(obj.x402Version || obj.version || obj.protocolVersion);
+          const hasPay = Boolean(obj.payTo || (Array.isArray(obj.accepts) && obj.accepts.length));
+          const hasNet = Boolean(obj.network || obj.url);
+          const items = Array.isArray(obj.resources) ? obj.resources : Array.isArray(obj.skills) ? obj.skills : [];
+          linkCount = items.length;
+          if (hasVer) { score += 25; checks.push(["ok", "Protocol / version field present."]); }
+          else checks.push(["warn", "Missing x402Version or protocol version field."]);
+          if (hasPay) { score += 30; checks.push(["ok", "Payment receiver (payTo / accepts[]) declared."]); }
+          else checks.push(["", "Missing payTo address or accepts[] payment array."]);
+          if (hasNet) { score += 20; checks.push(["ok", "Network / canonical base URL declared."]); }
+          else checks.push(["warn", "Missing network (e.g. eip155:8453) or base URL."]);
+          if (linkCount > 0) { score += 25; checks.push(["ok", `Found ${linkCount} discoverable resource/skill entries.`]); }
+          else checks.push(["", "No resources[] or skills[] entries listed."]);
+        } catch (e) {
+          checks.push(["", "Invalid JSON: " + e.message]);
+        }
+      } else {
+        const hasH1 = /^#\s+.+/m.test(text);
+        const hasQuote = /^>\s+.+/m.test(text);
+        const hasH2 = /^##\s+.+/m.test(text);
+        const mdLinks = [...text.matchAll(/\[[^\]]+\]\(([^)]+)\)/g)];
+        linkCount = mdLinks.length;
+        const relativeLinks = mdLinks.filter(m => !/^https?:\/\//i.test(m[1]));
+
+        if (hasH1) { score += 20; checks.push(["ok", "Has required H1 (# Title) header."]); }
+        else checks.push(["", "Missing required H1 (# Project Name) at top of llms.txt."]);
+
+        if (hasQuote) { score += 20; checks.push(["ok", "Has concise > blockquote summary for fast agent triage."]); }
+        else checks.push(["warn", "Add a 1-2 line > blockquote summary directly under H1."]);
+
+        if (hasH2) { score += 20; checks.push(["ok", "Organized into ## Markdown sections."]); }
+        else checks.push(["warn", "Group links under ## sections (e.g., ## Docs, ## API)."]);
+
+        if (linkCount >= 2) { score += 20; checks.push(["ok", `Found ${linkCount} structured Markdown links.`]); }
+        else checks.push(["", "Add at least 2 structured Markdown links: - [Label](https://...): description."]);
+
+        if (relativeLinks.length === 0 && linkCount > 0) { score += 10; checks.push(["ok", "All links use absolute HTTPS URLs (crawler-safe)."]); }
+        else if (relativeLinks.length > 0) checks.push(["warn", `${relativeLinks.length} relative link(s) found — convert to absolute https:// URLs.`]);
+
+        if (estTokens <= 2500) { score += 10; checks.push(["ok", `Token budget healthy (~${estTokens} tokens <= 2,500 target).`]); }
+        else checks.push(["warn", `File is ~${estTokens} tokens — trim verbose prose so agents don't truncate.`]);
+      }
+
+      document.getElementById("specScore").textContent = `${score}/100`;
+      document.getElementById("specLinks").textContent = String(linkCount);
+      const badge = document.getElementById("specBadge");
+      badge.textContent = score >= 85 ? "AGENT READY" : score >= 50 ? "NEEDS FIXES" : "NOT DISCOVERABLE";
+      badge.className = "badge " + (score >= 85 ? "badge-safe" : score >= 50 ? "badge-high" : "badge-critical");
+
+      const box = document.getElementById("specChecks");
+      box.innerHTML = "";
+      for (const [cls, msg] of checks) {
+        const el = document.createElement("div");
+        el.className = "finding " + cls;
+        el.textContent = msg;
+        box.appendChild(el);
+      }
+    }
+
+    document.getElementById("btnValidate").addEventListener("click", validate);
+    document.getElementById("btnGold").addEventListener("click", () => { document.getElementById("specInput").value = SAMPLES.gold; validate(); });
+    document.getElementById("btnBroken").addEventListener("click", () => { document.getElementById("specInput").value = SAMPLES.broken; validate(); });
+    document.getElementById("btnX402").addEventListener("click", () => { document.getElementById("specInput").value = SAMPLES.x402; validate(); });
+
+    document.getElementById("specInput").value = SAMPLES.gold;
+    validate();
+  </script>
+</body>
+</html>

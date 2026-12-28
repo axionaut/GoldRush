@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LLM Token Receipt &amp; Cost Calculator — Free Context-Bloat Estimator</title>
+  <meta name="description" content="Free zero-signup LLM token cost & multi-turn context-bloat calculator for Claude, GPT-4o, Gemini 2.5, and DeepSeek. See exact quadratic thread burn and retry waste instantly." />
+  <link rel="canonical" href="https://axionaut.github.io/GoldRush/tools/token-receipt.html" />
+  <link rel="stylesheet" href="tools.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="index.html"><span class="brand-mark">A</span><span>Axionaut Free Tools</span></a>
+      <nav class="nav-pills">
+        <a class="nav-pill" href="index.html">All 5 Tools</a>
+        <a class="nav-pill" href="prompt-injection-checker.html">Prompt-Injection</a>
+        <a class="nav-pill active" href="token-receipt.html">Token Receipt</a>
+        <a class="nav-pill" href="shorts-thumbnail-checker.html">Shorts Thumb QA</a>
+        <a class="nav-pill" href="evm-approval-decoder.html">EVM Decoder</a>
+        <a class="nav-pill" href="llms-txt-validator.html">llms.txt</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <span class="kicker">AI FinOps &middot; Quadratic Context Math</span>
+      <h1>LLM Token Receipt &amp; Context-Bloat Calculator</h1>
+      <p class="subtitle">Every turn in a long coding chat re-sends the entire conversation history. Quantify your exact thread cost, stale-context bloat, and monthly burn across major models — zero signup.</p>
+    </section>
+
+    <div class="grid-2">
+      <section class="card">
+        <h2>1. Configure Your AI Session</h2>
+        <div>
+          <label for="modelSelect">Model Pricing Profile ($ / 1M tokens)</label>
+          <select id="modelSelect">
+            <option value="3.00,15.00,Claude Sonnet 4">Claude Sonnet 4 ($3.00 in / $15.00 out)</option>
+            <option value="15.00,75.00,Claude Opus 4">Claude Opus 4 ($15.00 in / $75.00 out)</option>
+            <option value="2.50,10.00,GPT-4o">GPT-4o ($2.50 in / $10.00 out)</option>
+            <option value="1.10,4.40,OpenAI o3-mini">OpenAI o3-mini ($1.10 in / $4.40 out)</option>
+            <option value="1.25,10.00,Gemini 2.5 Pro">Gemini 2.5 Pro ($1.25 in / $10.00 out)</option>
+            <option value="0.15,0.60,Gemini 2.5 Flash">Gemini 2.5 Flash ($0.15 in / $0.60 out)</option>
+            <option value="0.55,2.19,DeepSeek R1">DeepSeek R1 ($0.55 in / $2.19 out)</option>
+          </select>
+        </div>
+        <div class="grid-2">
+          <div>
+            <label for="sysTokens">System + Repo Context (tokens)</label>
+            <input type="number" id="sysTokens" value="6000" min="0" step="500" />
+          </div>
+          <div>
+            <label for="turns">Turns in Thread</label>
+            <input type="number" id="turns" value="35" min="1" max="500" />
+          </div>
+          <div>
+            <label for="avgUser">Avg User Prompt / Turn (tokens)</label>
+            <input type="number" id="avgUser" value="350" min="10" step="50" />
+          </div>
+          <div>
+            <label for="avgOut">Avg Model Reply / Turn (tokens)</label>
+            <input type="number" id="avgOut" value="900" min="10" step="50" />
+          </div>
+          <div>
+            <label for="retryPct">Retry / Bug-Loop Waste (%)</label>
+            <input type="number" id="retryPct" value="25" min="0" max="90" />
+          </div>
+          <div>
+            <label for="sessionsMo">Sessions per Month</label>
+            <input type="number" id="sessionsMo" value="60" min="1" max="5000" />
+          </div>
+        </div>
+        <div class="toolbar">
+          <button class="btn btn-primary" type="button" id="btnCalc">Recalculate Receipt</button>
+          <button class="btn" type="button" id="btnCopyReceipt">Copy Markdown Receipt</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <h2>2. Live Thermal Token Receipt</h2>
+          <span class="badge badge-high" id="bloatBadge">BLOAT CHECK</span>
+        </div>
+        <div class="stat-row">
+          <div class="stat-box"><div class="stat-label">Thread Cost</div><div class="stat-value" id="valThread">$0.00</div></div>
+          <div class="stat-box"><div class="stat-label">Monthly Burn</div><div class="stat-value" id="valMonth">$0.00</div></div>
+          <div class="stat-box"><div class="stat-label">Stale-Context Waste</div><div class="stat-value" id="valWaste">$0.00</div></div>
+          <div class="stat-box"><div class="stat-label">Total Tokens / Thread</div><div class="stat-value" id="valTokens">0</div></div>
+        </div>
+        <pre class="code-block" id="receiptOut"></pre>
+      </section>
+    </div>
+
+    <section class="cta-strip">
+      <div>
+        <h3>Cut long-thread LLM spend by up to 70% with Context Compression</h3>
+        <p>Get <strong>TokenReceipt Pro</strong> (browser burn meter extension kit, 70% Context Compressor prompts &amp; client AI billing CSV exporter) or integrate our x402 APIs.</p>
+      </div>
+      <div class="toolbar">
+        <a class="btn btn-primary" href="https://axionaut.gumroad.com/l/tkuukr/LAUNCH25?utm_source=goldrush_tools&utm_medium=token_receipt&utm_campaign=hunch005" target="_blank" rel="noopener">Get TokenReceipt Pro ($6.75 w/ LAUNCH25)</a>
+        <a class="btn btn-blue" href="https://goldrush-x402-api.goldrush-axionaut.workers.dev/health" target="_blank" rel="noopener">Explore GoldRush x402 APIs</a>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>Quadratic thread-cost model &middot; 100% client-side</span>
+      <a href="index.html">&larr; Back to All 5 Free Tools</a>
+    </footer>
+  </div>
+
+  <script>
+    function calc() {
+      const [inRateStr, outRateStr, modelName] = document.getElementById("modelSelect").value.split(",");
+      const inRate = Number(inRateStr);
+      const outRate = Number(outRateStr);
+      const sys = Math.max(0, Number(document.getElementById("sysTokens").value) || 0);
+      const turns = Math.max(1, Number(document.getElementById("turns").value) || 1);
+      const avgUser = Math.max(0, Number(document.getElementById("avgUser").value) || 0);
+      const avgOut = Math.max(0, Number(document.getElementById("avgOut").value) || 0);
+      const retryPct = Math.min(90, Math.max(0, Number(document.getElementById("retryPct").value) || 0));
+      const sessions = Math.max(1, Number(document.getElementById("sessionsMo").value) || 1);
+
+      const perTurnGrowth = avgUser + avgOut;
+      // Input tokens across N turns: sum_{k=0..N-1} (sys + avgUser + k * perTurnGrowth)
+      const totalIn = turns * (sys + avgUser) + perTurnGrowth * (turns * (turns - 1) / 2);
+      const totalOut = turns * avgOut;
+      const freshOnlyIn = turns * (sys + avgUser);
+      const staleIn = Math.max(0, totalIn - freshOnlyIn);
+
+      const inputCost = (totalIn / 1e6) * inRate;
+      const outputCost = (totalOut / 1e6) * outRate;
+      const threadCost = inputCost + outputCost;
+      const retryWaste = threadCost * (retryPct / 100);
+      const staleCost = (staleIn / 1e6) * inRate;
+      const monthlyBurn = threadCost * sessions;
+      const monthlySavings = (staleCost * 0.7 + retryWaste) * sessions;
+      const bloatShare = totalIn > 0 ? Math.round((staleIn / totalIn) * 100) : 0;
+
+      document.getElementById("valThread").textContent = `$${threadCost.toFixed(3)}`;
+      document.getElementById("valMonth").textContent = `$${monthlyBurn.toFixed(2)}`;
+      document.getElementById("valWaste").textContent = `$${(staleCost + retryWaste).toFixed(3)}`;
+      document.getElementById("valTokens").textContent = `${((totalIn + totalOut) / 1000).toFixed(1)}k`;
+
+      const badge = document.getElementById("bloatBadge");
+      badge.textContent = `${bloatShare}% STALE HISTORY`;
+      badge.className = "badge " + (bloatShare >= 60 ? "badge-critical" : bloatShare >= 35 ? "badge-high" : "badge-safe");
+
+      const lines = [
+        "==========================================",
+        "       AXIONAUT LLM TOKEN RECEIPT         ",
+        "==========================================",
+        `MODEL        : ${modelName}`,
+        `TURNS        : ${turns} turns / thread`,
+        `INPUT TOKENS : ${Math.round(totalIn).toLocaleString()} (${bloatShare}% re-sent history)`,
+        `OUTPUT TOKENS: ${Math.round(totalOut).toLocaleString()}`,
+        "------------------------------------------",
+        `INPUT COST   : $${inputCost.toFixed(4)}`,
+        `OUTPUT COST  : $${outputCost.toFixed(4)}`,
+        `THREAD TOTAL : $${threadCost.toFixed(4)}`,
+        `RETRY WASTE  : $${retryWaste.toFixed(4)} (${retryPct}%)`,
+        `MONTHLY BURN : $${monthlyBurn.toFixed(2)} (${sessions} sessions)`,
+        "------------------------------------------",
+        `EST. SAVINGS W/ 70% COMPRESSION: $${monthlySavings.toFixed(2)}/mo`,
+        "=========================================="
+      ];
+      document.getElementById("receiptOut").textContent = lines.join("\n");
+    }
+
+    ["modelSelect", "sysTokens", "turns", "avgUser", "avgOut", "retryPct", "sessionsMo"].forEach(id => {
+      document.getElementById(id).addEventListener("input", calc);
+    });
+    document.getElementById("btnCalc").addEventListener("click", calc);
+    document.getElementById("btnCopyReceipt").addEventListener("click", () => {
+      navigator.clipboard.writeText("```\n" + document.getElementById("receiptOut").textContent + "\n```");
+    });
+    calc();
+  </script>
+</body>
+</html>

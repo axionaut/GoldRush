@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EVM Token Approval &amp; Drainer Risk Decoder — Free Calldata &amp; Permit2 Guard</title>
+  <meta name="description" content="Decode raw ERC-20/721 calldata (approve, setApprovalForAll, permit) or EIP-712 Permit2 JSON offline. Instantly spot unlimited uint256.max approvals and wallet drainer signatures." />
+  <link rel="canonical" href="https://axionaut.github.io/GoldRush/tools/evm-approval-decoder.html" />
+  <link rel="stylesheet" href="tools.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="index.html"><span class="brand-mark">A</span><span>Axionaut Free Tools</span></a>
+      <nav class="nav-pills">
+        <a class="nav-pill" href="index.html">All 5 Tools</a>
+        <a class="nav-pill" href="prompt-injection-checker.html">Prompt-Injection</a>
+        <a class="nav-pill" href="token-receipt.html">Token Receipt</a>
+        <a class="nav-pill" href="shorts-thumbnail-checker.html">Shorts Thumb QA</a>
+        <a class="nav-pill active" href="evm-approval-decoder.html">EVM Decoder</a>
+        <a class="nav-pill" href="llms-txt-validator.html">llms.txt</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <span class="kicker">Web3 Signing Firewall &middot; Offline Calldata &amp; EIP-712</span>
+      <h1>EVM Token Approval &amp; Drainer Risk Decoder</h1>
+      <p class="subtitle">Never blind-sign an approval. Paste raw hex calldata (<code>0x095ea7b3...</code>, <code>0xa22cb465...</code>) or an EIP-712 <code>Permit</code> / <code>Permit2</code> JSON payload to decode spender, allowance cap, and drainer risk locally.</p>
+    </section>
+
+    <div class="grid-2">
+      <section class="card">
+        <h2>1. Paste Hex Calldata or EIP-712 Permit JSON</h2>
+        <div class="toolbar">
+          <button class="btn btn-primary" type="button" id="btnDecode">Decode Payload</button>
+          <button class="btn" type="button" id="btnUnlimited">Unlimited ERC-20 Approve</button>
+          <button class="btn" type="button" id="btnSetAll">NFT setApprovalForAll</button>
+          <button class="btn" type="button" id="btnPermit2">Permit2 JSON</button>
+          <button class="btn btn-green" type="button" id="btnSafe">Bounded 50 USDC</button>
+        </div>
+        <textarea id="evmInput" spellcheck="false" placeholder="Paste 0x... calldata or EIP-712 JSON..."></textarea>
+      </section>
+
+      <section class="card">
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <h2>2. Decoded Risk Analysis</h2>
+          <span class="badge badge-info" id="evmBadge">WAITING</span>
+        </div>
+        <div class="stat-row">
+          <div class="stat-box"><div class="stat-label">Method</div><div class="stat-value" id="evmMethod" style="font-size:16px;">—</div></div>
+          <div class="stat-box"><div class="stat-label">Allowance / Scope</div><div class="stat-value" id="evmScope" style="font-size:16px;">—</div></div>
+        </div>
+        <div id="evmDetails" style="display:flex;flex-direction:column;gap:8px;"></div>
+      </section>
+    </div>
+
+    <section class="cta-strip">
+      <div>
+        <h3>Add automated pre-sign drainer checks to your agent wallet or dApp</h3>
+        <p>Run <strong>SkillShield Pro</strong> locally on Solidity/Clarity repos or call our Base USDC x402 endpoints (<code>POST /v1/tx-sign-guard</code> &amp; <code>/v1/wallet-approvals</code>) for live on-chain spender reputation.</p>
+      </div>
+      <div class="toolbar">
+        <a class="btn btn-primary" href="https://axionaut.gumroad.com/l/amyws/LAUNCH25?utm_source=goldrush_tools&utm_medium=evm_decoder&utm_campaign=hunch005" target="_blank" rel="noopener">Get SkillShield Pro ($14.25 w/ LAUNCH25)</a>
+        <a class="btn btn-blue" href="https://goldrush-x402-api.goldrush-axionaut.workers.dev/health" target="_blank" rel="noopener">x402 API: /v1/tx-sign-guard ($0.05)</a>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>100% offline BigInt ABI decoder &middot; Never enter private keys</span>
+      <a href="index.html">&larr; Back to All 5 Free Tools</a>
+    </footer>
+  </div>
+
+  <script>
+    const MAX_UINT256 = (1n << 256n) - 1n;
+    const HUGE_THRESHOLD = 1n << 200n;
+
+    const PRESETS = {
+      unlimited: "0x095ea7b3000000000000000000000000deadbeef0000000000000000000000000000bad1ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      setAll: "0xa22cb465000000000000000000000000deadbeef0000000000000000000000000000bad10000000000000000000000000000000000000000000000000000000000000001",
+      permit2: JSON.stringify({
+        primaryType: "PermitSingle",
+        domain: { name: "Permit2", chainId: 8453 },
+        message: {
+          details: { token: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", amount: "1461501637330902918203684832716283019655932542975", expiration: "281474976710655" },
+          spender: "0xDeAdBeEf0000000000000000000000000000bAd1",
+          sigDeadline: "1999999999"
+        }
+      }, null, 2),
+      safe: "0x095ea7b3000000000000000000000000111111125421ca6dc452d289314280a0f8842a650000000000000000000000000000000000000000000000000000000002faf080"
+    };
+
+    function wordToAddress(wordHex) {
+      return "0x" + wordHex.slice(24, 64);
+    }
+
+    function decode() {
+      const raw = (document.getElementById("evmInput").value || "").trim();
+      const details = document.getElementById("evmDetails");
+      const badge = document.getElementById("evmBadge");
+      details.innerHTML = "";
+
+      if (raw.startsWith("{")) {
+        try {
+          const obj = JSON.parse(raw);
+          const msg = obj.message || obj;
+          const spender = msg.spender || (msg.details && msg.details.spender) || "Unknown";
+          const amountStr = String(msg.value ?? (msg.details && msg.details.amount) ?? "0");
+          const amt = BigInt(amountStr);
+          const unlimited = amt >= (1n << 150n);
+          document.getElementById("evmMethod").textContent = obj.primaryType || "EIP-712 Permit";
+          document.getElementById("evmScope").textContent = unlimited ? "UNLIMITED" : amountStr;
+          badge.textContent = unlimited ? "CRITICAL DRAINER RISK" : "BOUNDED PERMIT";
+          badge.className = "badge " + (unlimited ? "badge-critical" : "badge-safe");
+          details.innerHTML = `
+            <div class="finding ${unlimited ? "" : "ok"}">
+              <strong>Spender:</strong> <code>${spender}</code><br/>
+              <strong>Allowance:</strong> <code>${unlimited ? "MAX / UNLIMITED (" + amountStr + ")" : amountStr + " base units"}</code><br/>
+              <strong>Assessment:</strong> ${unlimited ? "Off-chain Permit signature grants unlimited token spend without a gas tx. Verify spender contract before signing." : "Bounded allowance amount."}
+            </div>`;
+          return;
+        } catch (err) {
+          badge.textContent = "INVALID JSON";
+          badge.className = "badge badge-high";
+          details.innerHTML = `<div class="finding warn">JSON parse error: ${err.message}</div>`;
+          return;
+        }
+      }
+
+      const hex = raw.toLowerCase().replace(/^0x/, "").replace(/\s+/g, "");
+      if (!/^[0-9a-f]{8,}$/.test(hex)) {
+        badge.textContent = "INVALID HEX";
+        badge.className = "badge badge-high";
+        details.innerHTML = `<div class="finding warn">Enter valid 0x hex calldata (min 4-byte selector) or EIP-712 JSON.</div>`;
+        return;
+      }
+
+      const sel = "0x" + hex.slice(0, 8);
+      const w1 = hex.slice(8, 72);
+      const w2 = hex.slice(72, 136);
+
+      if (sel === "0x095ea7b3" || sel === "0x39509351") {
+        const fn = sel === "0x095ea7b3" ? "approve(address,uint256)" : "increaseAllowance(address,uint256)";
+        const spender = wordToAddress(w1);
+        const amount = w2.length === 64 ? BigInt("0x" + w2) : 0n;
+        const isMax = amount === MAX_UINT256 || amount >= HUGE_THRESHOLD;
+        document.getElementById("evmMethod").textContent = fn;
+        document.getElementById("evmScope").textContent = isMax ? "UNLIMITED (uint256.max)" : amount.toString();
+        badge.textContent = isMax ? "CRITICAL UNLIMITED" : "BOUNDED APPROVE";
+        badge.className = "badge " + (isMax ? "badge-critical" : "badge-safe");
+        details.innerHTML = `
+          <div class="finding ${isMax ? "" : "ok"}">
+            <strong>Selector:</strong> <code>${sel}</code> (${fn})<br/>
+            <strong>Spender:</strong> <code>${spender}</code><br/>
+            <strong>Raw Amount:</strong> <code>${amount.toString()}</code> (${(Number(amount) / 1e6).toFixed(2)} if 6-decimal USDC)<br/>
+            <strong>Verdict:</strong> ${isMax ? "DANGER — Unlimited approval allows the spender to drain 100% of this token balance now and in the future. Cap allowance to the exact swap amount." : "Bounded approval — verify spender address matches the intended router."}
+          </div>`;
+      } else if (sel === "0xa22cb465") {
+        const operator = wordToAddress(w1);
+        const approved = w2.length === 64 ? BigInt("0x" + w2) !== 0n : false;
+        document.getElementById("evmMethod").textContent = "setApprovalForAll(address,bool)";
+        document.getElementById("evmScope").textContent = approved ? "ALL NFTs APPROVED" : "REVOKED (false)";
+        badge.textContent = approved ? "CRITICAL NFT DRAINER" : "SAFE REVOKE";
+        badge.className = "badge " + (approved ? "badge-critical" : "badge-safe");
+        details.innerHTML = `
+          <div class="finding ${approved ? "" : "ok"}">
+            <strong>Operator:</strong> <code>${operator}</code><br/>
+            <strong>Approved:</strong> <code>${approved}</code><br/>
+            <strong>Verdict:</strong> ${approved ? "CRITICAL — Grants operator permission to transfer EVERY NFT in this collection out of your wallet." : "Revoking operator approval — safe."}
+          </div>`;
+      } else {
+        document.getElementById("evmMethod").textContent = sel;
+        document.getElementById("evmScope").textContent = `${hex.length / 2} bytes`;
+        badge.textContent = "UNKNOWN SELECTOR";
+        badge.className = "badge badge-high";
+        details.innerHTML = `<div class="finding warn">Custom or unrecognized 4-byte selector <code>${sel}</code>. Use <code>POST /v1/tx-sign-guard</code> on GoldRush x402 API for full simulation &amp; ABI lookup.</div>`;
+      }
+    }
+
+    document.getElementById("btnDecode").addEventListener("click", decode);
+    document.getElementById("btnUnlimited").addEventListener("click", () => { document.getElementById("evmInput").value = PRESETS.unlimited; decode(); });
+    document.getElementById("btnSetAll").addEventListener("click", () => { document.getElementById("evmInput").value = PRESETS.setAll; decode(); });
+    document.getElementById("btnPermit2").addEventListener("click", () => { document.getElementById("evmInput").value = PRESETS.permit2; decode(); });
+    document.getElementById("btnSafe").addEventListener("click", () => { document.getElementById("evmInput").value = PRESETS.safe; decode(); });
+
+    document.getElementById("evmInput").value = PRESETS.unlimited;
+    decode();
+  </script>
+</body>
+</html>
