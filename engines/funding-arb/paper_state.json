@@ -1,35 +1,21 @@
 {
   "started_at": "2026-12-05T06:05:02Z",
-  "last_updated": "2026-12-28T08:17:35Z",
+  "last_updated": "2026-12-28T10:12:13Z",
   "initial_capital_usd": 10000.0,
-  "equity_usd": 10396.9701,
-  "realized_funding_usd": 396.9701,
+  "equity_usd": 10397.2184,
+  "realized_funding_usd": 397.2184,
   "positions": [
     {
-      "symbol": "RUNE-PERP",
-      "asset": "RUNE",
+      "symbol": "VVV-PERP",
+      "asset": "VVV",
       "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 5198.49,
-      "apy_pct": 182.75,
+      "notional_usd": 10397.22,
+      "apy_pct": 29.95,
       "accrued_usd": 0.0,
-      "opened_at": "2026-12-28T08:17:35Z"
-    },
-    {
-      "symbol": "XTEN-PERP",
-      "asset": "XTEN",
-      "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 5198.49,
-      "apy_pct": 55.18,
-      "accrued_usd": 0.0,
-      "opened_at": "2026-12-28T08:17:35Z"
+      "opened_at": "2026-12-28T10:12:13Z"
     }
   ],
   "history": [
-    {
-      "timestamp": "2026-12-24T06:19:37Z",
-      "equity_usd": 10321.2001,
-      "accrued_tick_usd": 0.5523
-    },
     {
       "timestamp": "2026-12-24T08:15:04Z",
       "equity_usd": 10323.0338,
@@ -274,6 +260,11 @@
       "timestamp": "2026-12-28T08:17:35Z",
       "equity_usd": 10396.9701,
       "accrued_tick_usd": 0.2379
+    },
+    {
+      "timestamp": "2026-12-28T10:12:13Z",
+      "equity_usd": 10397.2184,
+      "accrued_tick_usd": 0.2483
     }
   ]
 }
