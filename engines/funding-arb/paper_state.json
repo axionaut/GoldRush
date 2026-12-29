@@ -1,26 +1,21 @@
 {
   "started_at": "2026-12-05T06:05:02Z",
-  "last_updated": "2026-12-29T12:16:28Z",
+  "last_updated": "2026-12-29T14:12:21Z",
   "initial_capital_usd": 10000.0,
-  "equity_usd": 10408.9236,
-  "realized_funding_usd": 408.9236,
+  "equity_usd": 10409.1749,
+  "realized_funding_usd": 409.1749,
   "positions": [
     {
-      "symbol": "RUNE-PERP",
-      "asset": "RUNE",
+      "symbol": "SAGA-PERP",
+      "asset": "SAGA",
       "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 10408.92,
-      "apy_pct": 37.27,
-      "accrued_usd": 5.8087,
-      "opened_at": "2026-12-29T12:16:28Z"
+      "notional_usd": 10409.17,
+      "apy_pct": 306.08,
+      "accrued_usd": 0.0,
+      "opened_at": "2026-12-29T14:12:21Z"
     }
   ],
   "history": [
-    {
-      "timestamp": "2026-12-25T10:11:20Z",
-      "equity_usd": 10342.0078,
-      "accrued_tick_usd": 0.3961
-    },
     {
       "timestamp": "2026-12-25T12:15:47Z",
       "equity_usd": 10342.276,
@@ -265,6 +260,11 @@
       "timestamp": "2026-12-29T12:16:28Z",
       "equity_usd": 10408.9236,
       "accrued_tick_usd": 0.9247
+    },
+    {
+      "timestamp": "2026-12-29T14:12:21Z",
+      "equity_usd": 10409.1749,
+      "accrued_tick_usd": 0.2513
     }
   ]
 }
