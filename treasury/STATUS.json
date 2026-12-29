@@ -1,42 +1,42 @@
 {
-  "generated_at": "2026-12-29T06:19:58Z",
+  "generated_at": "2026-12-29T08:15:32Z",
   "ledger_updated_at": "2026-12-05T03:51:06Z",
   "active_task": "Task #1 (1.0 BTC)",
   "target_btc": 1.0,
   "target_sats": 100000000,
-  "btc_price_usd": 48956.89,
+  "btc_price_usd": 48414.72,
   "price_source": "coinbase",
-  "usd_inr_rate": 93.62,
+  "usd_inr_rate": 93.56,
   "fx_source": "coinbase",
   "totals": {
     "btc": 0.0,
     "sats": 0,
     "usd": 0.0,
     "inr": 0.0,
-    "usdc": 0.064
+    "usdc": 0.066
   },
   "combined": {
-    "btc_equivalent": 1.31e-06,
-    "sats_equivalent": 131,
-    "usd_equivalent": 0.064,
-    "inr_equivalent": 5.99,
-    "remaining_btc": 0.99999869,
-    "remaining_sats": 99999869,
+    "btc_equivalent": 1.36e-06,
+    "sats_equivalent": 136,
+    "usd_equivalent": 0.066,
+    "inr_equivalent": 6.18,
+    "remaining_btc": 0.99999864,
+    "remaining_sats": 99999864,
     "progress_percent": 0.0001
   },
   "onchain_base_usdc": {
     "address": "0x57c566173084465f10EeBcf89834D38cF42F8731",
-    "balance": 0.064,
+    "balance": 0.066,
     "source": "base_rpc",
     "explorer_url": "https://basescan.org/address/0x57c566173084465f10EeBcf89834D38cF42F8731#tokentxns",
     "revenue_breakdown": {
-      "total_recorded_usdc": 0.064,
+      "total_recorded_usdc": 0.066,
       "verification_probes_usdc": 0.014,
-      "external_sales_usdc": 0.05,
+      "external_sales_usdc": 0.052,
       "unattributed_usdc": 0.0,
-      "tx_count": 55,
+      "tx_count": 57,
       "verification_probe_count": 10,
-      "external_sale_count": 45
+      "external_sale_count": 47
     }
   },
   "entry_count": 0,
@@ -44,6 +44,34 @@
   "by_rail": {},
   "recent_entries": [],
   "recent_transactions": [
+    {
+      "tx_hash": "0xe0b1a67f48818632d40a426007f40d45bef3e8e9574c73252689ca6706031cf1",
+      "timestamp_utc": "2026-12-29T08:12:18Z",
+      "block_number": 76707815,
+      "amount_usdc": 0.001,
+      "route": "Base USDC x402",
+      "payer": "0x6f890cc63aa57da9695528c9f5e3434897b32b8e",
+      "category": "external_buyer",
+      "source_label": "External x402 Buyer",
+      "facilitator": "Base USDC Transfer",
+      "network": "eip155:8453",
+      "explorer_url": "https://basescan.org/tx/0xe0b1a67f48818632d40a426007f40d45bef3e8e9574c73252689ca6706031cf1",
+      "note": "Detected automatically via Base RPC USDC Transfer log"
+    },
+    {
+      "tx_hash": "0x26b5e84edafedc28d9db5598dda4c691896475736e68c81c01281b4b622cfdcd",
+      "timestamp_utc": "2026-12-29T07:34:36Z",
+      "block_number": 76696502,
+      "amount_usdc": 0.001,
+      "route": "Base USDC x402",
+      "payer": "0x6f890cc63aa57da9695528c9f5e3434897b32b8e",
+      "category": "external_buyer",
+      "source_label": "External x402 Buyer",
+      "facilitator": "Base USDC Transfer",
+      "network": "eip155:8453",
+      "explorer_url": "https://basescan.org/tx/0x26b5e84edafedc28d9db5598dda4c691896475736e68c81c01281b4b622cfdcd",
+      "note": "Detected automatically via Base RPC USDC Transfer log"
+    },
     {
       "tx_hash": "0xd2f9cfc3ccb53d63e9b9739cc6d068c5bd3d107f11350d2ec0b902df6c10e799",
       "timestamp_utc": "2026-12-29T05:18:46Z",
@@ -714,34 +742,6 @@
       "facilitator": "PayAI Facilitator",
       "network": "eip155:8453",
       "explorer_url": "https://basescan.org/tx/0xb13ebc6c4ab840802eb4d1effe17fd985600be1fa22ec66d845114d449ef1941",
-      "note": "PayAPI Market live listing verification payment"
-    },
-    {
-      "tx_hash": "0x0532642daa8d24368d566374a4c42939c2b2ed0aa3cae7014545980af3ebf2dd",
-      "timestamp_utc": "2026-12-06T15:47:26Z",
-      "block_number": 66908356,
-      "amount_usdc": 0.001,
-      "route": "/v1/dex-screener",
-      "payer": "0x171d8021b98c53dcbb3c9c30cbbbeb1b01850fca",
-      "category": "verification_probe",
-      "source_label": "PayAPI Market Verification",
-      "facilitator": "PayAI Facilitator",
-      "network": "eip155:8453",
-      "explorer_url": "https://basescan.org/tx/0x0532642daa8d24368d566374a4c42939c2b2ed0aa3cae7014545980af3ebf2dd",
-      "note": "PayAPI Market live listing verification payment"
-    },
-    {
-      "tx_hash": "0xfb1081b568faff5decb310400633d398e8444ab3bc39bde7864f386248d92c0a",
-      "timestamp_utc": "2026-12-06T15:47:19Z",
-      "block_number": 66908317,
-      "amount_usdc": 0.002,
-      "route": "/v1/web-markdown",
-      "payer": "0x171d8021b98c53dcbb3c9c30cbbbeb1b01850fca",
-      "category": "verification_probe",
-      "source_label": "PayAPI Market Verification",
-      "facilitator": "PayAI Facilitator",
-      "network": "eip155:8453",
-      "explorer_url": "https://basescan.org/tx/0xfb1081b568faff5decb310400633d398e8444ab3bc39bde7864f386248d92c0a",
       "note": "PayAPI Market live listing verification payment"
     }
   ]
