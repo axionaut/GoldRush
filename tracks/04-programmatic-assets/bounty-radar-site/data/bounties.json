@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-12-29T06:18:45Z",
-  "updated_at_display": "2026-12-29 06:18 UTC",
+  "updated_at": "2026-12-29T12:14:52Z",
+  "updated_at_display": "2026-12-29 12:14 UTC",
   "source": "live_bounties.json",
   "stats": {
-    "total_active_prize_pool_usd": 316250.51,
+    "total_active_prize_pool_usd": 316140.01,
     "hackathon_pool_usd": 235000,
-    "bounty_pool_usd": 81250.51,
-    "live_bounties_count": 52,
+    "bounty_pool_usd": 81140.01,
+    "live_bounties_count": 51,
     "hackathons_count": 5,
     "algora_count": 30,
-    "crypto_count": 21,
-    "github_count": 52
+    "crypto_count": 20,
+    "github_count": 51
   },
   "hackathons": [
     {
@@ -503,54 +503,22 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-bda14268c789",
+      "id": "bounty-529c004207f9",
       "type": "bounty",
-      "repo": "claude-builders-bounty/claude-builders-bounty",
-      "title": "[BOUNTY $150] AGENT: Claude Code sub-agent that reviews a PR and posts a structured comment",
-      "reward": "$150",
-      "reward_usd": 150.0,
+      "repo": "webdriverio/webdriverio",
+      "title": "[Bounty Proposal][Docs] Arabic (ar) README (README.ar.md) \u2014 US$100",
+      "reward": "$100",
+      "reward_usd": 100.0,
       "labels": [
-        "bounty",
-        "agent"
+        "Docs \ud83d\udcd6",
+        "Needs Triaging \u23f3"
       ],
-      "categories": [
-        "github"
-      ],
-      "platform": "Opire",
-      "updated": "2026-12-29",
-      "url": "https://github.com/claude-builders-bounty/claude-builders-bounty/issues/4",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-ae3e981e481d",
-      "type": "bounty",
-      "repo": "firecrawl/firecrawl",
-      "title": "[Bounty Proposal $100] Python example: changelog watcher \u2014 scrape a releases page, diff vs snapshot, emit a Markdown digest",
-      "reward": "$100",
-      "reward_usd": 100.0,
-      "labels": [],
       "categories": [
         "github"
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-29",
-      "url": "https://github.com/firecrawl/firecrawl/issues/6780",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-694c98ddf469",
-      "type": "bounty",
-      "repo": "nick-transition/fitapp",
-      "title": "[Bounty Proposal] Session volume + guarded estimated-1RM pure utility with tests (S, $100)",
-      "reward": "$100",
-      "reward_usd": 100.0,
-      "labels": [],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-29",
-      "url": "https://github.com/nick-transition/fitapp/issues/345",
+      "url": "https://github.com/webdriverio/webdriverio/issues/16720",
       "source": "live_bounties.json"
     },
     {
@@ -571,6 +539,75 @@
       "platform": "Algora",
       "updated": "2026-12-28",
       "url": "https://github.com/javelin-anticheat/py-workedtask/issues/4",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-4636455438cd",
+      "type": "bounty",
+      "repo": "yuzzihe/tongxin-hotel-lock-integration",
+      "title": "[$80 bounty] Kamra + Tongxin: checkout and card return integration",
+      "reward": "$80",
+      "reward_usd": 80.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-29",
+      "url": "https://github.com/yuzzihe/tongxin-hotel-lock-integration/issues/7",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-ab3d03e47ba5",
+      "type": "bounty",
+      "repo": "calcom/cal.diy",
+      "title": "[Bounty Proposal][Docs] Simplified Chinese README \u2014 US$75",
+      "reward": "$75",
+      "reward_usd": 75.0,
+      "labels": [
+        "\u2728 feature",
+        "\ud83d\udea8 needs approval"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-29",
+      "url": "https://github.com/calcom/cal.diy/issues/30838",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-d8e5d127818f",
+      "type": "bounty",
+      "repo": "CapSoftware/Cap",
+      "title": "[Bounty Proposal][Docs] Simplified Chinese (zh-CN) CONTRIBUTING guide \u2014 US$75",
+      "reward": "$75",
+      "reward_usd": 75.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-29",
+      "url": "https://github.com/CapSoftware/Cap/issues/6504",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-f384fff04648",
+      "type": "bounty",
+      "repo": "comet-ml/opik",
+      "title": "[Bounty Proposal] Example: Kimi/Qwen tracing integration \u2014 US$60",
+      "reward": "$60",
+      "reward_usd": 60.0,
+      "labels": [
+        "enhancement"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-29",
+      "url": "https://github.com/comet-ml/opik/issues/10908",
       "source": "live_bounties.json"
     },
     {
@@ -608,25 +645,6 @@
       "platform": "Algora",
       "updated": "2026-12-29",
       "url": "https://github.com/arakoodev/EdgeChains/issues/290",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-3b6c431cb635",
-      "type": "bounty",
-      "repo": "Arrow-air/website",
-      "title": "[Bounty Proposal][Engineering] Bounty-form preflight validator: catch dropped/malformed bounties before sync \u2014 50 USDC",
-      "reward": "$50",
-      "reward_usd": 50.0,
-      "labels": [
-        "bounty:proposed"
-      ],
-      "categories": [
-        "github",
-        "crypto"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-29",
-      "url": "https://github.com/Arrow-air/website/issues/337",
       "source": "live_bounties.json"
     },
     {
@@ -670,23 +688,6 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-90fab91ebced",
-      "type": "bounty",
-      "repo": "hummingbot/hummingbot",
-      "title": "[Bounty Proposal][Docs] Japanese (ja) README (README.ja.md) \u2014 $30 USDC fixed",
-      "reward": "$30",
-      "reward_usd": 30.0,
-      "labels": [],
-      "categories": [
-        "github",
-        "crypto"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-29",
-      "url": "https://github.com/hummingbot/hummingbot/issues/8693",
-      "source": "live_bounties.json"
-    },
-    {
       "id": "bounty-e2ad51943031",
       "type": "bounty",
       "repo": "arakoodev/EdgeChains",
@@ -706,14 +707,14 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-461bd3f672f7",
+      "id": "bounty-c8d501c9f2a1",
       "type": "bounty",
-      "repo": "documenso/documenso",
-      "title": "[Bounty Proposal][Docs] Japanese (ja) README (README.ja.md) \u2014 $25 USDC fixed",
+      "repo": "siccfo/sic-escrow",
+      "title": "Bounty P1 (25 USDC): Public integration of sic-escrow-mcp with a popular agent framework",
       "reward": "$25",
       "reward_usd": 25.0,
       "labels": [
-        "status: triage"
+        "bounty"
       ],
       "categories": [
         "github",
@@ -721,43 +722,7 @@
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-29",
-      "url": "https://github.com/documenso/documenso/issues/3741",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-448bed52eb13",
-      "type": "bounty",
-      "repo": "freedom-winds/BountyScout",
-      "title": "\ud83c\udfaf Bounty Alert: 16 New Opportunityies found",
-      "reward": "$25",
-      "reward_usd": 25.0,
-      "labels": [
-        "bounty-alert"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-29",
-      "url": "https://github.com/freedom-winds/BountyScout/issues/1555",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-f5379b4b4d63",
-      "type": "bounty",
-      "repo": "bad-antics/lateralus-lang",
-      "title": "[bounty] Python port to Lateralus for the egg-drop puzzle",
-      "reward": "$25",
-      "reward_usd": 25.0,
-      "labels": [
-        "enhancement"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-29",
-      "url": "https://github.com/bad-antics/lateralus-lang/issues/3319",
+      "url": "https://github.com/siccfo/sic-escrow/issues/111",
       "source": "live_bounties.json"
     },
     {
@@ -839,22 +804,6 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-d69e765ba0e3",
-      "type": "bounty",
-      "repo": "bad-antics/lateralus-lang",
-      "title": "[bounty] Reusing LateralusProfiler attributes the first file's calls to the second file",
-      "reward": "$10",
-      "reward_usd": 10.0,
-      "labels": [],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-29",
-      "url": "https://github.com/bad-antics/lateralus-lang/issues/3224",
-      "source": "live_bounties.json"
-    },
-    {
       "id": "bounty-b8e18b08044d",
       "type": "bounty",
       "repo": "speakers-in-tech/conference-data",
@@ -893,27 +842,6 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-4427f259b87a",
-      "type": "bounty",
-      "repo": "CodyTseng/jumble",
-      "title": "synchronization between two jumble pages without needing to refresh the page",
-      "reward": "10,000 sats",
-      "reward_usd": 10.0,
-      "labels": [
-        "type:enhancement",
-        "status:todo",
-        "priority:P2"
-      ],
-      "categories": [
-        "github",
-        "crypto"
-      ],
-      "platform": "Lightning",
-      "updated": "2026-11-16",
-      "url": "https://github.com/CodyTseng/jumble/issues/112",
-      "source": "live_bounties.json"
-    },
-    {
       "id": "bounty-75e6e6300998",
       "type": "bounty",
       "repo": "PG-AGI/toingg-jarvis",
@@ -937,67 +865,123 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-31b45e3f2b3d",
+      "id": "bounty-ddeaa531e355",
       "type": "bounty",
-      "repo": "Pinchloaf/compute-on-demand-mainnet",
-      "title": "Bounty: Try Compute on Demand Free \u2014 Starter Credit + $0.50 Host Bounty on Base Mainnet ($10 Pool)",
-      "reward": "$0.50",
-      "reward_usd": 0.5,
-      "labels": [],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-29",
-      "url": "https://github.com/Pinchloaf/compute-on-demand-mainnet/issues/16",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-fcbb41aa534b",
-      "type": "bounty",
-      "repo": "sunlabuiuc/PyHealth",
-      "title": "Bounty board",
+      "repo": "Scottcjn/rustchain-bounties",
+      "title": "[BOUNTY] Ongoing Bug Bounty Program \u2014 Find Bugs, Earn RTC (133 RTC Pool)",
       "reward": "Unspecified",
       "reward_usd": 0.0,
-      "labels": [],
+      "labels": [
+        "bug",
+        "bounty",
+        "open"
+      ],
       "categories": [
         "github"
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-29",
-      "url": "https://github.com/sunlabuiuc/PyHealth/issues/1489",
+      "url": "https://github.com/Scottcjn/rustchain-bounties/issues/71",
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-accdb07f1c4f",
+      "id": "bounty-58a09d0620a8",
       "type": "bounty",
-      "repo": "bad-antics/lateralus-lang",
-      "title": "[bounty] benchmark-ingest",
+      "repo": "gundarev/BountyScout",
+      "title": "\ud83c\udfaf Bounty Alert: 13 New Opportunityies found",
       "reward": "Unspecified",
       "reward_usd": 0.0,
-      "labels": [],
+      "labels": [
+        "bounty-alert"
+      ],
       "categories": [
         "github"
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-29",
-      "url": "https://github.com/bad-antics/lateralus-lang/issues/3242",
+      "url": "https://github.com/gundarev/BountyScout/issues/5",
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-ad57609f63e2",
+      "id": "bounty-0b2bf39ffba8",
+      "type": "bounty",
+      "repo": "tari-project/special_contributions",
+      "title": "Security report: tari-ootle full Accounts Credit Unspendable SpendAuthorization::Script and Reclaimable SpendAuthorization::KeyAndScript Stealth UTXOs as Confirmed Spendable Balance (GHSA-8373-44wj-v7f6)",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "retro-bounty",
+        "bounty-L"
+      ],
+      "categories": [
+        "github",
+        "crypto"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-29",
+      "url": "https://github.com/tari-project/special_contributions/issues/843",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-a45c2de37128",
       "type": "bounty",
       "repo": "Solizardking/Crust",
-      "title": "[CUDA \u00d7 Crust bounty] CUDA-04: Crust-to-GPU research bridge (0.25 SOL)",
+      "title": "[Crust DeFAI bounty] DEFAI-05: Human-controlled Devnet Studio workflow (0.25 SOL)",
       "reward": "Unspecified",
       "reward_usd": 0.0,
-      "labels": [],
+      "labels": [
+        "bounty"
+      ],
       "categories": [
         "github"
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-29",
-      "url": "https://github.com/Solizardking/Crust/issues/366",
+      "url": "https://github.com/Solizardking/Crust/issues/815",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-6cab7d3003f5",
+      "type": "bounty",
+      "repo": "Scottcjn/rustchain-bounties",
+      "title": "[BOUNTY: 10 RTC] Fix rustchain.org install script \u2014 wrong paths + macOS crash (Rustchain#7975), shellcheck-clean",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "bug",
+        "bounty",
+        "open",
+        "standard"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-29",
+      "url": "https://github.com/Scottcjn/rustchain-bounties/issues/16251",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-739466057c0e",
+      "type": "bounty",
+      "repo": "zoo-apps/papers",
+      "title": "Thinking Chains: proof-carrying research execution (canonical receipt)",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "help wanted",
+        "bounty",
+        "flagship",
+        "p0",
+        "research",
+        "thinking-chains"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-29",
+      "url": "https://github.com/zoo-apps/papers/issues/7",
       "source": "live_bounties.json"
     },
     {
@@ -1111,6 +1095,27 @@
       "platform": "Algora",
       "updated": "2026-12-05",
       "url": "https://github.com/anatolykoptev/go-job/issues/348",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-4427f259b87a",
+      "type": "bounty",
+      "repo": "CodyTseng/jumble",
+      "title": "synchronization between two jumble pages without needing to refresh the page",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "type:enhancement",
+        "status:todo",
+        "priority:P2"
+      ],
+      "categories": [
+        "github",
+        "crypto"
+      ],
+      "platform": "Lightning",
+      "updated": "2026-11-16",
+      "url": "https://github.com/CodyTseng/jumble/issues/112",
       "source": "live_bounties.json"
     },
     {
