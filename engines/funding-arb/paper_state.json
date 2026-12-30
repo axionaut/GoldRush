@@ -1,44 +1,39 @@
 {
   "started_at": "2026-12-05T06:05:02Z",
-  "last_updated": "2026-12-30T12:15:50Z",
+  "last_updated": "2026-12-30T14:12:21Z",
   "initial_capital_usd": 10000.0,
-  "equity_usd": 10434.1079,
-  "realized_funding_usd": 434.1079,
+  "equity_usd": 10435.9426,
+  "realized_funding_usd": 435.9426,
   "positions": [
-    {
-      "symbol": "XTEN-PERP",
-      "asset": "XTEN",
-      "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 3478.04,
-      "apy_pct": 715.64,
-      "accrued_usd": 0.0,
-      "opened_at": "2026-12-30T12:15:50Z"
-    },
     {
       "symbol": "INIT-PERP",
       "asset": "INIT",
       "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 3478.04,
-      "apy_pct": 192.14,
-      "accrued_usd": 1.5822,
-      "opened_at": "2026-12-30T12:15:50Z"
+      "notional_usd": 3478.65,
+      "apy_pct": 143.83,
+      "accrued_usd": 2.6912,
+      "opened_at": "2026-12-30T14:12:21Z"
     },
     {
-      "symbol": "MEGA-PERP",
-      "asset": "MEGA",
+      "symbol": "USELESS-PERP",
+      "asset": "USELESS",
       "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 3478.04,
-      "apy_pct": 83.17,
+      "notional_usd": 3478.65,
+      "apy_pct": 58.34,
       "accrued_usd": 0.0,
-      "opened_at": "2026-12-30T12:15:50Z"
+      "opened_at": "2026-12-30T14:12:21Z"
+    },
+    {
+      "symbol": "MNT-PERP",
+      "asset": "MNT",
+      "venue": "Hyperliquid (Zero-KYC DEX)",
+      "notional_usd": 3478.65,
+      "apy_pct": 42.85,
+      "accrued_usd": 0.0,
+      "opened_at": "2026-12-30T14:12:21Z"
     }
   ],
   "history": [
-    {
-      "timestamp": "2026-12-26T10:10:15Z",
-      "equity_usd": 10348.8339,
-      "accrued_tick_usd": 0.9666
-    },
     {
       "timestamp": "2026-12-26T12:14:42Z",
       "equity_usd": 10349.1092,
@@ -283,6 +278,11 @@
       "timestamp": "2026-12-30T12:15:50Z",
       "equity_usd": 10434.1079,
       "accrued_tick_usd": 1.7625
+    },
+    {
+      "timestamp": "2026-12-30T14:12:21Z",
+      "equity_usd": 10435.9426,
+      "accrued_tick_usd": 1.8347
     }
   ]
 }
