@@ -1,44 +1,39 @@
 {
   "started_at": "2026-12-05T06:05:02Z",
-  "last_updated": "2026-12-30T14:12:21Z",
+  "last_updated": "2026-12-30T16:12:26Z",
   "initial_capital_usd": 10000.0,
-  "equity_usd": 10435.9426,
-  "realized_funding_usd": 435.9426,
+  "equity_usd": 10441.8887,
+  "realized_funding_usd": 441.8887,
   "positions": [
     {
       "symbol": "INIT-PERP",
       "asset": "INIT",
       "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 3478.65,
-      "apy_pct": 143.83,
-      "accrued_usd": 2.6912,
-      "opened_at": "2026-12-30T14:12:21Z"
+      "notional_usd": 3480.63,
+      "apy_pct": 721.27,
+      "accrued_usd": 8.4241,
+      "opened_at": "2026-12-30T16:12:26Z"
     },
     {
-      "symbol": "USELESS-PERP",
-      "asset": "USELESS",
+      "symbol": "HEMI-PERP",
+      "asset": "HEMI",
       "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 3478.65,
-      "apy_pct": 58.34,
+      "notional_usd": 3480.63,
+      "apy_pct": 161.06,
       "accrued_usd": 0.0,
-      "opened_at": "2026-12-30T14:12:21Z"
+      "opened_at": "2026-12-30T16:12:26Z"
     },
     {
-      "symbol": "MNT-PERP",
-      "asset": "MNT",
+      "symbol": "BIO-PERP",
+      "asset": "BIO",
       "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 3478.65,
-      "apy_pct": 42.85,
+      "notional_usd": 3480.63,
+      "apy_pct": 114.47,
       "accrued_usd": 0.0,
-      "opened_at": "2026-12-30T14:12:21Z"
+      "opened_at": "2026-12-30T16:12:26Z"
     }
   ],
   "history": [
-    {
-      "timestamp": "2026-12-26T12:14:42Z",
-      "equity_usd": 10349.1092,
-      "accrued_tick_usd": 0.2753
-    },
     {
       "timestamp": "2026-12-26T14:09:56Z",
       "equity_usd": 10349.8605,
@@ -283,6 +278,11 @@
       "timestamp": "2026-12-30T14:12:21Z",
       "equity_usd": 10435.9426,
       "accrued_tick_usd": 1.8347
+    },
+    {
+      "timestamp": "2026-12-30T16:12:26Z",
+      "equity_usd": 10441.8887,
+      "accrued_tick_usd": 5.9461
     }
   ]
 }
