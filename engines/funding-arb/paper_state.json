@@ -1,44 +1,39 @@
 {
   "started_at": "2026-12-05T06:05:02Z",
-  "last_updated": "2026-12-30T06:19:36Z",
+  "last_updated": "2026-12-30T08:15:05Z",
   "initial_capital_usd": 10000.0,
-  "equity_usd": 10431.4346,
-  "realized_funding_usd": 431.4346,
+  "equity_usd": 10431.942,
+  "realized_funding_usd": 431.942,
   "positions": [
     {
       "symbol": "MEGA-PERP",
       "asset": "MEGA",
       "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 3477.14,
-      "apy_pct": 34.25,
-      "accrued_usd": 1.3551,
-      "opened_at": "2026-12-30T06:19:36Z"
+      "notional_usd": 3477.31,
+      "apy_pct": 44.51,
+      "accrued_usd": 1.6952,
+      "opened_at": "2026-12-30T08:15:05Z"
     },
     {
-      "symbol": "NEAR-PERP",
-      "asset": "NEAR",
+      "symbol": "RUNE-PERP",
+      "asset": "RUNE",
       "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 3477.14,
-      "apy_pct": 33.81,
+      "notional_usd": 3477.31,
+      "apy_pct": 18.27,
       "accrued_usd": 0.0,
-      "opened_at": "2026-12-30T06:19:36Z"
+      "opened_at": "2026-12-30T08:15:05Z"
     },
     {
-      "symbol": "ZRO-PERP",
-      "asset": "ZRO",
+      "symbol": "USELESS-PERP",
+      "asset": "USELESS",
       "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 3477.14,
-      "apy_pct": 17.69,
+      "notional_usd": 3477.31,
+      "apy_pct": 16.27,
       "accrued_usd": 0.0,
-      "opened_at": "2026-12-30T06:19:36Z"
+      "opened_at": "2026-12-30T08:15:05Z"
     }
   ],
   "history": [
-    {
-      "timestamp": "2026-12-26T04:12:56Z",
-      "equity_usd": 10346.1051,
-      "accrued_tick_usd": 0.255
-    },
     {
       "timestamp": "2026-12-26T06:17:43Z",
       "equity_usd": 10346.3741,
@@ -283,6 +278,11 @@
       "timestamp": "2026-12-30T06:19:36Z",
       "equity_usd": 10431.4346,
       "accrued_tick_usd": 0.5651
+    },
+    {
+      "timestamp": "2026-12-30T08:15:05Z",
+      "equity_usd": 10431.942,
+      "accrued_tick_usd": 0.5074
     }
   ]
 }
