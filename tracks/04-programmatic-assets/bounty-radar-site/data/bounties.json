@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-12-29T18:12:39Z",
-  "updated_at_display": "2026-12-29 18:12 UTC",
+  "updated_at": "2026-12-30T00:26:29Z",
+  "updated_at_display": "2026-12-30 00:26 UTC",
   "source": "live_bounties.json",
   "stats": {
-    "total_active_prize_pool_usd": 315900.0,
+    "total_active_prize_pool_usd": 316160.01,
     "hackathon_pool_usd": 235000,
-    "bounty_pool_usd": 80900.0,
-    "live_bounties_count": 61,
+    "bounty_pool_usd": 81160.01,
+    "live_bounties_count": 50,
     "hackathons_count": 5,
     "algora_count": 30,
-    "crypto_count": 18,
-    "github_count": 61
+    "crypto_count": 19,
+    "github_count": 50
   },
   "hackathons": [
     {
@@ -503,23 +503,37 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-c45844d2196b",
+      "id": "bounty-e40b475069ea",
       "type": "bounty",
-      "repo": "hanzoai/research",
-      "title": "Community bounty: World-model and continual-learning literature review",
+      "repo": "superplanehq/superplane",
+      "title": "[Integration request + bounty proposal] WhatsApp Business base integration with Send Message action and Message Received trigger \u2014 US$200",
       "reward": "$200",
       "reward_usd": 200.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-30",
+      "url": "https://github.com/superplanehq/superplane/issues/10459",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-106d9750933e",
+      "type": "bounty",
+      "repo": "gundarev/BountyScout",
+      "title": "\ud83c\udfaf Bounty Alert: 13 New Opportunityies found",
+      "reward": "$100",
+      "reward_usd": 100.0,
       "labels": [
-        "help wanted",
-        "bounty",
-        "triaged"
+        "bounty-alert"
       ],
       "categories": [
         "github"
       ],
       "platform": "GitHub Bounty",
-      "updated": "2026-12-29",
-      "url": "https://github.com/hanzoai/research/issues/9",
+      "updated": "2026-12-30",
+      "url": "https://github.com/gundarev/BountyScout/issues/21",
       "source": "live_bounties.json"
     },
     {
@@ -540,6 +554,58 @@
       "platform": "Algora",
       "updated": "2026-12-28",
       "url": "https://github.com/javelin-anticheat/py-workedtask/issues/4",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-7f0161dc515d",
+      "type": "bounty",
+      "repo": "superplanehq/superplane",
+      "title": "[Bounty Proposal][Docs] Indonesian (id) integration bounties guide (docs/contributing/bounties.id.md) \u2014 US$75",
+      "reward": "$75",
+      "reward_usd": 75.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-30",
+      "url": "https://github.com/superplanehq/superplane/issues/10481",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-3c0824b14dbd",
+      "type": "bounty",
+      "repo": "PrimalHQ/primal-ios-app",
+      "title": "Feature: Translate notes to user's preferred language",
+      "reward": "50,010 sats",
+      "reward_usd": 50.01,
+      "labels": [],
+      "categories": [
+        "github",
+        "crypto"
+      ],
+      "platform": "Lightning",
+      "updated": "2026-12-24",
+      "url": "https://github.com/PrimalHQ/primal-ios-app/issues/206",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-d4e10031bb02",
+      "type": "bounty",
+      "repo": "Arrow-air/website",
+      "title": "[Bounty Proposal][Content] Indonesian (id) Grants docs: How to Apply + Grants overview \u2014 50 USDC",
+      "reward": "$50",
+      "reward_usd": 50.0,
+      "labels": [
+        "bounty:proposed"
+      ],
+      "categories": [
+        "github",
+        "crypto"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-30",
+      "url": "https://github.com/Arrow-air/website/issues/340",
       "source": "live_bounties.json"
     },
     {
@@ -619,22 +685,6 @@
       "platform": "Algora",
       "updated": "2026-12-23",
       "url": "https://github.com/arakoodev/EdgeChains/issues/273",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-4f04ef6df001",
-      "type": "bounty",
-      "repo": "bad-antics/lateralus-lang",
-      "title": "[bounty] Python port \u2014 Fibonacci numbers (mod 1e9+7)",
-      "reward": "$25",
-      "reward_usd": 25.0,
-      "labels": [],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-29",
-      "url": "https://github.com/bad-antics/lateralus-lang/issues/3333",
       "source": "live_bounties.json"
     },
     {
@@ -754,6 +804,27 @@
       "source": "live_bounties.json"
     },
     {
+      "id": "bounty-4427f259b87a",
+      "type": "bounty",
+      "repo": "CodyTseng/jumble",
+      "title": "synchronization between two jumble pages without needing to refresh the page",
+      "reward": "10,000 sats",
+      "reward_usd": 10.0,
+      "labels": [
+        "type:enhancement",
+        "status:todo",
+        "priority:P2"
+      ],
+      "categories": [
+        "github",
+        "crypto"
+      ],
+      "platform": "Lightning",
+      "updated": "2026-11-16",
+      "url": "https://github.com/CodyTseng/jumble/issues/112",
+      "source": "live_bounties.json"
+    },
+    {
       "id": "bounty-75e6e6300998",
       "type": "bounty",
       "repo": "PG-AGI/toingg-jarvis",
@@ -777,10 +848,10 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-ce2cc8b7fc66",
+      "id": "bounty-eb9a02b91304",
       "type": "bounty",
       "repo": "Solizardking/Crust",
-      "title": "[Bounty] IMP-GP-01: Read-only catalog usability documentation (0.25 SOL equivalent)",
+      "title": "[Bounty] PO-GP-01: Issuer catalog evidence normalization (0.25 SOL equivalent)",
       "reward": "Unspecified",
       "reward_usd": 0.0,
       "labels": [
@@ -790,112 +861,8 @@
         "github"
       ],
       "platform": "GitHub Bounty",
-      "updated": "2026-12-29",
-      "url": "https://github.com/Solizardking/Crust/issues/1131",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-d042d7a49226",
-      "type": "bounty",
-      "repo": "Solizardking/Crust",
-      "title": "[Bounty] CV-EVID-04: Cross-platform receipt reproducibility review (0.25 SOL)",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-29",
-      "url": "https://github.com/Solizardking/Crust/issues/1114",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-b9a5acfb33e6",
-      "type": "bounty",
-      "repo": "Solizardking/Crust",
-      "title": "[Bounty] COMP-EVID-01: independent compiler-pin and receipt provenance review (0.25 SOL)",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-29",
-      "url": "https://github.com/Solizardking/Crust/issues/1118",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-1f70f3422e05",
-      "type": "bounty",
-      "repo": "Solizardking/Crust",
-      "title": "[Bounty] IMP-GP-02: Evidence export format (0.25 SOL equivalent)",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [
-        "help wanted"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-29",
-      "url": "https://github.com/Solizardking/Crust/issues/1132",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-b65e6ac76653",
-      "type": "bounty",
-      "repo": "Solizardking/Crust",
-      "title": "[Bounty] PO-GP-05: Provider documentation review crosswalk (0.25 SOL equivalent)",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [
-        "help wanted"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-29",
-      "url": "https://github.com/Solizardking/Crust/issues/1130",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-c095bcd4485c",
-      "type": "bounty",
-      "repo": "Solizardking/Crust",
-      "title": "[Bounty] PO-GP-04: Observation evidence presentation (0.25 SOL equivalent)",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [
-        "help wanted"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-29",
-      "url": "https://github.com/Solizardking/Crust/issues/1129",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-d26a771fea88",
-      "type": "bounty",
-      "repo": "Solizardking/Crust",
-      "title": "[Bounty] PO-GP-03: Catalog snapshot provenance manifest (0.25 SOL equivalent)",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [
-        "help wanted"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-29",
-      "url": "https://github.com/Solizardking/Crust/issues/1128",
+      "updated": "2026-12-30",
+      "url": "https://github.com/Solizardking/Crust/issues/1126",
       "source": "live_bounties.json"
     },
     {
@@ -912,15 +879,15 @@
         "github"
       ],
       "platform": "GitHub Bounty",
-      "updated": "2026-12-29",
+      "updated": "2026-12-30",
       "url": "https://github.com/Solizardking/Crust/issues/1127",
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-eb9a02b91304",
+      "id": "bounty-1f70f3422e05",
       "type": "bounty",
       "repo": "Solizardking/Crust",
-      "title": "[Bounty] PO-GP-01: Issuer catalog evidence normalization (0.25 SOL equivalent)",
+      "title": "[Bounty] IMP-GP-02: Evidence export format (0.25 SOL equivalent)",
       "reward": "Unspecified",
       "reward_usd": 0.0,
       "labels": [
@@ -930,8 +897,8 @@
         "github"
       ],
       "platform": "GitHub Bounty",
-      "updated": "2026-12-29",
-      "url": "https://github.com/Solizardking/Crust/issues/1126",
+      "updated": "2026-12-30",
+      "url": "https://github.com/Solizardking/Crust/issues/1132",
       "source": "live_bounties.json"
     },
     {
@@ -948,15 +915,54 @@
         "github"
       ],
       "platform": "GitHub Bounty",
-      "updated": "2026-12-29",
+      "updated": "2026-12-30",
       "url": "https://github.com/Solizardking/Crust/issues/1125",
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-0039fb8c7fc9",
+      "id": "bounty-d27214132212",
+      "type": "bounty",
+      "repo": "layters/testshop",
+      "title": "Redesign the GUI",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        ":sos: help wanted",
+        ":moneybag: bounty",
+        "qml",
+        ":arrow_up: high priority",
+        "multiple tasks",
+        "medium priority"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-30",
+      "url": "https://github.com/layters/testshop/issues/20",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-d042d7a49226",
       "type": "bounty",
       "repo": "Solizardking/Crust",
-      "title": "[Bounty] CV-GP-04: Lean proof evidence taxonomy (0.25 SOL equivalent)",
+      "title": "[Bounty] CV-EVID-04: Cross-platform receipt reproducibility review (0.25 SOL)",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-30",
+      "url": "https://github.com/Solizardking/Crust/issues/1114",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-d26a771fea88",
+      "type": "bounty",
+      "repo": "Solizardking/Crust",
+      "title": "[Bounty] PO-GP-03: Catalog snapshot provenance manifest (0.25 SOL equivalent)",
       "reward": "Unspecified",
       "reward_usd": 0.0,
       "labels": [
@@ -966,166 +972,8 @@
         "github"
       ],
       "platform": "GitHub Bounty",
-      "updated": "2026-12-29",
-      "url": "https://github.com/Solizardking/Crust/issues/1124",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-6bb810e1efa7",
-      "type": "bounty",
-      "repo": "Solizardking/Crust",
-      "title": "[Bounty] CV-GP-03: Qualification dashboard accessibility (0.25 SOL equivalent)",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [
-        "help wanted"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-29",
-      "url": "https://github.com/Solizardking/Crust/issues/1123",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-1eaa532bf999",
-      "type": "bounty",
-      "repo": "Solizardking/Crust",
-      "title": "[Bounty] CV-GP-02: Offline evidence bundle packaging (0.25 SOL equivalent)",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [
-        "help wanted"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-29",
-      "url": "https://github.com/Solizardking/Crust/issues/1122",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-c113c5ad2d15",
-      "type": "bounty",
-      "repo": "Solizardking/Crust",
-      "title": "[Bounty] CV-EVID-03: Instruction coverage and denominator audit (0.25 SOL)",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-29",
-      "url": "https://github.com/Solizardking/Crust/issues/1112",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-dbbdd2173366",
-      "type": "bounty",
-      "repo": "Solizardking/Crust",
-      "title": "[Bounty] CV-EVID-01: Independent validator qualification evidence review (0.25 SOL)",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-29",
-      "url": "https://github.com/Solizardking/Crust/issues/1108",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-19cd1adfb32a",
-      "type": "bounty",
-      "repo": "gundarev/BountyScout",
-      "title": "\ud83c\udfaf Bounty Alert: 17 New Opportunityies found",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [
-        "bounty-alert"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-29",
-      "url": "https://github.com/gundarev/BountyScout/issues/12",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-11351f607d09",
-      "type": "bounty",
-      "repo": "Solizardking/Crust",
-      "title": "[Bounty Proposal] Indonesian (id) FIRST-PROGRAM translation: docs/i18n/FIRST-PROGRAM.id.md \u2014 0.25 SOL",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-29",
-      "url": "https://github.com/Solizardking/Crust/issues/992",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-faeca4c459e0",
-      "type": "bounty",
-      "repo": "hanzoai/research",
-      "title": "Community bounty: Continual learning and test-time adaptation evaluation",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [
-        "help wanted",
-        "bounty",
-        "triaged"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-29",
-      "url": "https://github.com/hanzoai/research/issues/7",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-c2e2c67605dd",
-      "type": "bounty",
-      "repo": "hanzoai/research",
-      "title": "Community bounty: Persistent local belief graphs and multimodal event evaluation",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [
-        "help wanted",
-        "bounty",
-        "triaged"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-29",
-      "url": "https://github.com/hanzoai/research/issues/6",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-c66c228b361e",
-      "type": "bounty",
-      "repo": "Solizardking/Crust",
-      "title": "[Percolator-Lean \u00d7 Crust bounty] PL-11: Core CreateMarket refuses rentTo == market (defensive patch) (0.25 SOL)",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-29",
-      "url": "https://github.com/Solizardking/Crust/issues/757",
+      "updated": "2026-12-30",
+      "url": "https://github.com/Solizardking/Crust/issues/1128",
       "source": "live_bounties.json"
     },
     {
@@ -1180,23 +1028,6 @@
       "platform": "Lightning",
       "updated": "2026-12-24",
       "url": "https://github.com/PrimalHQ/primal-android-app/issues/1055",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-3c0824b14dbd",
-      "type": "bounty",
-      "repo": "PrimalHQ/primal-ios-app",
-      "title": "Feature: Translate notes to user's preferred language",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [],
-      "categories": [
-        "github",
-        "crypto"
-      ],
-      "platform": "Lightning",
-      "updated": "2026-12-24",
-      "url": "https://github.com/PrimalHQ/primal-ios-app/issues/206",
       "source": "live_bounties.json"
     },
     {
@@ -1256,27 +1087,6 @@
       "platform": "Algora",
       "updated": "2026-12-05",
       "url": "https://github.com/anatolykoptev/go-job/issues/348",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-4427f259b87a",
-      "type": "bounty",
-      "repo": "CodyTseng/jumble",
-      "title": "synchronization between two jumble pages without needing to refresh the page",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [
-        "type:enhancement",
-        "status:todo",
-        "priority:P2"
-      ],
-      "categories": [
-        "github",
-        "crypto"
-      ],
-      "platform": "Lightning",
-      "updated": "2026-11-16",
-      "url": "https://github.com/CodyTseng/jumble/issues/112",
       "source": "live_bounties.json"
     },
     {
