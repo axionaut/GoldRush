@@ -1,6 +1,6 @@
 {
   "engine": "spot-arb",
-  "updated_at": "2026-12-29T22:09:25Z",
+  "updated_at": "2026-12-30T00:28:48Z",
   "fee_assumption_pct": 0.2,
   "venues_status": {
     "Hyperliquid": "OK (6 assets)",
@@ -9,93 +9,93 @@
   },
   "spreads": [
     {
-      "asset": "DOGE",
-      "buy_venue": "Coinbase",
-      "buy_price": 0.0462,
-      "sell_venue": "Hyperliquid",
-      "sell_price": 0.0462,
-      "gross_spread_pct": 0.1018,
-      "net_spread_pct": -0.0982,
-      "actionable": false,
-      "quotes": {
-        "Coinbase": 0.0462,
-        "Kraken": 0.0462,
-        "Hyperliquid": 0.0462
-      }
-    },
-    {
-      "asset": "LINK",
+      "asset": "SOL",
       "buy_venue": "Kraken",
-      "buy_price": 7.3994,
+      "buy_price": 59.38,
       "sell_venue": "Hyperliquid",
-      "sell_price": 7.4068,
-      "gross_spread_pct": 0.1001,
-      "net_spread_pct": -0.0999,
+      "sell_price": 59.4305,
+      "gross_spread_pct": 0.085,
+      "net_spread_pct": -0.115,
       "actionable": false,
       "quotes": {
-        "Kraken": 7.3994,
-        "Coinbase": 7.4,
-        "Hyperliquid": 7.4068
+        "Kraken": 59.38,
+        "Coinbase": 59.38,
+        "Hyperliquid": 59.4305
       }
     },
     {
       "asset": "BTC",
       "buy_venue": "Coinbase",
-      "buy_price": 48062.29,
+      "buy_price": 48056.98,
       "sell_venue": "Hyperliquid",
-      "sell_price": 48106.5,
-      "gross_spread_pct": 0.092,
-      "net_spread_pct": -0.108,
+      "sell_price": 48088.5,
+      "gross_spread_pct": 0.0656,
+      "net_spread_pct": -0.1344,
       "actionable": false,
       "quotes": {
-        "Coinbase": 48062.29,
-        "Kraken": 48081.6,
-        "Hyperliquid": 48106.5
+        "Coinbase": 48056.98,
+        "Kraken": 48067.3,
+        "Hyperliquid": 48088.5
       }
     },
     {
-      "asset": "SOL",
-      "buy_venue": "Coinbase",
-      "buy_price": 59.29,
+      "asset": "LINK",
+      "buy_venue": "Kraken",
+      "buy_price": 7.4017,
       "sell_venue": "Hyperliquid",
-      "sell_price": 59.3355,
-      "gross_spread_pct": 0.0767,
-      "net_spread_pct": -0.1233,
+      "sell_price": 7.4055,
+      "gross_spread_pct": 0.052,
+      "net_spread_pct": -0.148,
       "actionable": false,
       "quotes": {
-        "Coinbase": 59.29,
-        "Kraken": 59.32,
-        "Hyperliquid": 59.3355
+        "Kraken": 7.4017,
+        "Coinbase": 7.402,
+        "Hyperliquid": 7.4055
       }
     },
     {
       "asset": "ETH",
-      "buy_venue": "Coinbase",
-      "buy_price": 1537.52,
+      "buy_venue": "Kraken",
+      "buy_price": 1539.05,
       "sell_venue": "Hyperliquid",
-      "sell_price": 1538.55,
-      "gross_spread_pct": 0.067,
-      "net_spread_pct": -0.133,
+      "sell_price": 1539.65,
+      "gross_spread_pct": 0.039,
+      "net_spread_pct": -0.161,
       "actionable": false,
       "quotes": {
-        "Coinbase": 1537.52,
-        "Kraken": 1538.17,
-        "Hyperliquid": 1538.55
+        "Kraken": 1539.05,
+        "Coinbase": 1539.15,
+        "Hyperliquid": 1539.65
       }
     },
     {
       "asset": "AVAX",
-      "buy_venue": "Kraken",
-      "buy_price": 5.512,
-      "sell_venue": "Hyperliquid",
-      "sell_price": 5.5142,
-      "gross_spread_pct": 0.0399,
-      "net_spread_pct": -0.1601,
+      "buy_venue": "Hyperliquid",
+      "buy_price": 5.4917,
+      "sell_venue": "Coinbase",
+      "sell_price": 5.493,
+      "gross_spread_pct": 0.0237,
+      "net_spread_pct": -0.1763,
       "actionable": false,
       "quotes": {
-        "Kraken": 5.512,
-        "Coinbase": 5.513,
-        "Hyperliquid": 5.5142
+        "Hyperliquid": 5.4917,
+        "Kraken": 5.492,
+        "Coinbase": 5.493
+      }
+    },
+    {
+      "asset": "DOGE",
+      "buy_venue": "Hyperliquid",
+      "buy_price": 0.0463,
+      "sell_venue": "Kraken",
+      "sell_price": 0.0463,
+      "gross_spread_pct": 0.0041,
+      "net_spread_pct": -0.1959,
+      "actionable": false,
+      "quotes": {
+        "Hyperliquid": 0.0463,
+        "Coinbase": 0.0463,
+        "Kraken": 0.0463
       }
     }
   ]
