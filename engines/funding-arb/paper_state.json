@@ -1,44 +1,39 @@
 {
   "started_at": "2026-12-05T06:05:02Z",
-  "last_updated": "2026-12-30T10:11:23Z",
+  "last_updated": "2026-12-30T12:15:50Z",
   "initial_capital_usd": 10000.0,
-  "equity_usd": 10432.3454,
-  "realized_funding_usd": 432.3454,
+  "equity_usd": 10434.1079,
+  "realized_funding_usd": 434.1079,
   "positions": [
+    {
+      "symbol": "XTEN-PERP",
+      "asset": "XTEN",
+      "venue": "Hyperliquid (Zero-KYC DEX)",
+      "notional_usd": 3478.04,
+      "apy_pct": 715.64,
+      "accrued_usd": 0.0,
+      "opened_at": "2026-12-30T12:15:50Z"
+    },
     {
       "symbol": "INIT-PERP",
       "asset": "INIT",
       "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 3477.45,
-      "apy_pct": 1194.39,
-      "accrued_usd": 0.0,
-      "opened_at": "2026-12-30T10:11:23Z"
+      "notional_usd": 3478.04,
+      "apy_pct": 192.14,
+      "accrued_usd": 1.5822,
+      "opened_at": "2026-12-30T12:15:50Z"
     },
     {
-      "symbol": "RUNE-PERP",
-      "asset": "RUNE",
+      "symbol": "MEGA-PERP",
+      "asset": "MEGA",
       "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 3477.45,
-      "apy_pct": 30.52,
-      "accrued_usd": 0.2348,
-      "opened_at": "2026-12-30T10:11:23Z"
-    },
-    {
-      "symbol": "VVV-PERP",
-      "asset": "VVV",
-      "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 3477.45,
-      "apy_pct": 26.44,
+      "notional_usd": 3478.04,
+      "apy_pct": 83.17,
       "accrued_usd": 0.0,
-      "opened_at": "2026-12-30T10:11:23Z"
+      "opened_at": "2026-12-30T12:15:50Z"
     }
   ],
   "history": [
-    {
-      "timestamp": "2026-12-26T08:13:09Z",
-      "equity_usd": 10347.8673,
-      "accrued_tick_usd": 1.4932
-    },
     {
       "timestamp": "2026-12-26T10:10:15Z",
       "equity_usd": 10348.8339,
@@ -283,6 +278,11 @@
       "timestamp": "2026-12-30T10:11:23Z",
       "equity_usd": 10432.3454,
       "accrued_tick_usd": 0.4034
+    },
+    {
+      "timestamp": "2026-12-30T12:15:50Z",
+      "equity_usd": 10434.1079,
+      "accrued_tick_usd": 1.7625
     }
   ]
 }
