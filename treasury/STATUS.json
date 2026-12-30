@@ -1,42 +1,42 @@
 {
-  "generated_at": "2026-12-30T08:15:12Z",
+  "generated_at": "2026-12-30T10:11:30Z",
   "ledger_updated_at": "2026-12-05T03:51:06Z",
   "active_task": "Task #1 (1.0 BTC)",
   "target_btc": 1.0,
   "target_sats": 100000000,
-  "btc_price_usd": 48543.97,
+  "btc_price_usd": 48621.77,
   "price_source": "coinbase",
-  "usd_inr_rate": 93.7,
+  "usd_inr_rate": 93.67,
   "fx_source": "coinbase",
   "totals": {
     "btc": 0.0,
     "sats": 0,
     "usd": 0.0,
     "inr": 0.0,
-    "usdc": 0.089
+    "usdc": 0.09
   },
   "combined": {
-    "btc_equivalent": 1.83e-06,
-    "sats_equivalent": 183,
-    "usd_equivalent": 0.089,
-    "inr_equivalent": 8.34,
-    "remaining_btc": 0.99999817,
-    "remaining_sats": 99999817,
+    "btc_equivalent": 1.85e-06,
+    "sats_equivalent": 185,
+    "usd_equivalent": 0.09,
+    "inr_equivalent": 8.43,
+    "remaining_btc": 0.99999815,
+    "remaining_sats": 99999815,
     "progress_percent": 0.0002
   },
   "onchain_base_usdc": {
     "address": "0x57c566173084465f10EeBcf89834D38cF42F8731",
-    "balance": 0.089,
+    "balance": 0.09,
     "source": "base_rpc",
     "explorer_url": "https://basescan.org/address/0x57c566173084465f10EeBcf89834D38cF42F8731#tokentxns",
     "revenue_breakdown": {
-      "total_recorded_usdc": 0.089,
+      "total_recorded_usdc": 0.09,
       "verification_probes_usdc": 0.014,
-      "external_sales_usdc": 0.075,
+      "external_sales_usdc": 0.076,
       "unattributed_usdc": 0.0,
-      "tx_count": 73,
+      "tx_count": 74,
       "verification_probe_count": 10,
-      "external_sale_count": 63
+      "external_sale_count": 64
     }
   },
   "entry_count": 0,
@@ -44,6 +44,20 @@
   "by_rail": {},
   "recent_entries": [],
   "recent_transactions": [
+    {
+      "tx_hash": "0xc46ae84b2df3712b7993fe3b11f76917da486d9df10a05e7bbdb4a816039873e",
+      "timestamp_utc": "2026-12-30T09:21:41Z",
+      "block_number": 77160631,
+      "amount_usdc": 0.001,
+      "route": "Base USDC x402",
+      "payer": "0x47e5499c44ecf8c78da82b9b64183df1e301a0b4",
+      "category": "external_buyer",
+      "source_label": "External x402 Buyer",
+      "facilitator": "Base USDC Transfer",
+      "network": "eip155:8453",
+      "explorer_url": "https://basescan.org/tx/0xc46ae84b2df3712b7993fe3b11f76917da486d9df10a05e7bbdb4a816039873e",
+      "note": "Detected automatically via Base RPC USDC Transfer log"
+    },
     {
       "tx_hash": "0x926e7bf6e77d95c81a4279fd564bc8c8d42b0527c06921be00825418c0fc5b2b",
       "timestamp_utc": "2026-12-29T17:40:24Z",
@@ -728,20 +742,6 @@
       "facilitator": "Base USDC Transfer",
       "network": "eip155:8453",
       "explorer_url": "https://basescan.org/tx/0x7689f44bca7f9f490913b2f67278aca4909f84b582eb76ba7b4a93b610cc94ae",
-      "note": "Detected automatically via Base RPC USDC Transfer log"
-    },
-    {
-      "tx_hash": "0xd61ed77b7a871e6c070c41d41b606997bcef4816fa075fb163f30d2bde5547ca",
-      "timestamp_utc": "2026-12-22T08:47:38Z",
-      "block_number": 73694413,
-      "amount_usdc": 0.001,
-      "route": "Base USDC x402",
-      "payer": "0x54e163e9b8edda194d83f46add921bfa5fc5f4e0",
-      "category": "external_buyer",
-      "source_label": "External x402 Buyer",
-      "facilitator": "Base USDC Transfer",
-      "network": "eip155:8453",
-      "explorer_url": "https://basescan.org/tx/0xd61ed77b7a871e6c070c41d41b606997bcef4816fa075fb163f30d2bde5547ca",
       "note": "Detected automatically via Base RPC USDC Transfer log"
     }
   ]
