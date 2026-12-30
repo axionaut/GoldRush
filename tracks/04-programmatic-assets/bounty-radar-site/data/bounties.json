@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-12-30T12:14:47Z",
-  "updated_at_display": "2026-12-30 12:14 UTC",
+  "updated_at": "2026-12-30T18:12:28Z",
+  "updated_at_display": "2026-12-30 18:12 UTC",
   "source": "live_bounties.json",
   "stats": {
-    "total_active_prize_pool_usd": 316765.51,
+    "total_active_prize_pool_usd": 318325.01,
     "hackathon_pool_usd": 235000,
-    "bounty_pool_usd": 81765.51,
+    "bounty_pool_usd": 83325.01,
     "live_bounties_count": 51,
     "hackathons_count": 5,
-    "algora_count": 30,
-    "crypto_count": 20,
+    "algora_count": 31,
+    "crypto_count": 18,
     "github_count": 51
   },
   "hackathons": [
@@ -405,23 +405,40 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-8c16d5c1ccfb",
+      "id": "bounty-a102d1b48cc5",
       "type": "bounty",
-      "repo": "Spectral-Finance/lux",
-      "title": "LLM Provider Abstraction Layer $600",
-      "reward": "$600",
-      "reward_usd": 600.0,
+      "repo": "jbilcke-hf/clapper",
+      "title": "Improve ComfyUI integration",
+      "reward": "$1,050",
+      "reward_usd": 1050.0,
       "labels": [
-        "enhancement",
-        "bounty",
-        "llm"
+        "new feature",
+        "bounty $$$",
+        "to refine"
       ],
       "categories": [
         "github"
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-30",
-      "url": "https://github.com/Spectral-Finance/lux/issues/99",
+      "url": "https://github.com/jbilcke-hf/clapper/issues/5",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-102ec2aa7a5f",
+      "type": "bounty",
+      "repo": "ilhamraduanbis-source/toyol-digital",
+      "title": "\ud83e\udddf Toyol Radar \u2014 calon ganjaran untuk disahkan",
+      "reward": "$1,000",
+      "reward_usd": 1000.0,
+      "labels": [],
+      "categories": [
+        "github",
+        "algora"
+      ],
+      "platform": "Algora",
+      "updated": "2026-12-30",
+      "url": "https://github.com/ilhamraduanbis-source/toyol-digital/issues/1",
       "source": "live_bounties.json"
     },
     {
@@ -460,6 +477,24 @@
       "platform": "Algora",
       "updated": "2026-12-24",
       "url": "https://github.com/getdozer/dozer/issues/1653",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-523187820f77",
+      "type": "bounty",
+      "repo": "ezuoju2-maker/earn-engine",
+      "title": "\ud83c\udfaf Bounty targets (auto-tracked)",
+      "reward": "$500",
+      "reward_usd": 500.0,
+      "labels": [
+        "bounty-target"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-30",
+      "url": "https://github.com/ezuoju2-maker/earn-engine/issues/3",
       "source": "live_bounties.json"
     },
     {
@@ -523,40 +558,6 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-b652dcb2d7c7",
-      "type": "bounty",
-      "repo": "gundarev/BountyScout",
-      "title": "\ud83c\udfaf Bounty Alert: 9 New Opportunityies found",
-      "reward": "$100",
-      "reward_usd": 100.0,
-      "labels": [
-        "bounty-alert"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-30",
-      "url": "https://github.com/gundarev/BountyScout/issues/35",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-6b176a5121a5",
-      "type": "bounty",
-      "repo": "firecrawl/firecrawl",
-      "title": "[Bounty Proposal $100] Python example: extract structured job listings from company career pages to CSV/JSON",
-      "reward": "$100",
-      "reward_usd": 100.0,
-      "labels": [],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-30",
-      "url": "https://github.com/firecrawl/firecrawl/issues/6828",
-      "source": "live_bounties.json"
-    },
-    {
       "id": "bounty-3c6b56f04f7a",
       "type": "bounty",
       "repo": "javelin-anticheat/py-workedtask",
@@ -577,39 +578,6 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-6461aea50671",
-      "type": "bounty",
-      "repo": "superplanehq/superplane",
-      "title": "[Bounty Proposal] Gotify integration \u2014 Send Notification component \u2014 US$90",
-      "reward": "$90",
-      "reward_usd": 90.0,
-      "labels": [],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-30",
-      "url": "https://github.com/superplanehq/superplane/issues/10494",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-8fde295c9316",
-      "type": "bounty",
-      "repo": "vivirony955/ShopVerse",
-      "title": "Bounty proposal: Nigeria region pack (shopverse-nigeria) \u2014 VAT TaxStrategy, NGN/en-NG, address/postal guidance, tests ($75 USDC)",
-      "reward": "$75",
-      "reward_usd": 75.0,
-      "labels": [],
-      "categories": [
-        "github",
-        "crypto"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-30",
-      "url": "https://github.com/vivirony955/ShopVerse/issues/89",
-      "source": "live_bounties.json"
-    },
-    {
       "id": "bounty-3c0824b14dbd",
       "type": "bounty",
       "repo": "PrimalHQ/primal-ios-app",
@@ -624,23 +592,6 @@
       "platform": "Lightning",
       "updated": "2026-12-24",
       "url": "https://github.com/PrimalHQ/primal-ios-app/issues/206",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-e367f8c5c9f0",
-      "type": "bounty",
-      "repo": "NoFxAiOS/nofx",
-      "title": "[BOUNTY CLAIM] Proposal: find BTCUSDT in Frontier Markets when pasting BTC/USDT or BTC-USDT",
-      "reward": "$50",
-      "reward_usd": 50.0,
-      "labels": [],
-      "categories": [
-        "github",
-        "crypto"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-30",
-      "url": "https://github.com/NoFxAiOS/nofx/issues/1882",
       "source": "live_bounties.json"
     },
     {
@@ -723,10 +674,10 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-e47b77f0b350",
+      "id": "bounty-cc1aa51ab3e7",
       "type": "bounty",
       "repo": "bad-antics/lateralus-lang",
-      "title": "[bounty] stdlib.math tutorial \u2014 locating a robot by distance along a path with repeated waypoints",
+      "title": "[bounty] Python port \u2014 intersect observing windows across three independent timelines",
       "reward": "$25",
       "reward_usd": 25.0,
       "labels": [
@@ -737,7 +688,23 @@
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-30",
-      "url": "https://github.com/bad-antics/lateralus-lang/issues/3420",
+      "url": "https://github.com/bad-antics/lateralus-lang/issues/3438",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-ad0fc7a85adf",
+      "type": "bounty",
+      "repo": "bad-antics/lateralus-lang",
+      "title": "[bounty] stdlib.semver tutorial",
+      "reward": "$25",
+      "reward_usd": 25.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-30",
+      "url": "https://github.com/bad-antics/lateralus-lang/issues/3434",
       "source": "live_bounties.json"
     },
     {
@@ -880,26 +847,10 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-31b45e3f2b3d",
+      "id": "bounty-173478a48ccd",
       "type": "bounty",
-      "repo": "Pinchloaf/compute-on-demand-mainnet",
-      "title": "Bounty: Try Compute on Demand Free \u2014 Starter Credit + $0.50 Host Bounty on Base Mainnet ($10 Pool)",
-      "reward": "$0.50",
-      "reward_usd": 0.5,
-      "labels": [],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-30",
-      "url": "https://github.com/Pinchloaf/compute-on-demand-mainnet/issues/16",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-f4117709b90b",
-      "type": "bounty",
-      "repo": "vivirony955/ShopVerse",
-      "title": "Bounty proposal: keep color and size in the right fields when importing Chinese variant labels",
+      "repo": "Solizardking/Crust",
+      "title": "[Bounty] CV-STATE-01: CV-17 snapshot ingestion and persistent bank recovery (0.25 SOL equivalent)",
       "reward": "Unspecified",
       "reward_usd": 0.0,
       "labels": [],
@@ -908,14 +859,32 @@
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-30",
-      "url": "https://github.com/vivirony955/ShopVerse/issues/90",
+      "url": "https://github.com/Solizardking/Crust/issues/1247",
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-16f7fa3c3ab8",
+      "id": "bounty-1f70f3422e05",
       "type": "bounty",
-      "repo": "Rohank143/BountyScout",
-      "title": "\ud83c\udfaf Bounty Alert: 21 New Opportunityies found",
+      "repo": "Solizardking/Crust",
+      "title": "[Bounty] IMP-GP-02: Evidence export format (0.25 SOL equivalent)",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [
+        "help wanted"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-30",
+      "url": "https://github.com/Solizardking/Crust/issues/1132",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-3dd191548874",
+      "type": "bounty",
+      "repo": "gundarev/BountyScout",
+      "title": "\ud83c\udfaf Bounty Alert: 10 New Opportunityies found",
       "reward": "Unspecified",
       "reward_usd": 0.0,
       "labels": [
@@ -926,14 +895,14 @@
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-30",
-      "url": "https://github.com/Rohank143/BountyScout/issues/250",
+      "url": "https://github.com/gundarev/BountyScout/issues/41",
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-d106ce33c094",
+      "id": "bounty-4434f95f2b8b",
       "type": "bounty",
       "repo": "nick-transition/fitapp",
-      "title": "[Bounty Proposal] Label the two Home add buttons on wide screens",
+      "title": "[Bounty Proposal] Copy a coach calendar month as daily counts for a spreadsheet",
       "reward": "Unspecified",
       "reward_usd": 0.0,
       "labels": [],
@@ -942,14 +911,14 @@
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-30",
-      "url": "https://github.com/nick-transition/fitapp/issues/354",
+      "url": "https://github.com/nick-transition/fitapp/issues/360",
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-1870e17c5884",
+      "id": "bounty-f5ec115cca12",
       "type": "bounty",
-      "repo": "Tarsnap/kivaloo",
-      "title": "[bug bounty] kvlds: valid SET aborts in serialize() when a root leaf is within 8 bytes of a full page",
+      "repo": "Solizardking/Crust",
+      "title": "[Bounty Proposal][Docs] Korean (ko) docs translation: GETTING_STARTED.ko.md + FIVE-MINUTES.ko.md \u2014 0.25 SOL",
       "reward": "Unspecified",
       "reward_usd": 0.0,
       "labels": [],
@@ -958,7 +927,39 @@
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-30",
-      "url": "https://github.com/Tarsnap/kivaloo/issues/512",
+      "url": "https://github.com/Solizardking/Crust/issues/1242",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-2a1fab29616f",
+      "type": "bounty",
+      "repo": "Solizardking/Crust",
+      "title": "[Bounty] PERF-REMATCH-01: Round 4.20 independent Finance competitor replay (0.25 SOL equivalent)",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-30",
+      "url": "https://github.com/Solizardking/Crust/issues/1243",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-592f25a91821",
+      "type": "bounty",
+      "repo": "vivirony955/ShopVerse",
+      "title": "Bounty proposal: preserve an explicit zero sale price when importing a WooCommerce gift",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-30",
+      "url": "https://github.com/vivirony955/ShopVerse/issues/93",
       "source": "live_bounties.json"
     },
     {
