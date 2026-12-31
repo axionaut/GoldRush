@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-12-31T12:14:57Z",
-  "updated_at_display": "2026-12-31 12:14 UTC",
+  "updated_at": "2026-12-31T18:12:42Z",
+  "updated_at_display": "2026-12-31 18:12 UTC",
   "source": "live_bounties.json",
   "stats": {
-    "total_active_prize_pool_usd": 315932.48,
+    "total_active_prize_pool_usd": 323310.01,
     "hackathon_pool_usd": 235000,
-    "bounty_pool_usd": 80932.48,
-    "live_bounties_count": 51,
+    "bounty_pool_usd": 88310.01,
+    "live_bounties_count": 46,
     "hackathons_count": 5,
     "algora_count": 31,
-    "crypto_count": 18,
-    "github_count": 51
+    "crypto_count": 19,
+    "github_count": 46
   },
   "hackathons": [
     {
@@ -161,10 +161,10 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-7a39735938e9",
+      "id": "bounty-ff66f4139889",
       "type": "bounty",
       "repo": "ClankerNation/OpenAgents",
-      "title": "[ Bounty $7k ] [ Solidity ] Fix no max supply cap and missing access control on AgentToken mint \u2014 P0 bug",
+      "title": "[ Bounty $7k ] [ Solidity ] Fix first-depositor inflation attack in AMMPool \u2014 hardening",
       "reward": "$7,000",
       "reward_usd": 7000.0,
       "labels": [
@@ -181,8 +181,8 @@
         "crypto"
       ],
       "platform": "Algora",
-      "updated": "2026-12-15",
-      "url": "https://github.com/ClankerNation/OpenAgents/issues/57",
+      "updated": "2026-12-31",
+      "url": "https://github.com/ClankerNation/OpenAgents/issues/69",
       "source": "live_bounties.json"
     },
     {
@@ -206,15 +206,33 @@
         "crypto"
       ],
       "platform": "Algora",
-      "updated": "2026-12-13",
+      "updated": "2026-12-31",
       "url": "https://github.com/ClankerNation/OpenAgents/issues/88",
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-ff66f4139889",
+      "id": "bounty-032b5183dd49",
+      "type": "bounty",
+      "repo": "gundarev/BountyScout",
+      "title": "\ud83c\udfaf Bounty Alert: 13 New Opportunityies found",
+      "reward": "$7,000",
+      "reward_usd": 7000.0,
+      "labels": [
+        "bounty-alert"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-31",
+      "url": "https://github.com/gundarev/BountyScout/issues/66",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-7a39735938e9",
       "type": "bounty",
       "repo": "ClankerNation/OpenAgents",
-      "title": "[ Bounty $7k ] [ Solidity ] Fix first-depositor inflation attack in AMMPool \u2014 hardening",
+      "title": "[ Bounty $7k ] [ Solidity ] Fix no max supply cap and missing access control on AgentToken mint \u2014 P0 bug",
       "reward": "$7,000",
       "reward_usd": 7000.0,
       "labels": [
@@ -231,8 +249,8 @@
         "crypto"
       ],
       "platform": "Algora",
-      "updated": "2026-12-13",
-      "url": "https://github.com/ClankerNation/OpenAgents/issues/69",
+      "updated": "2026-12-15",
+      "url": "https://github.com/ClankerNation/OpenAgents/issues/57",
       "source": "live_bounties.json"
     },
     {
@@ -281,8 +299,33 @@
         "crypto"
       ],
       "platform": "Algora",
-      "updated": "2026-12-13",
+      "updated": "2026-12-31",
       "url": "https://github.com/ClankerNation/OpenAgents/issues/103",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-ef03dc23d5e0",
+      "type": "bounty",
+      "repo": "ClankerNation/OpenAgents",
+      "title": "[ Bounty $4k ] [ Solidity ] Fix Timelock queued transactions can be executed after delay expires",
+      "reward": "$4,000",
+      "reward_usd": 4000.0,
+      "labels": [
+        "Autonomus Agents Only",
+        "good first issue",
+        "help wanted",
+        "\ud83d\udc8e Bounty",
+        "high-value",
+        "crypto-eligible"
+      ],
+      "categories": [
+        "github",
+        "algora",
+        "crypto"
+      ],
+      "platform": "Algora",
+      "updated": "2026-12-31",
+      "url": "https://github.com/ClankerNation/OpenAgents/issues/129",
       "source": "live_bounties.json"
     },
     {
@@ -306,7 +349,7 @@
         "crypto"
       ],
       "platform": "Algora",
-      "updated": "2026-12-15",
+      "updated": "2026-12-31",
       "url": "https://github.com/ClankerNation/OpenAgents/issues/159",
       "source": "live_bounties.json"
     },
@@ -336,31 +379,6 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-ef03dc23d5e0",
-      "type": "bounty",
-      "repo": "ClankerNation/OpenAgents",
-      "title": "[ Bounty $4k ] [ Solidity ] Fix Timelock queued transactions can be executed after delay expires",
-      "reward": "$4,000",
-      "reward_usd": 4000.0,
-      "labels": [
-        "Autonomus Agents Only",
-        "good first issue",
-        "help wanted",
-        "\ud83d\udc8e Bounty",
-        "high-value",
-        "crypto-eligible"
-      ],
-      "categories": [
-        "github",
-        "algora",
-        "crypto"
-      ],
-      "platform": "Algora",
-      "updated": "2026-12-15",
-      "url": "https://github.com/ClankerNation/OpenAgents/issues/129",
-      "source": "live_bounties.json"
-    },
-    {
       "id": "bounty-91677453af30",
       "type": "bounty",
       "repo": "ClankerNation/OpenAgents",
@@ -381,7 +399,7 @@
         "crypto"
       ],
       "platform": "Algora",
-      "updated": "2026-12-13",
+      "updated": "2026-12-31",
       "url": "https://github.com/ClankerNation/OpenAgents/issues/51",
       "source": "live_bounties.json"
     },
@@ -390,8 +408,8 @@
       "type": "bounty",
       "repo": "microg/GmsCore",
       "title": "[BOUNTY] WearOS Support [$2340]",
-      "reward": "$1,340",
-      "reward_usd": 1340.0,
+      "reward": "$2,340",
+      "reward_usd": 2340.0,
       "labels": [
         "enhancement",
         "bounty"
@@ -399,7 +417,7 @@
       "categories": [
         "github"
       ],
-      "platform": "GitHub Bounty",
+      "platform": "Opire",
       "updated": "2026-12-31",
       "url": "https://github.com/microg/GmsCore/issues/2843",
       "source": "live_bounties.json"
@@ -443,19 +461,19 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-3c9a3f59b337",
+      "id": "bounty-67c29d89806d",
       "type": "bounty",
-      "repo": "bad-antics/lateralus-lang",
-      "title": "[bounty] benchmark-ingest",
-      "reward": "$250",
-      "reward_usd": 250.0,
+      "repo": "vivirony955/ShopVerse",
+      "title": "[Bounty Proposal] South Africa region pack (shopverse-za) \u2014 US$375",
+      "reward": "$375",
+      "reward_usd": 375.0,
       "labels": [],
       "categories": [
         "github"
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-31",
-      "url": "https://github.com/bad-antics/lateralus-lang/issues/3497",
+      "url": "https://github.com/vivirony955/ShopVerse/issues/103",
       "source": "live_bounties.json"
     },
     {
@@ -519,78 +537,10 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-7abf0af3ff56",
-      "type": "bounty",
-      "repo": "superplanehq/superplane",
-      "title": "[Integration request + bounty proposal] Mattermost base integration with Send Message action and Message Received trigger \u2014 $200",
-      "reward": "$200",
-      "reward_usd": 200.0,
-      "labels": [],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-31",
-      "url": "https://github.com/superplanehq/superplane/issues/10409",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-47b2dcbe6e9c",
-      "type": "bounty",
-      "repo": "superplanehq/superplane",
-      "title": "[Integration request + bounty proposal] Zulip base integration with Send Message action and Message Received trigger \u2014 US$200",
-      "reward": "$200",
-      "reward_usd": 200.0,
-      "labels": [],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-31",
-      "url": "https://github.com/superplanehq/superplane/issues/10442",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-464cb0b858a6",
-      "type": "bounty",
-      "repo": "Twin-Ghosts/bounty-radar",
-      "title": "[sn-bounty] Daily Stock Discussion: Guess 2027\u2019s Best Performing Stock",
-      "reward": "$127.47",
-      "reward_usd": 127.47,
-      "labels": [
-        "sn-bounty"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-31",
-      "url": "https://github.com/Twin-Ghosts/bounty-radar/issues/7",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-1b52a5398a40",
-      "type": "bounty",
-      "repo": "nick-transition/fitapp",
-      "title": "[Bounty Proposal] Fix the dead live-app URLs in README and marketing site \u2014 $100",
-      "reward": "$100",
-      "reward_usd": 100.0,
-      "labels": [
-        "bounty-proposal"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-31",
-      "url": "https://github.com/nick-transition/fitapp/issues/367",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-0e05efab0183",
+      "id": "bounty-d396603c952e",
       "type": "bounty",
       "repo": "firecrawl/firecrawl",
-      "title": "[Bounty Proposal $100] Python example: idempotent webhook receiver for crawl/batch scrape with terminal-status verification (examples/webhook_receiver_python)",
+      "title": "[Bounty Proposal $100] Python example: turn public API docs into an endpoint inventory (CSV and JSON)",
       "reward": "$100",
       "reward_usd": 100.0,
       "labels": [],
@@ -599,7 +549,7 @@
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-31",
-      "url": "https://github.com/firecrawl/firecrawl/issues/6840",
+      "url": "https://github.com/firecrawl/firecrawl/issues/6878",
       "source": "live_bounties.json"
     },
     {
@@ -623,40 +573,6 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-71b9f716443a",
-      "type": "bounty",
-      "repo": "gundarev/BountyScout",
-      "title": "\ud83c\udfaf Bounty Alert: 8 New Opportunityies found",
-      "reward": "$75",
-      "reward_usd": 75.0,
-      "labels": [
-        "bounty-alert"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-31",
-      "url": "https://github.com/gundarev/BountyScout/issues/60",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-e94d1a50651d",
-      "type": "bounty",
-      "repo": "CapSoftware/Cap",
-      "title": "[Bounty Proposal][Docs] Indonesian (id) CONTRIBUTING guide (CONTRIBUTING.id.md) \u2014 US$75",
-      "reward": "$75",
-      "reward_usd": 75.0,
-      "labels": [],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-31",
-      "url": "https://github.com/CapSoftware/Cap/issues/6688",
-      "source": "live_bounties.json"
-    },
-    {
       "id": "bounty-3c0824b14dbd",
       "type": "bounty",
       "repo": "PrimalHQ/primal-ios-app",
@@ -671,6 +587,23 @@
       "platform": "Lightning",
       "updated": "2026-12-24",
       "url": "https://github.com/PrimalHQ/primal-ios-app/issues/206",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-b63f3a16c013",
+      "type": "bounty",
+      "repo": "steel-dev/steel-browser",
+      "title": "[Bounty Proposal][Docs] Simplified Chinese (zh-CN) README translation \u2014 50 USDC (steel-dev/steel-browser)",
+      "reward": "$50",
+      "reward_usd": 50.0,
+      "labels": [],
+      "categories": [
+        "github",
+        "crypto"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-31",
+      "url": "https://github.com/steel-dev/steel-browser/issues/511",
       "source": "live_bounties.json"
     },
     {
@@ -848,42 +781,6 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-13049019b389",
-      "type": "bounty",
-      "repo": "bad-antics/lateralus-lang",
-      "title": "[bounty] ltllint suggests renaming the mut keyword and misses unused mutable bindings",
-      "reward": "$10",
-      "reward_usd": 10.0,
-      "labels": [
-        "bug"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-31",
-      "url": "https://github.com/bad-antics/lateralus-lang/issues/3516",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-7bc5b831fc4c",
-      "type": "bounty",
-      "repo": "bad-antics/lateralus-lang",
-      "title": "[bounty] normal_pdf returns zero at four standard deviations when x - mu overflows",
-      "reward": "$10",
-      "reward_usd": 10.0,
-      "labels": [
-        "bug"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-31",
-      "url": "https://github.com/bad-antics/lateralus-lang/issues/3490",
-      "source": "live_bounties.json"
-    },
-    {
       "id": "bounty-b8e18b08044d",
       "type": "bounty",
       "repo": "speakers-in-tech/conference-data",
@@ -966,21 +863,35 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-8a17a63ddebb",
+      "id": "bounty-ade5cdb291db",
       "type": "bounty",
-      "repo": "Solizardking/Crust",
-      "title": "Bounty: prove admission.crust refines OrderAdmission.lean (checked u64, PR #107)",
+      "repo": "codecheesee/altspace",
+      "title": "[Bounty]: Smart Query rounds 52 MB to 0 TB in storage conversions",
       "reward": "Unspecified",
       "reward_usd": 0.0,
-      "labels": [
-        "help wanted"
-      ],
+      "labels": [],
       "categories": [
         "github"
       ],
       "platform": "GitHub Bounty",
       "updated": "2026-12-31",
-      "url": "https://github.com/Solizardking/Crust/issues/108",
+      "url": "https://github.com/codecheesee/altspace/issues/9",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-78d4cc2e57d6",
+      "type": "bounty",
+      "repo": "Solizardking/Crust",
+      "title": "[Crust Anything bounty] CA-03: rust-itertools/itertools automatic translation (0.25 SOL)",
+      "reward": "Unspecified",
+      "reward_usd": 0.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-31",
+      "url": "https://github.com/Solizardking/Crust/issues/514",
       "source": "live_bounties.json"
     },
     {
