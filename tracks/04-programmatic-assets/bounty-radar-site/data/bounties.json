@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-12-30T18:12:28Z",
-  "updated_at_display": "2026-12-30 18:12 UTC",
+  "updated_at": "2026-12-31T00:25:56Z",
+  "updated_at_display": "2026-12-31 00:25 UTC",
   "source": "live_bounties.json",
   "stats": {
-    "total_active_prize_pool_usd": 318325.01,
+    "total_active_prize_pool_usd": 316240.01,
     "hackathon_pool_usd": 235000,
-    "bounty_pool_usd": 83325.01,
-    "live_bounties_count": 51,
+    "bounty_pool_usd": 81240.01,
+    "live_bounties_count": 50,
     "hackathons_count": 5,
-    "algora_count": 31,
+    "algora_count": 30,
     "crypto_count": 18,
-    "github_count": 51
+    "github_count": 50
   },
   "hackathons": [
     {
@@ -405,43 +405,6 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-a102d1b48cc5",
-      "type": "bounty",
-      "repo": "jbilcke-hf/clapper",
-      "title": "Improve ComfyUI integration",
-      "reward": "$1,050",
-      "reward_usd": 1050.0,
-      "labels": [
-        "new feature",
-        "bounty $$$",
-        "to refine"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-30",
-      "url": "https://github.com/jbilcke-hf/clapper/issues/5",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-102ec2aa7a5f",
-      "type": "bounty",
-      "repo": "ilhamraduanbis-source/toyol-digital",
-      "title": "\ud83e\udddf Toyol Radar \u2014 calon ganjaran untuk disahkan",
-      "reward": "$1,000",
-      "reward_usd": 1000.0,
-      "labels": [],
-      "categories": [
-        "github",
-        "algora"
-      ],
-      "platform": "Algora",
-      "updated": "2026-12-30",
-      "url": "https://github.com/ilhamraduanbis-source/toyol-digital/issues/1",
-      "source": "live_bounties.json"
-    },
-    {
       "id": "bounty-716c40ab1808",
       "type": "bounty",
       "repo": "getdozer/dozer",
@@ -456,7 +419,7 @@
         "algora"
       ],
       "platform": "Algora",
-      "updated": "2026-12-28",
+      "updated": "2026-12-30",
       "url": "https://github.com/getdozer/dozer/issues/1659",
       "source": "live_bounties.json"
     },
@@ -480,21 +443,24 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-523187820f77",
+      "id": "bounty-bf63de45dbc4",
       "type": "bounty",
-      "repo": "ezuoju2-maker/earn-engine",
-      "title": "\ud83c\udfaf Bounty targets (auto-tracked)",
-      "reward": "$500",
-      "reward_usd": 500.0,
+      "repo": "onyx-dot-app/onyx",
+      "title": "Jira Service Management Connector",
+      "reward": "$250",
+      "reward_usd": 250.0,
       "labels": [
-        "bounty-target"
+        "enhancement",
+        "maintainer approved",
+        "\ud83d\udc8e Bounty"
       ],
       "categories": [
-        "github"
+        "github",
+        "algora"
       ],
-      "platform": "GitHub Bounty",
+      "platform": "Algora",
       "updated": "2026-12-30",
-      "url": "https://github.com/ezuoju2-maker/earn-engine/issues/3",
+      "url": "https://github.com/onyx-dot-app/onyx/issues/2281",
       "source": "live_bounties.json"
     },
     {
@@ -514,27 +480,6 @@
       "platform": "Opire",
       "updated": "2026-12-29",
       "url": "https://github.com/remtion/payout-skip-index/issues/79",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-bf63de45dbc4",
-      "type": "bounty",
-      "repo": "onyx-dot-app/onyx",
-      "title": "Jira Service Management Connector",
-      "reward": "$250",
-      "reward_usd": 250.0,
-      "labels": [
-        "enhancement",
-        "maintainer approved",
-        "\ud83d\udc8e Bounty"
-      ],
-      "categories": [
-        "github",
-        "algora"
-      ],
-      "platform": "Algora",
-      "updated": "2026-12-28",
-      "url": "https://github.com/onyx-dot-app/onyx/issues/2281",
       "source": "live_bounties.json"
     },
     {
@@ -558,6 +503,38 @@
       "source": "live_bounties.json"
     },
     {
+      "id": "bounty-be624be4c426",
+      "type": "bounty",
+      "repo": "webdriverio/webdriverio",
+      "title": "[Bounty Proposal][Docs] Indonesian (id) README translation (README.id.md)",
+      "reward": "$100",
+      "reward_usd": 100.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-31",
+      "url": "https://github.com/webdriverio/webdriverio/issues/16765",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-ebc8cd51c333",
+      "type": "bounty",
+      "repo": "langflow-ai/langflow",
+      "title": "[Bounty Proposal][Docs] Indonesian (id) README translation (README.id.md)",
+      "reward": "$100",
+      "reward_usd": 100.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-31",
+      "url": "https://github.com/langflow-ai/langflow/issues/17486",
+      "source": "live_bounties.json"
+    },
+    {
       "id": "bounty-3c6b56f04f7a",
       "type": "bounty",
       "repo": "javelin-anticheat/py-workedtask",
@@ -578,6 +555,24 @@
       "source": "live_bounties.json"
     },
     {
+      "id": "bounty-63283fa04284",
+      "type": "bounty",
+      "repo": "mem0ai/mem0",
+      "title": "[Bounty Proposal][Docs] Indonesian (id) README translation (README.id.md)",
+      "reward": "$75",
+      "reward_usd": 75.0,
+      "labels": [
+        "documentation"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-31",
+      "url": "https://github.com/mem0ai/mem0/issues/8520",
+      "source": "live_bounties.json"
+    },
+    {
       "id": "bounty-3c0824b14dbd",
       "type": "bounty",
       "repo": "PrimalHQ/primal-ios-app",
@@ -592,6 +587,76 @@
       "platform": "Lightning",
       "updated": "2026-12-24",
       "url": "https://github.com/PrimalHQ/primal-ios-app/issues/206",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-33b07f8a6852",
+      "type": "bounty",
+      "repo": "freedom-winds/BountyScout",
+      "title": "\ud83c\udfaf Bounty Alert: 13 New Opportunityies found",
+      "reward": "$50",
+      "reward_usd": 50.0,
+      "labels": [
+        "bounty-alert"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-31",
+      "url": "https://github.com/freedom-winds/BountyScout/issues/1563",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-8501bbab483d",
+      "type": "bounty",
+      "repo": "CapSoftware/Cap",
+      "title": "[Bounty Proposal][Docs] Indonesian (id) CLI README (apps/cli/README.id.md)",
+      "reward": "$50",
+      "reward_usd": 50.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-31",
+      "url": "https://github.com/CapSoftware/Cap/issues/6662",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-fd0e8af690cd",
+      "type": "bounty",
+      "repo": "obsidianmd/obsidian-skills",
+      "title": "[Bounty Proposal][Docs] Indonesian (id) README translation (README.id.md)",
+      "reward": "$50",
+      "reward_usd": 50.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-31",
+      "url": "https://github.com/obsidianmd/obsidian-skills/issues/188",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-9b60e213f2c2",
+      "type": "bounty",
+      "repo": "claude-builders-bounty/claude-builders-bounty",
+      "title": "[BOUNTY $50] SKILL: Generate a structured CHANGELOG from git history",
+      "reward": "$50",
+      "reward_usd": 50.0,
+      "labels": [
+        "bounty",
+        "skill",
+        "good first issue"
+      ],
+      "categories": [
+        "github"
+      ],
+      "platform": "Opire",
+      "updated": "2026-12-30",
+      "url": "https://github.com/claude-builders-bounty/claude-builders-bounty/issues/1",
       "source": "live_bounties.json"
     },
     {
@@ -615,26 +680,6 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-9b60e213f2c2",
-      "type": "bounty",
-      "repo": "claude-builders-bounty/claude-builders-bounty",
-      "title": "[BOUNTY $50] SKILL: Generate a structured CHANGELOG from git history",
-      "reward": "$50",
-      "reward_usd": 50.0,
-      "labels": [
-        "bounty",
-        "skill",
-        "good first issue"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "Opire",
-      "updated": "2026-12-28",
-      "url": "https://github.com/claude-builders-bounty/claude-builders-bounty/issues/1",
-      "source": "live_bounties.json"
-    },
-    {
       "id": "bounty-8de20d4d41f0",
       "type": "bounty",
       "repo": "Bu1ldTh3Futur3/bounty-hunter-test",
@@ -652,6 +697,22 @@
       "platform": "Algora",
       "updated": "2026-12-21",
       "url": "https://github.com/Bu1ldTh3Futur3/bounty-hunter-test/issues/1",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-2283f21ab48c",
+      "type": "bounty",
+      "repo": "mastra-ai/mastra",
+      "title": "[Bounty Proposal][Docs] Indonesian (id) README translation (README.id.md)",
+      "reward": "$40",
+      "reward_usd": 40.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-30",
+      "url": "https://github.com/mastra-ai/mastra/issues/34799",
       "source": "live_bounties.json"
     },
     {
@@ -674,28 +735,10 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-cc1aa51ab3e7",
+      "id": "bounty-5537dcfdec26",
       "type": "bounty",
       "repo": "bad-antics/lateralus-lang",
-      "title": "[bounty] Python port \u2014 intersect observing windows across three independent timelines",
-      "reward": "$25",
-      "reward_usd": 25.0,
-      "labels": [
-        "enhancement"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-30",
-      "url": "https://github.com/bad-antics/lateralus-lang/issues/3438",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-ad0fc7a85adf",
-      "type": "bounty",
-      "repo": "bad-antics/lateralus-lang",
-      "title": "[bounty] stdlib.semver tutorial",
+      "title": "[bounty] recurring-port-euler-totient",
       "reward": "$25",
       "reward_usd": 25.0,
       "labels": [],
@@ -703,8 +746,24 @@
         "github"
       ],
       "platform": "GitHub Bounty",
-      "updated": "2026-12-30",
-      "url": "https://github.com/bad-antics/lateralus-lang/issues/3434",
+      "updated": "2026-12-31",
+      "url": "https://github.com/bad-antics/lateralus-lang/issues/3459",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-355b5679e2fb",
+      "type": "bounty",
+      "repo": "bad-antics/lateralus-lang",
+      "title": "[bounty] stdlib.ringbuf tutorial",
+      "reward": "$25",
+      "reward_usd": 25.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2026-12-31",
+      "url": "https://github.com/bad-antics/lateralus-lang/issues/3455",
       "source": "live_bounties.json"
     },
     {
@@ -847,44 +906,10 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-173478a48ccd",
-      "type": "bounty",
-      "repo": "Solizardking/Crust",
-      "title": "[Bounty] CV-STATE-01: CV-17 snapshot ingestion and persistent bank recovery (0.25 SOL equivalent)",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-30",
-      "url": "https://github.com/Solizardking/Crust/issues/1247",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-1f70f3422e05",
-      "type": "bounty",
-      "repo": "Solizardking/Crust",
-      "title": "[Bounty] IMP-GP-02: Evidence export format (0.25 SOL equivalent)",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [
-        "help wanted"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-30",
-      "url": "https://github.com/Solizardking/Crust/issues/1132",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-3dd191548874",
+      "id": "bounty-2ec6d98d9dcf",
       "type": "bounty",
       "repo": "gundarev/BountyScout",
-      "title": "\ud83c\udfaf Bounty Alert: 10 New Opportunityies found",
+      "title": "\ud83c\udfaf Bounty Alert: 14 New Opportunityies found",
       "reward": "Unspecified",
       "reward_usd": 0.0,
       "labels": [
@@ -894,72 +919,26 @@
         "github"
       ],
       "platform": "GitHub Bounty",
-      "updated": "2026-12-30",
-      "url": "https://github.com/gundarev/BountyScout/issues/41",
+      "updated": "2026-12-31",
+      "url": "https://github.com/gundarev/BountyScout/issues/47",
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-4434f95f2b8b",
-      "type": "bounty",
-      "repo": "nick-transition/fitapp",
-      "title": "[Bounty Proposal] Copy a coach calendar month as daily counts for a spreadsheet",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-30",
-      "url": "https://github.com/nick-transition/fitapp/issues/360",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-f5ec115cca12",
+      "id": "bounty-7cc0e3ecadda",
       "type": "bounty",
       "repo": "Solizardking/Crust",
-      "title": "[Bounty Proposal][Docs] Korean (ko) docs translation: GETTING_STARTED.ko.md + FIVE-MINUTES.ko.md \u2014 0.25 SOL",
+      "title": "[Bounty] PO-GP-02: Market session and asset classification glossary (0.25 SOL equivalent)",
       "reward": "Unspecified",
       "reward_usd": 0.0,
-      "labels": [],
+      "labels": [
+        "help wanted"
+      ],
       "categories": [
         "github"
       ],
       "platform": "GitHub Bounty",
-      "updated": "2026-12-30",
-      "url": "https://github.com/Solizardking/Crust/issues/1242",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-2a1fab29616f",
-      "type": "bounty",
-      "repo": "Solizardking/Crust",
-      "title": "[Bounty] PERF-REMATCH-01: Round 4.20 independent Finance competitor replay (0.25 SOL equivalent)",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-30",
-      "url": "https://github.com/Solizardking/Crust/issues/1243",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-592f25a91821",
-      "type": "bounty",
-      "repo": "vivirony955/ShopVerse",
-      "title": "Bounty proposal: preserve an explicit zero sale price when importing a WooCommerce gift",
-      "reward": "Unspecified",
-      "reward_usd": 0.0,
-      "labels": [],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2026-12-30",
-      "url": "https://github.com/vivirony955/ShopVerse/issues/93",
+      "updated": "2026-12-31",
+      "url": "https://github.com/Solizardking/Crust/issues/1127",
       "source": "live_bounties.json"
     },
     {
