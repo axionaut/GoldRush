@@ -1,44 +1,30 @@
 {
   "started_at": "2026-12-05T06:05:02Z",
-  "last_updated": "2026-12-31T14:11:52Z",
+  "last_updated": "2026-12-31T16:12:23Z",
   "initial_capital_usd": 10000.0,
-  "equity_usd": 10468.7251,
-  "realized_funding_usd": 468.7251,
+  "equity_usd": 10470.9494,
+  "realized_funding_usd": 470.9494,
   "positions": [
     {
-      "symbol": "HEMI-PERP",
-      "asset": "HEMI",
+      "symbol": "INIT-PERP",
+      "asset": "INIT",
       "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 3489.58,
-      "apy_pct": 234.79,
+      "notional_usd": 5235.47,
+      "apy_pct": 533.51,
       "accrued_usd": 0.0,
-      "opened_at": "2026-12-31T14:11:52Z"
+      "opened_at": "2026-12-31T16:12:23Z"
     },
     {
       "symbol": "ZEN-PERP",
       "asset": "ZEN",
       "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 3489.58,
-      "apy_pct": 104.54,
-      "accrued_usd": 0.804,
-      "opened_at": "2026-12-31T14:11:52Z"
-    },
-    {
-      "symbol": "MNT-PERP",
-      "asset": "MNT",
-      "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 3489.58,
-      "apy_pct": 75.93,
-      "accrued_usd": 0.5839,
-      "opened_at": "2026-12-31T14:11:52Z"
+      "notional_usd": 5235.47,
+      "apy_pct": 32.22,
+      "accrued_usd": 1.0618,
+      "opened_at": "2026-12-31T16:12:23Z"
     }
   ],
   "history": [
-    {
-      "timestamp": "2026-12-27T12:15:16Z",
-      "equity_usd": 10369.7429,
-      "accrued_tick_usd": 0.27
-    },
     {
       "timestamp": "2026-12-27T14:10:05Z",
       "equity_usd": 10369.991,
@@ -283,6 +269,11 @@
       "timestamp": "2026-12-31T14:11:52Z",
       "equity_usd": 10468.7251,
       "accrued_tick_usd": 1.9122
+    },
+    {
+      "timestamp": "2026-12-31T16:12:23Z",
+      "equity_usd": 10470.9494,
+      "accrued_tick_usd": 2.2243
     }
   ]
 }
