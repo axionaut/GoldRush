@@ -1,35 +1,21 @@
 {
   "started_at": "2026-12-05T06:05:02Z",
-  "last_updated": "2026-12-31T16:12:23Z",
+  "last_updated": "2026-12-31T18:13:20Z",
   "initial_capital_usd": 10000.0,
-  "equity_usd": 10470.9494,
-  "realized_funding_usd": 470.9494,
+  "equity_usd": 10472.9953,
+  "realized_funding_usd": 472.9953,
   "positions": [
     {
       "symbol": "INIT-PERP",
       "asset": "INIT",
       "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 5235.47,
-      "apy_pct": 533.51,
-      "accrued_usd": 0.0,
-      "opened_at": "2026-12-31T16:12:23Z"
-    },
-    {
-      "symbol": "ZEN-PERP",
-      "asset": "ZEN",
-      "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 5235.47,
-      "apy_pct": 32.22,
-      "accrued_usd": 1.0618,
-      "opened_at": "2026-12-31T16:12:23Z"
+      "notional_usd": 10473.0,
+      "apy_pct": 158.86,
+      "accrued_usd": 1.914,
+      "opened_at": "2026-12-31T18:13:20Z"
     }
   ],
   "history": [
-    {
-      "timestamp": "2026-12-27T14:10:05Z",
-      "equity_usd": 10369.991,
-      "accrued_tick_usd": 0.2481
-    },
     {
       "timestamp": "2026-12-27T16:11:12Z",
       "equity_usd": 10393.5317,
@@ -274,6 +260,11 @@
       "timestamp": "2026-12-31T16:12:23Z",
       "equity_usd": 10470.9494,
       "accrued_tick_usd": 2.2243
+    },
+    {
+      "timestamp": "2026-12-31T18:13:20Z",
+      "equity_usd": 10472.9953,
+      "accrued_tick_usd": 2.0459
     }
   ]
 }
