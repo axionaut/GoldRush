@@ -1,44 +1,39 @@
 {
   "started_at": "2026-12-05T06:05:02Z",
-  "last_updated": "2027-01-01T18:12:26Z",
+  "last_updated": "2027-01-01T20:10:59Z",
   "initial_capital_usd": 10000.0,
-  "equity_usd": 10485.5266,
-  "realized_funding_usd": 485.5266,
+  "equity_usd": 10488.7498,
+  "realized_funding_usd": 488.7498,
   "positions": [
-    {
-      "symbol": "VVV-PERP",
-      "asset": "VVV",
-      "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 3495.18,
-      "apy_pct": 177.63,
-      "accrued_usd": 0.0,
-      "opened_at": "2027-01-01T18:12:26Z"
-    },
-    {
-      "symbol": "GOAT-PERP",
-      "asset": "GOAT",
-      "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 3495.18,
-      "apy_pct": 173.97,
-      "accrued_usd": 1.3937,
-      "opened_at": "2027-01-01T18:12:26Z"
-    },
     {
       "symbol": "CASHCAT-PERP",
       "asset": "CASHCAT",
       "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 3495.18,
-      "apy_pct": 133.47,
-      "accrued_usd": 3.6325,
-      "opened_at": "2027-01-01T18:12:26Z"
+      "notional_usd": 3496.25,
+      "apy_pct": 240.25,
+      "accrued_usd": 5.5266,
+      "opened_at": "2027-01-01T20:10:59Z"
+    },
+    {
+      "symbol": "VVV-PERP",
+      "asset": "VVV",
+      "venue": "Hyperliquid (Zero-KYC DEX)",
+      "notional_usd": 3496.25,
+      "apy_pct": 137.76,
+      "accrued_usd": 1.0861,
+      "opened_at": "2027-01-01T20:10:59Z"
+    },
+    {
+      "symbol": "POPCAT-PERP",
+      "asset": "POPCAT",
+      "venue": "Hyperliquid (Zero-KYC DEX)",
+      "notional_usd": 3496.25,
+      "apy_pct": 79.79,
+      "accrued_usd": 0.0,
+      "opened_at": "2027-01-01T20:10:59Z"
     }
   ],
   "history": [
-    {
-      "timestamp": "2026-12-28T16:12:32Z",
-      "equity_usd": 10399.6416,
-      "accrued_tick_usd": 1.2753
-    },
     {
       "timestamp": "2026-12-28T18:13:32Z",
       "equity_usd": 10400.3724,
@@ -283,6 +278,11 @@
       "timestamp": "2027-01-01T18:12:26Z",
       "equity_usd": 10485.5266,
       "accrued_tick_usd": 2.6479
+    },
+    {
+      "timestamp": "2027-01-01T20:10:59Z",
+      "equity_usd": 10488.7498,
+      "accrued_tick_usd": 3.2232
     }
   ]
 }
