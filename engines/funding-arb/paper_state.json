@@ -1,26 +1,21 @@
 {
   "started_at": "2026-12-05T06:05:02Z",
-  "last_updated": "2027-01-01T00:32:07Z",
+  "last_updated": "2027-01-01T02:16:15Z",
   "initial_capital_usd": 10000.0,
-  "equity_usd": 10473.8218,
-  "realized_funding_usd": 473.8218,
+  "equity_usd": 10474.049,
+  "realized_funding_usd": 474.049,
   "positions": [
     {
-      "symbol": "BIO-PERP",
-      "asset": "BIO",
+      "symbol": "ZRO-PERP",
+      "asset": "ZRO",
       "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 10473.82,
-      "apy_pct": 17.32,
+      "notional_usd": 10474.05,
+      "apy_pct": 55.81,
       "accrued_usd": 0.0,
-      "opened_at": "2027-01-01T00:32:07Z"
+      "opened_at": "2027-01-01T02:16:15Z"
     }
   ],
   "history": [
-    {
-      "timestamp": "2026-12-27T22:09:56Z",
-      "equity_usd": 10394.8026,
-      "accrued_tick_usd": 0.2578
-    },
     {
       "timestamp": "2026-12-28T00:31:52Z",
       "equity_usd": 10395.11,
@@ -265,6 +260,11 @@
       "timestamp": "2027-01-01T00:32:07Z",
       "equity_usd": 10473.8218,
       "accrued_tick_usd": 0.309
+    },
+    {
+      "timestamp": "2027-01-01T02:16:15Z",
+      "equity_usd": 10474.049,
+      "accrued_tick_usd": 0.2272
     }
   ]
 }
