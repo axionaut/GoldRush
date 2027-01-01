@@ -1,26 +1,21 @@
 {
   "started_at": "2026-12-05T06:05:02Z",
-  "last_updated": "2027-01-01T04:13:21Z",
+  "last_updated": "2027-01-01T06:20:17Z",
   "initial_capital_usd": 10000.0,
-  "equity_usd": 10474.7272,
-  "realized_funding_usd": 474.7272,
+  "equity_usd": 10475.1545,
+  "realized_funding_usd": 475.1545,
   "positions": [
     {
       "symbol": "ZRO-PERP",
       "asset": "ZRO",
       "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 10474.73,
-      "apy_pct": 29.06,
-      "accrued_usd": 0.6782,
-      "opened_at": "2027-01-01T04:13:21Z"
+      "notional_usd": 10475.15,
+      "apy_pct": 16.89,
+      "accrued_usd": 1.1055,
+      "opened_at": "2027-01-01T06:20:17Z"
     }
   ],
   "history": [
-    {
-      "timestamp": "2026-12-28T02:17:20Z",
-      "equity_usd": 10396.1897,
-      "accrued_tick_usd": 1.0797
-    },
     {
       "timestamp": "2026-12-28T04:15:33Z",
       "equity_usd": 10396.4458,
@@ -265,6 +260,11 @@
       "timestamp": "2027-01-01T04:13:21Z",
       "equity_usd": 10474.7272,
       "accrued_tick_usd": 0.6782
+    },
+    {
+      "timestamp": "2027-01-01T06:20:17Z",
+      "equity_usd": 10475.1545,
+      "accrued_tick_usd": 0.4273
     }
   ]
 }
