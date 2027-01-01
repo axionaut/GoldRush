@@ -5,8 +5,8 @@
   "token_contract": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
   "vault_address": "0x57c566173084465f10EeBcf89834D38cF42F8731",
   "explorer_address_url": "https://basescan.org/address/0x57c566173084465f10EeBcf89834D38cF42F8731#tokentxns",
-  "last_scanned_block": 78076995,
-  "updated_at": "2027-01-01T12:16:15Z",
+  "last_scanned_block": 78111766,
+  "updated_at": "2027-01-01T14:12:09Z",
   "known_payers": {
     "0x171d8021b98c53dcbb3c9c30cbbbeb1b01850fca": {
       "category": "verification_probe",
@@ -20,6 +20,48 @@
     }
   },
   "transactions": [
+    {
+      "tx_hash": "0xfd1b0cd8543ac36d3369fb6e0eb2b567f2881ffa8d5bb09eb9266c9ae629d728",
+      "timestamp_utc": "2027-01-01T13:50:36Z",
+      "block_number": 78105303,
+      "amount_usdc": 0.002,
+      "route": "Base USDC x402",
+      "payer": "0x6f890cc63aa57da9695528c9f5e3434897b32b8e",
+      "category": "external_buyer",
+      "source_label": "External x402 Buyer",
+      "facilitator": "Base USDC Transfer",
+      "network": "eip155:8453",
+      "explorer_url": "https://basescan.org/tx/0xfd1b0cd8543ac36d3369fb6e0eb2b567f2881ffa8d5bb09eb9266c9ae629d728",
+      "note": "Detected automatically via Base RPC USDC Transfer log"
+    },
+    {
+      "tx_hash": "0x85ae3ea186d9268fad41264cf5157bf4ca194aff59a7625138bbca66ee0add45",
+      "timestamp_utc": "2027-01-01T13:28:35Z",
+      "block_number": 78098701,
+      "amount_usdc": 0.001,
+      "route": "Base USDC x402",
+      "payer": "0x6f890cc63aa57da9695528c9f5e3434897b32b8e",
+      "category": "external_buyer",
+      "source_label": "External x402 Buyer",
+      "facilitator": "Base USDC Transfer",
+      "network": "eip155:8453",
+      "explorer_url": "https://basescan.org/tx/0x85ae3ea186d9268fad41264cf5157bf4ca194aff59a7625138bbca66ee0add45",
+      "note": "Detected automatically via Base RPC USDC Transfer log"
+    },
+    {
+      "tx_hash": "0xa34893b7a7326e156efb85f655614e5b831a419704a75864b9b1752430efa80a",
+      "timestamp_utc": "2027-01-01T12:27:54Z",
+      "block_number": 78080492,
+      "amount_usdc": 0.002,
+      "route": "Base USDC x402",
+      "payer": "0x47e5499c44ecf8c78da82b9b64183df1e301a0b4",
+      "category": "external_buyer",
+      "source_label": "External x402 Buyer",
+      "facilitator": "Base USDC Transfer",
+      "network": "eip155:8453",
+      "explorer_url": "https://basescan.org/tx/0xa34893b7a7326e156efb85f655614e5b831a419704a75864b9b1752430efa80a",
+      "note": "Detected automatically via Base RPC USDC Transfer log"
+    },
     {
       "tx_hash": "0x2a37946ea2d6a0740006439cb0ac73a9bd0d4dfacebae994fa8b51c2c2523707",
       "timestamp_utc": "2027-01-01T11:32:27Z",
