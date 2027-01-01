@@ -1,44 +1,39 @@
 {
   "started_at": "2026-12-05T06:05:02Z",
-  "last_updated": "2027-01-01T14:12:02Z",
+  "last_updated": "2027-01-01T16:11:56Z",
   "initial_capital_usd": 10000.0,
-  "equity_usd": 10479.6073,
-  "realized_funding_usd": 479.6073,
+  "equity_usd": 10482.8787,
+  "realized_funding_usd": 482.8787,
   "positions": [
     {
       "symbol": "CASHCAT-PERP",
       "asset": "CASHCAT",
       "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 3493.2,
-      "apy_pct": 940.69,
-      "accrued_usd": 0.0,
-      "opened_at": "2027-01-01T14:12:02Z"
+      "notional_usd": 3494.29,
+      "apy_pct": 321.66,
+      "accrued_usd": 2.5633,
+      "opened_at": "2027-01-01T16:11:56Z"
     },
     {
-      "symbol": "MNT-PERP",
-      "asset": "MNT",
+      "symbol": "GOAT-PERP",
+      "asset": "GOAT",
       "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 3493.2,
-      "apy_pct": 148.81,
-      "accrued_usd": 1.7193,
-      "opened_at": "2027-01-01T14:12:02Z"
+      "notional_usd": 3494.29,
+      "apy_pct": 172.21,
+      "accrued_usd": 0.0,
+      "opened_at": "2027-01-01T16:11:56Z"
     },
     {
       "symbol": "POPCAT-PERP",
       "asset": "POPCAT",
       "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 3493.2,
-      "apy_pct": 87.16,
-      "accrued_usd": 1.007,
-      "opened_at": "2027-01-01T14:12:02Z"
+      "notional_usd": 3494.29,
+      "apy_pct": 63.29,
+      "accrued_usd": 1.5114,
+      "opened_at": "2027-01-01T16:11:56Z"
     }
   ],
   "history": [
-    {
-      "timestamp": "2026-12-28T12:16:30Z",
-      "equity_usd": 10397.4876,
-      "accrued_tick_usd": 0.2692
-    },
     {
       "timestamp": "2026-12-28T14:12:40Z",
       "equity_usd": 10398.3663,
@@ -283,6 +278,11 @@
       "timestamp": "2027-01-01T14:12:02Z",
       "equity_usd": 10479.6073,
       "accrued_tick_usd": 2.7264
+    },
+    {
+      "timestamp": "2027-01-01T16:11:56Z",
+      "equity_usd": 10482.8787,
+      "accrued_tick_usd": 3.2714
     }
   ]
 }
