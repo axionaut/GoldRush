@@ -1,42 +1,42 @@
 {
-  "generated_at": "2027-01-01T10:11:30Z",
+  "generated_at": "2027-01-01T12:16:15Z",
   "ledger_updated_at": "2026-12-05T03:51:06Z",
   "active_task": "Task #1 (1.0 BTC)",
   "target_btc": 1.0,
   "target_sats": 100000000,
-  "btc_price_usd": 49472.71,
+  "btc_price_usd": 49406.19,
   "price_source": "coinbase",
-  "usd_inr_rate": 93.6,
+  "usd_inr_rate": 93.59,
   "fx_source": "coinbase",
   "totals": {
     "btc": 0.0,
     "sats": 0,
     "usd": 0.0,
     "inr": 0.0,
-    "usdc": 0.126
+    "usdc": 0.131
   },
   "combined": {
-    "btc_equivalent": 2.55e-06,
-    "sats_equivalent": 255,
-    "usd_equivalent": 0.126,
-    "inr_equivalent": 11.79,
-    "remaining_btc": 0.99999745,
-    "remaining_sats": 99999745,
+    "btc_equivalent": 2.65e-06,
+    "sats_equivalent": 265,
+    "usd_equivalent": 0.131,
+    "inr_equivalent": 12.26,
+    "remaining_btc": 0.99999735,
+    "remaining_sats": 99999735,
     "progress_percent": 0.0003
   },
   "onchain_base_usdc": {
     "address": "0x57c566173084465f10EeBcf89834D38cF42F8731",
-    "balance": 0.126,
+    "balance": 0.131,
     "source": "base_rpc",
     "explorer_url": "https://basescan.org/address/0x57c566173084465f10EeBcf89834D38cF42F8731#tokentxns",
     "revenue_breakdown": {
-      "total_recorded_usdc": 0.126,
+      "total_recorded_usdc": 0.131,
       "verification_probes_usdc": 0.014,
-      "external_sales_usdc": 0.112,
+      "external_sales_usdc": 0.117,
       "unattributed_usdc": 0.0,
-      "tx_count": 96,
+      "tx_count": 99,
       "verification_probe_count": 10,
-      "external_sale_count": 86
+      "external_sale_count": 89
     }
   },
   "entry_count": 0,
@@ -44,6 +44,48 @@
   "by_rail": {},
   "recent_entries": [],
   "recent_transactions": [
+    {
+      "tx_hash": "0x2a37946ea2d6a0740006439cb0ac73a9bd0d4dfacebae994fa8b51c2c2523707",
+      "timestamp_utc": "2027-01-01T11:32:27Z",
+      "block_number": 78063858,
+      "amount_usdc": 0.001,
+      "route": "Base USDC x402",
+      "payer": "0x47e5499c44ecf8c78da82b9b64183df1e301a0b4",
+      "category": "external_buyer",
+      "source_label": "External x402 Buyer",
+      "facilitator": "Base USDC Transfer",
+      "network": "eip155:8453",
+      "explorer_url": "https://basescan.org/tx/0x2a37946ea2d6a0740006439cb0ac73a9bd0d4dfacebae994fa8b51c2c2523707",
+      "note": "Detected automatically via Base RPC USDC Transfer log"
+    },
+    {
+      "tx_hash": "0x16e5dd23f2379b8df086c7f984ddf339c3e107cb0c053dc9f2b09668c583a1f7",
+      "timestamp_utc": "2027-01-01T11:32:26Z",
+      "block_number": 78063853,
+      "amount_usdc": 0.002,
+      "route": "Base USDC x402",
+      "payer": "0x47e5499c44ecf8c78da82b9b64183df1e301a0b4",
+      "category": "external_buyer",
+      "source_label": "External x402 Buyer",
+      "facilitator": "Base USDC Transfer",
+      "network": "eip155:8453",
+      "explorer_url": "https://basescan.org/tx/0x16e5dd23f2379b8df086c7f984ddf339c3e107cb0c053dc9f2b09668c583a1f7",
+      "note": "Detected automatically via Base RPC USDC Transfer log"
+    },
+    {
+      "tx_hash": "0xcf16279b33a90ee67bacfa722bbd68584f712862a570530f9bc1105f0f1cd214",
+      "timestamp_utc": "2027-01-01T10:53:19Z",
+      "block_number": 78052119,
+      "amount_usdc": 0.002,
+      "route": "Base USDC x402",
+      "payer": "0x6f890cc63aa57da9695528c9f5e3434897b32b8e",
+      "category": "external_buyer",
+      "source_label": "External x402 Buyer",
+      "facilitator": "Base USDC Transfer",
+      "network": "eip155:8453",
+      "explorer_url": "https://basescan.org/tx/0xcf16279b33a90ee67bacfa722bbd68584f712862a570530f9bc1105f0f1cd214",
+      "note": "Detected automatically via Base RPC USDC Transfer log"
+    },
     {
       "tx_hash": "0xd8a6a7dbc5e379855dbd9f2ce40b45d01c69bd94e5065d8eb76588fd771504d6",
       "timestamp_utc": "2027-01-01T10:00:49Z",
@@ -700,48 +742,6 @@
       "facilitator": "Base USDC Transfer",
       "network": "eip155:8453",
       "explorer_url": "https://basescan.org/tx/0x4503c6bbbcf922dc1f5e7138da96ba78f55c3515cc2d84f1b52d7c8e9c7e88df",
-      "note": "Detected automatically via Base RPC USDC Transfer log"
-    },
-    {
-      "tx_hash": "0xda43af3f31df50b708a2c8913bda9eda3924f9f87a4de5964757c5dc5ea82742",
-      "timestamp_utc": "2026-12-28T14:40:51Z",
-      "block_number": 76392379,
-      "amount_usdc": 0.001,
-      "route": "Base USDC x402",
-      "payer": "0x47e5499c44ecf8c78da82b9b64183df1e301a0b4",
-      "category": "external_buyer",
-      "source_label": "External x402 Buyer",
-      "facilitator": "Base USDC Transfer",
-      "network": "eip155:8453",
-      "explorer_url": "https://basescan.org/tx/0xda43af3f31df50b708a2c8913bda9eda3924f9f87a4de5964757c5dc5ea82742",
-      "note": "Detected automatically via Base RPC USDC Transfer log"
-    },
-    {
-      "tx_hash": "0x89154ad641b8613d0708f65125fad5806fae07f3c6ccd814123ea6a0e1121f97",
-      "timestamp_utc": "2026-12-28T14:12:22Z",
-      "block_number": 76383833,
-      "amount_usdc": 0.001,
-      "route": "Base USDC x402",
-      "payer": "0x47e5499c44ecf8c78da82b9b64183df1e301a0b4",
-      "category": "external_buyer",
-      "source_label": "External x402 Buyer",
-      "facilitator": "Base USDC Transfer",
-      "network": "eip155:8453",
-      "explorer_url": "https://basescan.org/tx/0x89154ad641b8613d0708f65125fad5806fae07f3c6ccd814123ea6a0e1121f97",
-      "note": "Detected automatically via Base RPC USDC Transfer log"
-    },
-    {
-      "tx_hash": "0x6ccc1103dac65dfffd08b8dd10b9a1dba2f8bf9c0fc749f49af632c82c1f9869",
-      "timestamp_utc": "2026-12-28T13:13:31Z",
-      "block_number": 76366181,
-      "amount_usdc": 0.001,
-      "route": "Base USDC x402",
-      "payer": "0x6f890cc63aa57da9695528c9f5e3434897b32b8e",
-      "category": "external_buyer",
-      "source_label": "External x402 Buyer",
-      "facilitator": "Base USDC Transfer",
-      "network": "eip155:8453",
-      "explorer_url": "https://basescan.org/tx/0x6ccc1103dac65dfffd08b8dd10b9a1dba2f8bf9c0fc749f49af632c82c1f9869",
       "note": "Detected automatically via Base RPC USDC Transfer log"
     }
   ]
