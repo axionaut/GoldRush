@@ -1,16 +1,16 @@
 {
-  "updated_at": "2027-01-01T18:12:03Z",
-  "updated_at_display": "2027-01-01 18:12 UTC",
+  "updated_at": "2027-01-02T00:24:20Z",
+  "updated_at_display": "2027-01-02 00:24 UTC",
   "source": "live_bounties.json",
   "stats": {
-    "total_active_prize_pool_usd": 315945.01,
+    "total_active_prize_pool_usd": 316435.01,
     "hackathon_pool_usd": 235000,
-    "bounty_pool_usd": 80945.01,
-    "live_bounties_count": 49,
+    "bounty_pool_usd": 81435.01,
+    "live_bounties_count": 52,
     "hackathons_count": 5,
-    "algora_count": 30,
+    "algora_count": 31,
     "crypto_count": 19,
-    "github_count": 49
+    "github_count": 52
   },
   "hackathons": [
     {
@@ -390,8 +390,8 @@
       "type": "bounty",
       "repo": "microg/GmsCore",
       "title": "[BOUNTY] WearOS Support [$2340]",
-      "reward": "$1,340",
-      "reward_usd": 1340.0,
+      "reward": "$2,340",
+      "reward_usd": 2340.0,
       "labels": [
         "enhancement",
         "bounty"
@@ -399,32 +399,9 @@
       "categories": [
         "github"
       ],
-      "platform": "GitHub Bounty",
+      "platform": "Opire",
       "updated": "2027-01-01",
       "url": "https://github.com/microg/GmsCore/issues/2843",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-b9148a948e95",
-      "type": "bounty",
-      "repo": "warpspeedopen-source/warpspeed-bounties",
-      "title": "[PAID BOUNTY - $660] Note Locking - Biometrics/PIN",
-      "reward": "$660",
-      "reward_usd": 660.0,
-      "labels": [
-        "help wanted",
-        "bounty",
-        "paid",
-        "typescript",
-        "ui",
-        "react-native"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2027-01-01",
-      "url": "https://github.com/warpspeedopen-source/warpspeed-bounties/issues/7",
       "source": "live_bounties.json"
     },
     {
@@ -526,44 +503,10 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-b53c010fce2e",
-      "type": "bounty",
-      "repo": "lastmile-ai/mcp-agent",
-      "title": "[Writer/Bounty Proposal $150] Beginner tutorial + video: your first MCP agent in 20 minutes (Python)",
-      "reward": "$150",
-      "reward_usd": 150.0,
-      "labels": [],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2027-01-01",
-      "url": "https://github.com/lastmile-ai/mcp-agent/issues/880",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-db3b916b3311",
-      "type": "bounty",
-      "repo": "gundarev/BountyScout",
-      "title": "\ud83c\udfaf Bounty Alert: 9 New Opportunityies found",
-      "reward": "$100",
-      "reward_usd": 100.0,
-      "labels": [
-        "bounty-alert"
-      ],
-      "categories": [
-        "github"
-      ],
-      "platform": "GitHub Bounty",
-      "updated": "2027-01-01",
-      "url": "https://github.com/gundarev/BountyScout/issues/90",
-      "source": "live_bounties.json"
-    },
-    {
-      "id": "bounty-b01471cb8466",
+      "id": "bounty-70e4400e8d05",
       "type": "bounty",
       "repo": "firecrawl/firecrawl",
-      "title": "[Bounty Proposal $100][Docs] Self-hosted security hardening checklist",
+      "title": "[BOUNTY][Docs] Arabic (ar) JavaScript SDK guide (apps/js-sdk/firecrawl/README.ar.md) \u2014 US$100 proposal",
       "reward": "$100",
       "reward_usd": 100.0,
       "labels": [],
@@ -571,26 +514,60 @@
         "github"
       ],
       "platform": "GitHub Bounty",
-      "updated": "2027-01-01",
-      "url": "https://github.com/firecrawl/firecrawl/issues/6920",
+      "updated": "2027-01-02",
+      "url": "https://github.com/firecrawl/firecrawl/issues/6905",
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-aea7691d0644",
+      "id": "bounty-95842b50e860",
       "type": "bounty",
-      "repo": "langflow-ai/langflow",
-      "title": "[Bounty Proposal][i18n] Vietnamese (vi) language pack \u2014 $100",
+      "repo": "urllib3/urllib3",
+      "title": "[Bounty Proposal][Docs] Arabic (ar) contributing guide \u2014 $100",
       "reward": "$100",
       "reward_usd": 100.0,
-      "labels": [
-        "enhancement"
-      ],
+      "labels": [],
       "categories": [
         "github"
       ],
       "platform": "GitHub Bounty",
-      "updated": "2027-01-01",
-      "url": "https://github.com/langflow-ai/langflow/issues/17306",
+      "updated": "2027-01-02",
+      "url": "https://github.com/urllib3/urllib3/issues/5557",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-2e1fe3e288d5",
+      "type": "bounty",
+      "repo": "jhipster/generator-jhipster",
+      "title": "[Bounty Proposal][Docs] Arabic (ar) BLUEPRINTS guide \u2014 $100",
+      "reward": "$100",
+      "reward_usd": 100.0,
+      "labels": [
+        "area: triage",
+        "theme: undefined"
+      ],
+      "categories": [
+        "github",
+        "crypto"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2027-01-02",
+      "url": "https://github.com/jhipster/generator-jhipster/issues/37383",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-0805cc654f5f",
+      "type": "bounty",
+      "repo": "nick-transition/fitapp",
+      "title": "[Bounty Proposal][Docs] Indonesian (id) BOUNTIES.md translation \u2014 US$100",
+      "reward": "$100",
+      "reward_usd": 100.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2027-01-02",
+      "url": "https://github.com/nick-transition/fitapp/issues/384",
       "source": "live_bounties.json"
     },
     {
@@ -631,27 +608,28 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-b541605d69e3",
+      "id": "bounty-617e0ebd1eba",
       "type": "bounty",
-      "repo": "NoFxAiOS/nofx",
-      "title": "[BOUNTY][Docs] Hebrew (he) x402 streaming payment guide (docs/architecture/X402_STREAMING_PAYMENT.he.md) \u2014 US$50 proposal",
+      "repo": "gundarev/BountyScout",
+      "title": "\ud83c\udfaf Bounty Alert: 11 New Opportunityies found",
       "reward": "$50",
       "reward_usd": 50.0,
-      "labels": [],
+      "labels": [
+        "bounty-alert"
+      ],
       "categories": [
-        "github",
-        "crypto"
+        "github"
       ],
       "platform": "GitHub Bounty",
-      "updated": "2027-01-01",
-      "url": "https://github.com/NoFxAiOS/nofx/issues/1914",
+      "updated": "2027-01-02",
+      "url": "https://github.com/gundarev/BountyScout/issues/96",
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-5f689d2ed1cc",
+      "id": "bounty-32369a659914",
       "type": "bounty",
-      "repo": "NoFxAiOS/nofx",
-      "title": "[BOUNTY][Docs] Hebrew (he) agent memory and planning (docs/architecture/AGENT_MEMORY_AND_PLANNING.he.md) \u2014 US$50 proposal",
+      "repo": "teamhanko/hanko",
+      "title": "[Bounty Proposal][Docs] Indonesian (id) README.id translation \u2014 $50",
       "reward": "$50",
       "reward_usd": 50.0,
       "labels": [],
@@ -659,8 +637,56 @@
         "github"
       ],
       "platform": "GitHub Bounty",
-      "updated": "2027-01-01",
-      "url": "https://github.com/NoFxAiOS/nofx/issues/1913",
+      "updated": "2027-01-02",
+      "url": "https://github.com/teamhanko/hanko/issues/3230",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-46161c6eee7d",
+      "type": "bounty",
+      "repo": "chartdb/chartdb",
+      "title": "[Bounty Proposal][Docs] Indonesian (id) README.id translation \u2014 $50",
+      "reward": "$50",
+      "reward_usd": 50.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2027-01-02",
+      "url": "https://github.com/chartdb/chartdb/issues/1202",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-5630c2c903f4",
+      "type": "bounty",
+      "repo": "NoFxAiOS/nofx",
+      "title": "[BOUNTY][Docs] Hebrew (he) troubleshooting guide (docs/guides/TROUBLESHOOTING.he.md) \u2014 US$50 proposal",
+      "reward": "$50",
+      "reward_usd": 50.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2027-01-02",
+      "url": "https://github.com/NoFxAiOS/nofx/issues/1909",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-441b219e50e9",
+      "type": "bounty",
+      "repo": "liana-banyan/librarian-mcp",
+      "title": "[BOUNTY][Docs] Indonesian translation of BOUNTIES.md (BOUNTIES.id.md) \u2014 US$50",
+      "reward": "$50",
+      "reward_usd": 50.0,
+      "labels": [],
+      "categories": [
+        "github"
+      ],
+      "platform": "GitHub Bounty",
+      "updated": "2027-01-02",
+      "url": "https://github.com/liana-banyan/librarian-mcp/issues/103",
       "source": "live_bounties.json"
     },
     {
@@ -721,6 +747,23 @@
       "platform": "Algora",
       "updated": "2026-12-21",
       "url": "https://github.com/Bu1ldTh3Futur3/bounty-hunter-test/issues/1",
+      "source": "live_bounties.json"
+    },
+    {
+      "id": "bounty-72c326bbb60c",
+      "type": "bounty",
+      "repo": "xpex-systems-ai/GXEON-Wallet-Command-Center",
+      "title": "Money Truth: reconcile Stripe LIVE orders and prove first external buyer checkout\u2192credits\u2192delivery",
+      "reward": "$50",
+      "reward_usd": 50.0,
+      "labels": [],
+      "categories": [
+        "github",
+        "algora"
+      ],
+      "platform": "Algora",
+      "updated": "2026-11-04",
+      "url": "https://github.com/xpex-systems-ai/GXEON-Wallet-Command-Center/issues/57",
       "source": "live_bounties.json"
     },
     {
@@ -903,10 +946,10 @@
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-9a93c01f805b",
+      "id": "bounty-1d8d1794841b",
       "type": "bounty",
-      "repo": "Tarsnap/tarsnap",
-      "title": "[bug bounty] zsh completion splits a single archive name at spaces and offers nonexistent names",
+      "repo": "Tarsnap/kivaloo",
+      "title": "[bug bounty] kvlds: use-after-free in btree_node_dirty(): the cleaner drops the only lock on a leaf, which is then evicted; kvlds crashes again after every restart",
       "reward": "Unspecified",
       "reward_usd": 0.0,
       "labels": [],
@@ -914,47 +957,40 @@
         "github"
       ],
       "platform": "GitHub Bounty",
-      "updated": "2027-01-01",
-      "url": "https://github.com/Tarsnap/tarsnap/issues/1128",
+      "updated": "2027-01-02",
+      "url": "https://github.com/Tarsnap/kivaloo/issues/516",
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-ca67091c3934",
+      "id": "bounty-25073e68866b",
       "type": "bounty",
-      "repo": "paraspell/xcm-tools",
-      "title": "[Bug bounty] Swap: execute-path getTransferInfo, getReceivableAmount, and getXcmFee resolve pre/post-swap assets against the wrong chain, throwing InvalidCurrencyError on valid swaps",
+      "repo": "Tarsnap/kivaloo",
+      "title": "[bug bounty] lbs: blocks which were never fsynced are treated as stored after a restart; a later power loss makes the store unusable",
       "reward": "Unspecified",
       "reward_usd": 0.0,
-      "labels": [
-        "Confirmed bug \ud83e\udeb2",
-        "Bug bounty \ud83d\udcb0",
-        "Paid \ud83d\udcb8",
-        "Medium priority"
-      ],
+      "labels": [],
       "categories": [
         "github"
       ],
       "platform": "GitHub Bounty",
-      "updated": "2027-01-01",
-      "url": "https://github.com/paraspell/xcm-tools/issues/2548",
+      "updated": "2027-01-02",
+      "url": "https://github.com/Tarsnap/kivaloo/issues/515",
       "source": "live_bounties.json"
     },
     {
-      "id": "bounty-c632492c254c",
+      "id": "bounty-b1b4cc3e9e85",
       "type": "bounty",
-      "repo": "microg/GmsCore",
-      "title": "Play Integrity flow should be supported over remote DroidGuard option",
+      "repo": "Tarsnap/tarsnap",
+      "title": "[bug bounty] tarsnap -c stores the wrong files, exit 0, if a directory is moved while it is being archived",
       "reward": "Unspecified",
       "reward_usd": 0.0,
-      "labels": [
-        "bounty"
-      ],
+      "labels": [],
       "categories": [
         "github"
       ],
       "platform": "GitHub Bounty",
-      "updated": "2027-01-01",
-      "url": "https://github.com/microg/GmsCore/issues/2851",
+      "updated": "2027-01-02",
+      "url": "https://github.com/Tarsnap/tarsnap/issues/1130",
       "source": "live_bounties.json"
     },
     {
