@@ -5,8 +5,8 @@
   "token_contract": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
   "vault_address": "0x57c566173084465f10EeBcf89834D38cF42F8731",
   "explorer_address_url": "https://basescan.org/address/0x57c566173084465f10EeBcf89834D38cF42F8731#tokentxns",
-  "last_scanned_block": 78436101,
-  "updated_at": "2027-01-02T08:13:16Z",
+  "last_scanned_block": 78471118,
+  "updated_at": "2027-01-02T10:09:59Z",
   "known_payers": {
     "0x171d8021b98c53dcbb3c9c30cbbbeb1b01850fca": {
       "category": "verification_probe",
@@ -20,6 +20,34 @@
     }
   },
   "transactions": [
+    {
+      "tx_hash": "0xc34784608ae1a8fb41ba9ae9a982e32c25ddc098c49bd5b6e2cac3f6a477a721",
+      "timestamp_utc": "2027-01-02T09:52:13Z",
+      "block_number": 78465787,
+      "amount_usdc": 0.002,
+      "route": "Base USDC x402",
+      "payer": "0x6f890cc63aa57da9695528c9f5e3434897b32b8e",
+      "category": "external_buyer",
+      "source_label": "External x402 Buyer",
+      "facilitator": "Base USDC Transfer",
+      "network": "eip155:8453",
+      "explorer_url": "https://basescan.org/tx/0xc34784608ae1a8fb41ba9ae9a982e32c25ddc098c49bd5b6e2cac3f6a477a721",
+      "note": "Detected automatically via Base RPC USDC Transfer log"
+    },
+    {
+      "tx_hash": "0x37093767121b39d4435a36732ee80e38a38aed432e45b9867550296458cbff16",
+      "timestamp_utc": "2027-01-02T09:16:12Z",
+      "block_number": 78454983,
+      "amount_usdc": 0.002,
+      "route": "Base USDC x402",
+      "payer": "0x47e5499c44ecf8c78da82b9b64183df1e301a0b4",
+      "category": "external_buyer",
+      "source_label": "External x402 Buyer",
+      "facilitator": "Base USDC Transfer",
+      "network": "eip155:8453",
+      "explorer_url": "https://basescan.org/tx/0x37093767121b39d4435a36732ee80e38a38aed432e45b9867550296458cbff16",
+      "note": "Detected automatically via Base RPC USDC Transfer log"
+    },
     {
       "tx_hash": "0xcac8895919c8b8eedf8d1ef4c3ecdaf55ee84231b3aa64b12982f3f17ac31978",
       "timestamp_utc": "2027-01-02T07:51:41Z",
