@@ -46,9 +46,8 @@ def check_ui_and_dom(engines: list[str]) -> list[str]:
     index_html = index_path.read_text(encoding="utf-8")
     html = dash_path.read_text(encoding="utf-8")
 
-    # 0. Public storefront index.html sanity (links all 6 free tools + dashboard.html)
+    # 0. Public storefront index.html sanity (links all 6 free tools, NEVER links private dashboard.html)
     for req_link in (
-        "dashboard.html",
         "tools/prompt-injection-checker.html",
         "tools/token-receipt.html",
         "tools/shorts-thumbnail-checker.html",
@@ -58,6 +57,8 @@ def check_ui_and_dom(engines: list[str]) -> list[str]:
     ):
         if req_link not in index_html:
             errors.append(f"index.html missing required storefront link '{req_link}'")
+    if "dashboard.html" in index_html:
+        errors.append("index.html leaks link to private internal dashboard.html")
 
     # 1. Engine parity on dashboard.html: every engine in run_all.py is fetched & displayed
     expected_count = len(engines)
