@@ -26,6 +26,7 @@ import {
   TOKEN_RUG_DOSSIER_PRICE_USDC_UNITS,
   createV5HighTicketRoutes,
 } from "./v5_high_ticket.mjs";
+import { createV6AgentPrimitiveRoutes } from "./v6_agent_primitives.mjs";
 
 export const DEFAULT_FACILITATOR_URL = "https://facilitator.payai.network";
 export const CDP_FACILITATOR_URL = "https://api.cdp.coinbase.com/platform/v2/x402";
@@ -35,7 +36,7 @@ export const DEFAULT_FALLBACK_FACILITATOR_URL =
 export const BASE_NETWORK_CAIP2 = "eip155:8453";
 export const BASE_NETWORK_V1 = "base";
 export const USDC_BASE_ADDRESS = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913";
-export const DEFAULT_PRICE_USDC_UNITS = "5000"; // $0.005 USDC
+export const DEFAULT_PRICE_USDC_UNITS = "2000"; // $0.002 USDC (v32: repriced 6 dead $0.005 routes -> $0.002)
 export const REDACT_PRICE_USDC_UNITS = "20000"; // $0.02 USDC (EXP-006 top-down ladder step 3) (6 decimals)
 export const SAFETY_PRICE_USDC_UNITS = "2000"; // $0.002 USDC (6 decimals)
 export const MICRO_PRICE_USDC_UNITS = "2000"; // $0.002 USDC (EXP-007 lift from $0.001 -> $0.002; 6 decimals)
@@ -1645,6 +1646,14 @@ const {
   EVM_ADDRESS_RE,
 });
 
+const {
+  V6_AGENT_PRIMITIVE_ROUTES,
+} = createV6AgentPrimitiveRoutes({
+  MICRO_PRICE_USDC_UNITS,
+  fetchJsonWithTimeout,
+  EVM_ADDRESS_RE,
+});
+
 function getDiscoveryOrderedRoutes(config) {
   return Object.values(PAID_ROUTES).sort((a, b) => {
     const aAmt = Number(getRoutePriceUnits(a, config));
@@ -1662,6 +1671,7 @@ export const PAID_ROUTES = {
   ...V4_PAID_ROUTES,
   ...TX_GUARD_PAID_ROUTES,
   ...V5_HIGH_TICKET_ROUTES,
+  ...V6_AGENT_PRIMITIVE_ROUTES,
 };
 
 export function buildBazaarExtension(routeSpec) {
@@ -2888,7 +2898,7 @@ export function createHandler({ fetchImpl } = {}) {
         facilitatorCascade: config.facilitatorCascade,
         network: config.network,
         asset: config.asset,
-        priceUsd: "0.005",
+        priceUsd: (Number(config.amount) / 1e6).toString(),
         amount: config.amount,
         payToConfigured: config.payTo.configured,
         payToStatus: config.payTo.status,
@@ -3052,7 +3062,7 @@ export function createHandler({ fetchImpl } = {}) {
         `> Paid Base USDC (x402 v2) API & MCP server for AI agents: batch PII/secret redaction ($0.02 for up to 50 docs — 2.5x cheaper, 60% savings & 50x fewer signatures vs single /v1/redact), deep 39-rule repo/MCP audits ($0.05), pre-trade token rug dossiers ($0.05), pre-sign tx guard ($0.03), composite bundles ($0.10-$0.50), plus single-call utility/telemetry endpoints ($0.001-$0.005).`,
         "",
         `- Protocol: x402 v2 (exact, EIP-3009 USDC on Base ${config.network})`,
-        `- Tiers: $0.001 USDC (${MICRO_PRICE_USDC_UNITS} units), $0.002 USDC (${SAFETY_PRICE_USDC_UNITS} units), $0.005 USDC (${config.amount} units), $0.02-$0.05 pro audits (${REDACT_BATCH_PRICE_USDC_UNITS}-${TOKEN_RUG_DOSSIER_PRICE_USDC_UNITS} units), $0.10-$0.50 high-ticket composites (${BATCH_PRICE_USDC_UNITS}-${DOSSIER_PRICE_USDC_UNITS} units) on ${config.asset}`,
+        `- Tiers: $0.002 USDC (${MICRO_PRICE_USDC_UNITS} units utility/telemetry/security), $0.004 USDC (4000 units /v1/token-safety), $0.02-$0.05 pro audits (${REDACT_BATCH_PRICE_USDC_UNITS}-${TOKEN_RUG_DOSSIER_PRICE_USDC_UNITS} units), $0.10-$0.50 high-ticket composites (${BATCH_PRICE_USDC_UNITS}-${DOSSIER_PRICE_USDC_UNITS} units) on ${config.asset}`,
         `- Gasless Facilitator: ${config.facilitatorUrl} (auto-fallback: ${config.fallbackFacilitatorUrl || "none"})`,
         `- PayTo: ${config.payTo.address}`,
         `- Machine Discovery JSON: ${url.origin}/.well-known/x402`,

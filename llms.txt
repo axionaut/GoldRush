@@ -23,8 +23,8 @@
 
 ## Live x402 Paid API & Streamable HTTP MCP (`eip155:8453` Base USDC)
 
-- **Origin:** https://goldrush-x402-api.goldrush-axionaut.workers.dev
-- **Health & Discovery:** `/health` | `/openapi.json` | `/.well-known/x402` | `/.well-known/mcp/server-card.json` | `/.well-known/agent.json`
+- **Origin:** https://goldrush-x402-api.goldrush-axionaut.workers.dev (`31` live paid routes + free `/v1/demo`)
+- **Health & Discovery:** `/health` | `/openapi.json` | `/.well-known/x402` | `/.well-known/mcp/server-card.json` | `/.well-known/agent-card.json`
 - **Streamable HTTP MCP Endpoint:** https://goldrush-x402-api.goldrush-axionaut.workers.dev/mcp
 - **Pro & High-Ticket Routes ($0.02–$0.50 USDC):**
   - `POST /v1/redact` ($0.02) — Deterministic secret & PII redaction before outbound LLM prompts.
@@ -35,9 +35,9 @@
   - `GET /v1/token-rug-dossier` ($0.05) — Multi-source pre-trade rug-pull dossier (DexScreener + GoPlus + Honeypot.is).
   - `GET /v1/agent-endpoint-lint` ($0.05) — Live x402, A2A, `llms.txt`, and MCP endpoint linter.
   - Composite Bundles: `POST /v1/batch-token-shield` ($0.10), `POST /v1/repo-security-bundle` ($0.25), `POST /v1/contract-trust-dossier` ($0.50).
-- **Entry & Utility Routes ($0.002–$0.005 USDC):**
-  - Security & Scanning: `POST /v1/scan/skill` ($0.002), `POST /v1/scan/mcp` ($0.002), `POST /v1/scan/package` ($0.002), `GET /v1/token-safety` ($0.004), `GET /v1/solana-token-safety` ($0.002), `GET /v1/web-markdown` ($0.002).
-  - Market & Intel: `GET /v1/price` ($0.002), `GET /v1/wallet-balance` ($0.002), `GET /v1/dex-screener` ($0.002), `GET /v1/domain-intel` ($0.002), `GET /v1/funding-arb` ($0.005), `GET /v1/defi-yield` ($0.005), `GET /v1/l2-gas` ($0.005), `GET /v1/spot-arb` ($0.005), `GET /v1/bounties` ($0.005), `GET /v1/snapshot` ($0.005).
+- **High-Frequency Agent & Utility Routes ($0.002–$0.004 USDC — 21 routes):**
+  - Security & Scanning: `POST /v1/scan/skill` ($0.002), `POST /v1/scan/mcp` ($0.002), `POST /v1/scan/package` ($0.002), `GET /v1/token-safety` ($0.004), `GET /v1/solana-token-safety` ($0.002), `GET /v1/web-markdown` ($0.002), `GET /v1/url-extract` ($0.002).
+  - Web3, Market & Macro Feeds: `GET /v1/tx-decode` ($0.002), `GET /v1/ens-resolve` ($0.002), `GET /v1/fear-greed` ($0.002), `GET /v1/price` ($0.002), `GET /v1/wallet-balance` ($0.002), `GET /v1/dex-screener` ($0.002), `GET /v1/domain-intel` ($0.002), `GET /v1/funding-arb` ($0.002), `GET /v1/defi-yield` ($0.002), `GET /v1/l2-gas` ($0.002), `GET /v1/spot-arb` ($0.002), `GET /v1/bounties` ($0.002), `GET /v1/snapshot` ($0.002).
   - Free Demo: `POST /v1/demo`
 
 ## Offline CLI & Template Kits (Gumroad — Promo Code `LAUNCH25` for 25% Off)

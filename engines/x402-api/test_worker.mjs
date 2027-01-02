@@ -594,8 +594,8 @@ test("GET /health and GET / return free discovery metadata and payTo configurati
   assert.equal(health.x402Version, 2);
   assert.equal(health.network, BASE_NETWORK_CAIP2);
   assert.equal(health.asset, USDC_BASE_ADDRESS);
-  assert.equal(health.priceUsd, "0.005");
-  assert.equal(health.amount, "5000");
+  assert.equal(health.priceUsd, "0.002");
+  assert.equal(health.amount, "2000");
   assert.equal(health.payToConfigured, true);
   assert.equal(health.payTo, TEST_PAY_TO);
 
@@ -643,8 +643,8 @@ test("GET /health and GET / return free discovery metadata and payTo configurati
   assert.equal(wellKnown.resourceCatalog.length, Object.keys(PAID_ROUTES).length);
   assert.equal(wellKnown.pricing.tiers.utility.amount, "2000");
   assert.equal(wellKnown.pricing.tiers.utility.priceUsd, "0.002000");
-  assert.equal(wellKnown.pricing.tiers.telemetry.amount, "5000");
-  assert.equal(wellKnown.pricing.tiers.telemetry.priceUsd, "0.005000");
+  assert.equal(wellKnown.pricing.tiers.telemetry.amount, "2000");
+  assert.equal(wellKnown.pricing.tiers.telemetry.priceUsd, "0.002000");
   assert.equal(wellKnown.pricing.tiers.highTicket.minAmount, BATCH_PRICE_USDC_UNITS);
   assert.equal(wellKnown.pricing.tiers.highTicket.maxAmount, DOSSIER_PRICE_USDC_UNITS);
   for (const item of wellKnown.resourceCatalog) {
@@ -669,7 +669,7 @@ test("GET /health and GET / return free discovery metadata and payTo configurati
   assert.equal(openApi.servers[0].url, "https://api.goldrush.example.com");
   assert.deepEqual(openApi.paths["/health"].get.security, []);
   assert.deepEqual(openApi.paths["/v1/demo"].post.security, []);
-  assert.equal(Object.keys(PAID_ROUTES).length, 27);
+  assert.equal(Object.keys(PAID_ROUTES).length, 31);
   for (const path of Object.keys(PAID_ROUTES)) {
     assert.ok(PAID_ROUTES[path].tags.length <= 5, `${path} exceeds 5 tags`);
     const httpMethod = (PAID_ROUTES[path].method || "GET").toLowerCase();
@@ -716,8 +716,8 @@ test("GET /health and GET / return free discovery metadata and payTo configurati
   assert.ok(llmsText.includes("/v1/wallet-balance"));
   assert.ok(llmsText.includes("0.002000"));
   assert.ok(llmsText.includes("2000"));
-  assert.ok(llmsText.includes("0.005000"));
-  assert.ok(llmsText.includes("5000"));
+  assert.ok(llmsText.includes("/v1/url-extract"));
+  assert.ok(llmsText.includes("/v1/fear-greed"));
   assert.ok(llmsText.includes("Recommended Pro & Composite Endpoints"));
   assert.ok(
     llmsText.indexOf("/v1/redact-batch") < llmsText.indexOf("/v1/price"),
@@ -859,7 +859,7 @@ test("Happy path x402 v2 PAYMENT-SIGNATURE verifies, fetches live telemetry, set
   assert.equal(body.source_mode, "live");
   assert.ok(body.top_opportunities.length >= 1);
   assert.equal(body.x402.settled, true);
-  assert.equal(body.x402.amountUsdc, "0.005");
+  assert.equal(body.x402.amountUsdc, "0.002");
   assert.equal(body.x402.transaction, TEST_TX);
   assert.equal(body.x402.payer, TEST_PAYER);
 
@@ -879,7 +879,7 @@ test("Happy path x402 v2 PAYMENT-SIGNATURE verifies, fetches live telemetry, set
     verifyCall.body.paymentRequirements
   );
   assert.equal(verifyCall.body.paymentRequirements.network, BASE_NETWORK_CAIP2);
-  assert.equal(verifyCall.body.paymentRequirements.amount, "5000");
+  assert.equal(verifyCall.body.paymentRequirements.amount, "2000");
   assert.equal(verifyCall.body.paymentRequirements.payTo, TEST_PAY_TO);
   assert.equal(settleCall.body.paymentRequirements.asset, USDC_BASE_ADDRESS);
 });
@@ -908,7 +908,7 @@ test("Happy path x402 v1 X-PAYMENT compatibility works and maps network to base"
   const verifyCall = calls.find((c) => c.url.endsWith("/verify"));
   assert.equal(verifyCall.body.x402Version, 1);
   assert.equal(verifyCall.body.paymentRequirements.network, "base");
-  assert.equal(verifyCall.body.paymentRequirements.maxAmountRequired, "5000");
+  assert.equal(verifyCall.body.paymentRequirements.maxAmountRequired, "2000");
 });
 
 test("Upstream timeout falls back cleanly to verified GoldRush snapshot", async () => {
@@ -2369,3 +2369,67 @@ test(
     assert.equal(verifyErr.details.payer, TEST_PAYER);
   }
 );
+
+test("v6 high-frequency $0.002 agent primitives (/v1/url-extract, /v1/tx-decode, /v1/ens-resolve, /v1/fear-greed) enforce 402, SSRF guard, and execute cleanly", async () => {
+  const calls = [];
+  const handler = createHandler({ fetchImpl: createMockFetch({ calls }) });
+  const sig2000 = encodeBase64Json(
+    makeSamplePaymentPayload({
+      accepted: {
+        scheme: "exact",
+        network: BASE_NETWORK_CAIP2,
+        amount: "2000",
+        asset: USDC_BASE_ADDRESS,
+        payTo: TEST_PAY_TO,
+        maxTimeoutSeconds: 300,
+      },
+    })
+  );
+
+  // 1. All 4 routes return 402 with 2000 units ($0.002)
+  for (const path of [
+    "/v1/url-extract?url=https://example.com",
+    "/v1/tx-decode?data=0x095ea7b30000000000000000000000001111111111111111111111111111111111111111ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "/v1/ens-resolve?name=vitalik.eth",
+    "/v1/fear-greed",
+  ]) {
+    const r402 = await handler(makeRequest(path), makeEnv());
+    assert.equal(r402.status, 402, `${path} should require payment`);
+    const body = await r402.json();
+    assert.equal(body.accepts[0].amount, "2000", `${path} should cost 2000 units ($0.002)`);
+  }
+
+  // 2. SSRF blocked pre-settlement on /v1/url-extract
+  const ssrfRes = await handler(
+    makeRequest("/v1/url-extract?url=http://127.0.0.1:8788/secret", {
+      headers: { "PAYMENT-SIGNATURE": sig2000 },
+    }),
+    makeEnv()
+  );
+  assert.equal(ssrfRes.status, 400);
+
+  // 3. Paid /v1/tx-decode decodes ERC-20 unlimited approve deterministically
+  const decodeRes = await handler(
+    makeRequest(
+      "/v1/tx-decode?data=0x095ea7b30000000000000000000000001111111111111111111111111111111111111111ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      { headers: { "PAYMENT-SIGNATURE": sig2000 } }
+    ),
+    makeEnv()
+  );
+  assert.equal(decodeRes.status, 200);
+  const decodeBody = await decodeRes.json();
+  assert.equal(decodeBody.engine, "tx-decode");
+  assert.equal(decodeBody.primary_signature, "approve(address,uint256)");
+  assert.equal(decodeBody.risk_hints.is_approval_call, true);
+  assert.equal(decodeBody.risk_hints.contains_uint256_max_pattern, true);
+
+  // 4. Paid /v1/fear-greed returns structured regime even on upstream fallback
+  const fgRes = await handler(
+    makeRequest("/v1/fear-greed", { headers: { "PAYMENT-SIGNATURE": sig2000 } }),
+    makeEnv()
+  );
+  assert.equal(fgRes.status, 200);
+  const fgBody = await fgRes.json();
+  assert.equal(fgBody.engine, "fear-greed");
+  assert.ok(typeof fgBody.fear_greed.value === "number");
+});
