@@ -38,7 +38,7 @@ export const USDC_BASE_ADDRESS = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913";
 export const DEFAULT_PRICE_USDC_UNITS = "5000"; // $0.005 USDC
 export const REDACT_PRICE_USDC_UNITS = "20000"; // $0.02 USDC (EXP-006 top-down ladder step 3) (6 decimals)
 export const SAFETY_PRICE_USDC_UNITS = "2000"; // $0.002 USDC (6 decimals)
-export const MICRO_PRICE_USDC_UNITS = "1000"; // $0.001 USDC (6 decimals)
+export const MICRO_PRICE_USDC_UNITS = "2000"; // $0.002 USDC (EXP-007 lift from $0.001 -> $0.002; 6 decimals)
 export const BATCH_PRICE_USDC_UNITS = "100000"; // $0.10 USDC
 export const REPO_BUNDLE_PRICE_USDC_UNITS = "250000"; // $0.25 USDC
 export const DOSSIER_PRICE_USDC_UNITS = "500000"; // $0.50 USDC
@@ -2966,15 +2966,15 @@ export function createHandler({ fetchImpl } = {}) {
         facilitatorCascade: config.facilitatorCascade,
         pricing: {
           model: "per-route",
-          priceUsd: "0.001000-0.500000",
-          minPriceUsd: "0.001000",
+          priceUsd: "0.002000-0.500000",
+          minPriceUsd: "0.002000",
           maxPriceUsd: "0.500000",
           minAmount: MICRO_PRICE_USDC_UNITS,
           maxAmount: DOSSIER_PRICE_USDC_UNITS,
           amount: config.amount,
           tiers: {
             utility: {
-              priceUsd: "0.001000",
+              priceUsd: "0.002000",
               amount: MICRO_PRICE_USDC_UNITS,
               routes: Object.values(PAID_ROUTES)
                 .filter((r) => getRoutePriceUnits(r, config) === MICRO_PRICE_USDC_UNITS)

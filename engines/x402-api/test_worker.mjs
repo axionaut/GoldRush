@@ -613,7 +613,7 @@ test("GET /health and GET / return free discovery metadata and payTo configurati
   assert.equal(prodProofManifest.ownershipProofs[0], DEFAULT_OWNERSHIP_PROOF);
   assert.equal(manifest.pricing.minAmount, MICRO_PRICE_USDC_UNITS);
   assert.equal(manifest.pricing.maxAmount, DOSSIER_PRICE_USDC_UNITS);
-  assert.equal(manifest.pricing.minPriceUsd, "0.001000");
+  assert.equal(manifest.pricing.minPriceUsd, "0.002000");
   assert.equal(manifest.pricing.maxPriceUsd, "0.500000");
   assert.equal(manifest.pricing.tiers.highTicket.routes.length, 3);
   for (const urlStr of manifest.resources) {
@@ -641,8 +641,8 @@ test("GET /health and GET / return free discovery metadata and payTo configurati
   const wellKnown = await wellKnownRes.json();
   assert.equal(wellKnown.resources.length, Object.keys(PAID_ROUTES).length);
   assert.equal(wellKnown.resourceCatalog.length, Object.keys(PAID_ROUTES).length);
-  assert.equal(wellKnown.pricing.tiers.utility.amount, "1000");
-  assert.equal(wellKnown.pricing.tiers.utility.priceUsd, "0.001000");
+  assert.equal(wellKnown.pricing.tiers.utility.amount, "2000");
+  assert.equal(wellKnown.pricing.tiers.utility.priceUsd, "0.002000");
   assert.equal(wellKnown.pricing.tiers.telemetry.amount, "5000");
   assert.equal(wellKnown.pricing.tiers.telemetry.priceUsd, "0.005000");
   assert.equal(wellKnown.pricing.tiers.highTicket.minAmount, BATCH_PRICE_USDC_UNITS);
@@ -714,8 +714,8 @@ test("GET /health and GET / return free discovery metadata and payTo configurati
   assert.ok(llmsText.includes("/v1/funding-arb"));
   assert.ok(llmsText.includes("/v1/price"));
   assert.ok(llmsText.includes("/v1/wallet-balance"));
-  assert.ok(llmsText.includes("0.001000"));
-  assert.ok(llmsText.includes("1000"));
+  assert.ok(llmsText.includes("0.002000"));
+  assert.ok(llmsText.includes("2000"));
   assert.ok(llmsText.includes("0.005000"));
   assert.ok(llmsText.includes("5000"));
   assert.ok(llmsText.includes("Recommended Pro & Composite Endpoints"));
@@ -1069,13 +1069,13 @@ test("Rejection paths: malformed header, wrong network/scheme, failed /verify, p
   }
 });
 
-test("GET /v1/price ($0.001 USDC / 1000 units) returns multi-venue spot, best bid/ask spread, and USD/INR FX with fallback", async () => {
+test("GET /v1/price ($0.002 USDC / 2000 units) returns multi-venue spot, best bid/ask spread, and USD/INR FX with fallback", async () => {
   const calls = [];
   const handler = createHandler({ fetchImpl: createMockFetch({ calls }) });
   const challengeRes = await handler(makeRequest("/v1/price"), makeEnv());
   assert.equal(challengeRes.status, 402);
   const challenge = await challengeRes.json();
-  assert.equal(challenge.accepts[0].amount, "1000");
+  assert.equal(challenge.accepts[0].amount, "2000");
 
   const sig1000 = encodeBase64Json(
     makeSamplePaymentPayload({
@@ -1102,11 +1102,11 @@ test("GET /v1/price ($0.001 USDC / 1000 units) returns multi-venue spot, best bi
   assert.ok(liveBody.assets.BTC.best_ask > 0);
   assert.ok(liveBody.assets.ETH.venues.Coinbase);
   assert.ok(liveBody.assets.SOL.venues.Kraken);
-  assert.equal(liveBody.x402.amount, "1000");
-  assert.equal(liveBody.x402.amountUsdc, "0.001");
+  assert.equal(liveBody.x402.amount, "2000");
+  assert.equal(liveBody.x402.amountUsdc, "0.002");
 
   const verifyCall = calls.find((c) => c.url.endsWith("/verify"));
-  assert.equal(verifyCall.body.paymentRequirements.amount, "1000");
+  assert.equal(verifyCall.body.paymentRequirements.amount, "2000");
 
   // Upstream fail falls back cleanly to snapshot spot + USD/INR FX
   const fallbackHandler = createHandler({
@@ -1126,13 +1126,13 @@ test("GET /v1/price ($0.001 USDC / 1000 units) returns multi-venue spot, best bi
   assert.ok(fbBody.assets.SOL.price_inr > 0);
 });
 
-test("GET /v1/wallet-balance ($0.001 USDC / 1000 units) returns ETH + USDC balances and validates address/chain cleanly", async () => {
+test("GET /v1/wallet-balance ($0.002 USDC / 2000 units) returns ETH + USDC balances and validates address/chain cleanly", async () => {
   const calls = [];
   const handler = createHandler({ fetchImpl: createMockFetch({ calls }) });
   const challengeRes = await handler(makeRequest("/v1/wallet-balance"), makeEnv());
   assert.equal(challengeRes.status, 402);
   const challenge = await challengeRes.json();
-  assert.equal(challenge.accepts[0].amount, "1000");
+  assert.equal(challenge.accepts[0].amount, "2000");
 
   const sig1000 = encodeBase64Json(
     makeSamplePaymentPayload({
@@ -1156,8 +1156,8 @@ test("GET /v1/wallet-balance ($0.001 USDC / 1000 units) returns ETH + USDC balan
   assert.equal(body.balances.base.native_balance, "1");
   assert.equal(body.balances.base.usdc_balance, "10");
   assert.ok(body.balances.base.total_usd > 10);
-  assert.equal(body.x402.amount, "1000");
-  assert.equal(body.x402.amountUsdc, "0.001");
+  assert.equal(body.x402.amount, "2000");
+  assert.equal(body.x402.amountUsdc, "0.002");
 
   // Multi-chain lookup (chain=all)
   const allRes = await handler(

@@ -1627,11 +1627,11 @@ export function createV3Routes({
     "/v1/token-safety": {
       path: "/v1/token-safety",
       method: "GET",
-      priceUnits: SAFETY_PRICE_USDC_UNITS,
+      priceUnits: "4000", // $0.004 USDC (EXP-007 ceiling probe + unique on-chain fingerprint)
       category: "security",
       title: "Multi-Source EVM Token Honeypot & Risk Audit",
       description:
-        "GoldRush EVM Token Safety Audit — multi-source GoPlus, Honeypot.is, and DexScreener risk check ($0.002 USDC) across Base, Ethereum, Arbitrum, Optimism, Polygon, BSC, and Avalanche.",
+        "GoldRush EVM Token Safety Audit — multi-source GoPlus, Honeypot.is, and DexScreener risk check ($0.004 USDC) across Base, Ethereum, Arbitrum, Optimism, Polygon, BSC, and Avalanche.",
       tags: ["security", "honeypot", "token-safety", "base", "x402"],
       requiredParams: ["address"],
       queryParamsSchema: {

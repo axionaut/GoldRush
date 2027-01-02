@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import ast
+from datetime import datetime, timedelta, timezone
 import json
 import re
 import subprocess
@@ -92,6 +93,7 @@ def check_json_files(engines: list[str]) -> list[str]:
         ROOT_DIR / "treasury" / "transactions.json",
         ROOT_DIR / "treasury" / "ledger.json",
         ROOT_DIR / "data" / "activity.json",
+        ROOT_DIR / "data" / "youtube.json",
         ROOT_DIR / "company" / "LESSONS.json",
         ROOT_DIR / "company" / "EXPERIMENTS.json",
     ] + [ROOT_DIR / "engines" / name / "RESULTS.json" for name in engines]
@@ -145,6 +147,118 @@ def check_git_and_tests() -> list[str]:
     return errors
 
 
+def _parse_iso_utc(raw: str | None, label: str, errors: list[str]) -> datetime | None:
+    if not raw or not isinstance(raw, str):
+        errors.append(f"living_docs_lint: missing ISO timestamp for {label}")
+        return None
+    try:
+        dt = datetime.fromisoformat(raw.replace("Z", "+00:00"))
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        return dt.astimezone(timezone.utc)
+    except ValueError as exc:
+        errors.append(f"living_docs_lint: invalid ISO timestamp '{raw}' for {label}: {exc}")
+        return None
+
+
+def living_docs_lint(max_stale_hours: float = 72.0) -> list[str]:
+    """Cross-check dashboard static cards against live JSON state and flag >72h staleness."""
+    errors: list[str] = []
+
+    index_path = ROOT_DIR / "index.html"
+    status_path = ROOT_DIR / "treasury" / "STATUS.json"
+    yt_path = ROOT_DIR / "data" / "youtube.json"
+    activity_path = ROOT_DIR / "data" / "activity.json"
+
+    for p in (index_path, status_path, yt_path, activity_path):
+        if not p.exists():
+            errors.append(f"living_docs_lint: missing required file {p.relative_to(ROOT_DIR)}")
+    if errors:
+        return errors
+
+    html = index_path.read_text(encoding="utf-8")
+    try:
+        status_data = json.loads(status_path.read_text(encoding="utf-8"))
+        yt_data = json.loads(yt_path.read_text(encoding="utf-8"))
+        activity_data = json.loads(activity_path.read_text(encoding="utf-8"))
+    except Exception as exc:
+        return [f"living_docs_lint: failed to parse JSON: {exc}"]
+
+    articles = re.findall(r"<article\b[^>]*>.*?</article>", html, flags=re.DOTALL | re.IGNORECASE)
+
+    # 1. Cross-check treasury/STATUS.json balance vs. x402 card in index.html
+    status_usdc_raw = (
+        status_data.get("onchain_base_usdc", {}).get("balance")
+        if isinstance(status_data.get("onchain_base_usdc"), dict)
+        else None
+    )
+    if status_usdc_raw is None:
+        status_usdc_raw = status_data.get("totals", {}).get("usdc")
+    if status_usdc_raw is None:
+        errors.append("living_docs_lint: treasury/STATUS.json missing onchain_base_usdc.balance / totals.usdc")
+    else:
+        status_usdc = float(status_usdc_raw)
+        x402_card = next((a for a in articles if "High-Ticket x402" in a or "Engine Exp 1" in a), None)
+        if not x402_card:
+            errors.append("living_docs_lint: could not locate x402 experiment card in index.html")
+        else:
+            rev_match = re.search(r"Real Rev:.*?\$([0-9]+(?:\.[0-9]+)?)\s*USDC", x402_card, flags=re.DOTALL | re.IGNORECASE)
+            if not rev_match:
+                errors.append("living_docs_lint: x402 card in index.html missing 'Real Rev: ... $<amount> USDC'")
+            else:
+                ui_usdc = float(rev_match.group(1))
+                if abs(ui_usdc - status_usdc) > 1e-6:
+                    errors.append(
+                        f"living_docs_lint: x402 card drift — index.html shows ${ui_usdc:.3f} USDC "
+                        f"but treasury/STATUS.json has ${status_usdc:.3f} USDC"
+                    )
+
+    # 2. Cross-check data/youtube.json subs/views/live/scheduled vs. Unseen Scale card in index.html
+    yt_card = next((a for a in articles if "Unseen Scale" in a), None)
+    if not yt_card:
+        errors.append("living_docs_lint: could not locate Unseen Scale card in index.html")
+    else:
+        checks = [
+            ("subscribers", int(yt_data.get("subscribers", -1)), r"(\d[\d,]*)\s*subs\b"),
+            ("total_views", int(yt_data.get("total_views", -1)), r"(\d[\d,]*)\s*views\b"),
+            ("published_count", int(yt_data.get("published_count", -1)), r"(\d[\d,]*)\s*live\b"),
+            ("scheduled_count", int(yt_data.get("scheduled_count", -1)), r"(\d[\d,]*)\s*scheduled\b"),
+        ]
+        for field_name, expected_val, pattern in checks:
+            m = re.search(pattern, yt_card, flags=re.IGNORECASE)
+            if not m:
+                errors.append(f"living_docs_lint: Unseen Scale card in index.html missing '{field_name}' metric ({pattern})")
+                continue
+            ui_val = int(m.group(1).replace(",", ""))
+            if ui_val != expected_val:
+                errors.append(
+                    f"living_docs_lint: Unseen Scale card drift on {field_name} — "
+                    f"index.html shows {ui_val} but data/youtube.json has {expected_val}"
+                )
+
+    # 3. Staleness check (>72h relative to data/youtube.json)
+    yt_ts = _parse_iso_utc(yt_data.get("updated_utc"), "data/youtube.json (updated_utc)", errors)
+    status_ts = _parse_iso_utc(status_data.get("generated_at"), "treasury/STATUS.json (generated_at)", errors)
+    act_raw = activity_data.get("updated_at") or activity_data.get("updated_utc") if isinstance(activity_data, dict) else None
+    activity_ts = _parse_iso_utc(act_raw, "data/activity.json (updated_at)", errors)
+
+    max_delta = timedelta(hours=max_stale_hours)
+    if yt_ts and status_ts and (yt_ts - status_ts) > max_delta:
+        age_h = (yt_ts - status_ts).total_seconds() / 3600.0
+        errors.append(
+            f"living_docs_lint: treasury/STATUS.json is {age_h:.1f}h stale relative to data/youtube.json "
+            f"(limit {max_stale_hours:.0f}h; STATUS={status_ts.isoformat()}, YT={yt_ts.isoformat()})"
+        )
+    if yt_ts and activity_ts and (yt_ts - activity_ts) > max_delta:
+        age_h = (yt_ts - activity_ts).total_seconds() / 3600.0
+        errors.append(
+            f"living_docs_lint: data/activity.json is {age_h:.1f}h stale relative to data/youtube.json "
+            f"(limit {max_stale_hours:.0f}h; ACTIVITY={activity_ts.isoformat()}, YT={yt_ts.isoformat()})"
+        )
+
+    return errors
+
+
 def check_local_http(url: str) -> list[str]:
     req = urllib.request.Request(url, headers={"User-Agent": "GoldRush-QA/1.0"})
     opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
@@ -164,7 +278,7 @@ def check_local_http(url: str) -> list[str]:
 def main() -> int:
     parser = argparse.ArgumentParser(description="GoldRush QA & System Integrity Audit Gate")
     parser.add_argument("--no-http", action="store_true", help="Skip localhost HTTP check")
-    parser.add_argument("--url", default="http://localhost:8787/index.html", help="Local preview URL")
+    parser.add_argument("--url", default="http://127.0.0.1:8788/index.html", help="Local preview URL")
     args = parser.parse_args()
 
     failures: list[str] = []
@@ -178,6 +292,10 @@ def main() -> int:
     json_errs = check_json_files(engines)
     failures.extend(json_errs)
     print(f"[QA] JSON Integrity Check: {'PASS' if not json_errs else f'FAIL ({len(json_errs)})'}")
+
+    living_errs = living_docs_lint()
+    failures.extend(living_errs)
+    print(f"[QA] Living-Docs & Dashboard Parity Lint: {'PASS' if not living_errs else f'FAIL ({len(living_errs)})'}")
 
     hygiene_errs = check_git_and_tests()
     failures.extend(hygiene_errs)
