@@ -3,19 +3,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Free Freelance Hourly Rate, Day Rate &amp; Tax Reserve Calculator | Freelance Finance OS</title>
-  <meta name="description" content="Calculate your real freelance hourly rate, day rate, weekly retainer, 3-tier project pricing, and monthly tax reserve in seconds — 100% free, zero signup.">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Free Freelance Hourly Rate &amp; Tax Reserve Calculator — Freelance Finance OS">
-  <meta property="og:description" content="Stop undercharging. Calculate your exact hourly rate, 3-tier project quotes, and tax set-aside free online — or grab the 6-tab Excel/Sheets + Offline Invoice Studio kit.">
-  <meta property="og:url" content="https://axionaut.github.io/GoldRush/finance-os/">
-  <meta property="og:image" content="https://axionaut.github.io/GoldRush/assets/covers/freelance-finance-os-cover.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Free Freelance Rate &amp; Tax Reserve Calculator">
-  <meta name="twitter:description" content="Instant freelance hourly rate, day rate &amp; monthly tax calculator. No signup required.">
-  <meta name="twitter:image" content="https://axionaut.github.io/GoldRush/assets/covers/freelance-finance-os-cover.png">
-  <link rel="canonical" href="https://axionaut.github.io/GoldRush/finance-os/">
-  <script type="application/ld+json">
+  <title>Freelance Hourly Rate &amp; Tax Reserve Calculator</title>
+  <meta name="description" content="Calculate sustainable freelance hourly rates, billable utilization, overhead, and quarterly tax reserves across USD, EUR, GBP, and INR." />
+  <link rel="canonical" href="https://axionaut.github.io/GoldRush/finance-os/" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Freelance Hourly Rate &amp; Tax Reserve Calculator" />
+  <meta property="og:description" content="Calculate sustainable freelance hourly rates, billable utilization, overhead, and quarterly tax reserves across USD, EUR, GBP, and INR." />
+  <meta property="og:url" content="https://axionaut.github.io/GoldRush/finance-os/" />
+  <meta property="og:image" content="https://axionaut.github.io/GoldRush/assets/covers/skillshield-pro-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Freelance Hourly Rate &amp; Tax Reserve Calculator" />
+  <meta name="twitter:description" content="Calculate sustainable freelance hourly rates, billable utilization, overhead, and quarterly tax reserves across USD, EUR, GBP, and INR." />
+  <meta name="twitter:image" content="https://axionaut.github.io/GoldRush/assets/covers/skillshield-pro-cover.png" />
+
+
+
+
+<script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
@@ -96,7 +101,7 @@
     <section id="calculator" class="grid">
       <div class="panel">
         <div class="field">
-          <label><span>Currency</span><strong id="lblCur">USD ($)</strong></label>
+          <label for="curSelect"><span>Currency</span><strong id="lblCur">USD ($)</strong></label>
           <select id="curSelect" onchange="recalc()">
             <option value="$|USD">USD ($)</option>
             <option value="€|EUR">EUR (€)</option>
@@ -107,27 +112,27 @@
           </select>
         </div>
         <div class="field">
-          <label><span>Target Annual Net Take-Home Income</span><strong id="lblNet">$85,000</strong></label>
+          <label for="inNet"><span>Target Annual Net Take-Home Income</span><strong id="lblNet">$85,000</strong></label>
           <input id="inNet" type="number" value="85000" min="1000" step="1000" oninput="recalc()">
         </div>
         <div class="field">
-          <label><span>Billable Hours per Week</span><strong id="lblHrs">25 hrs/wk</strong></label>
+          <label for="inHrs"><span>Billable Hours per Week</span><strong id="lblHrs">25 hrs/wk</strong></label>
           <input id="inHrs" type="number" value="25" min="1" max="80" oninput="recalc()">
         </div>
         <div class="field">
-          <label><span>Billable Weeks per Year (after vacation/sick days)</span><strong id="lblWks">46 wks</strong></label>
+          <label for="inWks"><span>Billable Weeks per Year (after vacation/sick days)</span><strong id="lblWks">46 wks</strong></label>
           <input id="inWks" type="number" value="46" min="1" max="52" oninput="recalc()">
         </div>
         <div class="field">
-          <label><span>Monthly Business Overhead (tools, insurance, gear)</span><strong id="lblOvh">$450/mo</strong></label>
+          <label for="inOvh"><span>Monthly Business Overhead (tools, insurance, gear)</span><strong id="lblOvh">$450/mo</strong></label>
           <input id="inOvh" type="number" value="450" min="0" step="50" oninput="recalc()">
         </div>
         <div class="field">
-          <label><span>Effective Tax Reserve Rate (%)</span><strong id="lblTax">25%</strong></label>
+          <label for="inTax"><span>Effective Tax Reserve Rate (%)</span><strong id="lblTax">25%</strong></label>
           <input id="inTax" type="number" value="25" min="0" max="65" oninput="recalc()">
         </div>
         <div class="field">
-          <label><span>Profit / Safety Buffer (%)</span><strong id="lblBuf">15%</strong></label>
+          <label for="inBuf"><span>Profit / Safety Buffer (%)</span><strong id="lblBuf">15%</strong></label>
           <input id="inBuf" type="number" value="15" min="0" max="50" oninput="recalc()">
         </div>
       </div>

@@ -3,19 +3,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Free Job Offer &amp; Total Compensation Comparator | Career Accelerator System</title>
-  <meta name="description" content="Compare two job offers side-by-side across base salary, sign-on bonus, annual bonus %, equity, remote commute savings, and effective tax rate — 100% free, zero signup.">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Free Job Offer &amp; Total Compensation Comparator — Career Accelerator">
-  <meta property="og:description" content="See which job offer actually pays more after taxes, equity, bonuses, and remote commute savings. Free interactive calculator + full ATS Resume Studio.">
-  <meta property="og:url" content="https://axionaut.github.io/GoldRush/career-kit/">
-  <meta property="og:image" content="https://axionaut.github.io/GoldRush/assets/covers/career-accelerator-cover.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Free Job Offer &amp; Total Compensation Comparator">
-  <meta name="twitter:description" content="Compare base, equity, bonuses, remote savings &amp; net take-home side-by-side before negotiating.">
-  <meta name="twitter:image" content="https://axionaut.github.io/GoldRush/assets/covers/career-accelerator-cover.png">
-  <link rel="canonical" href="https://axionaut.github.io/GoldRush/career-kit/">
-  <script type="application/ld+json">
+  <title>Job Offer &amp; Compensation Comparator | Axionaut</title>
+  <meta name="description" content="Compare two job offers side by side across base salary, sign-on bonus, equity, remote commute savings, and effective tax rates." />
+  <link rel="canonical" href="https://axionaut.github.io/GoldRush/career-kit/" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Job Offer &amp; Compensation Comparator | Axionaut" />
+  <meta property="og:description" content="Compare two job offers side by side across base salary, sign-on bonus, equity, remote commute savings, and effective tax rates." />
+  <meta property="og:url" content="https://axionaut.github.io/GoldRush/career-kit/" />
+  <meta property="og:image" content="https://axionaut.github.io/GoldRush/assets/covers/skillshield-pro-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Job Offer &amp; Compensation Comparator | Axionaut" />
+  <meta name="twitter:description" content="Compare two job offers side by side across base salary, sign-on bonus, equity, remote commute savings, and effective tax rates." />
+  <meta name="twitter:image" content="https://axionaut.github.io/GoldRush/assets/covers/skillshield-pro-cover.png" />
+
+
+
+
+<script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
@@ -95,18 +100,18 @@
 
     <section id="comparator" class="cols">
       <div class="panel" id="panelA">
-        <h2><span>Offer A</span><input id="aName" value="Acme Corp (Senior Role)" style="width:62%;font-size:13px;padding:6px 10px" oninput="compare()"></h2>
+        <h2><span>Offer A</span><label for="aName" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;">Offer A name</label><input id="aName" value="Acme Corp (Senior Role)" style="width:62%;font-size:13px;padding:6px 10px" oninput="compare()"></h2>
         <div class="row2">
-          <div><label>Base Salary ($/yr)</label><input id="aBase" type="number" value="145000" oninput="compare()"></div>
-          <div><label>Sign-On Bonus (Yr 1, $)</label><input id="aSign" type="number" value="15000" oninput="compare()"></div>
+          <div><label for="aBase">Base Salary ($/yr)</label><input id="aBase" type="number" value="145000" oninput="compare()"></div>
+          <div><label for="aSign">Sign-On Bonus (Yr 1, $)</label><input id="aSign" type="number" value="15000" oninput="compare()"></div>
         </div>
         <div class="row2">
-          <div><label>Annual Bonus (%)</label><input id="aBonus" type="number" value="10" oninput="compare()"></div>
-          <div><label>Annual Equity / RSU ($/yr)</label><input id="aEq" type="number" value="18000" oninput="compare()"></div>
+          <div><label for="aBonus">Annual Bonus (%)</label><input id="aBonus" type="number" value="10" oninput="compare()"></div>
+          <div><label for="aEq">Annual Equity / RSU ($/yr)</label><input id="aEq" type="number" value="18000" oninput="compare()"></div>
         </div>
         <div class="row2">
-          <div><label>Remote Savings ($/yr)</label><input id="aRem" type="number" value="4800" oninput="compare()"></div>
-          <div><label>Effective Tax Rate (%)</label><input id="aTax" type="number" value="27" oninput="compare()"></div>
+          <div><label for="aRem">Remote Savings ($/yr)</label><input id="aRem" type="number" value="4800" oninput="compare()"></div>
+          <div><label for="aTax">Effective Tax Rate (%)</label><input id="aTax" type="number" value="27" oninput="compare()"></div>
         </div>
         <div class="res-box">
           <div class="res-row"><span>Year-1 Gross Total Comp</span><strong id="aYr1">$0</strong></div>
@@ -116,18 +121,18 @@
       </div>
 
       <div class="panel" id="panelB">
-        <h2><span>Offer B</span><input id="bName" value="Beacon AI (Lead Role)" style="width:62%;font-size:13px;padding:6px 10px" oninput="compare()"></h2>
+        <h2><span>Offer B</span><label for="bName" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;">Offer B name</label><input id="bName" value="Beacon AI (Lead Role)" style="width:62%;font-size:13px;padding:6px 10px" oninput="compare()"></h2>
         <div class="row2">
-          <div><label>Base Salary ($/yr)</label><input id="bBase" type="number" value="155000" oninput="compare()"></div>
-          <div><label>Sign-On Bonus (Yr 1, $)</label><input id="bSign" type="number" value="5000" oninput="compare()"></div>
+          <div><label for="bBase">Base Salary ($/yr)</label><input id="bBase" type="number" value="155000" oninput="compare()"></div>
+          <div><label for="bSign">Sign-On Bonus (Yr 1, $)</label><input id="bSign" type="number" value="5000" oninput="compare()"></div>
         </div>
         <div class="row2">
-          <div><label>Annual Bonus (%)</label><input id="bBonus" type="number" value="15" oninput="compare()"></div>
-          <div><label>Annual Equity / RSU ($/yr)</label><input id="bEq" type="number" value="25000" oninput="compare()"></div>
+          <div><label for="bBonus">Annual Bonus (%)</label><input id="bBonus" type="number" value="15" oninput="compare()"></div>
+          <div><label for="bEq">Annual Equity / RSU ($/yr)</label><input id="bEq" type="number" value="25000" oninput="compare()"></div>
         </div>
         <div class="row2">
-          <div><label>Remote Savings ($/yr)</label><input id="bRem" type="number" value="0" oninput="compare()"></div>
-          <div><label>Effective Tax Rate (%)</label><input id="bTax" type="number" value="29" oninput="compare()"></div>
+          <div><label for="bRem">Remote Savings ($/yr)</label><input id="bRem" type="number" value="0" oninput="compare()"></div>
+          <div><label for="bTax">Effective Tax Rate (%)</label><input id="bTax" type="number" value="29" oninput="compare()"></div>
         </div>
         <div class="res-box">
           <div class="res-row"><span>Year-1 Gross Total Comp</span><strong id="bYr1">$0</strong></div>

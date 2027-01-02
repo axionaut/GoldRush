@@ -3,10 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EVM Token Approval &amp; Drainer Risk Decoder — Free Calldata &amp; Permit2 Guard</title>
-  <meta name="description" content="Decode raw ERC-20/721 calldata (approve, setApprovalForAll, permit) or EIP-712 Permit2 JSON offline. Instantly spot unlimited uint256.max approvals and wallet drainer signatures." />
+  <title>EVM Token Approval &amp; Drainer Risk Decoder</title>
+  <meta name="description" content="Decode ERC-20 approve, setApprovalForAll, permit, and Permit2 EIP-712 payloads offline before signing to spot unlimited drains." />
   <link rel="canonical" href="https://axionaut.github.io/GoldRush/tools/evm-approval-decoder.html" />
-  <link rel="stylesheet" href="tools.css" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="EVM Token Approval &amp; Drainer Risk Decoder" />
+  <meta property="og:description" content="Decode ERC-20 approve, setApprovalForAll, permit, and Permit2 EIP-712 payloads offline before signing to spot unlimited drains." />
+  <meta property="og:url" content="https://axionaut.github.io/GoldRush/tools/evm-approval-decoder.html" />
+  <meta property="og:image" content="https://axionaut.github.io/GoldRush/assets/covers/skillshield-pro-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="EVM Token Approval &amp; Drainer Risk Decoder" />
+  <meta name="twitter:description" content="Decode ERC-20 approve, setApprovalForAll, permit, and Permit2 EIP-712 payloads offline before signing to spot unlimited drains." />
+  <meta name="twitter:image" content="https://axionaut.github.io/GoldRush/assets/covers/skillshield-pro-cover.png" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "EVM Token Approval & Drainer Risk Decoder", "description": "Decode ERC-20 approve, setApprovalForAll, permit, and Permit2 EIP-712 payloads offline before signing to spot unlimited drains.", "url": "https://axionaut.github.io/GoldRush/tools/evm-approval-decoder.html", "applicationCategory": "SecurityApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Axionaut Lab", "url": "https://axionaut.github.io/GoldRush/"}}</script>
+
+<link rel="stylesheet" href="tools.css" />
 </head>
 <body>
   <div class="wrap">
@@ -38,7 +50,7 @@
           <button class="btn" type="button" id="btnPermit2">Permit2 JSON</button>
           <button class="btn btn-green" type="button" id="btnSafe">Bounded 50 USDC</button>
         </div>
-        <textarea id="evmInput" spellcheck="false" placeholder="Paste 0x... calldata or EIP-712 JSON..."></textarea>
+        <label for="evmInput" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;">EVM hex calldata or EIP-712 Permit2 JSON</label><textarea id="evmInput" spellcheck="false" placeholder="Paste 0x... calldata or EIP-712 JSON..."></textarea>
       </section>
 
       <section class="card">

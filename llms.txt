@@ -1,38 +1,46 @@
-# Axionaut Tools & GoldRush x402 / MCP Platform
+# Axionaut Lab & GoldRush — Browser Utilities, Security Kits & x402 APIs
 
-> Public interactive web utilities, security audit scanners, lifetime offline toolkits, and permissionless HTTP 402 / MCP microservices on Base Mainnet (`eip155:8453`).
+> Free client-side browser tools for AI engineers, creators, and Web3 developers, paired with offline CLI kits on Gumroad and pay-per-call HTTP 402 (`x402`) / Streamable HTTP MCP microservices on Base Mainnet (`eip155:8453`).
 
-## Live Interactive Web Tools (Free, Zero Signup)
+## Free Browser Tools Hub (`/tools/` — Client-Side, No Signup)
 
-- **SkillShield Security Auditor:** https://axionaut.github.io/GoldRush/skillshield/ — Audit AI agent `SKILL.md` prompts, MCP manifests (`mcp.json` / `package.json`), GitHub repositories, and EVM contracts; unlocks full PDF/JSON dossiers via Base USDC or Gumroad license key.
-- **SlopScore 2026 Wrapped:** https://axionaut.github.io/GoldRush/slopscore/ — Free GitHub repo and markdown AI-slop heuristic scanner with downloadable PNG card and live README badge.
-- **TokenReceipt AI Burn Meter:** https://axionaut.github.io/GoldRush/tokenreceipt/ — Free token cost & stale-context bloat estimator for ChatGPT, Claude, DeepSeek, and Gemini with thermal receipt PNG export.
-- **Freelance Hourly Rate & Tax Reserve Calculator:** https://axionaut.github.io/GoldRush/finance-os/ — Multi-currency client-side pricing & tax set-aside simulator.
-- **Job Offer & Total Compensation Comparator:** https://axionaut.github.io/GoldRush/career-kit/ — Compare base salary, sign-on, bonus %, equity, commute savings, and effective tax rate side-by-side.
-- **GoldRush Command Center:** https://axionaut.github.io/GoldRush/ — Live operational telemetry across all active execution & scanner tracks.
+- **All 6 Free Browser Tools:** https://axionaut.github.io/GoldRush/tools/ — Instant local utilities with no accounts, no cookies, and no server uploads.
+- **SKILL.md & .mcp.json Prompt-Injection Checker:** https://axionaut.github.io/GoldRush/tools/prompt-injection-checker.html — Detects hidden `<IMPORTANT>` overrides, pipe-to-shell droppers, `.env` exfiltration, bidi Unicode smuggling, and hardcoded API keys in under 1ms.
+- **LLM Token Receipt & Context-Bloat Calculator:** https://axionaut.github.io/GoldRush/tools/token-receipt.html — Models per-thread API spend across Claude, GPT-4o/o3-mini, Gemini, and DeepSeek, exposing quadratic multi-turn context bloat.
+- **YouTube Shorts Thumbnail Collision & Slop Checker:** https://axionaut.github.io/GoldRush/tools/shorts-thumbnail-checker.html — Computes 64-bit perceptual `dHash` Hamming distances in-browser to catch duplicate frames and dark/low-contrast covers.
+- **EVM Token Approval & Drainer Risk Decoder:** https://axionaut.github.io/GoldRush/tools/evm-approval-decoder.html — Decodes ERC-20/721 `approve`, `setApprovalForAll`, `permit`, and Permit2 EIP-712 payloads before signing.
+- **llms.txt & x402 Agent Discovery Validator:** https://axionaut.github.io/GoldRush/tools/llms-txt-validator.html — Audits `llms.txt`, `/.well-known/x402`, and A2A `agent-card.json` files for schema compliance and token-budget limits.
+- **Vibe-Coding Pre-Launch Security Audit:** https://axionaut.github.io/GoldRush/tools/vibe-audit.html — Scans Cursor, Lovable, Bolt, and Replit apps for leaked keys, open CORS/RLS rules, raw SQL/eval sinks, and auth flaws.
+
+## Interactive Web Apps
+
+- **SkillShield Security Auditor:** https://axionaut.github.io/GoldRush/skillshield/ — Audits AI agent `SKILL.md` prompts, MCP manifests, GitHub repos, and EVM contracts.
+- **SlopScore 2026 Repo Scanner:** https://axionaut.github.io/GoldRush/slopscore/ — Scores GitHub repositories and Markdown docs for AI-slop patterns, dead placeholders, and boilerplate bloat with a shareable badge.
+- **TokenReceipt AI Burn Meter:** https://axionaut.github.io/GoldRush/tokenreceipt/ — Interactive token burn estimator and thermal receipt generator for LLM workflows.
+- **Freelance Hourly Rate & Tax Reserve Calculator:** https://axionaut.github.io/GoldRush/finance-os/ — Multi-currency freelance rate and quarterly tax reserve calculator.
+- **Job Offer & Compensation Comparator:** https://axionaut.github.io/GoldRush/career-kit/ — Side-by-side comparison for base salary, sign-on, bonus, equity, commute savings, and effective tax rate.
+- **GoldRush Command Center:** https://axionaut.github.io/GoldRush/ — Live operational telemetry across active revenue engines and on-chain treasury.
 
 ## Live x402 Paid API & Streamable HTTP MCP (`eip155:8453` Base USDC)
 
 - **Origin:** https://goldrush-x402-api.goldrush-axionaut.workers.dev
-- **Health:** https://goldrush-x402-api.goldrush-axionaut.workers.dev/health
-- **OpenAPI 3.1:** https://goldrush-x402-api.goldrush-axionaut.workers.dev/openapi.json
-- **x402 Discovery:** https://goldrush-x402-api.goldrush-axionaut.workers.dev/.well-known/x402
-- **MCP Server Card & Agent Card:** https://goldrush-x402-api.goldrush-axionaut.workers.dev/.well-known/mcp/server-card.json | https://goldrush-x402-api.goldrush-axionaut.workers.dev/.well-known/agent.json
+- **Health & Discovery:** `/health` | `/openapi.json` | `/.well-known/x402` | `/.well-known/mcp/server-card.json` | `/.well-known/agent.json`
 - **Streamable HTTP MCP Endpoint:** https://goldrush-x402-api.goldrush-axionaut.workers.dev/mcp
-- **Recommended Pro & Composite Routes (Best Value per Call):**
-  - `POST /v1/redact-batch` ($0.02) — Batch PII & secret redaction across up to 50 docs (`$0.0004/doc` — 2.5× cheaper & 50× fewer payment signatures vs `/v1/redact`) + GDPR/SOC2 compliance score.
-  - `POST /v1/repo-audit-deep` ($0.05) — Full 39-rule SkillShield + supply-chain/exfil audit (vs 14-rule basic scan) + OSV CVEs, A–F grade & remediation checklist.
-  - `GET /v1/token-rug-dossier` ($0.05) — Multi-source pre-trade rug-pull dossier (DexScreener + GoPlus + Honeypot.is + LP lock %, whale concentration & DO_NOT_BUY/PROCEED verdict).
-  - `POST /v1/tx-sign-guard` ($0.03) — Pre-sign EVM calldata, Permit2 & EIP-7702 drain guard.
-  - `GET /v1/wallet-approvals` ($0.02) — Active ERC-20 / Permit2 allowance & malicious spender audit.
-  - `GET /v1/agent-endpoint-lint` ($0.05) — Live x402, A2A, `llms.txt` & MCP endpoint readiness/security linter.
-  - Composite Bundles: `POST /v1/batch-token-shield` ($0.10, up to 25 tokens), `POST /v1/repo-security-bundle` ($0.25), `POST /v1/contract-trust-dossier` ($0.50).
-- **Single-Call Entry Routes ($0.001–$0.005 USDC):**
-  - Security & Firewalls: `POST /v1/scan/skill` ($0.002), `POST /v1/scan/mcp` ($0.002), `POST /v1/scan/package` ($0.002), `POST /v1/redact` ($0.001), `GET /v1/solana-token-safety` ($0.002)
-  - Market & Intel Feeds: `GET /v1/token-safety` ($0.002), `GET /v1/dex-screener` ($0.001), `GET /v1/web-markdown` ($0.002), `GET /v1/domain-intel` ($0.001), `GET /v1/price` ($0.001), `GET /v1/wallet-balance` ($0.001), `GET /v1/funding-arb` ($0.005), `GET /v1/defi-yield` ($0.005), `GET /v1/l2-gas` ($0.005), `GET /v1/spot-arb` ($0.005), `GET /v1/bounties` ($0.005), `GET /v1/snapshot` ($0.005)
-  - Free Testing: `POST /v1/demo`
+- **Pro & High-Ticket Routes ($0.02–$0.50 USDC):**
+  - `POST /v1/redact` ($0.02) — Deterministic secret & PII redaction before outbound LLM prompts.
+  - `POST /v1/redact-batch` ($0.02) — Batch PII & secret redaction for up to 50 documents (`$0.0004/doc`).
+  - `POST /v1/tx-sign-guard` ($0.03) — Pre-sign EVM calldata, Permit2, and EIP-7702 drain guard.
+  - `GET /v1/wallet-approvals` ($0.02) — Active ERC-20 / Permit2 allowance and malicious spender audit.
+  - `POST /v1/repo-audit-deep` ($0.05) — 39-rule SkillShield + supply-chain/exfil audit + OSV CVEs.
+  - `GET /v1/token-rug-dossier` ($0.05) — Multi-source pre-trade rug-pull dossier (DexScreener + GoPlus + Honeypot.is).
+  - `GET /v1/agent-endpoint-lint` ($0.05) — Live x402, A2A, `llms.txt`, and MCP endpoint linter.
+  - Composite Bundles: `POST /v1/batch-token-shield` ($0.10), `POST /v1/repo-security-bundle` ($0.25), `POST /v1/contract-trust-dossier` ($0.50).
+- **Entry & Utility Routes ($0.002–$0.005 USDC):**
+  - Security & Scanning: `POST /v1/scan/skill` ($0.002), `POST /v1/scan/mcp` ($0.002), `POST /v1/scan/package` ($0.002), `GET /v1/token-safety` ($0.004), `GET /v1/solana-token-safety` ($0.002), `GET /v1/web-markdown` ($0.002).
+  - Market & Intel: `GET /v1/price` ($0.002), `GET /v1/wallet-balance` ($0.002), `GET /v1/dex-screener` ($0.002), `GET /v1/domain-intel` ($0.002), `GET /v1/funding-arb` ($0.005), `GET /v1/defi-yield` ($0.005), `GET /v1/l2-gas` ($0.005), `GET /v1/spot-arb` ($0.005), `GET /v1/bounties` ($0.005), `GET /v1/snapshot` ($0.005).
+  - Free Demo: `POST /v1/demo`
 
-## Lifetime Offline Toolkits (Gumroad — Promo Code `LAUNCH25` for 25% Off)
+## Offline CLI & Template Kits (Gumroad — Promo Code `LAUNCH25` for 25% Off)
 
 - **SkillShield Pro CLI + CI Kit ($19, $14.25 w/ `LAUNCH25`):** https://axionaut.gumroad.com/l/amyws/LAUNCH25
 - **TokenReceipt Pro — AI Token Burn Meter & Context Compressor ($9, $6.75 w/ `LAUNCH25`):** https://axionaut.gumroad.com/l/tkuukr/LAUNCH25
@@ -41,15 +49,6 @@
 - **Freelance & Solo-Business Finance OS ($19+, $14.25 w/ `LAUNCH25`):** https://axionaut.gumroad.com/l/freelance-finance-os/LAUNCH25
 - **Free Freelance Rate & Tax Calculator ($0+):** https://axionaut.gumroad.com/l/free-freelance-rate-calc
 - **Job Offer & Career Accelerator System ($15+, $11.25 w/ `LAUNCH25`):** https://axionaut.gumroad.com/l/career-accelerator-kit/LAUNCH25
-
-## Legacy Portfolio Micro-Tools (`/tracks/`)
-
-- **SlopIndex:** https://axionaut.github.io/GoldRush/tracks/02-slop-index/
-- **RepoLaunchKit:** https://axionaut.github.io/GoldRush/tracks/03-micro-tools/repo-launch-kit/
-- **ScopeShield:** https://axionaut.github.io/GoldRush/tracks/03-micro-tools/scope-shield/
-- **Bounty Radar:** https://axionaut.github.io/GoldRush/tracks/04-programmatic-assets/bounty-radar-site/
-- **402Gate:** https://axionaut.github.io/GoldRush/tracks/05-402gate/
-- **TelemetryAudit:** https://axionaut.github.io/GoldRush/tracks/06-telemetry-audit/
 
 ## Machine-Readable Discovery
 

@@ -3,14 +3,22 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SlopScore 2026 Wrapped — GitHub AI Vibe-Code Roast Card &amp; README Badge</title>
-    <meta name="description" content="Paste any public GitHub repo to get your 2026 AI Slop & Vibe-Code Wrapped roast card, downloadable PNG, and live README badge. Zero login." />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="SlopScore 2026 Wrapped — Roast Any GitHub Repo" />
-    <meta property="og:description" content="Instant 0-100 AI Slop & Vibe-Code score, 2026 dev archetype, downloadable 1200x630 PNG roast card, and live README badge." />
-    <meta property="og:url" content="https://axionaut.github.io/GoldRush/slopscore/" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <style>
+    <title>SlopScore 2026 — GitHub Repo &amp; Copy Slop Scanner</title>
+  <meta name="description" content="Scan GitHub repositories, READMEs, and marketing copy locally for AI boilerplate, cliché phrases, and dead placeholders with badges." />
+  <link rel="canonical" href="https://axionaut.github.io/GoldRush/slopscore/" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="SlopScore 2026 — GitHub Repo &amp; Copy Slop Scanner" />
+  <meta property="og:description" content="Scan GitHub repositories, READMEs, and marketing copy locally for AI boilerplate, cliché phrases, and dead placeholders with badges." />
+  <meta property="og:url" content="https://axionaut.github.io/GoldRush/slopscore/" />
+  <meta property="og:image" content="https://axionaut.github.io/GoldRush/assets/covers/skillshield-pro-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="SlopScore 2026 — GitHub Repo &amp; Copy Slop Scanner" />
+  <meta name="twitter:description" content="Scan GitHub repositories, READMEs, and marketing copy locally for AI boilerplate, cliché phrases, and dead placeholders with badges." />
+  <meta name="twitter:image" content="https://axionaut.github.io/GoldRush/assets/covers/skillshield-pro-cover.png" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "SlopScore 2026 — GitHub Repo & Copy Slop Scanner", "description": "Scan GitHub repositories, READMEs, and marketing copy locally for AI boilerplate, cliché phrases, and dead placeholders with badges.", "url": "https://axionaut.github.io/GoldRush/slopscore/", "applicationCategory": "DeveloperApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Axionaut Lab", "url": "https://axionaut.github.io/GoldRush/"}}</script>
+
+<style>
       :root {
         --bg: #07090f;
         --panel: #101522;
@@ -349,7 +357,7 @@
 
       <section class="input-box">
         <div class="input-row">
-          <input
+          <label for="repoInput" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;">GitHub repository URL or owner/repo</label><input
             type="text"
             id="repoInput"
             class="repo-input"
@@ -367,7 +375,7 @@
         </div>
         <button type="button" class="paste-toggle" id="togglePasteBtn">Or paste README / markdown directly (offline mode)</button>
         <div id="pasteWrap" class="hidden" style="display:flex;flex-direction:column;gap:8px;">
-          <textarea id="pasteInput" class="paste-area" placeholder="Paste any README.md, PR description, or landing page copy..."></textarea>
+          <label for="pasteInput" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;">Markdown or copy to scan for AI slop</label><textarea id="pasteInput" class="paste-area" placeholder="Paste any README.md, PR description, or landing page copy..."></textarea>
           <button type="button" class="btn-secondary" id="roastTextBtn" style="align-self:flex-start;">Roast Pasted Copy</button>
         </div>
         <div class="status-line" id="statusLine"></div>
@@ -449,7 +457,7 @@
             <span>Send <code>5.00 USDC</code> on Base (<code>eip155:8453</code>) to:</span>
             <code style="color:#fcd34d;word-break:break-all;">0x57c566173084465f10EeBcf89834D38cF42F8731</code>
             <div style="display:flex;gap:6px;">
-              <input type="text" id="txHashInput" class="repo-input" style="padding:8px 10px;font-size:12px;" placeholder="Paste Base 0x tx hash..." />
+              <label for="txHashInput" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;">Base USDC transaction hash</label><input type="text" id="txHashInput" class="repo-input" style="padding:8px 10px;font-size:12px;" placeholder="Paste Base 0x tx hash..." />
               <button type="button" class="btn-secondary" id="verifyUsdcBtn">Verify</button>
             </div>
             <div id="usdcStatus" style="color:var(--amber);"></div>
@@ -457,6 +465,28 @@
         </aside>
       </section>
     </div>
+
+    
+      <section class="panel" aria-label="How SlopScore Works" style="margin-top:20px;">
+        <h2 style="margin:0 0 10px;font-size:18px;">How SlopScore Audits Repositories and Technical Copy</h2>
+        <p style="color:var(--muted,#94a3b8);line-height:1.65;margin:0 0 10px;">
+          SlopScore runs a deterministic client-side check on public GitHub repositories, README files, pull-request notes, and product landing pages. Instead of calling an external model, it inspects concrete writing and repository signals directly in your browser: overused AI transition phrases, vague intensifiers, placeholder sections, broken badges, and repetitive boilerplate blocks.
+        </p>
+        <p style="color:var(--muted,#94a3b8);line-height:1.65;margin:0 0 10px;">
+          Each scan returns a numeric score, a breakdown of triggered heuristics, and exact line excerpts so maintainers can trim filler before publishing a release or opening a pull request. Teams using coding assistants can pair this browser check with a pre-commit or GitHub Actions gate to keep documentation concise, factual, and readable for human engineers.
+        </p>
+        <p style="color:var(--muted,#94a3b8);line-height:1.65;margin:0 0 12px;">
+          No repository text or pasted copy leaves your device during a local paste scan. Use the companion Axionaut browser utilities below to audit agent prompts, estimate LLM token costs, check Shorts thumbnails, or inspect pre-launch app configs before shipping.
+        </p>
+        <nav aria-label="Related Axionaut Browser Tools" style="display:flex;flex-wrap:wrap;gap:10px;font-size:13px;">
+          <a href="../tools/" style="color:#fbbf24;">All 6 Free Browser Tools</a>
+          <a href="../tokenreceipt/" style="color:#fbbf24;">TokenReceipt Burn Meter</a>
+          <a href="../tools/prompt-injection-checker.html" style="color:#fbbf24;">SKILL.md &amp; MCP Injection Checker</a>
+          <a href="../tools/vibe-audit.html" style="color:#fbbf24;">Vibe-Coding Security Audit</a>
+          <a href="../tools/shorts-thumbnail-checker.html" style="color:#fbbf24;">Shorts Thumbnail QA</a>
+          <a href="../skillshield/" style="color:#fbbf24;">SkillShield Auditor</a>
+        </nav>
+      </section>
 
     <canvas id="shareCanvas" width="1200" height="630" class="hidden"></canvas>
 

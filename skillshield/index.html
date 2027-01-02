@@ -3,25 +3,24 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>SkillShield — Autonomous AI Skill, MCP, Repo &amp; Contract Security Audit ($5 / $19 Base USDC)</title>
-    <meta
-      name="description"
-      content="Instant zero-KYC security audits for AI Agent SKILL.md files, MCP manifests, GitHub repositories, and EVM smart contracts. Free risk score preview; unlock full remediation dossier ($5) or Pro pack ($19) on Base USDC."
-    />
-    <meta property="og:title" content="SkillShield — AI Agent, MCP &amp; Smart-Contract Security Scanner" />
-    <meta
-      property="og:description"
-      content="Detect prompt injections, hidden Unicode smuggling, pipe-to-shell droppers, risky MCP hooks, and EVM honeypots in seconds. Instant autonomous fulfillment via Base USDC."
-    />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://axionaut.github.io/GoldRush/skillshield/" />
-    <meta property="og:image" content="https://axionaut.github.io/GoldRush/assets/covers/skillshield-pro-cover.png" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="SkillShield — AI Agent, MCP &amp; Smart-Contract Security Scanner" />
-    <meta name="twitter:description" content="Audit SKILL.md, mcp.json, GitHub repos &amp; EVM contracts in 3s. Instant Base USDC &amp; Gumroad Pro unlock." />
-    <meta name="twitter:image" content="https://axionaut.github.io/GoldRush/assets/covers/skillshield-pro-cover.png" />
-    <link rel="canonical" href="https://axionaut.github.io/GoldRush/skillshield/" />
-    <script type="application/ld+json">
+    <title>SkillShield — AI Agent, MCP &amp; EVM Security Auditor</title>
+  <meta name="description" content="Static security firewall for SKILL.md prompts, .mcp.json manifests, GitHub repos, and EVM contracts with offline reports and x402 API." />
+  <link rel="canonical" href="https://axionaut.github.io/GoldRush/skillshield/" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="SkillShield — AI Agent, MCP &amp; EVM Security Auditor" />
+  <meta property="og:description" content="Static security firewall for SKILL.md prompts, .mcp.json manifests, GitHub repos, and EVM contracts with offline reports and x402 API." />
+  <meta property="og:url" content="https://axionaut.github.io/GoldRush/skillshield/" />
+  <meta property="og:image" content="https://axionaut.github.io/GoldRush/assets/covers/skillshield-pro-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="SkillShield — AI Agent, MCP &amp; EVM Security Auditor" />
+  <meta name="twitter:description" content="Static security firewall for SKILL.md prompts, .mcp.json manifests, GitHub repos, and EVM contracts with offline reports and x402 API." />
+  <meta name="twitter:image" content="https://axionaut.github.io/GoldRush/assets/covers/skillshield-pro-cover.png" />
+
+
+
+
+<script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
@@ -154,7 +153,7 @@
           </div>
 
           <div id="chainWrap" class="row no-print hidden" style="margin-bottom:8px;">
-            <select id="chainSelect" style="max-width:200px;">
+            <label for="chainSelect" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;">Blockchain network</label><select id="chainSelect" style="max-width:200px;">
               <option value="base">Base (8453)</option>
               <option value="ethereum">Ethereum (1)</option>
               <option value="arbitrum">Arbitrum (42161)</option>
@@ -166,7 +165,7 @@
           </div>
 
           <div class="no-print">
-            <textarea id="scanInput" placeholder="Paste untrusted SKILL.md, prompt text, mcp.json, owner/repo, or 0x contract address..."></textarea>
+            <label for="scanInput" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;">Skill, MCP manifest, repository, or contract input</label><textarea id="scanInput" placeholder="Paste untrusted SKILL.md, prompt text, mcp.json, owner/repo, or 0x contract address..."></textarea>
             <div class="row">
               <button class="btn btn-primary" id="runPreviewBtn">Run Free Security Scan</button>
               <button class="btn btn-secondary" id="loadSampleBtn">Load Sample</button>
@@ -211,7 +210,7 @@
           </a>
           <div class="status-line">Instant download: CLI ZIP + GitHub Actions workflow + unique license key.</div>
           <div style="margin-top:10px;">
-            <input id="gumroadKeyInput" placeholder="Paste Gumroad license key (XXXX-XXXX-...)" />
+            <label for="gumroadKeyInput" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;">Gumroad license key</label><input id="gumroadKeyInput" placeholder="Paste Gumroad license key (XXXX-XXXX-...)" />
             <button class="btn btn-secondary" id="verifyGumroadBtn" style="width:100%;margin-top:8px;">
               Unlock with Gumroad License Key
             </button>
@@ -249,7 +248,7 @@
             </div>
 
             <div style="margin-top:10px;">
-              <input id="txHashInput" placeholder="Paste Base USDC transfer tx hash (0x...)" />
+              <label for="txHashInput" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;">Base USDC transaction hash</label><input id="txHashInput" placeholder="Paste Base USDC transfer tx hash (0x...)" />
               <button class="btn btn-primary" id="verifyTxBtn" style="width:100%;margin-top:8px;">
                 Verify Base Tx Hash &amp; Unlock
               </button>

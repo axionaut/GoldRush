@@ -3,20 +3,25 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Vibe-Coding Pre-Launch Security &amp; Hygiene Audit — GoldRush Tools</title>
-    <meta
-      name="description"
-      content="Free, zero-signup, 100% client-side 5-point pre-launch security & hygiene audit for Cursor, Bolt, Lovable, and Replit apps. Catch missing CSP/HSTS headers, leaked keys, open Firestore/Supabase rules, unsafe mcp.json, and CORS/rate-limit traps before taking payments."
-    />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Vibe-Coding Pre-Launch Security &amp; Hygiene Audit — GoldRush" />
-    <meta
-      property="og:description"
-      content="Paste your headers, vercel.json, firestore.rules, package.json, .env.example, or mcp.json for an instant 5-point pre-launch security report. 100% local in your browser."
-    />
-    <meta property="og:url" content="https://axionaut.github.io/GoldRush/tools/vibe-audit.html" />
-    <link rel="canonical" href="https://axionaut.github.io/GoldRush/tools/vibe-audit.html" />
-    <style>
+    <title>Vibe-Coding Pre-Launch Security Audit | Axionaut</title>
+  <meta name="description" content="Audit Cursor, Lovable, Bolt, and Replit apps locally for leaked API keys, open CORS or RLS rules, raw SQL sinks, and auth gaps." />
+  <link rel="canonical" href="https://axionaut.github.io/GoldRush/tools/vibe-audit.html" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Vibe-Coding Pre-Launch Security Audit | Axionaut" />
+  <meta property="og:description" content="Audit Cursor, Lovable, Bolt, and Replit apps locally for leaked API keys, open CORS or RLS rules, raw SQL sinks, and auth gaps." />
+  <meta property="og:url" content="https://axionaut.github.io/GoldRush/tools/vibe-audit.html" />
+  <meta property="og:image" content="https://axionaut.github.io/GoldRush/assets/covers/skillshield-pro-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Vibe-Coding Pre-Launch Security Audit | Axionaut" />
+  <meta name="twitter:description" content="Audit Cursor, Lovable, Bolt, and Replit apps locally for leaked API keys, open CORS or RLS rules, raw SQL sinks, and auth gaps." />
+  <meta name="twitter:image" content="https://axionaut.github.io/GoldRush/assets/covers/skillshield-pro-cover.png" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Vibe-Coding Pre-Launch Security Audit | Axionaut", "description": "Audit Cursor, Lovable, Bolt, and Replit apps locally for leaked API keys, open CORS or RLS rules, raw SQL sinks, and auth gaps.", "url": "https://axionaut.github.io/GoldRush/tools/vibe-audit.html", "applicationCategory": "SecurityApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Axionaut Lab", "url": "https://axionaut.github.io/GoldRush/"}}</script>
+
+
+
+
+<style>
       :root {
         --bg: #05070b;
         --panel: #0c111b;
@@ -616,7 +621,7 @@
           </div>
 
           <div class="row">
-            <input
+            <label for="urlInput" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;">Optional deployed app URL for passive header check</label><input
               type="url"
               id="urlInput"
               class="url-input"
@@ -631,7 +636,7 @@
             <code>curl -sI https://your-app.com</code> and paste the output below alongside your configs.
           </div>
 
-          <textarea
+          <label for="auditInput" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;">Code, config, or rules to audit</label><textarea
             id="auditInput"
             class="code-area"
             spellcheck="false"
