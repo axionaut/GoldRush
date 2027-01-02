@@ -1,26 +1,21 @@
 {
   "started_at": "2026-12-05T06:05:02Z",
-  "last_updated": "2027-01-02T04:12:48Z",
+  "last_updated": "2027-01-02T06:17:19Z",
   "initial_capital_usd": 10000.0,
-  "equity_usd": 10490.1477,
-  "realized_funding_usd": 490.1477,
+  "equity_usd": 10490.4198,
+  "realized_funding_usd": 490.4198,
   "positions": [
     {
-      "symbol": "GOAT-PERP",
-      "asset": "GOAT",
+      "symbol": "XTEN-PERP",
+      "asset": "XTEN",
       "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 10489.89,
-      "apy_pct": 10.95,
-      "accrued_usd": 0.2586,
-      "opened_at": "2027-01-02T02:14:29Z"
+      "notional_usd": 10490.42,
+      "apy_pct": 242.56,
+      "accrued_usd": 0.0,
+      "opened_at": "2027-01-02T06:17:19Z"
     }
   ],
   "history": [
-    {
-      "timestamp": "2026-12-29T02:23:35Z",
-      "equity_usd": 10402.9858,
-      "accrued_tick_usd": 0.2388
-    },
     {
       "timestamp": "2026-12-29T04:22:42Z",
       "equity_usd": 10404.0561,
@@ -265,6 +260,11 @@
       "timestamp": "2027-01-02T04:12:48Z",
       "equity_usd": 10490.1477,
       "accrued_tick_usd": 0.2586
+    },
+    {
+      "timestamp": "2027-01-02T06:17:19Z",
+      "equity_usd": 10490.4198,
+      "accrued_tick_usd": 0.2721
     }
   ]
 }
