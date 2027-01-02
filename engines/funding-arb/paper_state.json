@@ -1,26 +1,21 @@
 {
   "started_at": "2026-12-05T06:05:02Z",
-  "last_updated": "2027-01-02T02:14:29Z",
+  "last_updated": "2027-01-02T04:12:48Z",
   "initial_capital_usd": 10000.0,
-  "equity_usd": 10489.8891,
-  "realized_funding_usd": 489.8891,
+  "equity_usd": 10490.1477,
+  "realized_funding_usd": 490.1477,
   "positions": [
     {
       "symbol": "GOAT-PERP",
       "asset": "GOAT",
       "venue": "Hyperliquid (Zero-KYC DEX)",
       "notional_usd": 10489.89,
-      "apy_pct": 30.37,
-      "accrued_usd": 0.0,
+      "apy_pct": 10.95,
+      "accrued_usd": 0.2586,
       "opened_at": "2027-01-02T02:14:29Z"
     }
   ],
   "history": [
-    {
-      "timestamp": "2026-12-29T00:33:23Z",
-      "equity_usd": 10402.747,
-      "accrued_tick_usd": 0.3083
-    },
     {
       "timestamp": "2026-12-29T02:23:35Z",
       "equity_usd": 10402.9858,
@@ -265,6 +260,11 @@
       "timestamp": "2027-01-02T02:14:29Z",
       "equity_usd": 10489.8891,
       "accrued_tick_usd": 0.2357
+    },
+    {
+      "timestamp": "2027-01-02T04:12:48Z",
+      "equity_usd": 10490.1477,
+      "accrued_tick_usd": 0.2586
     }
   ]
 }
