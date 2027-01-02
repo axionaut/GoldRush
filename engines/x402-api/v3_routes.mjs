@@ -352,6 +352,7 @@ function normalizeDomainParam(raw) {
 const SOLANA_MINT_RE = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
 
 export function createV3Routes({
+  REDACT_PRICE_USDC_UNITS,
   SAFETY_PRICE_USDC_UNITS,
   MICRO_PRICE_USDC_UNITS,
   fetchJsonWithTimeout,
@@ -1950,11 +1951,11 @@ export function createV3Routes({
     "/v1/redact": {
       path: "/v1/redact",
       method: "POST",
-      priceUnits: MICRO_PRICE_USDC_UNITS,
+      priceUnits: REDACT_PRICE_USDC_UNITS,
       category: "security",
       title: "Vaultless Secret & Credential Redactor",
       description:
-        "Deterministically strips ($0.001 USDC) OpenAI, Anthropic, GitHub, AWS, Stripe, Slack, JWT, Bearer, and PEM/EVM private keys from logs or context before sharing with external LLMs.",
+        "Deterministically strips ($0.02 USDC) OpenAI, Anthropic, GitHub, AWS, Stripe, Slack, JWT, Bearer, and PEM/EVM private keys from logs or context before sharing with external LLMs.",
       tags: ["privacy", "redaction", "secrets", "dlp", "x402"],
       requestSchema: {
         type: "object",

@@ -35,7 +35,8 @@ export const DEFAULT_FALLBACK_FACILITATOR_URL =
 export const BASE_NETWORK_CAIP2 = "eip155:8453";
 export const BASE_NETWORK_V1 = "base";
 export const USDC_BASE_ADDRESS = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913";
-export const DEFAULT_PRICE_USDC_UNITS = "5000"; // $0.005 USDC (6 decimals)
+export const DEFAULT_PRICE_USDC_UNITS = "5000"; // $0.005 USDC
+export const REDACT_PRICE_USDC_UNITS = "20000"; // $0.02 USDC (EXP-006 top-down ladder step 3) (6 decimals)
 export const SAFETY_PRICE_USDC_UNITS = "2000"; // $0.002 USDC (6 decimals)
 export const MICRO_PRICE_USDC_UNITS = "1000"; // $0.001 USDC (6 decimals)
 export const BATCH_PRICE_USDC_UNITS = "100000"; // $0.10 USDC
@@ -1600,6 +1601,7 @@ const {
   executeMcpToolCall,
   buildDemoPreview,
 } = createV3Routes({
+  REDACT_PRICE_USDC_UNITS,
   SAFETY_PRICE_USDC_UNITS,
   MICRO_PRICE_USDC_UNITS,
   fetchJsonWithTimeout,
@@ -2550,7 +2552,7 @@ export function createHandler({ fetchImpl } = {}) {
           {
             name: "SkillShield PII & Secret Redactor (x402)",
             description:
-              "Deterministic $0.001/call PII and API-key redaction endpoint for AI agents over Base USDC x402 (strips emails, phones, cards, JWTs, OpenAI/AWS/GitHub/EVM keys).",
+              "Deterministic $0.02/call PII and API-key redaction endpoint for AI agents over Base USDC x402 (strips emails, phones, cards, JWTs, OpenAI/AWS/GitHub/EVM keys).",
             endpoint:
               "https://goldrush-x402-api.goldrush-axionaut.workers.dev/v1/redact",
             protocol: "http",
@@ -3154,7 +3156,7 @@ export function createHandler({ fetchImpl } = {}) {
               scan_skill: "$0.002",
               scan_mcp: "$0.002",
               scan_package: "$0.002",
-              redact_secrets: "$0.001",
+              redact_secrets: "$0.02",
               redact_batch: "$0.02",
               guard_evm_tx: "$0.03",
               repo_audit_deep: "$0.05",
@@ -3301,7 +3303,7 @@ export function createHandler({ fetchImpl } = {}) {
         };
         const effectiveMcpRouteSpec =
           toolName === "redact_secrets"
-            ? { ...mcpRouteSpec, priceUnits: MICRO_PRICE_USDC_UNITS }
+            ? { ...mcpRouteSpec, priceUnits: REDACT_PRICE_USDC_UNITS }
             : isGuardTool
             ? { ...mcpRouteSpec, priceUnits: TX_GUARD_PRICE_USDC_UNITS }
             : isRedactBatchTool

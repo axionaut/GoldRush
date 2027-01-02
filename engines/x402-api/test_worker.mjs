@@ -1429,10 +1429,34 @@ test("Skill Shield POST routes, free /v1/demo, /mcp JSON-RPC, and PayAI 403 fall
   assert.equal(pkgScanRes.status, 200);
   assert.equal((await pkgScanRes.json()).safe_to_install, false);
 
+  const redact402 = await handler(
+    makeRequest("/v1/redact", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text: "Authorization: Bearer super_secret_token_abcdef123456" }),
+    }),
+    makeEnv()
+  );
+  assert.equal(redact402.status, 402);
+  const redactChallenge = decodeBase64Json(redact402.headers.get("PAYMENT-REQUIRED"));
+  assert.equal(redactChallenge.accepts[0].amount, "20000");
+
+  const sig20000 = encodeBase64Json(
+    makeSamplePaymentPayload({
+      accepted: {
+        scheme: "exact",
+        network: BASE_NETWORK_CAIP2,
+        amount: "20000",
+        asset: USDC_BASE_ADDRESS,
+        payTo: TEST_PAY_TO,
+        maxTimeoutSeconds: 300,
+      },
+    })
+  );
   const redactRes = await handler(
     makeRequest("/v1/redact", {
       method: "POST",
-      headers: { "Content-Type": "application/json", "PAYMENT-SIGNATURE": sig1000 },
+      headers: { "Content-Type": "application/json", "PAYMENT-SIGNATURE": sig20000 },
       body: JSON.stringify({ text: "Authorization: Bearer super_secret_token_abcdef123456" }),
     }),
     makeEnv()
