@@ -37,20 +37,38 @@ def load_run_all_engines() -> list[str]:
 def check_ui_and_dom(engines: list[str]) -> list[str]:
     errors: list[str] = []
     index_path = ROOT_DIR / "index.html"
+    dash_path = ROOT_DIR / "dashboard.html"
     if not index_path.exists():
         return ["Missing index.html"]
-    html = index_path.read_text(encoding="utf-8")
+    if not dash_path.exists():
+        return ["Missing dashboard.html (Live Ops & Treasury Dashboard)"]
 
-    # 1. Engine parity: every engine in run_all.py is fetched & displayed
+    index_html = index_path.read_text(encoding="utf-8")
+    html = dash_path.read_text(encoding="utf-8")
+
+    # 0. Public storefront index.html sanity (links all 6 free tools + dashboard.html)
+    for req_link in (
+        "dashboard.html",
+        "tools/prompt-injection-checker.html",
+        "tools/token-receipt.html",
+        "tools/shorts-thumbnail-checker.html",
+        "tools/evm-approval-decoder.html",
+        "tools/llms-txt-validator.html",
+        "tools/vibe-audit.html",
+    ):
+        if req_link not in index_html:
+            errors.append(f"index.html missing required storefront link '{req_link}'")
+
+    # 1. Engine parity on dashboard.html: every engine in run_all.py is fetched & displayed
     expected_count = len(engines)
     for name in engines:
         expected_json = f"engines/{name}/RESULTS.json"
         if expected_json not in html:
-            errors.append(f"index.html does not fetch {expected_json} (engine '{name}' missing from UI)")
+            errors.append(f"dashboard.html does not fetch {expected_json} (engine '{name}' missing from UI)")
 
     for i in range(1, expected_count + 1):
         if f"Engine {i} " not in html and f"Engine {i}&" not in html and f"Engine {i}\u00b7" not in html and f"Engine {i} ·" not in html:
-            errors.append(f"index.html missing section heading for Engine {i} (expected {expected_count} engines)")
+            errors.append(f"dashboard.html missing section heading for Engine {i} (expected {expected_count} engines)")
 
     for match in re.finditer(r"\b(\d+)/(\d+)\b", html):
         lhs, rhs = int(match.group(1)), int(match.group(2))
@@ -58,16 +76,17 @@ def check_ui_and_dom(engines: list[str]) -> list[str]:
             # Only guard the Live Engines telemetry label area
             snippet = html[max(0, match.start() - 40) : min(len(html), match.end() + 40)]
             if "Live" in snippet or "Scopes" in snippet or "valEngines" in snippet:
-                errors.append(f"Engine count mismatch '{match.group(0)}' in index.html; expected {expected_count}/{expected_count}")
+                errors.append(f"Engine count mismatch '{match.group(0)}' in dashboard.html; expected {expected_count}/{expected_count}")
 
-    # 2. DOM ID integrity: every document.getElementById("...") exists as id="..."
-    js_ids = set(re.findall(r'document\.getElementById\(\s*["\']([^"\']+)["\']\s*\)', html))
-    html_ids = set(re.findall(r'\bid\s*=\s*["\']([^"\']+)["\']', html))
-    missing_ids = sorted(js_ids - html_ids)
-    for mid in missing_ids:
-        errors.append(f"JS references getElementById('{mid}') missing from HTML DOM")
+    # 2. DOM ID integrity on BOTH index.html and dashboard.html
+    for fname, content in (("index.html", index_html), ("dashboard.html", html)):
+        js_ids = set(re.findall(r'document\.getElementById\(\s*["\']([^"\']+)["\']\s*\)', content))
+        html_ids = set(re.findall(r'\bid\s*=\s*["\']([^"\']+)["\']', content))
+        missing_ids = sorted(js_ids - html_ids)
+        for mid in missing_ids:
+            errors.append(f"{fname}: JS references getElementById('{mid}') missing from HTML DOM")
 
-    # 3. Zero fake-money / internal-doc leak checks
+    # 3. Zero fake-money / internal-doc leak checks on BOTH index.html and dashboard.html
     forbidden_patterns = [
         ("Paper Portfolio", re.IGNORECASE),
         ("paperPositions", 0),
@@ -79,9 +98,10 @@ def check_ui_and_dom(engines: list[str]) -> list[str]:
         ("LESSONS.json", 0),
         ("EXPERIMENTS.json", 0),
     ]
-    for pat, flags in forbidden_patterns:
-        if re.search(re.escape(pat), html, flags):
-            errors.append(f"Forbidden UI leak or fake-money token detected in index.html: '{pat}'")
+    for fname, content in (("index.html", index_html), ("dashboard.html", html)):
+        for pat, flags in forbidden_patterns:
+            if re.search(re.escape(pat), content, flags):
+                errors.append(f"Forbidden UI leak or fake-money token detected in {fname}: '{pat}'")
 
     return errors
 
@@ -260,19 +280,24 @@ def living_docs_lint(max_stale_hours: float = 72.0) -> list[str]:
 
 
 def check_local_http(url: str) -> list[str]:
-    req = urllib.request.Request(url, headers={"User-Agent": "GoldRush-QA/1.0"})
+    errs: list[str] = []
     opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
-    try:
-        with opener.open(req, timeout=5) as resp:
-            status = getattr(resp, "status", 200)
-            body = resp.read().decode("utf-8", errors="replace")
-            if status != 200:
-                return [f"Local preview {url} returned HTTP {status}"]
-            if "GoldRush Quant Terminal" not in body:
-                return [f"Local preview {url} missing expected title"]
-    except urllib.error.URLError as exc:
-        return [f"Local preview {url} unreachable: {exc}"]
-    return []
+    targets = [(url, "Axionaut Lab")]
+    if url.endswith("/index.html"):
+        targets.append((url.replace("/index.html", "/dashboard.html"), "GoldRush Quant Terminal"))
+    for target_url, marker in targets:
+        req = urllib.request.Request(target_url, headers={"User-Agent": "GoldRush-QA/1.0"})
+        try:
+            with opener.open(req, timeout=5) as resp:
+                status = getattr(resp, "status", 200)
+                body = resp.read().decode("utf-8", errors="replace")
+                if status != 200:
+                    errs.append(f"Local preview {target_url} returned HTTP {status}")
+                elif marker not in body:
+                    errs.append(f"Local preview {target_url} missing expected marker '{marker}'")
+        except urllib.error.URLError as exc:
+            errs.append(f"Local preview {target_url} unreachable: {exc}")
+    return errs
 
 
 def main() -> int:
