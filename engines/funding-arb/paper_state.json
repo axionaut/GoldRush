@@ -1,35 +1,21 @@
 {
   "started_at": "2026-12-05T06:05:02Z",
-  "last_updated": "2027-01-01T22:10:01Z",
+  "last_updated": "2027-01-02T00:26:37Z",
   "initial_capital_usd": 10000.0,
-  "equity_usd": 10489.3549,
-  "realized_funding_usd": 489.3549,
+  "equity_usd": 10489.6534,
+  "realized_funding_usd": 489.6534,
   "positions": [
     {
-      "symbol": "CASHCAT-PERP",
-      "asset": "CASHCAT",
+      "symbol": "INIT-PERP",
+      "asset": "INIT",
       "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 5244.68,
-      "apy_pct": 54.52,
-      "accrued_usd": 5.9583,
-      "opened_at": "2027-01-01T22:10:01Z"
-    },
-    {
-      "symbol": "GOAT-PERP",
-      "asset": "GOAT",
-      "venue": "Hyperliquid (Zero-KYC DEX)",
-      "notional_usd": 5244.68,
-      "apy_pct": 35.78,
+      "notional_usd": 10489.65,
+      "apy_pct": 1146.9,
       "accrued_usd": 0.0,
-      "opened_at": "2027-01-01T22:10:01Z"
+      "opened_at": "2027-01-02T00:26:37Z"
     }
   ],
   "history": [
-    {
-      "timestamp": "2026-12-28T20:10:15Z",
-      "equity_usd": 10402.1767,
-      "accrued_tick_usd": 1.8043
-    },
     {
       "timestamp": "2026-12-28T22:11:08Z",
       "equity_usd": 10402.4387,
@@ -274,6 +260,11 @@
       "timestamp": "2027-01-01T22:10:01Z",
       "equity_usd": 10489.3549,
       "accrued_tick_usd": 0.6051
+    },
+    {
+      "timestamp": "2027-01-02T00:26:37Z",
+      "equity_usd": 10489.6534,
+      "accrued_tick_usd": 0.2985
     }
   ]
 }
